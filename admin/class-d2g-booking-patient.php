@@ -840,7 +840,9 @@ class D2G_booking_wcc_user {
 
 			// WCC's payment page for this email advice (the questionnaire was already sent with the form)
 			$payment_url  = 'https://' . $orgSlug . $baseUrl . $response_body->url;
-			$redirect_url = $payment_url . '?redirect_url=' . urlencode( $confirmation_url ) . '&booked_consult=email&skip_cookie_wall=true&locale=' . $currLang;
+			// booked_consult=email in the return address itself: the thank-you page reads it (e.g. for tracking)
+			$return_url   = add_query_arg( 'booked_consult', 'email', $confirmation_url );
+			$redirect_url = $payment_url . '?redirect_url=' . urlencode( $return_url ) . '&booked_consult=email&skip_cookie_wall=true&locale=' . $currLang;
 
 			wp_send_json_success(
 				array(
