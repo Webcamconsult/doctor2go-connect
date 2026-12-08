@@ -3684,3 +3684,42 @@ msgstr "Lege velden gebruiken de standaardtekst die grijs wordt getoond."
 
 msgid "Texts you enter can be translated with your multilingual plugin (Polylang: Languages → Translations)."
 msgstr "Teksten die u invult, kunt u vertalen met uw meertalige plugin (Polylang: Talen → Vertalingen)."
+
+msgid "E-mail layout"
+msgstr "E-maillayout"
+
+msgid "The layout with the logo is used for all e-mails of the plugin. To change it, copy templates/email/email-template.php of the plugin to d2g/email/email-template.php in your theme."
+msgstr "De layout met het logo wordt gebruikt voor alle e-mails van de plugin. Om hem aan te passen kopieert u templates/email/email-template.php van de plugin naar d2g/email/email-template.php in uw thema."
+
+msgid "Footer text"
+msgstr "Footertekst"
+
+msgid "Shown below every e-mail, e.g. your contact details. E-mail addresses and links become clickable, simple HTML is allowed. Empty = no footer."
+msgstr "Wordt onder elke e-mail getoond, bijvoorbeeld uw contactgegevens. E-mailadressen en links worden klikbaar, eenvoudige HTML is toegestaan. Leeg = geen footer."
+
+msgid "After saving, translate it with your multilingual plugin (Polylang: Languages → Translations, WPML: String Translation)."
+msgstr "Vertaal de tekst na het opslaan met uw meertalige plugin (Polylang: Talen → Vertalingen, WPML: String Translation)."
+
+msgid "Use this layout for all e-mails of the website"
+msgstr "Deze layout gebruiken voor alle e-mails van de website"
+
+msgid "Also for e-mails of other plugins (e.g. Contact Form 7) and of WordPress itself (e.g. password reset). E-mails that already have their own layout stay as they are."
+msgstr "Ook voor e-mails van andere plugins (bijv. Contact Form 7) en van WordPress zelf (bijv. wachtwoord resetten). E-mails die al een eigen layout hebben blijven zoals ze zijn."
+
+msgid "Contact Form 7"
+msgstr "Contact Form 7"
+
+msgid "With the switch on, the e-mails of all forms get this layout and footer automatically, nothing to change per form."
+msgstr "Met de schakelaar aan krijgen de e-mails van alle formulieren automatisch deze layout en footer, per formulier hoeft niets te worden aangepast."
+
+msgid "Form → Mail tab, \"Use HTML content type\": ticked, you can use HTML in the message body (e.g. <strong>, links). Not ticked, the message is plain text; line breaks stay and e-mail addresses and links become clickable."
+msgstr "Formulier → tab Mail, \"Use HTML content type\": aangevinkt kunt u HTML gebruiken in de berichttekst (bijv. <strong>, links). Niet aangevinkt is het bericht platte tekst; regeleinden blijven behouden en e-mailadressen en links worden klikbaar."
+
+msgid "Only write the message itself in the message body, no complete HTML page with its own layout: such an e-mail keeps its own layout and gets no footer."
+msgstr "Schrijf in de berichttekst alleen het bericht zelf, geen complete HTML-pagina met een eigen layout: zo'n e-mail houdt zijn eigen layout en krijgt geen footer."
+
+msgid "The footer is in the language of the page on which the form was sent."
+msgstr "De footer is in de taal van de pagina waarop het formulier is verstuurd."
+
+msgid "WP Better Emails is active: deactivate it before you switch this on, otherwise e-mails can get two layouts."
+msgstr "WP Better Emails is actief: deactiveer die plugin voordat u dit aanzet, anders kunnen e-mails twee layouts krijgen."

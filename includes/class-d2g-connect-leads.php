@@ -252,7 +252,7 @@ class D2GC_Leads {
 		);
 
 		$title   = wp_strip_all_tags( strtr( $template->post_title, $map ) );
-		$content = d2gc_html_email( wpautop( strtr( $template->post_content, $map ) ) );
+		$content = d2gc_html_email( wpautop( strtr( $template->post_content, $map ) ), (string) ( $payload['language'] ?? '' ) );
 		$headers = array(
 			'Content-Type: text/html; charset=UTF-8',
 			'From: ' . $site . ' <' . get_option( 'd2gc_sender_address' ) . '>',

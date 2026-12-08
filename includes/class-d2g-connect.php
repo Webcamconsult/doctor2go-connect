@@ -146,6 +146,10 @@ class D2gConnect {
 		require_once D2GC_PLUGIN_DIR . 'admin/class-d2g-connect-client-refs-admin.php';
 		D2GC_Client_Refs_Admin::init();
 
+		// layout of the e-mails, optionally for all e-mails of the website
+		require_once D2GC_PLUGIN_DIR . 'includes/class-d2g-connect-email.php';
+		D2GC_Email::init();
+
 		// e-mail verification of patient accounts (guest bookings are linked only to a confirmed address)
 		require_once D2GC_PLUGIN_DIR . 'includes/class-d2g-connect-email-verification.php';
 		D2GC_Email_Verification::init();

@@ -762,6 +762,8 @@ class D2gConnect_Admin {
 			D2GC_Lead_Form::DOCTOR_TEXTS['text'] => 'sanitize_textarea_field',
 			D2GC_Lead_Form::DOCTOR_TEXTS['button'] => 'sanitize_text_field',
 			D2GC_Lead_Form::DOCTOR_TEXTS['consent'] => 'sanitize_textarea_field',
+			D2GC_Email::OPT_FOOTER => 'wp_kses_post',
+			D2GC_Email::OPT_WRAP_ALL => 'absint',
 		);
 
 		foreach ( $settings_with_callbacks as $setting => $callback ) {

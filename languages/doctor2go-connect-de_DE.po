@@ -3684,3 +3684,42 @@ msgstr "Leere Felder verwenden den grau angezeigten Standardtext."
 
 msgid "Texts you enter can be translated with your multilingual plugin (Polylang: Languages → Translations)."
 msgstr "Eingegebene Texte können Sie mit Ihrem Mehrsprachigkeits-Plugin übersetzen (Polylang: Sprachen → Übersetzungen)."
+
+msgid "E-mail layout"
+msgstr "E-Mail-Layout"
+
+msgid "The layout with the logo is used for all e-mails of the plugin. To change it, copy templates/email/email-template.php of the plugin to d2g/email/email-template.php in your theme."
+msgstr "Das Layout mit dem Logo wird für alle E-Mails des Plugins verwendet. Um es anzupassen, kopieren Sie templates/email/email-template.php des Plugins nach d2g/email/email-template.php in Ihrem Theme."
+
+msgid "Footer text"
+msgstr "Fußzeilentext"
+
+msgid "Shown below every e-mail, e.g. your contact details. E-mail addresses and links become clickable, simple HTML is allowed. Empty = no footer."
+msgstr "Wird unter jeder E-Mail angezeigt, z. B. Ihre Kontaktdaten. E-Mail-Adressen und Links werden anklickbar, einfaches HTML ist erlaubt. Leer = keine Fußzeile."
+
+msgid "After saving, translate it with your multilingual plugin (Polylang: Languages → Translations, WPML: String Translation)."
+msgstr "Übersetzen Sie den Text nach dem Speichern mit Ihrem Mehrsprachigkeits-Plugin (Polylang: Sprachen → Übersetzungen, WPML: String Translation)."
+
+msgid "Use this layout for all e-mails of the website"
+msgstr "Dieses Layout für alle E-Mails der Website verwenden"
+
+msgid "Also for e-mails of other plugins (e.g. Contact Form 7) and of WordPress itself (e.g. password reset). E-mails that already have their own layout stay as they are."
+msgstr "Auch für E-Mails anderer Plugins (z. B. Contact Form 7) und von WordPress selbst (z. B. Passwort zurücksetzen). E-Mails, die bereits ein eigenes Layout haben, bleiben unverändert."
+
+msgid "Contact Form 7"
+msgstr "Contact Form 7"
+
+msgid "With the switch on, the e-mails of all forms get this layout and footer automatically, nothing to change per form."
+msgstr "Mit eingeschaltetem Schalter erhalten die E-Mails aller Formulare automatisch dieses Layout und diese Fußzeile, pro Formular muss nichts geändert werden."
+
+msgid "Form → Mail tab, \"Use HTML content type\": ticked, you can use HTML in the message body (e.g. <strong>, links). Not ticked, the message is plain text; line breaks stay and e-mail addresses and links become clickable."
+msgstr "Formular → Tab Mail, \"Use HTML content type\": angehakt können Sie HTML im Nachrichtentext verwenden (z. B. <strong>, Links). Nicht angehakt ist die Nachricht reiner Text; Zeilenumbrüche bleiben erhalten und E-Mail-Adressen und Links werden anklickbar."
+
+msgid "Only write the message itself in the message body, no complete HTML page with its own layout: such an e-mail keeps its own layout and gets no footer."
+msgstr "Schreiben Sie in den Nachrichtentext nur die Nachricht selbst, keine vollständige HTML-Seite mit eigenem Layout: Eine solche E-Mail behält ihr eigenes Layout und erhält keine Fußzeile."
+
+msgid "The footer is in the language of the page on which the form was sent."
+msgstr "Die Fußzeile ist in der Sprache der Seite, auf der das Formular gesendet wurde."
+
+msgid "WP Better Emails is active: deactivate it before you switch this on, otherwise e-mails can get two layouts."
+msgstr "WP Better Emails ist aktiv: Deaktivieren Sie das Plugin, bevor Sie dies einschalten, sonst können E-Mails zwei Layouts erhalten."

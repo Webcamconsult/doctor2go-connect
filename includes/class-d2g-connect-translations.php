@@ -202,17 +202,24 @@ class D2GC_Translations {
 	 *
 	 * @param string $name
 	 * @param string $value
+	 * @param string $language e.g. nl, empty = the current language
 	 * @return string
 	 */
-	public static function translate_string( $name, $value ) {
+	public static function translate_string( $name, $value, $language = '' ) {
 		if ( '' === (string) $value ) {
 			return '';
 		}
 		switch ( self::provider() ) {
 			case 'polylang':
+				if ( '' !== $language && function_exists( 'pll_translate_string' ) ) {
+					return pll_translate_string( $value, $language );
+				}
 				return function_exists( 'pll__' ) ? pll__( $value ) : $value;
 
 			case 'wpml':
+				if ( '' !== $language ) {
+					return (string) apply_filters( 'wpml_translate_single_string', $value, 'doctor2go-connect', $name, $language );
+				}
 				return (string) apply_filters( 'wpml_translate_single_string', $value, 'doctor2go-connect', $name );
 		}
 		return $value;

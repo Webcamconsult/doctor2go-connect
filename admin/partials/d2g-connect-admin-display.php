@@ -339,6 +339,52 @@ if ( $d2gc_has_translations ) {
 						</div>
 					</div>
 				</section>
+
+				<section class="d2gc-card">
+					<header class="d2gc-card__header">
+						<h2><?php echo esc_html__( 'E-mail layout', 'doctor2go-connect' ); ?></h2>
+						<p><?php echo esc_html__( 'The layout with the logo is used for all e-mails of the plugin. To change it, copy templates/email/email-template.php of the plugin to d2g/email/email-template.php in your theme.', 'doctor2go-connect' ); ?></p>
+					</header>
+					<div class="d2gc-card__body">
+						<div class="d2gc-setting">
+							<label for="<?php echo esc_attr( D2GC_Email::OPT_FOOTER ); ?>" class="d2gc-setting__title"><?php echo esc_html__( 'Footer text', 'doctor2go-connect' ); ?></label>
+							<textarea class="large-text d2gc-input" rows="4" name="<?php echo esc_attr( D2GC_Email::OPT_FOOTER ); ?>" id="<?php echo esc_attr( D2GC_Email::OPT_FOOTER ); ?>"><?php echo esc_textarea( get_option( D2GC_Email::OPT_FOOTER, '' ) ); ?></textarea>
+							<p class="d2gc-setting__description">
+								<?php
+								echo esc_html__( 'Shown below every e-mail, e.g. your contact details. E-mail addresses and links become clickable, simple HTML is allowed. Empty = no footer.', 'doctor2go-connect' );
+								if ( $d2gc_has_translations ) {
+									echo ' ' . esc_html__( 'After saving, translate it with your multilingual plugin (Polylang: Languages → Translations, WPML: String Translation).', 'doctor2go-connect' );
+								}
+								?>
+							</p>
+						</div>
+						<?php
+						$d2gc_toggle(
+							D2GC_Email::OPT_WRAP_ALL,
+							__( 'Use this layout for all e-mails of the website', 'doctor2go-connect' ),
+							__( 'Also for e-mails of other plugins (e.g. Contact Form 7) and of WordPress itself (e.g. password reset). E-mails that already have their own layout stay as they are.', 'doctor2go-connect' )
+						);
+						if ( defined( 'WPCF7_VERSION' ) ) {
+							?>
+							<div class="d2gc-setting__description">
+								<p><strong><?php echo esc_html__( 'Contact Form 7', 'doctor2go-connect' ); ?></strong></p>
+								<ul style="list-style: disc; padding-left: 1.5em;">
+									<li><?php echo esc_html__( 'With the switch on, the e-mails of all forms get this layout and footer automatically, nothing to change per form.', 'doctor2go-connect' ); ?></li>
+									<li><?php echo esc_html__( 'Form → Mail tab, "Use HTML content type": ticked, you can use HTML in the message body (e.g. <strong>, links). Not ticked, the message is plain text; line breaks stay and e-mail addresses and links become clickable.', 'doctor2go-connect' ); ?></li>
+									<li><?php echo esc_html__( 'Only write the message itself in the message body, no complete HTML page with its own layout: such an e-mail keeps its own layout and gets no footer.', 'doctor2go-connect' ); ?></li>
+									<li><?php echo esc_html__( 'The footer is in the language of the page on which the form was sent.', 'doctor2go-connect' ); ?></li>
+								</ul>
+							</div>
+							<?php
+						}
+						if ( isset( $GLOBALS['wp_better_emails'] ) ) {
+							?>
+							<p class="d2gc-setting__description"><strong><?php echo esc_html__( 'WP Better Emails is active: deactivate it before you switch this on, otherwise e-mails can get two layouts.', 'doctor2go-connect' ); ?></strong></p>
+							<?php
+						}
+						?>
+					</div>
+				</section>
 			</div>
 		</div>
 

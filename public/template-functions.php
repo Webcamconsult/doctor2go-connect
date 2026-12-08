@@ -1940,62 +1940,15 @@ function d2gc_user_email( $type, $user_email, $user_name, $admin_email = '', $li
 	return 'mail send';
 }
 
-function d2gc_html_email( $content ) {
-	$feat_pic = wp_get_attachment_image_src( get_option( 'd2gc_logo' ), 'full' )[0];
-	$msg      = '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-        <html>
-            <head>
-            <meta http-equiv="Content-Type" content="text/html;UTF-8" />
-            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            </head>
-            <body style="margin: 0px; background-color: #F4F3F4; font-family: Helvetica, Arial, sans-serif; font-size:12px;" text="#444444" bgcolor="#F4F3F4" link="#21759B" alink="#21759B" vlink="#21759B" marginheight="0" topmargin="0" marginwidth="0" leftmargin="0">
-            <table class="container" width="100%" style="max-width: 550px;" cellspacing="0" cellpadding="0" align="center" bgcolor="#ffffff">
-                <tbody>
-                <tr>
-                    <td style="padding: 15px;"><center>
-                    <table width="100%" style="max-width: 550px;" cellspacing="0" cellpadding="0" align="center" bgcolor="#ffffff">
-                        <tbody>
-                        <tr>
-                            <td align="left">
-                            <div style="border: solid 1px #d9d9d9;">
-                                <table id="header" style="line-height: 1.6; font-size: 12px; font-family: Helvetica, Arial, sans-serif; color: #444;" border="0" width="100%" cellspacing="0" cellpadding="0" bgcolor="#ffffff">
-                                <tbody>
-                                    <tr>
-                                        <td style="color: #ffffff;" colspan="2" valign="bottom" height="30">.</td>
-                                    </tr>
-                                    <tr>
-                                        <td style="line-height: 32px;  text-align: center; padding-left: 30px;" colspan="2" valign="baseline">
-                                            <span style="font-size: 32px;">
-                                                <a style="text-decoration: none;" href="' . str_replace( '/wp', '', get_site_url() ) . '" target="_blank" rel="noopener">
-                                                    <img style="max-width:250px;" src="' . $feat_pic . '">
-                                                </a>
-                                            </span>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                                </table>
-                                <table id="content" style="margin-top: 15px; margin-right: 30px; margin-left: 30px; color: #444; line-height: 1.6; font-size: 12px; font-family: Arial, sans-serif;" border="0" width="490" cellspacing="0" cellpadding="0" bgcolor="#ffffff">
-                                <tbody>
-                                    <tr>
-                                    <td style="border-top: solid 1px #d9d9d9;" colspan="2">
-                                        <div style="padding: 15px 0;">' . $content . '</div>
-                                    </td>
-                                    </tr>
-                                </tbody>
-                                </table>
-                            </div>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                    </center></td>
-                </tr>
-                </tbody>
-            </table>
-            </body>
-        </html>';
-
-		return $msg;
+/**
+ * Puts content into the e-mail layout (template email/email-template.php, see D2GC_Email).
+ *
+ * @param string $content  HTML
+ * @param string $language language of the footer, e.g. nl, empty = the current language
+ * @return string
+ */
+function d2gc_html_email( $content, $language = '' ) {
+	return D2GC_Email::render( $content, $language );
 }
 
 
