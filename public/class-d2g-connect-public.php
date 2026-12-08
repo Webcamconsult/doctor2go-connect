@@ -139,7 +139,7 @@ class D2gConnect_Public {
 		}
 
 		//load doctors
-		wp_enqueue_script( 'd2g-load-doctors', plugin_dir_url( __FILE__ ) . 'js/load-doctors.js', array( 'jquery' ), $this->version, true );
+		wp_enqueue_script( 'd2g-load-doctors', plugin_dir_url( __FILE__ ) . 'js/load-doctors.js', array( 'jquery' ), $this->version . '.' . filemtime( plugin_dir_path( __FILE__ ) . 'js/load-doctors.js' ), true );
 
         //edit booking rules doctors (not when the admin lets doctors do this in doctor2go.online)
 		if ( d2gc_booking_rules_editor_enabled() ) {

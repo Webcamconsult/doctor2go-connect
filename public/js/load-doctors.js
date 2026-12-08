@@ -29,6 +29,7 @@ jQuery(document).ready(function($){
             'specialty'                 : $('#specialty_filter').val(),
             'doctor-language'           : $('#language_filter').val(),
             'country-origin'            : $('#country_filter').val(),
+            'consult_type'              : $('#consult_type').val() || '',
             'use_ai_info'               : $('#use_ai_info').val(),
             'intake'                    : intake_val,
             'sub_title'                 : subtitle_val,
