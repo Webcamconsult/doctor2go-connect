@@ -608,7 +608,7 @@
                         p_tel: $('#p_tel').val(),
                         currency: $('#currency').val(),
                         bday: $('#booking_option_bday').val(),
-                        gender: $('#booking_option_aanhef').val(),
+                        gender: $('#booking_optie_aanhef').val(),
                         intake_type: $('#intake_type').val() || '', // intake of the doctor (none|short|medofenic_advice|derma_email_advice)
                         complaint_description: $('#booking_beschrijf_de_klacht').val() || '',
                         first_noticed: $('#booking_opgemerkt').val() || '',
