@@ -104,6 +104,14 @@ class D2G_booking_wcc_user {
         $complaint_location    = isset( $_POST['complaint_location'] ) ? sanitize_text_field( wp_unslash( $_POST['complaint_location'] ) ) : '';
         $booking_ai_info       = isset( $_POST['booking_ai_info'] ) ? sanitize_textarea_field( wp_unslash( $_POST['booking_ai_info'] ) ) : '';
 
+        // PDFs of the long generic intake, base64 from JS (file_X_base64) like the e-mail advice; only a PDF data URI is accepted
+        $pdf_files = array( 1 => '', 2 => '', 3 => '' );
+        foreach ( array_keys( $pdf_files ) as $i ) {
+            $key = 'file_' . $i . '_base64';
+            $raw = ( isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ) ? trim( wp_unslash( $_POST[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated on the next line
+            $pdf_files[ $i ] = preg_match( '#^data:application/pdf;base64,[A-Za-z0-9+/=]+$#', $raw ) ? $raw : '';
+        }
+
         // Images: uploaded file wins; if not present, fall back to hidden base64.
         $image_1 = $image_2 = $image_3 = '';
         $allowed_mimes = array( 'image/jpeg', 'image/png', 'image/gif', 'image/webp' );
@@ -207,6 +215,9 @@ class D2G_booking_wcc_user {
             'image_1'               => $image_1,
             'image_2'               => $image_2,
             'image_3'               => $image_3,
+            'file_1'                => $pdf_files[1],
+            'file_2'                => $pdf_files[2],
+            'file_3'                => $pdf_files[3],
             'handshake'   => array(
                 'time'  => $unixTime,
                 'token' => $docKey,

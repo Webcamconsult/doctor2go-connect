@@ -2457,8 +2457,8 @@ msgid "Short generic"
 msgstr "Scurt (generic)"
 
 #: public/template-functions.php:88
-msgid "Long generic (by Medofenic)"
-msgstr "Lung (generic, de Medofenic)"
+msgid "Long generic"
+msgstr "Lung (generic)"
 
 #: public/template-functions.php:89
 msgid "Dermatology"
@@ -3375,3 +3375,7 @@ msgstr[2] "Ștergeți toate cele %d de leaduri ale acestei adrese de e-mail"
 
 msgid "We only use your e-mail address for this, unless you sign up for the newsletter."
 msgstr "Folosim adresa dumneavoastră de e-mail doar pentru aceasta, cu excepția cazului în care vă abonați la newsletter."
+
+#. translators: %s: file name
+msgid "%s is larger than 1.5 MB."
+msgstr "%s depășește 1,5 MB."

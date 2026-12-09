@@ -231,6 +231,14 @@
         });
     }
 
+    // PDFs of the long generic intake as base64 (same as the e-mail advice), '' when no file is chosen
+    function d2gPrepareBookingFiles(){
+        return Promise.all(['#booking_file_1', '#booking_file_2', '#booking_file_3'].map(function(sel){
+            var input = $(sel)[0];
+            return d2gFileToBase64(input && input.files && input.files.length ? input.files[0] : null);
+        }));
+    }
+
     function d2gPrepareBookingImages(){
         var configs = [
             { input: '#booking_image_1', hidden: '#bookingdermapic1' },
@@ -543,6 +551,16 @@
                 }
             });
 
+            // PDFs (long generic intake): max 1.5 MB per file, same as the e-mail advice
+            ['booking_file_1', 'booking_file_2', 'booking_file_3'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el && el.files && el.files[0] && el.files[0].size > 1.5 * 1024 * 1024) {
+                    $(el).css('border', '1px solid #ff5000');
+                    checker = true;
+                    checker_message += d2gBookingVars.i18n.file_too_large.replace('%s', $('<div>').text(el.files[0].name).html()) + '<br>';
+                }
+            });
+
             if (isEmail(email) === 'notOK') {
                 $('#patient_email').css('border-color', '#ff5000');
                 checker = true;
@@ -568,7 +586,8 @@
                 $('#app_msg_success').addClass('simple_hide');
                 $('#loader_booking').show();
 
-                d2gPrepareBookingImages().then(function(){
+                Promise.all([d2gPrepareBookingImages(), d2gPrepareBookingFiles()]).then(function(prepared){
+                    var pdfs = prepared[1] || [];
                     var data = {
                         action: 'd2gc_create_wcc_appointment',
                         start: $('#start_str').val(),
@@ -601,6 +620,9 @@
                         derma_pic_1: $('#bookingdermapic1').val(),
                         derma_pic_2: $('#bookingdermapic2').val(),
                         derma_pic_3: $('#bookingdermapic3').val(),
+                        file_1_base64: pdfs[0] || '',
+                        file_2_base64: pdfs[1] || '',
+                        file_3_base64: pdfs[2] || '',
                         'g-recaptcha-response': typeof captchaCodeCalendar !== 'undefined' ? captchaCodeCalendar : '',
                         _wpnonce: $('#_wpnonce').val()
                     };

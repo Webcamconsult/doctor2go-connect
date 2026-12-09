@@ -250,7 +250,9 @@ class D2gConnect_Public {
                 'pay_now'                  => esc_html__( 'pay now', 'doctor2go-connect' ),
                 'error_general'            => esc_html__( 'There has been an error, please try an other slot or try later. In case of futher issues, please contact the support.', 'doctor2go-connect' ),
                 'more_slots_text'          => esc_html__( 'available', 'doctor2go-connect' ),
-                'legal_check'              => esc_html__( 'You must accept the privacy rules, disclaimer and the terms and conditions.', 'doctor2go-connect' )
+                'legal_check'              => esc_html__( 'You must accept the privacy rules, disclaimer and the terms and conditions.', 'doctor2go-connect' ),
+                /* translators: %s: file name */
+                'file_too_large'           => esc_html__( '%s is larger than 1.5 MB.', 'doctor2go-connect' ),
             ),
         );
 

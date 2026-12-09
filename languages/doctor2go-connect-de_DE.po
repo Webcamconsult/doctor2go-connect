@@ -2457,8 +2457,8 @@ msgid "Short generic"
 msgstr "Kurz (allgemein)"
 
 #: public/template-functions.php:88
-msgid "Long generic (by Medofenic)"
-msgstr "Lang (allgemein, von Medofenic)"
+msgid "Long generic"
+msgstr "Lang (allgemein)"
 
 #: public/template-functions.php:89
 msgid "Dermatology"
@@ -3723,3 +3723,7 @@ msgstr "Die Fußzeile ist in der Sprache der Seite, auf der das Formular gesende
 
 msgid "WP Better Emails is active: deactivate it before you switch this on, otherwise e-mails can get two layouts."
 msgstr "WP Better Emails ist aktiv: Deaktivieren Sie das Plugin, bevor Sie dies einschalten, sonst können E-Mails zwei Layouts erhalten."
+
+#. translators: %s: file name
+msgid "%s is larger than 1.5 MB."
+msgstr "%s ist größer als 1,5 MB."

@@ -85,7 +85,7 @@ function d2gc_booking_rules_editor_enabled() {
 function d2gc_get_questionnaire_types( $with_none = false ) {
 	$types = array(
 		'short'              => __( 'Short generic', 'doctor2go-connect' ),
-		'medofenic_advice'   => __( 'Long generic (by Medofenic)', 'doctor2go-connect' ),
+		'medofenic_advice'   => __( 'Long generic', 'doctor2go-connect' ),
 		'derma_email_advice' => __( 'Dermatology', 'doctor2go-connect' ),
 	);
 	return $with_none ? array( 'none' => __( 'No intake', 'doctor2go-connect' ) ) + $types : $types;
@@ -1090,7 +1090,9 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
                 $form_type = d2gc_get_doctor_intake_type( $d2g_profile_data->doctor_meta ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- global read by the templates and their overrides in themes
                 if ( 'none' !== $form_type ) {
                     // overridable in the theme like the other templates: <theme>/d2g/bookingform-extensions/...
-                    include d2gc_locate_template( 'bookingform-extensions/standard-derma-form-extension.php' );
+                    // long generic: the same fields as the long generic e-mail advice form
+                    $intake_template = ( 'medofenic_advice' === $form_type ) ? 'generic-long-form-extension.php' : 'standard-derma-form-extension.php';
+                    include d2gc_locate_template( 'bookingform-extensions/' . $intake_template );
                 }
                 ?>
                 <input type="hidden" id="intake_type" value="<?php echo esc_attr( $form_type ); ?>">
