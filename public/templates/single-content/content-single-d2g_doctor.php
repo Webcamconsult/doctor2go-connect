@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template, loaded inside a plugin function; the variable names are used by template overrides in themes
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -40,7 +41,7 @@ $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 				<div class="col-sm-9" id="info_top">
 					<div class="entry_content">
 						<div class="mb-3">
-							<?php do_action( 'd2g_info_box', 'detail', 'col-2' ); ?>
+							<?php do_action( 'd2gc_info_box', 'detail', 'col-2' ); ?>
 						</div>
 						<!--ACTION HOOK consult buttons-->
 						
@@ -48,11 +49,11 @@ $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 				</div>
 			</div>
 		</div>
-		<?php do_action( 'd2g_consult_buttons', 'detail', 'small' ); ?>
+		<?php do_action( 'd2gc_consult_buttons', 'detail', 'small' ); ?>
 	</div>
 	<div class="row">
 		<!--ACTION HOOK SIDEBAR-->
-		<?php do_action( 'd2g_single_sidebar' ); ?>
+		<?php do_action( 'd2gc_single_sidebar' ); ?>
 		<div class="col-sm-9" id="content_wrapper">
 			<div class="content_inner_wrapper">
 				<div class="entry-wrapper"  id="info">
@@ -68,16 +69,16 @@ $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 					</header>
 					<div id="info_box" class="not_mobile">
 						<!--ACTION HOOK INFOBOX-->
-						<?php do_action( 'd2g_info_box', 'detail', 'col-2' ); ?>
+						<?php do_action( 'd2gc_info_box', 'detail', 'col-2' ); ?>
 					</div>
 					<?php
 					if ( $d2g_profile_data->doctor_meta['walk_in_price'][0] != '' ) {
-							do_action( 'd2g_doctor_walkin_form' );
+							do_action( 'd2gc_doctor_walkin_form' );
 					}
 					?>
 					<?php
 					if ( $d2g_profile_data->doctor_meta['written_con_price'][0] != '' ) {
-							do_action( 'd2g_doctor_written_con_form' );
+							do_action( 'd2gc_doctor_written_con_form' );
 					}
 					?>
 					
@@ -86,22 +87,22 @@ $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 						<div class="text_wrapper"><?php the_content(); ?></div>
 					</div>
 					<!--ACTION HOOK BOOKING CALENDAR-->
-					<?php do_action( 'd2g_booking_calendar' ); ?>
+					<?php do_action( 'd2gc_booking_calendar' ); ?>
 					<div class="mb-5">
 						<!--ACTION HOOK LOCATIONS-->
 						<?php
 						if ( is_array( $location_check ) && count( $location_check ) > 0 ) {
-							do_action( 'd2g_doctor_locations' );
+							do_action( 'd2gc_doctor_locations' );
 						}
 						?>
 					</div>
 					<div class="mb-5">
 						<!--ACTION HOOK EXTENDED INFO-->
-						<?php do_action( 'd2g_doctor_extended_info' ); ?>
+						<?php do_action( 'd2gc_doctor_extended_info' ); ?>
 					</div>			
 				</div>
 				<div class="mb-5">
-					<?php do_action( 'd2g_back_to_overview' ); ?>
+					<?php do_action( 'd2gc_back_to_overview' ); ?>
 				</div>
 			</div>
 		</div>

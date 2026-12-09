@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template, loaded inside a plugin function; the variable names are used by template overrides in themes
 // Short generic e-mail advice (written_con_type 'short'): the Medofenic form (generic-medofenic-email-form.php)
 // with only the complaint description and images.
 global $d2g_profile_data, $currUser, $userMeta, $type;

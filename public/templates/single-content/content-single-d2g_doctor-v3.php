@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template, loaded inside a plugin function; the variable names are used by template overrides in themes
 /**
  * Doctor Single Content Template
  *
@@ -30,12 +31,12 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
 
 <article id="doctor_wrapper_v3" class="doctor_detail_v3 type-d2g_doctor  doc_details">
 	<div id="content_wrapper">
-		<div class="top mb-2 mb-md-5 <?php echo esc_attr(apply_filters('bootscore/class/container', 'container', 'single')); ?>">
+		<div class="top mb-2 mb-md-5 <?php echo esc_attr(apply_filters('bootscore/class/container', 'container', 'single')); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of the Bootscore theme ?>">
             <div id="top_content" class="site-content card ">
                 <div class="card-body">
                     <?php // phone header (above the picture); the desktop header sits next to it in #intro ?>
                         <header class="d-md-none">
-                            <h1 class="entry-title text-primary"><?php the_title(); ?> <?php do_action('d2g_like_button', $post_ID);?></h1>
+                            <h1 class="entry-title text-primary"><?php the_title(); ?> <?php do_action('d2gc_like_button', $post_ID);?></h1>
                             <?php if ( $d2g_profile_data->specialties !== false ) { ?>
                                 <h2 class="specialties text-primary">
                                     <?php foreach ($d2g_profile_data->specialties as $specialty){ ?>
@@ -50,7 +51,7 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
                         </div>
                         <div class="col-8 col-sm-9" id="intro">
                             <div class="inner_wrapper">
-                                <?php do_action('d2g_like_button', $post_ID);?>
+                                <?php do_action('d2gc_like_button', $post_ID);?>
                                     <header class="d-none d-md-block">
                                         <h1 class="entry-title text-primary"><?php the_title(); ?></h1>
                                         <?php if ( $d2g_profile_data->specialties !== false ) { ?>
@@ -62,7 +63,7 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
                                         <?php } ?>
                                     </header>
                                 <div id="short_info">
-                                    <?php do_action( 'd2g_info_box', 'detail', 'col-2', '', 'top' ); ?>
+                                    <?php do_action( 'd2gc_info_box', 'detail', 'col-2', '', 'top' ); ?>
                                 </div>
                                 
                             </div>
@@ -76,7 +77,7 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
                                 <div id="bio" class="mb-5">
                                     <?php the_content() ?>
                                 </div>
-                                <div id="exp_edu"><?php do_action( 'd2g_doctor_extended_info' ); ?></div>
+                                <div id="exp_edu"><?php do_action( 'd2gc_doctor_extended_info' ); ?></div>
                             </div>
                         </div>
                     </div>
@@ -84,7 +85,7 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
             </div>
         </div>
 		<div class="entry-wrapper">
-			<div id="main_content" class="site-content <?php echo esc_attr(apply_filters('bootscore/class/container', 'container', 'single')); ?> <?php echo esc_attr(apply_filters('bootscore/class/content/spacer', 'pt-3 pb-5', 'single')); ?>">
+			<div id="main_content" class="site-content <?php echo esc_attr(apply_filters('bootscore/class/container', 'container', 'single')); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of the Bootscore theme ?> <?php echo esc_attr(apply_filters('bootscore/class/content/spacer', 'pt-3 pb-5', 'single')); ?>">
 				<h2 class="text-primary d-flex mb-3">
 					<?php echo esc_html__( 'Consultation offers', 'doctor2go-connect' ); ?>&nbsp;&nbsp;
 					<a href="#info_content" class="d2g-modal-trigger info_link text-decoration-none" aria-label="<?php echo esc_attr__( 'More info about the consultation types', 'doctor2go-connect' ); ?>">
@@ -92,11 +93,11 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
 					</a>
 				</h2>
 				<!--ACTION HOOK CONSULTANCY TABS (?consult=video|email|walkin opens that tab, see d2g-public.js)-->
-				<?php do_action( 'd2g_doctor_consultancy_tabs' ); ?>
+				<?php do_action( 'd2gc_doctor_consultancy_tabs' ); ?>
 			</div>
 		</div>
 	</div>
-	<?php do_action( 'd2g_back_to_overview' ); ?>
+	<?php do_action( 'd2gc_back_to_overview' ); ?>
 </article>
 <?php
 $d2g_physician_schema = function_exists( 'd2gc_get_doctor_physician_schema' ) ? d2gc_get_doctor_physician_schema( $d2g_profile_data ) : false;

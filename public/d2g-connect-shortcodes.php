@@ -1291,13 +1291,13 @@ class D2gConnect_Shortcodes {
 		);
 
 		if ( $a['columns'] == '4' ) {
-			$cssClass = 'col-sm-3';
+			$cssClass = 'col-sm-3'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- global read by the templates and their overrides in themes
 		} elseif ( $a['columns'] == '3' ) {
-			$cssClass = 'col-sm-4';
+			$cssClass = 'col-sm-4'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- global read by the templates and their overrides in themes
 		} elseif ( $a['columns'] == '2' ) {
-			$cssClass = 'col-sm-6';
+			$cssClass = 'col-sm-6'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- global read by the templates and their overrides in themes
 		} else {
-			$cssClass = 'col-sm-12';
+			$cssClass = 'col-sm-12'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- global read by the templates and their overrides in themes
 		}
 
 		$args = array(
@@ -2985,7 +2985,7 @@ class D2gConnect_Shortcodes {
 	// shortcode to show liked posts
 	public function d2gc_liked_posts() {
 		global $cssClass;
-		$cssClass    = 'col-sm-6 col-md-4';
+		$cssClass    = 'col-sm-6 col-md-4'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- global read by the templates and their overrides in themes
 		$liked_posts = d2gc_get_liked_posts();
 
 		if ( empty( $liked_posts ) ) {

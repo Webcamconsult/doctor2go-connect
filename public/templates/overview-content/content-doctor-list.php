@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template, loaded inside a plugin function; the variable names are used by template overrides in themes
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
@@ -30,11 +31,11 @@ if ( ! defined( 'ABSPATH' ) ) {
                                 </h4>
                             <?php } ?>
                         </header>
-                        <div class="mb-2"><?php do_action( 'd2g_info_box', 'overview', 'col-1', '', 'top'); ?></div>
+                        <div class="mb-2"><?php do_action( 'd2gc_info_box', 'overview', 'col-1', '', 'top'); ?></div>
                         <a class="btn btn-primary not_mobile" href="<?php echo esc_html(get_the_permalink())?>"><?php esc_html_e('start a consult', 'doctor2go-connect')?></a>
                     </div>
                     <div class="doc_consult col-md-7">
-                        <?php do_action( 'd2g_info_box', 'overview', 'col-1', '', 'bottom'); ?>    
+                        <?php do_action( 'd2gc_info_box', 'overview', 'col-1', '', 'bottom'); ?>    
                         <a class="btn btn-primary w-100 only_mobile" href="<?php echo esc_html(get_the_permalink())?>"><?php esc_html_e('start a consult', 'doctor2go-connect')?></a>
                     </div>
 				</div>

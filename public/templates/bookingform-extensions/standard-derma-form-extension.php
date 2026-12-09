@@ -1,4 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template, loaded inside a plugin function; the variable names are used by template overrides in themes
 // Intake fields of the booking form, per intake type of the doctor ($form_type, see d2gc_get_doctor_intake_type()):
 // short = images + complaint, medofenic_advice = + medical history, derma_email_advice = all derma fields.
 global $d2g_profile_data, $currUser, $userMeta, $form_type;

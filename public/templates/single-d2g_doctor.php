@@ -26,11 +26,11 @@ if ( get_option( 'd2gc_single_header_footer' ) != 1 ) {
 while ( have_posts() ) :
 	the_post();
 
-	if ( ! apply_filters( 'd2g_enable_profile_content', false ) ) {
-		do_action( 'd2g_single_d2g_doctor_main_content' );
+	if ( ! d2gc_enable_profile_content() ) {
+		do_action( 'd2gc_single_d2g_doctor_main_content' );
 	}
 
-	if ( apply_filters( 'd2g_enable_profile_content', false ) ) {
+	if ( d2gc_enable_profile_content() ) {
 		the_content();
 	}
 

@@ -374,7 +374,7 @@ class D2GC_Rest {
 					);
 				}
 			}
-			do_action( 'breeze_clear_all_cache' );
+			do_action( 'breeze_clear_all_cache' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of the Breeze cache plugin
 		}
 
 		return self::get_status_response( $wcc_user_id );

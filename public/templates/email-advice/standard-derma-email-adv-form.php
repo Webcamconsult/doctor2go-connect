@@ -1,4 +1,5 @@
 <?php if (! defined('ABSPATH')) exit;
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template, loaded inside a plugin function; the variable names are used by template overrides in themes
 global $d2g_profile_data, $currUser, $userMeta, $type;
 //nice_dump($d2g_profile_data);
 $site_key = get_option('d2gc_recaptcha_site_key');

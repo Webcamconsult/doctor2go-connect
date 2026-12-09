@@ -24,14 +24,14 @@ if ( ! is_admin() || wp_doing_ajax() ) {
 add_action( 'wp_ajax_d2gc_load_availability_data', 'd2gc_load_availability_data' );
 add_action( 'wp_ajax_nopriv_d2gc_load_availability_data', 'd2gc_load_availability_data' );
 
-add_action( 'd2g_info_box', 'd2gc_cb_d2g_info_box', 10, 4 );
+add_action( 'd2gc_info_box', 'd2gc_cb_d2g_info_box', 10, 4 );
 
-add_action( 'd2g_like_button', 'd2gc_cb_d2g_like_button', 10, 1 );
+add_action( 'd2gc_like_button', 'd2gc_cb_d2g_like_button', 10, 1 );
 
-add_action( 'd2g_consult_buttons', 'd2gc_show_consult_buttons', 10, 2 );
+add_action( 'd2gc_consult_buttons', 'd2gc_show_consult_buttons', 10, 2 );
 
 // hooks for single page
-add_action( 'd2g_single_d2g_doctor_main_content', 'd2gc_single_d2g_doctor_content' );
+add_action( 'd2gc_single_d2g_doctor_main_content', 'd2gc_single_d2g_doctor_content' );
 
 // this sets the path to the single template file for doctors
 add_filter( 'single_template', 'd2gc_redirect_single_template' );
@@ -44,16 +44,16 @@ add_filter( 'single_template', 'd2gc_redirect_single_template' );
 function d2gc_load_single_d2g_doctor_hooks() {
     // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
 	if ( d2gc_get_detail_page_view() != 'single-v2' && ! isset( $_GET['view'] ) ) {
-		add_action( 'd2g_single_sidebar', 'd2gc_cb_d2g_single_sidebar', 10, 1 );
+		add_action( 'd2gc_single_sidebar', 'd2gc_cb_d2g_single_sidebar', 10, 1 );
 	}
-	add_action( 'd2g_doctor_locations', 'd2gc_show_doctor_locations_by_id', 10, 1 );
-	add_action( 'd2g_doctor_extended_info', 'd2gc_show_doctor_extended_info' );
-	add_action( 'd2g_booking_calendar', 'd2gc_show_booking_calendar', 10, 1 );
-	add_action( 'd2g_doctor_walkin_form', 'd2gc_show_walkin_form' );
-	add_action( 'd2g_doctor_written_con_form', 'd2gc_show_written_con_form' );
+	add_action( 'd2gc_doctor_locations', 'd2gc_show_doctor_locations_by_id', 10, 1 );
+	add_action( 'd2gc_doctor_extended_info', 'd2gc_show_doctor_extended_info' );
+	add_action( 'd2gc_booking_calendar', 'd2gc_show_booking_calendar', 10, 1 );
+	add_action( 'd2gc_doctor_walkin_form', 'd2gc_show_walkin_form' );
+	add_action( 'd2gc_doctor_written_con_form', 'd2gc_show_written_con_form' );
 	add_action( 'd2g_doctor_generic_written_con_form', 'd2g_show_generic_written_con_form' );
-	add_action( 'd2g_doctor_consultancy_tabs', 'd2gc_show_consultancy_tabs' );
-	add_action( 'd2g_back_to_overview', 'd2gc_show_back_btn' );
+	add_action( 'd2gc_doctor_consultancy_tabs', 'd2gc_show_consultancy_tabs' );
+	add_action( 'd2gc_back_to_overview', 'd2gc_show_back_btn' );
 }
 /**
  * The detail page layout to use. The sidebar layout (single-v1) is no longer offered,
@@ -242,8 +242,7 @@ function d2gc_setup_profile_data( $post ) {
 	global $wp_query;
 
 	if ( $post->post_type == 'd2g_doctor' ) {
-		$GLOBALS['d2g_profile_data'] = new D2G_ProfileData( $post );
-		return $GLOBALS['d2g_profile_data'];
+		return d2gc_set_profile_data( new D2G_ProfileData( $post ) );
 	}
 }
 
@@ -455,7 +454,7 @@ function d2gc_ttruncat( $text, $numb ) {
 			$text = $text . $etc;
 		}
 	} else {
-		$text = apply_filters( 'the_content', $text );
+		$text = apply_filters( 'the_content', $text ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook
 	}
 	return $text;
 }
@@ -511,11 +510,6 @@ function d2gc_body_class( $classes, $class ) {
 	return $classes;
 }
 
-function nice_dump( $dump ) {
-	echo '<pre>';
-	var_dump( $dump ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_dump
-	echo '</pre>';
-}
 
 
 
@@ -547,7 +541,7 @@ function d2gc_get_use_ai_info() {
 
 function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
 	if ( $post == '' ) {
-		global $d2g_profile_data;
+		$d2g_profile_data = $GLOBALS['d2g_profile_data'] ?? null;
 	} else {
 		$d2g_profile_data = new D2G_ProfileData( $post, true );
 	}
@@ -740,9 +734,9 @@ function d2gc_cb_d2g_single_sidebar( $d2g_profile_data = '' ) {
 			<?php } ?>
 			<figure class="card p-5 mb-3">
 				<img style="width:100%; border-radius:100%;" src="<?php echo esc_html( $doc_pic ); ?>" alt="<?php echo esc_html( get_the_title() ); ?>">
-				<?php do_action( 'd2g_like_button', $post_id ); ?>
+				<?php do_action( 'd2gc_like_button', $post_id ); ?>
 			</figure>
-			<?php do_action( 'd2g_consult_buttons', 'detail', 'small' ); ?>
+			<?php do_action( 'd2gc_consult_buttons', 'detail', 'small' ); ?>
 			<ul class="margin-bottom-standard anchor_links list-group">
 				<li class="list-group-item icon-right-open"><a class="scroll_to" href="#info"><?php echo esc_html__( 'Short info', 'doctor2go-connect' ); ?></a></li>
 				<li class="list-group-item icon-right-open"><a class="scroll_to" href="#bio"><?php echo esc_html__( 'About', 'doctor2go-connect' ); ?></a></li>
@@ -957,7 +951,7 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
 
 
 	if ( $post == '' ) {
-		global $d2g_profile_data;
+		$d2g_profile_data = $GLOBALS['d2g_profile_data'] ?? null;
 	} else {
 		$d2g_profile_data = new D2G_ProfileData( $post, true );
 	}
@@ -1093,7 +1087,7 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
                 <?php
                 // intake fields per intake type of the doctor, nothing for "no intake"
                 global $form_type;
-                $form_type = d2gc_get_doctor_intake_type( $d2g_profile_data->doctor_meta );
+                $form_type = d2gc_get_doctor_intake_type( $d2g_profile_data->doctor_meta ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- global read by the templates and their overrides in themes
                 if ( 'none' !== $form_type ) {
                     // overridable in the theme like the other templates: <theme>/d2g/bookingform-extensions/...
                     include d2gc_locate_template( 'bookingform-extensions/standard-derma-form-extension.php' );
@@ -1469,7 +1463,7 @@ function d2gc_show_consultancy_tabs($post = '', $stand_alone = false){
 		global $d2g_profile_data;
 	} else {
 		global $d2g_profile_data;
-		$d2g_profile_data = new D2G_ProfileData( $post, true );
+		d2gc_set_profile_data( new D2G_ProfileData( $post, true ) );
 	}
 	$post_ID		 = $d2g_profile_data->doctor_profile_ID;
 	?>
@@ -1512,7 +1506,7 @@ function d2gc_show_consultancy_tabs($post = '', $stand_alone = false){
                 <div class="card alert alert-info mb-5" role="alert">
                     <h3 class="mb-0"><?php echo esc_html__( 'Request e-mail advice from:', 'doctor2go-connect' ); ?> <?php the_title(); ?></h3>
                 </div>
-				<?php do_action( 'd2g_doctor_written_con_form' ); ?>
+				<?php do_action( 'd2gc_doctor_written_con_form' ); ?>
 				<?php } ?>
 			</div>
 		<?php } ?>
@@ -1523,7 +1517,7 @@ function d2gc_show_consultancy_tabs($post = '', $stand_alone = false){
 			<?php if($stand_alone === true){
 				d2gc_show_booking_calendar( $post, true, true );
 			} else {
-				do_action( 'd2g_booking_calendar' );
+				do_action( 'd2gc_booking_calendar' );
 			} ?>
 		</div>
 		<?php if ( $d2g_profile_data->doctor_meta['walk_in_price'][0] != '' ) {?>
@@ -1531,7 +1525,7 @@ function d2gc_show_consultancy_tabs($post = '', $stand_alone = false){
                 <div class="card alert alert-info mb-5" role="alert">
                     <h3 class="mb-0"><?php echo esc_html__( 'You are lucky the doctor is now available for a walk-in consultation:', 'doctor2go-connect' ); ?> <?php the_title(); ?></h3>
                 </div>
-				<?php do_action( 'd2g_doctor_walkin_form', 'tab' );?>
+				<?php do_action( 'd2gc_doctor_walkin_form', 'tab' );?>
 			</div>
 		<?php } ?>
 	</div>
@@ -2177,8 +2171,8 @@ function d2gc_get_liked_posts() {
 
 
 // Enable shortcode processing in menu items
-add_filter( 'wp_nav_menu_items', 'd2g_run_shortcodes_in_menu', 10, 2 );
-function d2g_run_shortcodes_in_menu( $items, $args ) {
+add_filter( 'wp_nav_menu_items', 'd2gc_run_shortcodes_in_menu', 10, 2 );
+function d2gc_run_shortcodes_in_menu( $items, $args ) {
 	return do_shortcode( $items );
 }
 
@@ -2323,3 +2317,46 @@ function d2gc_get_post_text( $key ) {
         ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- See note above.
         : '';
 }
+
+
+/**
+ * Sets the profile data of the current doctor for the templates: $d2gc_profile_data, and $d2g_profile_data,
+ * the name that templates and template overrides in themes use.
+ *
+ * @param D2G_ProfileData $profile_data Doctor profile data.
+ * @return D2G_ProfileData
+ */
+function d2gc_set_profile_data( $profile_data ) {
+	$GLOBALS['d2gc_profile_data'] = $profile_data;
+	$GLOBALS['d2g_profile_data']  = $profile_data; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- old name, used by template overrides in themes
+	return $profile_data;
+}
+
+/**
+ * Show the content of the doctor post instead of the profile template (filter d2gc_enable_profile_content).
+ *
+ * @return bool
+ */
+function d2gc_enable_profile_content() {
+	$enabled = apply_filters_deprecated( 'd2g_enable_profile_content', array( false ), '1.0.2', 'd2gc_enable_profile_content' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- old name, deprecated
+	return (bool) apply_filters( 'd2gc_enable_profile_content', $enabled );
+}
+
+/**
+ * The template hooks were called d2g_... before 1.0.2. Theme templates and template overrides that still
+ * call the old names keep working: the old hook is passed on to the d2gc_ hook.
+ */
+function d2gc_add_old_template_hooks() {
+	$hooks = array( 'info_box', 'like_button', 'consult_buttons', 'single_d2g_doctor_main_content', 'single_sidebar', 'doctor_locations', 'doctor_extended_info', 'booking_calendar', 'doctor_walkin_form', 'doctor_written_con_form', 'doctor_consultancy_tabs', 'back_to_overview' );
+	foreach ( $hooks as $hook ) {
+		add_action(
+			'd2g_' . $hook,
+			function ( ...$args ) use ( $hook ) {
+				do_action_ref_array( 'd2gc_' . $hook, $args );
+			},
+			10,
+			10
+		);
+	}
+}
+d2gc_add_old_template_hooks();

@@ -40,21 +40,21 @@ define( 'D2GC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
  * The code that runs during plugin activation.
  * This action is documented in includes/class-d2gConnect-activator.php
  */
-function activate_d2gConnect() {
+function d2gc_activate() {
 	require_once D2GC_PLUGIN_DIR. 'includes/class-d2g-connect-activator.php';
 	D2gConnect_Activator::activate();
 }
-register_activation_hook( __FILE__, 'activate_d2gConnect' );
+register_activation_hook( __FILE__, 'd2gc_activate' );
 
 /**
  * The code that runs during plugin deactivation.
  * This action is documented in includes/class-d2g-connect-deactivator.php
  */
-function deactivate_d2gConnect() {
+function d2gc_deactivate() {
 	require_once D2GC_PLUGIN_DIR. 'includes/class-d2g-connect-deactivator.php';
 	D2gConnect_Deactivator::deactivate();
 }
-register_deactivation_hook( __FILE__, 'deactivate_d2gConnect' );
+register_deactivation_hook( __FILE__, 'd2gc_deactivate' );
 
 /**
  * Translations from the plugin's own languages folder. WordPress itself only looks in wp-content/languages/plugins
@@ -84,9 +84,9 @@ require plugin_dir_path( __FILE__ ) . 'includes/class-d2g-connect.php';
  *
  * @since    1.0.0
  */
-function run_d2gConnect() {
+function d2gc_run() {
 
 	$plugin = new D2gConnect();
 	$plugin->run();
 }
-run_d2gConnect();
+d2gc_run();

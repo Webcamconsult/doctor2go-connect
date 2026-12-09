@@ -228,7 +228,7 @@ class D2G_doc_user_profile {
 			$new_url = self::d2gc_page_url( (string) D2GC_Translations::get_post_language( $doc_id ) );
 			update_post_meta( $doc_id, 'd2g_edit_url', '<a target="_blank" href="' . $new_url . '?edit=' . $doc_id . '">edit</a>' );
 
-			do_action( 'breeze_clear_all_cache' );
+			do_action( 'breeze_clear_all_cache' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of the Breeze cache plugin
 
 		}
 
@@ -351,7 +351,7 @@ class D2G_doc_user_profile {
 
 		self::d2gc_update_wp_user_from_wcc( (int) get_post_meta( $doc_id, 'd2g_user_id', true ), $user_data );
 
-		do_action( 'breeze_clear_all_cache' );
+		do_action( 'breeze_clear_all_cache' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of the Breeze cache plugin
 
 		return array(
 			'message'   => 'The doctor has been updated.',
@@ -645,8 +645,7 @@ class D2G_doc_user_profile {
 		// copy the language independent fields, the profile picture and the status to the other languages
 		D2GC_Doctor_Sync::sync($update_id);
 
-		$success = true;
-		do_action('breeze_clear_all_cache');
+		do_action('breeze_clear_all_cache'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of the Breeze cache plugin
 		echo 'updated'; wp_die();
 	}
 

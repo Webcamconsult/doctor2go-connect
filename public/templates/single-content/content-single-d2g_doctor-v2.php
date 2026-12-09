@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template, loaded inside a plugin function; the variable names are used by template overrides in themes
 /**
  * Doctor Single Content Template
  *
@@ -57,21 +58,21 @@ $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 						</header>
 						<div class="entry_content">
 							<div class="mb-5">
-								<?php do_action( 'd2g_info_box', 'detail', 'col-2', '', 'top' ); ?>
+								<?php do_action( 'd2gc_info_box', 'detail', 'col-2', '', 'top' ); ?>
 							</div>
 							<!--ACTION HOOK consult buttons-->
-							<?php do_action( 'd2g_consult_buttons', 'detail', 'small' ); ?>
+							<?php do_action( 'd2gc_consult_buttons', 'detail', 'small' ); ?>
 							
 							<!--ACTION HOOK walkin consult form-->
 							<?php
 							if ( $d2g_profile_data->doctor_meta['walk_in_price'][0] != '' ) {
-									do_action( 'd2g_doctor_walkin_form' );
+									do_action( 'd2gc_doctor_walkin_form' );
 							}
 							?>
 							<!--ACTION HOOK email consult form-->
 							<?php
 							if ( $d2g_profile_data->doctor_meta['written_con_price'][0] != '' ) {
-									do_action( 'd2g_doctor_written_con_form' );
+									do_action( 'd2gc_doctor_written_con_form' );
 							}
 							?>
 						</div>
@@ -87,19 +88,19 @@ $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 					<?php the_content(); ?>
 				</div>
 				<!--ACTION HOOK BOOKING CALENDAR-->
-				<?php do_action( 'd2g_booking_calendar' ); ?>
+				<?php do_action( 'd2gc_booking_calendar' ); ?>
 				<!--ACTION HOOK LOCATIONS-->
 				<?php
 				if ( is_array( $location_check ) && count( $location_check ) > 0 ) {
-						do_action( 'd2g_doctor_locations' );
+						do_action( 'd2gc_doctor_locations' );
 				}
 				?>
 			</div>
 			<div id="extra_info" class=" pt-5 pb-5">
 				<div class="container">
 					<!--ACTION HOOK EXTENDED INFO-->
-					<?php do_action( 'd2g_doctor_extended_info' ); ?>
-					<?php do_action( 'd2g_back_to_overview' ); ?>  
+					<?php do_action( 'd2gc_doctor_extended_info' ); ?>
+					<?php do_action( 'd2gc_back_to_overview' ); ?>  
 				</div>
 			</div>
 		</div>  
