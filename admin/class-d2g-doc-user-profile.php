@@ -118,7 +118,8 @@ class D2G_doc_user_profile {
 		if ( $lang != '' ) {
 			$args['lang'] = $lang;
 		}
-		$page_id = get_posts( $args )[0]->ID;
+		$pages   = get_posts( $args );
+		$page_id = $pages ? $pages[0]->ID : 0;
 		if ( $title == false ) {
 			$profile_edit_url = get_permalink( $page_id );
 			return $profile_edit_url;

@@ -23,7 +23,7 @@ global $d2g_profile_data;
 // patient data
 //
 $patient        = wp_get_current_user();
-$patient_meta   = get_user_meta( $patient->data->ID );
+$patient_meta   = get_user_meta( $patient->ID );
 $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 
 ?>

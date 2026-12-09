@@ -553,7 +553,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
 		$liClass  = 'col-sm-6';
 	}
 	$currUser  = wp_get_current_user();
-	$user_meta = get_user_meta( $currUser->data->ID );
+	$user_meta = get_user_meta( $currUser->ID );
 	?>
 	<?php if($part == 'top'){?>
         <ul class="icon_list specs <?php echo ($temp_file != 'detail')?'list-group mb-3':''?>  <?php echo esc_html( $rowClass ); ?>" id="icon_list_<?php echo esc_html( $d2g_profile_data->doctor_profile_ID ); ?>">
@@ -599,8 +599,8 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
 			$datetimeObj = DateTime::createFromFormat( 'Y-m-d\TH:i:s+', $d2g_profile_data->doctor_meta['d2g_first_availability'][0] );
 			$timezone    = ( d2gc_get_user_timezone() != '' ) ? d2gc_get_user_timezone() : 'Europe/Amsterdam';
 
-			if ( $user_meta['p_timezone'][0] ) {
-				$timezone = $user_meta['p_timezone'][0];
+			if ( ( $user_meta['p_timezone'][0] ?? '' ) ) {
+				$timezone = ( $user_meta['p_timezone'][0] ?? '' );
 			}
 
 			$timeZoneChange = new DateTimeZone( $timezone );
@@ -922,7 +922,7 @@ function d2gc_show_doctor_extended_info() {
 				<div class="row exp_edu pub">
 					<div class="col-sm-3">
 						<p><?php echo esc_html( $pub['d2g_pub_title'] ); ?></p>
-						<?php if ( $exp['d2g_pub_link'] ) { ?>
+						<?php if ( ! empty( $pub['d2g_pub_link'] ) ) { ?>
 							<p><a target="_blank" href="<?php echo esc_html( $pub['d2g_pub_link'] ); ?>"><?php echo esc_html__( 'read online', 'doctor2go-connect' ); ?> <span style="font-size: 12px;" class="icon-right-open"></span></a></p>
 						<?php } ?>
 					</div>
@@ -959,7 +959,7 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
     
 	// patient data
 	$patient      = wp_get_current_user();
-	$patient_meta = get_user_meta( $patient->data->ID );
+	$patient_meta = get_user_meta( $patient->ID );
 	$site_key     = get_option( 'd2gc_recaptcha_site_key' );
 	$redirectURL  = get_the_permalink( $post_id ) . '?book=1';
 
@@ -1052,31 +1052,31 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
                                     <?php } ?>
                                     <div class="col-md-6">
                                         <label class="form-label" for="patient_fname"><?php echo esc_html__( 'First name  ', 'doctor2go-connect' ); ?></label>
-                                        <input autocomplete="off" type="text" class="form-control myrequired noMargBot" id="patient_fname" value="<?php echo esc_html( $patient_meta['first_name'][0] ); ?>" placeholder="<?php echo esc_html__( 'First name', 'doctor2go-connect' ); ?> *">
+                                        <input autocomplete="off" type="text" class="form-control myrequired noMargBot" id="patient_fname" value="<?php echo esc_html( ( $patient_meta['first_name'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_html__( 'First name', 'doctor2go-connect' ); ?> *">
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label" for="patient_lname"><?php echo esc_html__( 'Last name  ', 'doctor2go-connect' ); ?></label>
-                                        <input autocomplete="off" type="text" class="form-control myrequired noMargBot" id="patient_lname" value="<?php echo esc_html( $patient_meta['last_name'][0] ); ?>" placeholder="<?php echo esc_html__( 'Last name', 'doctor2go-connect' ); ?> *">
+                                        <input autocomplete="off" type="text" class="form-control myrequired noMargBot" id="patient_lname" value="<?php echo esc_html( ( $patient_meta['last_name'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_html__( 'Last name', 'doctor2go-connect' ); ?> *">
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label" for="patient_email"><?php echo esc_html__( 'E-mail  ', 'doctor2go-connect' ); ?></label>
-                                        <input autocomplete="off" type="text" class="form-control myrequired" id="patient_email" value="<?php echo esc_html( $patient->data->user_email ); ?>" placeholder="<?php echo esc_html__( 'E-mail', 'doctor2go-connect' ); ?> *">
+                                        <input autocomplete="off" type="text" class="form-control myrequired" id="patient_email" value="<?php echo esc_html( $patient->data->user_email ?? '' ); ?>" placeholder="<?php echo esc_html__( 'E-mail', 'doctor2go-connect' ); ?> *">
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label" for="p_tel"><?php echo esc_html__( 'Tel  ', 'doctor2go-connect' ); ?></label>
-                                        <input autocomplete="off" type="text" class="form-control" id="p_tel" value="<?php echo esc_html( $patient_meta['p_tel'][0] ); ?>" placeholder="<?php echo esc_html__( 'Tel', 'doctor2go-connect' ); ?>">
+                                        <input autocomplete="off" type="text" class="form-control" id="p_tel" value="<?php echo esc_html( ( $patient_meta['p_tel'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_html__( 'Tel', 'doctor2go-connect' ); ?>">
                                     </div>
                                     <div class="col-sm-6">
                                         <label class="form-label" for="booking_option_bday"><?php echo esc_html__( 'Date of Birth: month/year  ', 'doctor2go-connect' ); ?></label>
-                                        <input class="form-control" type="month" name="booking_option_bday" id="booking_option_bday" value="<?php echo esc_html( $patient_meta['p_bday'][0] ); ?>" placeholder="<?php echo esc_attr__( 'Select your date of birth', 'doctor2go-connect' ); ?>">
+                                        <input class="form-control" type="month" name="booking_option_bday" id="booking_option_bday" value="<?php echo esc_html( ( $patient_meta['p_bday'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_attr__( 'Select your date of birth', 'doctor2go-connect' ); ?>">
                                     </div>
                                     <div class="col-sm-6">                                        
                                         <label class="form-label" for="booking_optie_aanhef"><?php echo esc_html__( 'Gender', 'doctor2go-connect' ); ?></label>
                                         <select name="booking_optie_aanhef" class="form-select" id="booking_optie_aanhef" placeholder="<?php echo esc_attr__( 'Select your gender', 'doctor2go-connect' ); ?>">
-                                            <option <?php echo ( '0' == $patient_meta['p_gender'][0] ) ? 'selected' : ''; ?> value="0"><?php echo esc_html__( 'make a choice', 'doctor2go-connect' ); ?></option>
-                                            <option <?php echo ( 'male' == $patient_meta['p_gender'][0] ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'male', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'male', 'doctor2go-connect' ); ?></option>
-                                            <option <?php echo ( 'female' == $patient_meta['p_gender'][0] ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'female', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'female', 'doctor2go-connect' ); ?></option>
-                                            <option <?php echo ( 'other' == $patient_meta['p_gender'][0] ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'other', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'other', 'doctor2go-connect' ); ?></option>
+                                            <option <?php echo ( '0' == ( $patient_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="0"><?php echo esc_html__( 'make a choice', 'doctor2go-connect' ); ?></option>
+                                            <option <?php echo ( 'male' == ( $patient_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'male', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'male', 'doctor2go-connect' ); ?></option>
+                                            <option <?php echo ( 'female' == ( $patient_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'female', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'female', 'doctor2go-connect' ); ?></option>
+                                            <option <?php echo ( 'other' == ( $patient_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'other', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'other', 'doctor2go-connect' ); ?></option>
                                         </select>
                                     </div>
                                 </div>
@@ -1103,13 +1103,7 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
                         </legend>
                         <p>
                             <?php
-                            /* translators: %s is the doctor's name. */
-                            echo esc_html(
-                                sprintf(
-                                    __( 'You will receive a confirmation email with further details.', 'doctor2go-connect' ),
-                                    $doctor_name
-                                )
-                            );
+                            echo esc_html__( 'You will receive a confirmation email with further details.', 'doctor2go-connect' );
                             ?>
                         </p>
                         <p class="mb-3 border-top border-bottom py-3 d-flex h4 align-items-center justify-content-between">
@@ -1121,7 +1115,7 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
                         <p class="text-muted mt-3"><?php echo esc_html__( '* These are mandatory fields', 'doctor2go-connect' ); ?></p>
                         <div class="simple_hide">
                             <input readonly type="text" id="wp_doc_id" class="form-control mb-2" value="<?php echo esc_html( $post_id ); ?>">
-                            <input readonly type="text" id="wp_user_id" class="form-control mb-2" value="<?php echo esc_html( $patient->data->ID ); ?>">
+                            <input readonly type="text" id="wp_user_id" class="form-control mb-2" value="<?php echo esc_html( $patient->ID ?: '' ); ?>">
                             <input readonly type="text" id="location_id" class="form-control mb-2" value="">
                             <input readonly type="text" id="start_str" class="form-control mb-2">
                             <input readonly type="text" id="end_str" class="form-control mb-2">
@@ -1308,7 +1302,7 @@ function d2gc_show_walkin_form( $context = '' ) {
                     <div class="col-sm-4">
                         <div>
                             <label class="form-label" for="client_name"><?php echo esc_html__( 'Patient name', 'doctor2go-connect' ); ?> *</label>
-                            <input class="required_walk form-control" type="text" value="<?php echo esc_html( $userMeta['first_name'][0] . ' ' . $userMeta['last_name'][0] ); ?>" name="client_name" id="client_name">
+                            <input class="required_walk form-control" type="text" value="<?php echo esc_html( ( $userMeta['first_name'][0] ?? '' ) . ' ' . ( $userMeta['last_name'][0] ?? '' ) ); ?>" name="client_name" id="client_name">
                         </div>
                     </div>
                     <div class="col-sm-4">
@@ -1320,7 +1314,7 @@ function d2gc_show_walkin_form( $context = '' ) {
                     <div class="col-sm-4">
                         <div>
                             <label class="form-label" for="optie_telefoonnummer"><?php echo esc_html__( 'Patient phone', 'doctor2go-connect' ); ?></label>
-                            <input class="form-control" type="text" value="<?php echo esc_html( $userMeta['p_tel'][0] ); ?>" name="optie_telefoonnummer" id="optie_telefoonnummer">
+                            <input class="form-control" type="text" value="<?php echo esc_html( ( $userMeta['p_tel'][0] ?? '' ) ); ?>" name="optie_telefoonnummer" id="optie_telefoonnummer">
                         </div>
                     </div>
                 </div>
@@ -1334,11 +1328,11 @@ function d2gc_show_walkin_form( $context = '' ) {
                     <div class="col-sm-4">
                         <div>
                             <label class="form-label" for="optie_aanhef"><?php echo esc_html__( 'Gender', 'doctor2go-connect' ); ?></label>
-                            <select name="optie_aanhef form-select" id="optie_aanhef">
-                                <option <?php echo ( '0' == $userMeta['p_gender'][0] ) ? 'selected' : ''; ?> value="0"><?php echo esc_html__( 'make a choice', 'doctor2go-connect' ); ?></option>
-                                <option <?php echo ( 'male' == $userMeta['p_gender'][0] ) ? 'selected' : ''; ?> value="male"><?php echo esc_html__( 'male', 'doctor2go-connect' ); ?></option>
-                                <option <?php echo ( 'female' == $userMeta['p_gender'][0] ) ? 'selected' : ''; ?> value="female"><?php echo esc_html__( 'female', 'doctor2go-connect' ); ?></option>
-                                <option <?php echo ( 'other' == $userMeta['p_gender'][0] ) ? 'selected' : ''; ?> value="other"><?php echo esc_html__( 'other', 'doctor2go-connect' ); ?></option>
+                            <select name="optie_aanhef" class="form-select" id="optie_aanhef">
+                                <option <?php echo ( '0' == ( $userMeta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="0"><?php echo esc_html__( 'make a choice', 'doctor2go-connect' ); ?></option>
+                                <option <?php echo ( 'male' == ( $userMeta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="male"><?php echo esc_html__( 'male', 'doctor2go-connect' ); ?></option>
+                                <option <?php echo ( 'female' == ( $userMeta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="female"><?php echo esc_html__( 'female', 'doctor2go-connect' ); ?></option>
+                                <option <?php echo ( 'other' == ( $userMeta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="other"><?php echo esc_html__( 'other', 'doctor2go-connect' ); ?></option>
                             </select>
                         </div>
                     </div>
@@ -1420,7 +1414,7 @@ function d2gc_show_written_con_form() {
 		$doc_pic = $d2g_profile_data->feat_pic_square;
 	}
 
-	$type = $d2g_profile_data->doctor_meta['written_con_type'][0];
+	$type = $d2g_profile_data->doctor_meta['written_con_type'][0] ?? '';
 
 	$site_key = get_option( 'd2gc_recaptcha_site_key' );
 	if ( is_user_logged_in() ) {

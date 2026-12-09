@@ -1478,10 +1478,11 @@ class D2gConnect_Shortcodes {
 
 		$a = shortcode_atts(
 			array(
-				'view'          => '',
-				'stand_alone'   => 'false',
-				'ul_class'      => '',
-				'wrapper_class' => '',
+				'view'           => '',
+				'stand_alone'    => 'false',
+				'ul_class'       => '',
+				'wrapper_class'  => '',
+				'posts_per_page' => null, // passed on to the doctor list script
 			),
 			$atts
 		);
@@ -2525,7 +2526,7 @@ class D2gConnect_Shortcodes {
 
 		// patient / user data
 		$currUser  = wp_get_current_user();
-		$user_meta = get_user_meta( $currUser->data->ID );
+		$user_meta = get_user_meta( $currUser->ID );
 		$tokensAssArray  = unserialize( $user_meta['tokens'][0] );
         
 		$tokensSimpleArr = array();
@@ -2635,7 +2636,7 @@ class D2gConnect_Shortcodes {
 		$currLang = explode( '_', get_locale() )[0];
 		// get client info from WP DB
 		$currUser        = wp_get_current_user();
-		$user_meta       = get_user_meta( $currUser->data->ID );
+		$user_meta       = get_user_meta( $currUser->ID );
 		// same fallback as the confirmation page: an empty time zone would crash the date display
 		$timezone        = ( $user_meta['p_timezone'][0] ?? '' ) ?: ( d2gc_get_user_timezone() ?: 'Europe/Amsterdam' );
 		$tokensCheck     = $user_meta['tokens'][0];
@@ -3043,7 +3044,7 @@ class D2gConnect_Shortcodes {
 		$currLang = explode( '_', get_locale() )[0];
 		// get client info from WP DB
 		$currUser       = wp_get_current_user();
-		$user_meta      = get_user_meta( $currUser->data->ID );
+		$user_meta      = get_user_meta( $currUser->ID );
 		$tokensCheck    = $user_meta['tokens'][0];
 		$tokensAssArray = unserialize( $user_meta['tokens'][0] );
 		foreach ( $tokensAssArray as $org => $token ) {

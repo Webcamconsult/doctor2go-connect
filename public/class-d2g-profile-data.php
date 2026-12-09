@@ -164,7 +164,7 @@ class D2G_ProfileData {
 	public function d2gc_get_first_avialibility( $docSlots, $return = '' ) {
 		if ( $docSlots ) {
 			$currUser  = wp_get_current_user();
-			$user_meta = get_user_meta( $currUser->data->ID );
+			$user_meta = get_user_meta( $currUser->ID );
 
 			$docSlotsArray = $docSlots;
 
@@ -182,8 +182,8 @@ class D2G_ProfileData {
 			$datetimeObj = DateTime::createFromFormat( 'Y-m-d\TH:i:s+', $docSlotsArray[0]->start );
 			$timezone    = ( d2gc_get_user_timezone() != '' ) ? d2gc_get_user_timezone() : 'Europe/Amsterdam';
 
-			if ( $user_meta['p_timezone'][0] ) {
-				$timezone = $user_meta['p_timezone'][0];
+			if ( ( $user_meta['p_timezone'][0] ?? '' ) ) {
+				$timezone = ( $user_meta['p_timezone'][0] ?? '' );
 			}
 
 			$timeZoneChange = new DateTimeZone( $timezone );

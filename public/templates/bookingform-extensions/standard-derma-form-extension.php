@@ -5,7 +5,7 @@
 global $d2g_profile_data, $currUser, $userMeta, $form_type;
 if ( is_user_logged_in() ) {
     $currUser = wp_get_current_user();
-    $userMeta = get_user_meta( $currUser->data->ID );
+    $userMeta = get_user_meta( $currUser->ID );
 }
 ?>
 <!-- Over de huidaandoening -->

@@ -7,7 +7,7 @@ $doctor_name = $d2g_profile_data->doctor->post_title;
 //echo $doctor_name;
 if (is_user_logged_in()) {
     $currUser = wp_get_current_user();
-    $userMeta = get_user_meta($currUser->data->ID);
+    $userMeta = get_user_meta($currUser->ID);
 }
 ?>
 <div id="written_consult" class="walkin_form_wrapper d2g_wrapper">
@@ -39,19 +39,19 @@ if (is_user_logged_in()) {
                         <div class="col-sm-4">
                             <div>
                                 <label for="first_name"><?php echo esc_html__('First name', 'doctor2go-connect'); ?> *</label>
-                                <input class="required_wc form-control" type="text" value="<?php echo esc_html($userMeta['first_name'][0]); ?>" name="first_name" id="first_name" placeholder="<?php echo esc_attr__('Enter your first name', 'doctor2go-connect'); ?>">
+                                <input class="required_wc form-control" type="text" value="<?php echo esc_html(( $userMeta['first_name'][0] ?? '' )); ?>" name="first_name" id="first_name" placeholder="<?php echo esc_attr__('Enter your first name', 'doctor2go-connect'); ?>">
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div>
                                 <label for="last_name"><?php echo esc_html__('Last name', 'doctor2go-connect'); ?> *</label>
-                                <input class="required_wc form-control" type="text" value="<?php echo esc_html($userMeta['last_name'][0]); ?>" name="last_name" id="last_name" placeholder="<?php echo esc_attr__('Enter your last name', 'doctor2go-connect'); ?>">
+                                <input class="required_wc form-control" type="text" value="<?php echo esc_html(( $userMeta['last_name'][0] ?? '' )); ?>" name="last_name" id="last_name" placeholder="<?php echo esc_attr__('Enter your last name', 'doctor2go-connect'); ?>">
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div>
                                 <label for="client_email"><?php echo esc_html__('E-mail', 'doctor2go-connect'); ?> *</label>
-                                <input class="required_wc form-control" type="text" value="<?php echo esc_html($currUser->data->user_email); ?>" name="client_email" id="client_email_ec" placeholder="<?php echo esc_attr__('Enter your email address', 'doctor2go-connect'); ?>">
+                                <input class="required_wc form-control" type="text" value="<?php echo esc_html( $currUser->data->user_email ?? '' ); ?>" name="client_email" id="client_email_ec" placeholder="<?php echo esc_attr__('Enter your email address', 'doctor2go-connect'); ?>">
                             </div>
                         </div>
                     </div>
@@ -59,17 +59,17 @@ if (is_user_logged_in()) {
                         <div class="col-sm-4">
                             <div>
                                 <label class="form-label" for="option_bday"><?php echo esc_html__('Date of Birth: month/year  ', 'doctor2go-connect'); ?></label>
-                                <input class="form-control" type="month" name="option_bday" id="option_bday" value="<?php echo esc_html($userMeta['p_bday'][0]); ?>" placeholder="<?php echo esc_attr__('Select your date of birth', 'doctor2go-connect'); ?>">
+                                <input class="form-control" type="month" name="option_bday" id="option_bday" value="<?php echo esc_html(( $userMeta['p_bday'][0] ?? '' )); ?>" placeholder="<?php echo esc_attr__('Select your date of birth', 'doctor2go-connect'); ?>">
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div>
                                 <label class="form-label" for="optie_aanhef"><?php echo esc_html__('Gender', 'doctor2go-connect'); ?></label>
                                 <select name="optie_aanhef" class="form-select" id="optie_aanhef" placeholder="<?php echo esc_attr__('Select your gender', 'doctor2go-connect'); ?>">
-                                    <option <?php echo ('0' == $userMeta['p_gender'][0]) ? 'selected' : ''; ?> value="0"><?php echo esc_html__('make a choice', 'doctor2go-connect'); ?></option>
-                                    <option <?php echo ('male' == $userMeta['p_gender'][0]) ? 'selected' : ''; ?> value="<?php echo esc_html__('male', 'doctor2go-connect'); ?>"><?php echo esc_html__('male', 'doctor2go-connect'); ?></option>
-                                    <option <?php echo ('female' == $userMeta['p_gender'][0]) ? 'selected' : ''; ?> value="<?php echo esc_html__('female', 'doctor2go-connect'); ?>"><?php echo esc_html__('female', 'doctor2go-connect'); ?></option>
-                                    <option <?php echo ('other' == $userMeta['p_gender'][0]) ? 'selected' : ''; ?> value="<?php echo esc_html__('other', 'doctor2go-connect'); ?>"><?php echo esc_html__('other', 'doctor2go-connect'); ?></option>
+                                    <option <?php echo ('0' == ( $userMeta['p_gender'][0] ?? '' )) ? 'selected' : ''; ?> value="0"><?php echo esc_html__('make a choice', 'doctor2go-connect'); ?></option>
+                                    <option <?php echo ('male' == ( $userMeta['p_gender'][0] ?? '' )) ? 'selected' : ''; ?> value="<?php echo esc_html__('male', 'doctor2go-connect'); ?>"><?php echo esc_html__('male', 'doctor2go-connect'); ?></option>
+                                    <option <?php echo ('female' == ( $userMeta['p_gender'][0] ?? '' )) ? 'selected' : ''; ?> value="<?php echo esc_html__('female', 'doctor2go-connect'); ?>"><?php echo esc_html__('female', 'doctor2go-connect'); ?></option>
+                                    <option <?php echo ('other' == ( $userMeta['p_gender'][0] ?? '' )) ? 'selected' : ''; ?> value="<?php echo esc_html__('other', 'doctor2go-connect'); ?>"><?php echo esc_html__('other', 'doctor2go-connect'); ?></option>
                                 </select>
                             </div>
                         </div>
