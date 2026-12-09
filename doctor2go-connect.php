@@ -68,6 +68,52 @@ add_action(
 );
 
 /**
+ * Settings from before the d2g_ → d2gc_ rename: copy each old d2g_* option to its d2gc_* name once,
+ * only when the new one doesn't exist yet (settings saved under the new name win). Runs per site,
+ * so also on every site of a multisite. The old options stay, so a rollback still works.
+ */
+add_action(
+	'plugins_loaded',
+	function () {
+		if ( get_option( 'd2gc_options_migrated' ) ) {
+			return;
+		}
+		global $wpdb;
+		$old = $wpdb->get_results( $wpdb->prepare( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'd2g_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $old as $row ) {
+			if ( 'd2g_debug' === $row->option_name ) {
+				continue; // still used under its old name
+			}
+			$new = 'd2gc_' . substr( $row->option_name, 4 );
+			if ( null === get_option( $new, null ) ) {
+				add_option( $new, maybe_unserialize( $row->option_value ) );
+			}
+		}
+		update_option( 'd2gc_options_migrated', 1 );
+	}
+);
+
+/**
+ * Old shortcode names: every [d2gc_*] shortcode also works as [d2g_*], so pages made
+ * before the rename keep working.
+ */
+add_action(
+	'init',
+	function () {
+		global $shortcode_tags;
+		foreach ( $shortcode_tags as $tag => $callback ) {
+			if ( 0 === strpos( $tag, 'd2gc_' ) ) {
+				$old = 'd2g_' . substr( $tag, 5 );
+				if ( ! shortcode_exists( $old ) ) {
+					add_shortcode( $old, $callback );
+				}
+			}
+		}
+	},
+	99
+);
+
+/**
  * The core plugin class that is used to define internationalization,
  * admin-specific hooks, and public-facing site hooks.
  */

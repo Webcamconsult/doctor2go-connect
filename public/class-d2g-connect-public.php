@@ -774,17 +774,9 @@ class D2gConnect_Public {
 		$bic     = isset( $_POST['bic'] ) ? sanitize_text_field( wp_unslash( $_POST['bic'] ) ) : __( 'use BIC from where the payment was done', 'doctor2go-connect' );
 		$comment = isset( $_POST['comment'] ) ? sanitize_textarea_field( wp_unslash( $_POST['comment'] ) ) : '';
 
-		$args      = array(
-			'post_type'  => 'd2g_emails',
-			'meta_query' => array(
-				array(
-					'key'   => 'd2g_email_identifier',
-					'value' => $type,
-				),
-			),
-		);
-		$emailData = get_posts( $args );
-
+		// template in the current language (Polylang/WPML), otherwise any language
+		$template  = D2GC_Leads::email_template( $type );
+		$emailData = $template ? array( $template ) : array();
 
 		if ( empty( $emailData ) || empty( $to_email ) ) {
 			wp_send_json( array( 'message' => 'error' ) );

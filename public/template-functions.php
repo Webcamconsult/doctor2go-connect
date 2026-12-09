@@ -1899,16 +1899,12 @@ add_action( 'wp_footer', 'd2gc_footer_html' );
  * @return string
  */
 function d2gc_user_email( $type, $user_email, $user_name, $admin_email = '', $link = '' ) {
-	$args      = array(
-		'post_type'  => 'd2g_emails',
-		'meta_query' => array(
-			array(
-				'key'   => 'd2g_email_identifier',
-				'value' => $type,
-			),
-		),
-	);
-	$emailData = get_posts( $args );
+	// template in the current language (Polylang/WPML), otherwise any language
+	$template  = D2GC_Leads::email_template( $type );
+	$emailData = $template ? array( $template ) : array();
+	if ( ! $template ) {
+		return '';
+	}
 
 	// placeholder replacements general + DE
 	$title   = str_replace( '%to_name%', $user_name, $emailData[0]->post_title );

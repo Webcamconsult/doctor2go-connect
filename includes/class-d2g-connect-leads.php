@@ -270,20 +270,41 @@ class D2GC_Leads {
 	 */
 	public static function email_template( $type, $language = '' ) {
 		$args = array(
-			'post_type'        => 'd2g_emails',
-			'post_status'      => 'publish',
-			'numberposts'      => 1,
-			'meta_key'         => 'd2g_email_identifier', // phpcs:ignore WordPress.DB.SlowDBQuery
-			'meta_value'       => $type, // phpcs:ignore WordPress.DB.SlowDBQuery
-			'suppress_filters' => false,
+			'post_type'   => 'd2g_emails',
+			'post_status' => 'publish',
+			'numberposts' => 1,
+			'meta_key'    => 'd2g_email_identifier', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'  => $type, // phpcs:ignore WordPress.DB.SlowDBQuery
 		);
-		if ( '' !== $language && function_exists( 'pll_languages_list' ) && in_array( $language, (array) pll_languages_list(), true ) ) {
-			$found = get_posts( $args + array( 'lang' => $language ) );
-			if ( $found ) {
+
+		// No language given: the language of the current request (Polylang or WPML).
+		if ( '' === $language ) {
+			if ( function_exists( 'pll_current_language' ) ) {
+				$language = (string) pll_current_language();
+			} else {
+				$language = (string) apply_filters( 'wpml_current_language', '' );
+			}
+		}
+
+		if ( '' !== $language ) {
+			if ( function_exists( 'pll_languages_list' ) ) {
+				if ( in_array( $language, (array) pll_languages_list(), true ) ) {
+					$found = get_posts( $args + array( 'lang' => $language, 'suppress_filters' => false ) );
+				}
+			} elseif ( has_filter( 'wpml_current_language' ) ) {
+				// WPML filters get_posts by its current language, only with suppress_filters false.
+				$current = apply_filters( 'wpml_current_language', '' );
+				do_action( 'wpml_switch_language', $language );
+				$found = get_posts( $args + array( 'suppress_filters' => false ) );
+				do_action( 'wpml_switch_language', $current );
+			}
+			if ( ! empty( $found ) ) {
 				return $found[0];
 			}
 		}
-		$found = get_posts( $args + array( 'lang' => '' ) );
+
+		// Fallback: the template in any language (and the only one on sites without a language plugin).
+		$found = get_posts( $args + array( 'lang' => '', 'suppress_filters' => true ) );
 		return $found ? $found[0] : null;
 	}
 
