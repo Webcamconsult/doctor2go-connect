@@ -2171,16 +2171,43 @@ function d2gc_run_shortcodes_in_menu( $items, $args ) {
 	return do_shortcode( $items );
 }
 
-// shortcode for user name
-function d2gc_user_name_shortcode() {
-	if ( is_user_logged_in() ) {
-		$current_user = wp_get_current_user();
-		// get user meta or other data as needed
-		$meta = get_user_meta( $current_user->ID );
-		return '<span class="d2cif-user icon"></span>  ' . esc_html( $meta['first_name'][0] . ' ' . $meta['last_name'][0] );
-	} else {
+// Same for the Navigation block of block themes (e.g. Twenty Twenty-Five), which doesn't use wp_nav_menu.
+// The label is also printed in attributes (aria-label), where only the plain name may go.
+add_filter( 'render_block_core/navigation-link', 'd2gc_user_name_in_navigation_block' );
+add_filter( 'render_block_core/navigation-submenu', 'd2gc_user_name_in_navigation_block' );
+function d2gc_user_name_in_navigation_block( $block_content ) {
+	if ( false === strpos( $block_content, '[d2g_user_name]' ) ) {
+		return $block_content;
+	}
+
+	// Inside attribute values: plain text name.
+	$block_content = preg_replace_callback(
+		'/="[^"]*\[d2g_user_name\][^"]*"/',
+		function ( $match ) {
+			return str_replace( '[d2g_user_name]', esc_attr( d2gc_user_display_name() ), $match[0] );
+		},
+		$block_content
+	);
+
+	// In the visible label: the shortcode output with icon.
+	return str_replace( '[d2g_user_name]', d2gc_user_name_shortcode(), $block_content );
+}
+
+// First and last name of the logged-in user, empty when logged out.
+function d2gc_user_display_name() {
+	if ( ! is_user_logged_in() ) {
 		return '';
 	}
+	$user_id = get_current_user_id();
+	return trim( get_user_meta( $user_id, 'first_name', true ) . ' ' . get_user_meta( $user_id, 'last_name', true ) );
+}
+
+// shortcode for user name
+function d2gc_user_name_shortcode() {
+	if ( ! is_user_logged_in() ) {
+		return '';
+	}
+	return '<span class="d2cif-user icon"></span>  ' . esc_html( d2gc_user_display_name() );
 }
 add_shortcode( 'd2g_user_name', 'd2gc_user_name_shortcode' );
 
