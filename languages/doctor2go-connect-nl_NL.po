@@ -2449,7 +2449,7 @@ msgid "Your doctor's"
 msgstr "Uw arts"
 
 #: public/d2g-connect-shortcodes.php:3058
-msgid "No doctors found. You're previously connected doctor's are no longer available."
+msgid "No doctors found. Your previously connected doctors are no longer available."
 msgstr "Geen artsen gevonden. Uw eerder verbonden artsen zijn niet meer beschikbaar."
 
 #: public/template-functions.php:87

@@ -1175,8 +1175,8 @@ class D2gConnect_Shortcodes {
                                                                             <li class="list-group-item rule-item d-flex justify-content-between align-items-center">
                                                                                 <span class="rule-text"><?php echo esc_html( $days[$rule['wdays']] );?> <?php echo esc_html__('between', 'doctor2go-connect')?> <?php echo esc_html($rule['start_time']);?> <?php echo esc_html__('and', 'doctor2go-connect')?> <?php echo esc_html($rule['end_time']);?>. <?php echo esc_html__('Weekly interval:', 'doctor2go-connect')?>  <?php echo esc_html($rule['week_interval']);?></span>
                                                                                 <div class="btn-group btn-group-sm rule-actions" role="group">
-                                                                                    <button class="btn btn-outline-secondary edit-rule-btn" type="button">Edit</button>
-                                                                                    <button class="btn btn-danger remove-rule-btn" type="button">Remove</button>
+                                                                                    <button class="btn btn-outline-secondary edit-rule-btn" type="button"><?php echo esc_html__( 'Edit', 'doctor2go-connect' ); ?></button>
+                                                                                    <button class="btn btn-danger remove-rule-btn" type="button"><?php echo esc_html__( 'Remove', 'doctor2go-connect' ); ?></button>
                                                                                 </div>
                                                                             </li>
                                                                         <?php }
@@ -1204,8 +1204,8 @@ class D2gConnect_Shortcodes {
                                                             <li class="list-group-item rule-item d-flex justify-content-between align-items-center">
                                                                 <span class="rule-text"></span>
                                                                 <div class="btn-group btn-group-sm rule-actions" role="group">
-                                                                    <button class="btn btn-outline-secondary edit-rule-btn" type="button">Edit</button>
-                                                                    <button class="btn btn-danger remove-rule-btn" type="button">Remove</button>
+                                                                    <button class="btn btn-outline-secondary edit-rule-btn" type="button"><?php echo esc_html__( 'Edit', 'doctor2go-connect' ); ?></button>
+                                                                    <button class="btn btn-danger remove-rule-btn" type="button"><?php echo esc_html__( 'Remove', 'doctor2go-connect' ); ?></button>
                                                                 </div>
                                                             </li>
                                                         </template>
@@ -3117,7 +3117,7 @@ class D2gConnect_Shortcodes {
                 </div>
                 <?php
             } else {
-                echo '<p class="alert alert-danger mb-5">'.esc_html__('No doctors found. You\'re previously connected doctor\'s are no longer available.', 'doctor2go-connect').'</p>';
+                echo '<p class="alert alert-danger mb-5">'.esc_html__('No doctors found. Your previously connected doctors are no longer available.', 'doctor2go-connect').'</p>';
             } ?>
 		</div>
 	<?php }

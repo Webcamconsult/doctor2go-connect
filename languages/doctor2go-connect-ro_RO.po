@@ -2449,7 +2449,7 @@ msgid "Your doctor's"
 msgstr "Medicii dumneavoastră"
 
 #: public/d2g-connect-shortcodes.php:3058
-msgid "No doctors found. You're previously connected doctor's are no longer available."
+msgid "No doctors found. Your previously connected doctors are no longer available."
 msgstr "Nu au fost găsiți medici. Medicii cu care erați conectat anterior nu mai sunt disponibili."
 
 #: public/template-functions.php:87

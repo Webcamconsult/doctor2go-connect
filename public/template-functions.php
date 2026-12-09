@@ -51,7 +51,6 @@ function d2gc_load_single_d2g_doctor_hooks() {
 	add_action( 'd2gc_booking_calendar', 'd2gc_show_booking_calendar', 10, 1 );
 	add_action( 'd2gc_doctor_walkin_form', 'd2gc_show_walkin_form' );
 	add_action( 'd2gc_doctor_written_con_form', 'd2gc_show_written_con_form' );
-	add_action( 'd2g_doctor_generic_written_con_form', 'd2g_show_generic_written_con_form' );
 	add_action( 'd2gc_doctor_consultancy_tabs', 'd2gc_show_consultancy_tabs' );
 	add_action( 'd2gc_back_to_overview', 'd2gc_show_back_btn' );
 }
