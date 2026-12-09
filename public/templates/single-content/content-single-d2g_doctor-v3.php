@@ -47,7 +47,13 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
                         </header>
                     <div class="row">
                         <div class="col-4 col-sm-3">
-                            <figure><img class="profile_pic" src="<?php echo esc_html( $d2g_profile_data->feat_pic_full ); ?>&w=230&h=230&fit=crop&crop=faces" alt="<?php the_title(); ?>"></figure>
+                            <?php
+                            // imgix parameters only when imgix is on; otherwise the square image size
+                            $profile_pic = ( 1 == get_option( 'd2gc_use_imgix' ) )
+                                ? $d2g_profile_data->feat_pic_full . '&w=230&h=230&fit=crop&crop=faces'
+                                : $d2g_profile_data->feat_pic_square;
+                            ?>
+                            <figure><img class="profile_pic" src="<?php echo esc_url( $profile_pic ); ?>" alt="<?php the_title_attribute(); ?>"></figure>
                         </div>
                         <div class="col-8 col-sm-9" id="intro">
                             <div class="inner_wrapper">
