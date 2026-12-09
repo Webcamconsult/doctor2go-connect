@@ -42,20 +42,7 @@ class D2gConnect_Activator {
 		
 
 		foreach ( $protectedPages as $title => $content ) {
-			// Create post object
-			$my_post = array(
-				'post_title'   => wp_strip_all_tags( $title ),
-				'post_content' => $content,
-				'post_status'  => 'publish',
-				'post_author'  => 1,
-				'post_type'    => 'page',
-			);
-
-			// Insert the post into the database
-			$post_id   = wp_insert_post( $my_post );
-			$page_type = strtolower( str_replace( ' ', '_', $title ) );
-			update_post_meta( $post_id, 'd2g_page_identifier', $page_type );
-			update_post_meta( $post_id, 'd2g_page_accessebility', 'protected' );
+			self::create_page( $title, $content, true );
 		}
 
 		$otherPages = array(
@@ -74,19 +61,7 @@ class D2gConnect_Activator {
 		);
 
 		foreach ( $otherPages as $title => $content ) {
-			// Create post object
-			$my_post = array(
-				'post_title'   => wp_strip_all_tags( $title ),
-				'post_content' => $content,
-				'post_status'  => 'publish',
-				'post_author'  => 1,
-				'post_type'    => 'page',
-			);
-
-			// Insert the post into the database
-			$post_id   = wp_insert_post( $my_post );
-			$page_type = strtolower( str_replace( ' ', '_', $title ) );
-			update_post_meta( $post_id, 'd2g_page_identifier', $page_type );
+			self::create_page( $title, $content, false );
 		}
 
 		flush_rewrite_rules();
@@ -132,5 +107,60 @@ class D2gConnect_Activator {
 				'publish_posts'        => false,
 			)
 		);
+	}
+
+	/**
+	 * Create a plugin page, unless it already exists.
+	 *
+	 * A page exists when a page (any status except trash) has the same
+	 * d2g_page_identifier, or, for older installs without that meta, the same slug.
+	 * Without this check every (re)activation added a new set of pages.
+	 *
+	 * @param string $title     Page title.
+	 * @param string $content   Page content.
+	 * @param bool   $protected Whether the page is only for logged-in patients.
+	 */
+	private static function create_page( $title, $content, $protected ) {
+		$page_type = strtolower( str_replace( ' ', '_', $title ) );
+
+		$existing = get_posts(
+			array(
+				'post_type'        => 'page',
+				'post_status'      => 'any',
+				'numberposts'      => 1,
+				'fields'           => 'ids',
+				'meta_key'         => 'd2g_page_identifier', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
+				'meta_value'       => $page_type, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_value
+				'suppress_filters' => true,
+			)
+		);
+		$post_id = $existing ? (int) $existing[0] : 0;
+
+		if ( ! $post_id ) {
+			$page = get_page_by_path( sanitize_title( $title ) );
+			if ( $page && 'trash' !== $page->post_status ) {
+				$post_id = $page->ID;
+			}
+		}
+
+		if ( ! $post_id ) {
+			$post_id = wp_insert_post(
+				array(
+					'post_title'   => wp_strip_all_tags( $title ),
+					'post_content' => $content,
+					'post_status'  => 'publish',
+					'post_author'  => get_current_user_id() ? get_current_user_id() : 1,
+					'post_type'    => 'page',
+				)
+			);
+			if ( ! $post_id || is_wp_error( $post_id ) ) {
+				return;
+			}
+		}
+
+		update_post_meta( $post_id, 'd2g_page_identifier', $page_type );
+		if ( $protected ) {
+			update_post_meta( $post_id, 'd2g_page_accessebility', 'protected' );
+		}
 	}
 }
