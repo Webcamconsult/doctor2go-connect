@@ -85,12 +85,12 @@ if (is_user_logged_in()) {
                     <legend class="fs-5 mb-3">
                         <strong><?php echo esc_html__('About your complaint', 'doctor2go-connect') ?></strong>
                     </legend>
-                    <?php if (isset($_GET['use_ai_info']) && '1' === $_GET['use_ai_info']) { ?>
+                    <?php if ('1' === d2gc_get_use_ai_info()) { ?>
                         <div class="opener"><strong><?php echo esc_html__('Edit your information', 'doctor2go-connect'); ?></strong><span class="icon d2cif-Arrow-small-down text-small"></span>
                             <p class="text-small"><?php echo esc_html__('Pre-filled from your AI check.', 'doctor2go-connect'); ?></p>
                         </div>
                     <?php } ?>
-                    <fieldset id="complaint_form_wrapper" class="mb-4 <?php echo ($_GET['use_ai_info'] === '1') ? 'simple_hide' : 'show'; ?>">
+                    <fieldset id="complaint_form_wrapper" class="mb-4 <?php echo ('1' === d2gc_get_use_ai_info()) ? 'simple_hide' : 'show'; ?>">
 
                         <div class="row mb-3">
                             <div class="row g-3 mb-3">
@@ -194,6 +194,7 @@ if (is_user_logged_in()) {
                         /* translators: %s is the doctor's name. */
                         echo esc_html(
                             sprintf(
+                                /* translators: %s: doctor name */
                                 __('You will receive %s’s written assessment within 2 working days by email.', 'doctor2go-connect'),
                                 $doctor_name
                             )

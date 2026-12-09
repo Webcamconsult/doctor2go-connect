@@ -128,7 +128,7 @@ class D2GC_Lead_Form {
 			}
 		}
 
-		echo self::shortcode( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in shortcode()
+		$html = self::shortcode(
 			array(
 				'popup'           => 'idle',
 				'delay'           => (string) $timing['delay'],
@@ -147,6 +147,7 @@ class D2GC_Lead_Form {
 				'class'           => 'd2gc-lead-popup-doctor',
 			)
 		);
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in shortcode()
 	}
 
 	/**
@@ -212,7 +213,7 @@ class D2GC_Lead_Form {
 			// small box in the corner, shown by d2g-lead-form.js after the visitor did nothing for "delay" seconds
 			?>
 			<div class="d2gc-lead d2gc-lead-popup card bg-white shadow-lg position-fixed bottom-0 end-0 m-3 d-none <?php echo esc_attr( $a['class'] ); ?>" id="<?php echo esc_attr( $id ); ?>" style="z-index:1040;width:min(400px,calc(100% - 2rem));max-height:calc(100% - 2rem);overflow-y:auto" data-popup-delay="<?php echo esc_attr( absint( $a['delay'] ) ); ?>" data-popup-days="<?php echo esc_attr( absint( $a['popup_days'] ) ); ?>" data-popup-key="<?php echo esc_attr( $a['source_type'] ); ?>" role="dialog" aria-labelledby="<?php echo esc_attr( $id ); ?>-title">
-				<button type="button" class="btn-close position-absolute top-0 end-0 m-3 d2gc-lead-dismiss" aria-label="<?php echo esc_attr__( 'Close' ); ?>"></button>
+				<button type="button" class="btn-close position-absolute top-0 end-0 m-3 d2gc-lead-dismiss" aria-label="<?php echo esc_attr__( 'Close', 'doctor2go-connect' ); ?>"></button>
 				<div class="card-body p-3">
 					<div class="d-flex align-items-center gap-2 mb-2 pe-4">
 						<span class="d2gc-lead-icon d-inline-flex flex-shrink-0 align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary" style="width:36px;height:36px" aria-hidden="true"><span class="icon d2cif-mail"></span></span>

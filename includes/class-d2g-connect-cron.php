@@ -136,7 +136,7 @@ class D2gConnect_Cron {
     public function ajax_run() {
         self::check_admin_request();
 
-        $ids    = isset( $_POST['doctors'] ) ? array_slice( array_map( 'absint', (array) wp_unslash( $_POST['doctors'] ) ), 0, 3 ) : array();
+        $ids    = isset( $_POST['doctors'] ) ? array_slice( array_map( 'absint', (array) wp_unslash( $_POST['doctors'] ) ), 0, 3 ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in check_admin_request()
         $worker = new D2gConnect_Worker();
         $failed = array();
 

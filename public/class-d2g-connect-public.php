@@ -829,6 +829,7 @@ class D2gConnect_Public {
 
 		global $post;
 
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- link from doctor2go.online: the login is checked with the signed hash below
 		$redirect_url = isset( $_GET['redirect_url'] ) ? sanitize_text_field( wp_unslash( $_GET['redirect_url'] ) ) : '';
 		$wcc_redirect = isset( $_GET['wcc_redirect'] ) ? sanitize_text_field( wp_unslash( $_GET['wcc_redirect'] ) ) : '';
 		$lang         = isset( $_GET['lang'] ) ? sanitize_text_field( wp_unslash( $_GET['lang'] ) ) : '';
@@ -840,6 +841,7 @@ class D2gConnect_Public {
 		$client_token = isset( $_GET['client_token'] ) ? sanitize_text_field( wp_unslash( $_GET['client_token'] ) ) : '';
         $client_id    = isset( $_GET['client_id'] ) ? sanitize_text_field( wp_unslash( $_GET['client_id'] ) ) : 0;
 		$client_auth = isset( $_GET['client_auth'] ) ? sanitize_text_field( wp_unslash( $_GET['client_auth'] ) ) : '';
+		// phpcs:enable
 
 		if ( $user_key ) {
 			$super_key = (string) get_option( 'd2gc_wcc_token' );
@@ -1080,7 +1082,7 @@ class D2gConnect_Public {
         }
 
         $wpDocID        = isset( $_POST['wp_doc_id'] ) ? absint( wp_unslash( $_POST['wp_doc_id'] ) ) : 0;
-        $rules_json     = isset( $_POST['simple_rules_json'] ) ? wp_unslash( $_POST['simple_rules_json'] ) : '';
+        $rules_json     = isset( $_POST['simple_rules_json'] ) ? wp_unslash( $_POST['simple_rules_json'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, every field is sanitised after decoding
         $anchor_date    = isset( $_POST['anchor_date'] ) ? sanitize_text_field( wp_unslash( $_POST['anchor_date'] ) ) : '';
         $type           = isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '';
 

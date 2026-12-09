@@ -13,12 +13,12 @@ if ( is_user_logged_in() ) {
         <legend class="fs-5 mb-3">
             <strong><?php echo esc_html__('About your complaint (optional)', 'doctor2go-connect')?></strong>
         </legend>
-         <?php if ( isset( $_GET['use_ai_info'] ) && '1' === $_GET['use_ai_info'] ) { ?>
+         <?php if ( '1' === d2gc_get_use_ai_info() ) { ?>
             <div class="opener"><strong><?php echo esc_html__( 'Edit your information', 'doctor2go-connect' ); ?></strong><span class="icon d2cif-Arrow-small-down text-small"></span><p class="text-small"><?php echo esc_html__( 'Pre-filled from your AI check.', 'doctor2go-connect' ); ?></p></div>
         <?php } else { ?>
             <p class="opener"><strong><?php echo esc_html__('Click here to provide / update your complaint information', 'doctor2go-connect')?></strong><span class="icon d2cif-Arrow-small-down"></span></p> 
         <?php } ?>
-        <div id="booking_complaint_form_wrapper" class=" <?php echo ( isset( $_GET['use_ai_info'] ) && '1' === $_GET['use_ai_info'] ) ? 'simple_hide' : 'show'; ?>">
+        <div id="booking_complaint_form_wrapper" class=" <?php echo ( '1' === d2gc_get_use_ai_info() ) ? 'simple_hide' : 'show'; ?>">
             <fieldset class="mb-4">
                 <div class="row g-3 mb-3">
                     <div class="col-md-4">

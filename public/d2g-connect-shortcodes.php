@@ -1024,10 +1024,9 @@ class D2gConnect_Shortcodes {
                                                     <div class="vlakje">
                                                         <div class="availability-form">
                                                             <?php
-                                                                $output = json_encode(['rules' => $simple_booking_rules]);
-                                                                $escaped = htmlspecialchars($output, ENT_QUOTES, 'UTF-8');
+                                                                $output = wp_json_encode(['rules' => $simple_booking_rules]);
                                                             ?>
-                                                            <input type="hidden" id="rules-json-output" name="availability_rule[rules_json]" value="<?php echo $escaped?>">
+                                                            <input type="hidden" id="rules-json-output" name="availability_rule[rules_json]" value="<?php echo esc_attr( $output ); ?>">
                                                             <input type="hidden" id="form_type_advanced" name="availability_rule[is_advanced_form]" value="true">
 
                                                             <div class="card form-builder-section mb-4">
@@ -1172,10 +1171,9 @@ class D2gConnect_Shortcodes {
                                                                 <ul id="rules-container" class="list-group list-group-flush">
                                                                     <!-- JavaScript will inject items directly into this list group -->
                                                                      <?php if($simple_booking_rules){
-                                                                        nice_dump($simple_booking_rules);
                                                                         foreach($simple_booking_rules as $rule){ ?>
                                                                             <li class="list-group-item rule-item d-flex justify-content-between align-items-center">
-                                                                                <span class="rule-text"><?php echo $days[$rule['wdays']];?> <?php echo esc_html__('between', 'doctor2go-connect')?> <?php echo esc_html($rule['start_time']);?> <?php echo esc_html__('and', 'doctor2go-connect')?> <?php echo esc_html($rule['end_time']);?>. <?php echo esc_html__('Weekly interval:', 'doctor2go-connect')?>  <?php echo esc_html($rule['week_interval']);?></span>
+                                                                                <span class="rule-text"><?php echo esc_html( $days[$rule['wdays']] );?> <?php echo esc_html__('between', 'doctor2go-connect')?> <?php echo esc_html($rule['start_time']);?> <?php echo esc_html__('and', 'doctor2go-connect')?> <?php echo esc_html($rule['end_time']);?>. <?php echo esc_html__('Weekly interval:', 'doctor2go-connect')?>  <?php echo esc_html($rule['week_interval']);?></span>
                                                                                 <div class="btn-group btn-group-sm rule-actions" role="group">
                                                                                     <button class="btn btn-outline-secondary edit-rule-btn" type="button">Edit</button>
                                                                                     <button class="btn btn-danger remove-rule-btn" type="button">Remove</button>
@@ -1732,7 +1730,7 @@ class D2gConnect_Shortcodes {
 					<div class="alert alert-danger simple_hide" id="search_error"></div>
 					<div class="loader simple_hide"></div>
 				<?php } ?>
-                <input type="hidden" name="use_ai_info" id="use_ai_info" value="<?php echo esc_attr( wp_unslash( $_GET['use_ai_info'] ?? '0' ) ); ?>">
+                <input type="hidden" name="use_ai_info" id="use_ai_info" value="<?php echo esc_attr( d2gc_get_use_ai_info() ); ?>">
 				<?php wp_nonce_field( 'doctor_filter_action', 'doctor_filter_nonce' ); ?>
 			</div>
 		</form>
@@ -2345,7 +2343,7 @@ class D2gConnect_Shortcodes {
 							isset( $_GET['redirect_to'], $_GET['redirect_to_nonce'] ) &&
 							wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['redirect_to_nonce'] ) ), 'd2g_redirect_to' )
 						) {
-							$raw_redirect = wp_unslash( $_GET['redirect_to'] );
+							$raw_redirect = sanitize_url( wp_unslash( $_GET['redirect_to'] ) );
 							$safe_redirect = wp_validate_redirect( $raw_redirect, $redirect_url );
 							$safe_redirect = add_query_arg( 'signup', 'completed', $safe_redirect );
 							wp_safe_redirect( $safe_redirect );
@@ -2539,7 +2537,7 @@ class D2gConnect_Shortcodes {
 
 		?>
         <?php
-        $signup_status = isset( $_GET['signup'] ) ? sanitize_text_field( wp_unslash( $_GET['signup'] ) ) : '';
+        $signup_status = isset( $_GET['signup'] ) ? sanitize_text_field( wp_unslash( $_GET['signup'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only
 
         if ( 'completed' === $signup_status ) :
             ?>
@@ -2833,7 +2831,7 @@ class D2gConnect_Shortcodes {
 		$timezones = d2gc_timezones();
 		$errors    = array();
 
-		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === wp_unslash( $_SERVER['REQUEST_METHOD'] ) && isset( $_POST['custom_registration'] )) {
+		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) && isset( $_POST['custom_registration'] )) {
 			if ( ! isset( $_POST['d2g_account_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['d2g_account_nonce'] ) ), 'd2g_account_action') ) {
 				$errors[] = __( 'Security check failed. Please refresh the page and try again.', 'doctor2go-connect' );
 			}
@@ -2879,7 +2877,7 @@ class D2gConnect_Shortcodes {
                     }
                 } elseif (
                     isset( $_SERVER['REQUEST_METHOD'] ) &&
-                    'POST' === wp_unslash( $_SERVER['REQUEST_METHOD'] ) &&
+                    'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) &&
                     isset( $_POST['custom_registration'] )
                 ) {
                     echo '<p class="success">' . esc_html__( 'Update was successful.', 'doctor2go-connect' ) . '</p>';
@@ -3118,7 +3116,7 @@ class D2gConnect_Shortcodes {
                 </div>
                 <?php
             } else {
-                echo '<p class="alert alert-danger mb-5">'.__('No doctors found. You\'re previously connected doctor\'s are no longer available.', 'doctor2go-connect').'</p>';
+                echo '<p class="alert alert-danger mb-5">'.esc_html__('No doctors found. You\'re previously connected doctor\'s are no longer available.', 'doctor2go-connect').'</p>';
             } ?>
 		</div>
 	<?php }

@@ -100,7 +100,7 @@ class D2GC_Doctor_AI_Translator {
         }
 
         $current_post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
-        $translate_post_fields = ! empty( $_POST['translate_post_fields'] ) && '1' === (string) $_POST['translate_post_fields'];
+        $translate_post_fields = ! empty( $_POST['translate_post_fields'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['translate_post_fields'] ) );
 
         if ( ! $current_post_id || 'd2g_doctor' !== get_post_type( $current_post_id ) ) {
             wp_send_json_error( array( 'message' => 'Invalid doctor post.' ), 400 );

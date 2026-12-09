@@ -244,7 +244,8 @@ class D2GC_Client_Refs_Admin {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- filters only
 		$f_event = isset( $_GET['event'] ) ? sanitize_key( wp_unslash( $_GET['event'] ) ) : '';
 		$f_type  = isset( $_GET['type'] ) ? sanitize_key( wp_unslash( $_GET['type'] ) ) : '';
-		$f_month = isset( $_GET['month'] ) && preg_match( '/^\d{4}-\d{2}$/', wp_unslash( $_GET['month'] ) ) ? wp_unslash( $_GET['month'] ) : '';
+		$f_month = isset( $_GET['month'] ) ? sanitize_text_field( wp_unslash( $_GET['month'] ) ) : '';
+		$f_month = preg_match( '/^\d{4}-\d{2}$/', $f_month ) ? $f_month : '';
 		$paged   = max( 1, isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1 );
 		$f_book  = isset( $_GET['booking'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_GET['booking'] ) ) ) : '';
 		// phpcs:enable

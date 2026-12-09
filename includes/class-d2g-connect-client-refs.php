@@ -137,15 +137,15 @@ class D2GC_Client_Refs {
 	 */
 	public static function delete_expired() {
 		global $wpdb;
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . self::table() . ' WHERE expires_at < %s', gmdate( 'Y-m-d H:i:s' ) ), ARRAY_A );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- own tables
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE expires_at < %s', self::table(), gmdate( 'Y-m-d H:i:s' ) ), ARRAY_A );
 		foreach ( $rows as $row ) {
 			if ( 0 === (int) $row['user_id'] ) {
 				self::log( self::EVENT_EXPIRED, $row );
 			}
 			$wpdb->delete( self::table(), array( 'id' => (int) $row['id'] ) );
 		}
-		$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . self::log_table() . ' WHERE created_on < %s', gmdate( 'Y-m-d', time() - self::LOG_DAYS * DAY_IN_SECONDS ) ) );
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_on < %s', self::log_table(), gmdate( 'Y-m-d', time() - self::LOG_DAYS * DAY_IN_SECONDS ) ) );
 		// phpcs:enable
 	}
 
@@ -172,7 +172,7 @@ class D2GC_Client_Refs {
 	private static function delete_where( $where, $event ) {
 		global $wpdb;
 		$column = key( $where );
-		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . self::table() . " WHERE $column = %s", current( $where ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table and column name
+		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE %i = %s', self::table(), $column, current( $where ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		foreach ( $rows as $row ) {
 			self::log( $event, $row );
 			$wpdb->delete( self::table(), array( 'id' => (int) $row['id'] ) );
@@ -315,7 +315,7 @@ class D2GC_Client_Refs {
 			return 0;
 		}
 		global $wpdb;
-		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM ' . self::table() . ' WHERE email = %s AND user_id = 0', strtolower( $user->user_email ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE email = %s AND user_id = 0', self::table(), strtolower( $user->user_email ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$linked = 0;
 		foreach ( $rows as $row ) {
 			$token = self::decrypt( $row['token'], self::aad( $row['email'], $row['org_key'], $row['client_id'] ) );
@@ -396,7 +396,7 @@ class D2GC_Client_Refs {
 			return null;
 		}
 		global $wpdb;
-		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . self::table() . ' WHERE ref_hash = %s', hash( 'sha256', $ref ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE ref_hash = %s', self::table(), hash( 'sha256', $ref ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		if ( ! $row || empty( $row['ref_expires'] ) || strtotime( $row['ref_expires'] . ' UTC' ) < time() ) {
 			return null;
 		}
@@ -419,9 +419,9 @@ class D2GC_Client_Refs {
 			// phpcs:disable WordPress.Security.NonceVerification -- the reference itself is the access check
 			$ref = '';
 			if ( isset( $_POST[ self::REQUEST_KEY ] ) && is_string( $_POST[ self::REQUEST_KEY ] ) ) {
-				$ref = wp_unslash( $_POST[ self::REQUEST_KEY ] );
+				$ref = sanitize_text_field( wp_unslash( $_POST[ self::REQUEST_KEY ] ) );
 			} elseif ( isset( $_GET[ self::URL_KEY ] ) && is_string( $_GET[ self::URL_KEY ] ) ) {
-				$ref = wp_unslash( $_GET[ self::URL_KEY ] );
+				$ref = sanitize_text_field( wp_unslash( $_GET[ self::URL_KEY ] ) );
 			}
 			// phpcs:enable
 			self::$request_row = '' !== $ref ? self::find( $ref ) : null;

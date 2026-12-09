@@ -901,12 +901,21 @@ jQuery(document).ready(function ($) {
 
                     if (res && res.data && res.data.redirect_url) {
                         window.location.href = res.data.redirect_url;
+                    } else if (res && res.success === false && res.data && res.data.message) {
+                        $('#walkin_error').text(res.data.message).removeClass('simple_hide');
                     }
 
                     console.log(res);
                 },
                 error: function (xhr, status, err) {
-                    $(".walkin_form_inner_wrapper").toggleClass('loading');
+                    $("#inloop").removeClass('loading');
+                    var r = xhr.responseJSON;
+                    if (!r) {
+                        try { r = JSON.parse(xhr.responseText); } catch (e) { r = null; }
+                    }
+                    if (r && r.data && r.data.message) {
+                        $('#walkin_error').text(r.data.message).removeClass('simple_hide');
+                    }
                     console.log(err);
                 }
             });

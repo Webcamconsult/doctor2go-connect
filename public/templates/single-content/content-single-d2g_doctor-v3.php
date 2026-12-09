@@ -30,7 +30,7 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
 
 <article id="doctor_wrapper_v3" class="doctor_detail_v3 type-d2g_doctor  doc_details">
 	<div id="content_wrapper">
-		<div class="top mb-2 mb-md-5 <?= esc_attr(apply_filters('bootscore/class/container', 'container', 'single')); ?>">
+		<div class="top mb-2 mb-md-5 <?php echo esc_attr(apply_filters('bootscore/class/container', 'container', 'single')); ?>">
             <div id="top_content" class="site-content card ">
                 <div class="card-body">
                     <?php // phone header (above the picture); the desktop header sits next to it in #intro ?>

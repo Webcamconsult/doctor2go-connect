@@ -295,7 +295,7 @@ class D2GC_Leads {
 	 */
 	public static function attempt( $lead_id ) {
 		global $wpdb;
-		$lead = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . self::table() . ' WHERE lead_id = %s', $lead_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$lead = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE lead_id = %s', self::table(), $lead_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		if ( ! $lead || 'sent' === $lead->status ) {
 			return array( 'lead_id' => $lead_id, 'status' => $lead ? $lead->status : 'missing', 'error' => '' );
 		}
@@ -372,7 +372,7 @@ class D2GC_Leads {
 	public static function process_queue() {
 		self::maybe_install();
 		global $wpdb;
-		$due = $wpdb->get_col( $wpdb->prepare( 'SELECT lead_id FROM ' . self::table() . " WHERE status = 'pending' AND next_attempt <= %s ORDER BY id LIMIT 20", current_time( 'mysql' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$due = $wpdb->get_col( $wpdb->prepare( "SELECT lead_id FROM %i WHERE status = 'pending' AND next_attempt <= %s ORDER BY id LIMIT 20", self::table(), current_time( 'mysql' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		foreach ( $due as $lead_id ) {
 			self::attempt( $lead_id );
 		}
@@ -383,7 +383,7 @@ class D2GC_Leads {
 		 * @param int $days
 		 */
 		$days = max( 1, (int) apply_filters( 'd2gc_lead_retention_days', 30 ) );
-		$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . self::table() . ' WHERE created_at < %s', wp_date( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_at < %s', self::table(), wp_date( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	}
 
 	/**
@@ -436,7 +436,7 @@ class D2GC_Leads {
 	public static function get_recent( $limit = 50 ) {
 		self::maybe_install();
 		global $wpdb;
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT lead_id, email, source_type, intent, status, attempts, next_attempt, last_error, wcc_lead_id, created_at FROM ' . self::table() . ' ORDER BY id DESC LIMIT %d', $limit ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT lead_id, email, source_type, intent, status, attempts, next_attempt, last_error, wcc_lead_id, created_at FROM %i ORDER BY id DESC LIMIT %d', self::table(), $limit ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		foreach ( $rows as &$row ) {
 			$parts        = explode( '@', $row['email'] );
 			$row['email'] = substr( $parts[0], 0, 2 ) . '…@' . ( $parts[1] ?? '' );

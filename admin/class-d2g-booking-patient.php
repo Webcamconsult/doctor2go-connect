@@ -138,8 +138,12 @@ class D2G_booking_wcc_user {
                 }
             }
 
-            if ( '' === $value && ! empty( $_POST[ $hidden_key ] ) ) {
-                $value = wp_unslash( $_POST[ $hidden_key ] );
+            if ( '' === $value && ! empty( $_POST[ $hidden_key ] ) && is_string( $_POST[ $hidden_key ] ) ) {
+                // only an image as data URI (from the AI check), anything else is dropped
+                $hidden_value = trim( wp_unslash( $_POST[ $hidden_key ] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated on the next line
+                if ( preg_match( '#^data:image/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$#i', $hidden_value ) ) {
+                    $value = $hidden_value;
+                }
             }
 
             if ( 'booking_image_1' === $file_key ) {
@@ -455,6 +459,10 @@ class D2G_booking_wcc_user {
 	// if success user gets redirected to the doctor waiting room
 	public static function d2gc_create_wcc_walkin() {
 
+		if ( ! isset( $_POST['d2gc_walkin_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['d2gc_walkin_nonce'] ) ), 'd2gc_walkin' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed. Please refresh the page and try again.', 'doctor2go-connect' ) ), 403 );
+		}
+
 		// Validate CAPTCHA
 		$secret_key = get_option( 'd2gc_recaptcha_secret_key' );
 		if ( ! empty( $secret_key ) ) {
@@ -466,7 +474,7 @@ class D2G_booking_wcc_user {
 					'body'    => [
 						'secret'   => $secret_key,
 						'response' => $recaptcha_response,
-						'remoteip' => $_SERVER['REMOTE_ADDR'],
+						'remoteip' => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
 					],
 					'timeout' => 10,
 				]
@@ -483,14 +491,14 @@ class D2G_booking_wcc_user {
 			}
 		}
 
-		$wpDocID        = absint( wp_unslash( $_POST['wp_doc_id'] ) );
-		$client_name    = sanitize_text_field( wp_unslash( $_POST['client_name'] ) );
-		$client_email   = sanitize_email( wp_unslash( $_POST['client_email'] ) );
-		$client_tel     = sanitize_text_field( wp_unslash( $_POST['optie_telefoonnummer'] ) );
-		$client_bday    = sanitize_text_field( wp_unslash( $_POST['optie_geboortedatum'] ) );
-		$client_gender  = sanitize_text_field( wp_unslash( $_POST['optie_aanhef'] ) );
-		$client_country = sanitize_text_field( $_POST['optie_land'] );
-		$client_reason  = sanitize_text_field( $_POST['optie_reason'] );
+		$wpDocID        = isset( $_POST['wp_doc_id'] ) ? absint( wp_unslash( $_POST['wp_doc_id'] ) ) : 0;
+		$client_name    = isset( $_POST['client_name'] ) ? sanitize_text_field( wp_unslash( $_POST['client_name'] ) ) : '';
+		$client_email   = isset( $_POST['client_email'] ) ? sanitize_email( wp_unslash( $_POST['client_email'] ) ) : '';
+		$client_tel     = isset( $_POST['optie_telefoonnummer'] ) ? sanitize_text_field( wp_unslash( $_POST['optie_telefoonnummer'] ) ) : '';
+		$client_bday    = isset( $_POST['optie_geboortedatum'] ) ? sanitize_text_field( wp_unslash( $_POST['optie_geboortedatum'] ) ) : '';
+		$client_gender  = isset( $_POST['optie_aanhef'] ) ? sanitize_text_field( wp_unslash( $_POST['optie_aanhef'] ) ) : '';
+		$client_country = isset( $_POST['optie_land'] ) ? sanitize_text_field( wp_unslash( $_POST['optie_land'] ) ) : '';
+		$client_reason  = isset( $_POST['optie_reason'] ) ? sanitize_text_field( wp_unslash( $_POST['optie_reason'] ) ) : '';
 		$currLang       = explode( '_', get_locale() )[0];
 
 		$docKey     = get_post_meta( $wpDocID, 'user_key', true );

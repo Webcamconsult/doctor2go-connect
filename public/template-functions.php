@@ -536,6 +536,15 @@ function d2gc_cb_d2g_like_button( $post_id ) {
 /*
 *displays the info box from a doctor profile
 */
+/**
+ * The use_ai_info URL parameter (1 = the visitor comes from the AI check), only used to show and pass on.
+ *
+ * @return string
+ */
+function d2gc_get_use_ai_info() {
+	return isset( $_GET['use_ai_info'] ) ? sanitize_text_field( wp_unslash( $_GET['use_ai_info'] ) ) : '0'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only
+}
+
 function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
 	if ( $post == '' ) {
 		global $d2g_profile_data;
@@ -629,7 +638,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                 <span class="icon d2cif-video"></span>
 				<div class="ms-2 me-auto">
                     <?php if($video == true){ ?>
-                        <a class="video_con_trigger<?php echo ( $video !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $video ? esc_url(add_query_arg(['consult' => 'video', 'use_ai_info' => sanitize_text_field(wp_unslash($_GET['use_ai_info'] ?? '0'))], get_permalink())) : '#info_not_available'; ?>">
+                        <a class="video_con_trigger<?php echo ( $video !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $video ? esc_url(add_query_arg(['consult' => 'video', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                     <?php } ?>
 						<div class="fw-bold"><?php echo esc_html__('Video consult on appointment', 'doctor2go-connect')?></div>
                     <?php if($video == true){ ?>
@@ -640,7 +649,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                     
 				</div>
                 <?php if($video == true){ ?>
-                    <a class="video_con_trigger<?php echo ( $video !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $video ? esc_url(add_query_arg(['consult' => 'video', 'use_ai_info' => sanitize_text_field(wp_unslash($_GET['use_ai_info'] ?? '0'))], get_permalink())) : '#info_not_available'; ?>">
+                    <a class="video_con_trigger<?php echo ( $video !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $video ? esc_url(add_query_arg(['consult' => 'video', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                 <?php } ?>
                     <span class="badge text-bg-primary rounded-pill">
                         <?php echo ( $video == true) ? wp_kses_post( $d2g_profile_data->doctor_meta['d2g_tariffs'][0] ):esc_html__('n/a', 'doctor2go-connect')?>
@@ -660,7 +669,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                 <span class="icon d2cif-mail"></span>
 				<div class="ms-2 me-auto">
 					<?php if($email == true){ ?>
-						<a class="email_con_trigger<?php echo ( $email !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $email ? esc_url(add_query_arg(['consult' => 'email', 'use_ai_info' => sanitize_text_field(wp_unslash($_GET['use_ai_info'] ?? '0'))], get_permalink())) : '#info_not_available'; ?>">
+						<a class="email_con_trigger<?php echo ( $email !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $email ? esc_url(add_query_arg(['consult' => 'email', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
 					<?php } ?>
 						<div class="fw-bold"><?php echo esc_html__('E-mail advice', 'doctor2go-connect')?></div>
 					<?php if($email == true){ ?>
@@ -669,7 +678,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
 					<span class="form-text"><?php echo ($email == true)?esc_html__('available at any time', 'doctor2go-connect'): '' ?></span>
 				</div>
                 <?php if($email == true){ ?>
-                    <a class="email_con_trigger<?php echo ( $email !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $email ? esc_url(add_query_arg(['consult' => 'email', 'use_ai_info' => sanitize_text_field(wp_unslash($_GET['use_ai_info'] ?? '0'))], get_permalink())) : '#info_not_available'; ?>">
+                    <a class="email_con_trigger<?php echo ( $email !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $email ? esc_url(add_query_arg(['consult' => 'email', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                 <?php } ?>
                     <span class="badge text-bg-primary rounded-pill">
                         <?php echo ($email == true) ? esc_html( $d2g_profile_data->doctor_meta['written_con_currency'][0] ).' '. esc_html( $d2g_profile_data->doctor_meta['written_con_price'][0] ):esc_html__('n/a', 'doctor2go-connect')?>
@@ -689,7 +698,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                 <span class="icon d2cif-Video-waiting"></span>
 				<div class="ms-2 me-auto">
 					<?php if($walkin == true){ ?>
-						<a class="walkin_con_trigger<?php echo ( $walkin !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $walkin ? esc_url(add_query_arg(['consult' => 'walkin', 'use_ai_info' => sanitize_text_field(wp_unslash($_GET['use_ai_info'] ?? '0'))], get_permalink())) : '#info_not_available'; ?>">
+						<a class="walkin_con_trigger<?php echo ( $walkin !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $walkin ? esc_url(add_query_arg(['consult' => 'walkin', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                     <?php } ?>
 							<div class="fw-bold"><?php echo esc_html__('Walkin video consult', 'doctor2go-connect')?></div>
                     <?php if($walkin == true){ ?>
@@ -698,7 +707,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
 					<span class="form-text"><?php echo ($walkin == true)?esc_html__('now available', 'doctor2go-connect'): '' ?></span>
 				</div>
                 <?php if($walkin == true){ ?>
-                    <a class="walkin_con_trigger<?php echo ( $walkin !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $walkin ? esc_url(add_query_arg(['consult' => 'walkin', 'use_ai_info' => sanitize_text_field(wp_unslash($_GET['use_ai_info'] ?? '0'))], get_permalink())) : '#info_not_available'; ?>">
+                    <a class="walkin_con_trigger<?php echo ( $walkin !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $walkin ? esc_url(add_query_arg(['consult' => 'walkin', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                 <?php } ?>
                         <span class="badge text-bg-primary rounded-pill">
                             <?php echo ($walkin == true) ? esc_html( $d2g_profile_data->doctor_meta['walk_in_currency'][0] ).' '. esc_html( $d2g_profile_data->doctor_meta['walk_in_price'][0] ):esc_html__('n/a', 'doctor2go-connect')?>
@@ -1286,6 +1295,7 @@ function d2gc_show_walkin_form( $context = '' ) {
 	// nice_dump($d2g_profile_data);
 	?>
     <form id="walkin_form" class="<?php echo ( 'tab' === $context ) ? '' : 'simple_hide'; ?>" method="post" action="" enctype="multipart/form-data">
+        <?php wp_nonce_field( 'd2gc_walkin', 'd2gc_walkin_nonce', false ); ?>
         <div id="inloop" class="walkin_form_wrapper card">
             <div class="card-body">
                 <h3 class="section_title"><?php echo esc_html__( 'Walk-in consultation', 'doctor2go-connect' ); ?></h3>
@@ -2235,7 +2245,7 @@ function d2gc_load_availability_data() {
 			update_post_meta( $doc_id, 'd2g_walk_in', 0 );
 			$walk_in_check     = false;
 		}
-		update_post_meta( $doc_id, 'd2g_last_synced', date('Y-m-d H:i:s') );
+		update_post_meta( $doc_id, 'd2g_last_synced', gmdate( 'Y-m-d H:i:s' ) );
 		update_post_meta( $doc_id, 'd2g_timecode', $timecode );
         
 	} else {

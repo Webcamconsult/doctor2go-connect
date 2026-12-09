@@ -115,6 +115,7 @@ if (is_user_logged_in()) {
                         /* translators: %s is the doctor's name. */
                         echo esc_html(
                             sprintf(
+                                /* translators: %s: doctor name */
                                 __('You will receive %s’s written assessment within 2 working days by email.', 'doctor2go-connect'),
                                 $doctor_name
                             )

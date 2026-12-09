@@ -234,7 +234,7 @@ class D2GC_Doctor_Sync {
 	public static function ajax_align() {
 		self::check_admin_request();
 
-		$sources = isset( $_POST['sources'] ) ? array_slice( array_map( 'absint', (array) wp_unslash( $_POST['sources'] ) ), 0, 10 ) : array();
+		$sources = isset( $_POST['sources'] ) ? array_slice( array_map( 'absint', (array) wp_unslash( $_POST['sources'] ) ), 0, 10 ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in check_admin_request()
 		$done    = 0;
 		foreach ( $sources as $source ) {
 			if ( 'd2g_doctor' === get_post_type( $source ) && self::sync( $source, null, false ) ) {

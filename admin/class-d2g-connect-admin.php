@@ -142,7 +142,9 @@ class D2gConnect_Admin {
 			'tr_progress'      => esc_html__( 'Aligning… %1$d of %2$d', 'doctor2go-connect' ),
 			'tr_error'         => esc_html__( 'Something went wrong, please try again.', 'doctor2go-connect' ),
 			// manual availability sync (Doctors tab)
+			/* translators: 1: synced doctors, 2: total */
 			'as_progress'      => esc_html__( 'Syncing… %1$d of %2$d doctors', 'doctor2go-connect' ),
+			/* translators: %d: number of synced doctors */
 			'as_done'          => esc_html__( '%d doctors synced.', 'doctor2go-connect' ),
 			'as_failed'        => esc_html__( 'Not synced (no answer from doctor2go.online or no doctor key):', 'doctor2go-connect' ),
 			'as_none'          => esc_html__( 'No doctors linked to doctor2go.online found.', 'doctor2go-connect' ),
