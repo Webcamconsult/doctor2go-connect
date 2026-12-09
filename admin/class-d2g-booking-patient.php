@@ -244,7 +244,9 @@ class D2G_booking_wcc_user {
         );
 
         if ( is_wp_error( $response ) ) {
-            error_log( 'API Error: ' . $response->get_error_message() );
+            if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+                error_log( 'API Error: ' . $response->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- only with WP_DEBUG
+            }
             wp_send_json( 'error' );
             wp_die();
         }

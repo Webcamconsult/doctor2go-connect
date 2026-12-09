@@ -115,12 +115,12 @@ class D2GC_Client_Refs_Admin {
 		$table  = D2GC_Client_Refs::table();
 		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- search filter only
 		$paged  = max( 1, isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$where  = '' !== $search ? $wpdb->prepare( 'WHERE email LIKE %s', '%' . $wpdb->esc_like( strtolower( $search ) ) . '%' ) : '';
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- table name and the prepared $where
-		$total   = (int) $wpdb->get_var( "SELECT COUNT(*) FROM $table $where" );
-		$rows    = $wpdb->get_results( $wpdb->prepare( "SELECT id, email, type, booked_by, doctor_post_id, booking_ref, user_id, ref_expires, expires_at, created_at FROM $table $where ORDER BY id DESC LIMIT %d OFFSET %d", self::PER_PAGE, ( $paged - 1 ) * self::PER_PAGE ) );
-		$waiting = (int) $wpdb->get_var( "SELECT COUNT(*) FROM $table WHERE user_id = 0" );
-		$active  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $table WHERE ref_expires > %s", gmdate( 'Y-m-d H:i:s' ) ) );
+		$like   = '%' . $wpdb->esc_like( strtolower( $search ) ) . '%';
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- own table
+		$total   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE ( %s = '' OR email LIKE %s )", $table, $search, $like ) );
+		$rows    = $wpdb->get_results( $wpdb->prepare( "SELECT id, email, type, booked_by, doctor_post_id, booking_ref, user_id, ref_expires, expires_at, created_at FROM %i WHERE ( %s = '' OR email LIKE %s ) ORDER BY id DESC LIMIT %d OFFSET %d", $table, $search, $like, self::PER_PAGE, ( $paged - 1 ) * self::PER_PAGE ) );
+		$waiting = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE user_id = 0', $table ) );
+		$active  = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE ref_expires > %s', $table, gmdate( 'Y-m-d H:i:s' ) ) );
 		// phpcs:enable
 		$types     = self::type_labels();
 		$booked_by = self::booked_by_labels();
@@ -253,31 +253,20 @@ class D2GC_Client_Refs_Admin {
 		$f_type  = isset( $types[ $f_type ] ) ? $f_type : '';
 		$f_book  = preg_match( '/^B-[A-Z0-9]{6}$/', $f_book ) ? $f_book : '';
 
-		$conditions = array();
-		if ( $f_book ) {
-			$conditions[] = $wpdb->prepare( 'booking_ref = %s', $f_book );
-		}
-		if ( $f_event ) {
-			$conditions[] = $wpdb->prepare( 'event = %s', $f_event );
-		}
-		if ( $f_type ) {
-			$conditions[] = $wpdb->prepare( 'type = %s', $f_type );
-		}
-		if ( $f_month ) {
-			$conditions[] = $wpdb->prepare( 'created_on BETWEEN %s AND %s', $f_month . '-01', gmdate( 'Y-m-t', strtotime( $f_month . '-01' ) ) );
-		}
-		$where = $conditions ? 'WHERE ' . implode( ' AND ', $conditions ) : '';
+		// every filter is a fixed condition that is switched off when the filter is empty
+		$month_from = $f_month ? $f_month . '-01' : '';
+		$month_to   = $f_month ? gmdate( 'Y-m-t', strtotime( $f_month . '-01' ) ) : '';
 
 		$month_start = gmdate( 'Y-m-01' );
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- table name and prepared conditions
-		$total      = (int) $wpdb->get_var( "SELECT COUNT(*) FROM $table $where" );
-		$rows       = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $table $where ORDER BY id DESC LIMIT %d OFFSET %d", self::PER_PAGE, ( $paged - 1 ) * self::PER_PAGE ) );
-		$year       = $wpdb->get_results( "SELECT event, COUNT(*) AS n FROM $table GROUP BY event", OBJECT_K );
-		$month      = $wpdb->get_results( $wpdb->prepare( "SELECT event, COUNT(*) AS n FROM $table WHERE created_on >= %s GROUP BY event", $month_start ), OBJECT_K );
-		$guest_year = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM $table WHERE event = %s AND booked_by <> %s", D2GC_Client_Refs::EVENT_BOOKED, D2GC_Client_Refs::BOOKED_BY_OWN ) );
-		$avg_days   = $wpdb->get_var( $wpdb->prepare( "SELECT AVG(days_to_link) FROM $table WHERE event = %s", D2GC_Client_Refs::EVENT_LINKED ) );
-		$months     = $wpdb->get_col( "SELECT DISTINCT DATE_FORMAT(created_on, '%Y-%m') AS m FROM $table ORDER BY m DESC" );
-		$open_guest = (int) $wpdb->get_var( 'SELECT COUNT(*) FROM ' . D2GC_Client_Refs::table() . ' WHERE user_id = 0' );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- own table
+		$total      = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE ( %s = '' OR booking_ref = %s ) AND ( %s = '' OR event = %s ) AND ( %s = '' OR type = %s ) AND ( %s = '' OR created_on BETWEEN %s AND %s )", $table, $f_book, $f_book, $f_event, $f_event, $f_type, $f_type, $f_month, $month_from, $month_to ) );
+		$rows       = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE ( %s = '' OR booking_ref = %s ) AND ( %s = '' OR event = %s ) AND ( %s = '' OR type = %s ) AND ( %s = '' OR created_on BETWEEN %s AND %s ) ORDER BY id DESC LIMIT %d OFFSET %d", $table, $f_book, $f_book, $f_event, $f_event, $f_type, $f_type, $f_month, $month_from, $month_to, self::PER_PAGE, ( $paged - 1 ) * self::PER_PAGE ) );
+		$year       = $wpdb->get_results( $wpdb->prepare( 'SELECT event, COUNT(*) AS n FROM %i GROUP BY event', $table ), OBJECT_K );
+		$month      = $wpdb->get_results( $wpdb->prepare( 'SELECT event, COUNT(*) AS n FROM %i WHERE created_on >= %s GROUP BY event', $table, $month_start ), OBJECT_K );
+		$guest_year = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE event = %s AND booked_by <> %s', $table, D2GC_Client_Refs::EVENT_BOOKED, D2GC_Client_Refs::BOOKED_BY_OWN ) );
+		$avg_days   = $wpdb->get_var( $wpdb->prepare( 'SELECT AVG(days_to_link) FROM %i WHERE event = %s', $table, D2GC_Client_Refs::EVENT_LINKED ) );
+		$months     = $wpdb->get_col( $wpdb->prepare( 'SELECT DISTINCT DATE_FORMAT(created_on, %s) AS m FROM %i ORDER BY m DESC', '%Y-%m', $table ) );
+		$open_guest = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE user_id = 0', D2GC_Client_Refs::table() ) );
 		// phpcs:enable
 		$linked_year = (int) ( $year[ D2GC_Client_Refs::EVENT_LINKED ]->n ?? 0 );
 		?>

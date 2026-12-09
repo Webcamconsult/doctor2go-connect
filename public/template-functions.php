@@ -2107,7 +2107,7 @@ function d2gc_save_user_timezone() {
 
 
 function d2gc_enqueue_timezone_script() {
-	wp_enqueue_script( 'timezone-script', D2GC_PLUGIN_URL . '/public/js/timezone.js', array(), null, true );
+	wp_enqueue_script( 'timezone-script', D2GC_PLUGIN_URL . 'public/js/timezone.js', array(), (string) filemtime( D2GC_PLUGIN_DIR . 'public/js/timezone.js' ), true );
 
 	// Pass the AJAX URL to the script
 	wp_localize_script( 'timezone-script', 'ajaxurl', array( admin_url( 'admin-ajax.php' ) ) );

@@ -175,7 +175,7 @@ class D2GC_Client_Refs {
 		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE %i = %s', self::table(), $column, current( $where ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		foreach ( $rows as $row ) {
 			self::log( $event, $row );
-			$wpdb->delete( self::table(), array( 'id' => (int) $row['id'] ) );
+			$wpdb->delete( self::table(), array( 'id' => (int) $row['id'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- own table
 		}
 		return count( $rows );
 	}
@@ -192,7 +192,7 @@ class D2GC_Client_Refs {
 		if ( self::EVENT_LINKED === $event && ! empty( $row['created_at'] ) ) {
 			$days = max( 0, (int) floor( ( time() - strtotime( $row['created_at'] . ' UTC' ) ) / DAY_IN_SECONDS ) );
 		}
-		$wpdb->insert(
+		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- own table
 			self::log_table(),
 			array(
 				'event'          => $event,
@@ -271,7 +271,7 @@ class D2GC_Client_Refs {
 		}
 
 		global $wpdb;
-		$saved = $wpdb->insert(
+		$saved = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- own table
 			self::table(),
 			array(
 				'ref_hash'       => '' !== $ref ? hash( 'sha256', $ref ) : null,
@@ -325,7 +325,7 @@ class D2GC_Client_Refs {
 				self::add_guest_history( $user->ID, $row, $trigger );
 				$linked++;
 			}
-			$wpdb->delete( self::table(), array( 'id' => (int) $row['id'] ) );
+			$wpdb->delete( self::table(), array( 'id' => (int) $row['id'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- own table
 		}
 		return $linked;
 	}

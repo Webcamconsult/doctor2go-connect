@@ -69,11 +69,11 @@ class D2GC_Leads_Admin {
 		$table  = D2GC_Leads::table();
 		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- search filter only
 		$paged  = max( 1, isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$where  = '' !== $search ? $wpdb->prepare( 'WHERE email LIKE %s', '%' . $wpdb->esc_like( $search ) . '%' ) : '';
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- table name and the prepared $where
-		$total  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM $table $where" );
-		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM $table $where ORDER BY id DESC LIMIT %d OFFSET %d", self::PER_PAGE, ( $paged - 1 ) * self::PER_PAGE ) );
-		$counts = $wpdb->get_results( "SELECT status, COUNT(*) AS n FROM $table GROUP BY status", OBJECT_K );
+		$like   = '%' . $wpdb->esc_like( $search ) . '%';
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- own table
+		$total  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE ( %s = '' OR email LIKE %s )", $table, $search, $like ) );
+		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE ( %s = '' OR email LIKE %s ) ORDER BY id DESC LIMIT %d OFFSET %d", $table, $search, $like, self::PER_PAGE, ( $paged - 1 ) * self::PER_PAGE ) );
+		$counts = $wpdb->get_results( $wpdb->prepare( 'SELECT status, COUNT(*) AS n FROM %i GROUP BY status', $table ), OBJECT_K );
 		// phpcs:enable
 		$days    = max( 1, (int) apply_filters( 'd2gc_lead_retention_days', 30 ) );
 		$labels  = array(
