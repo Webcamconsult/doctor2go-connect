@@ -513,7 +513,7 @@ function d2gc_ttruncat( $text, $numb ) {
  */
 function d2gc_body_class( $classes, $class ) {
 	global $post;
-	$currMeta = get_post_meta( $post->ID );
+	$currMeta = $post ? get_post_meta( $post->ID ) : array(); // no $post on 404, search, archives
 	if ( is_singular( 'd2g_doctor' ) ) {
 		$classes[] = 'd2g-single-doctor';
 		if ( d2gc_get_detail_page_view() != 'single-v2' ) {
@@ -1588,7 +1588,7 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 	$holiday        = false;
 
 	if ( $d2g_profile_data->doctor_meta['locations_to_go'][0] ) {
-		$location_check = unserialize( $d2g_profile_data->doctor_meta['locations_to_go'][0] );
+		$location_check = maybe_unserialize( $d2g_profile_data->doctor_meta['locations_to_go'][0] );
 	}
 
 	// e-mail advice is not offered during a vacation period (set in the "Extended absence settings" of the profile editor)

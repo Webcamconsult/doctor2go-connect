@@ -77,7 +77,7 @@ class D2G_ProfileData {
 
 	private function d2gc_get_locations( $doctor_meta ) {
 		if ( isset( $doctor_meta['locations_to_go'] ) ) {
-			$this->locations = unserialize( $doctor_meta['locations_to_go'][0] );
+			$this->locations = maybe_unserialize( $doctor_meta['locations_to_go'][0] );
 		}
 		return $this->locations;
 	}

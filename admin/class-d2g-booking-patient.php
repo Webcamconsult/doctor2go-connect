@@ -945,11 +945,11 @@ class D2G_booking_wcc_user {
 
 		if ( $currUser->ID != 0 ) {
 			// update the list of client tokens from organisations
-			$ids               = unserialize( get_user_meta( $currUser->ID )['ids'][0] );
+			$ids               = maybe_unserialize( get_user_meta( $currUser->ID )['ids'][0] );
 			$ids[ $docOrgKey ] = $client->_id;
 			update_user_meta( $currUser->ID, 'ids', $ids );
 
-			$tokens               = unserialize( get_user_meta( $currUser->ID )['tokens'][0] );
+			$tokens               = maybe_unserialize( get_user_meta( $currUser->ID )['tokens'][0] );
 			$tokens[ $docOrgKey ] = $client->authentication_token;
 			update_user_meta( $currUser->ID, 'tokens', $tokens );
 		}

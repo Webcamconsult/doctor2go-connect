@@ -265,7 +265,7 @@ function d2gc_meta_box_work_cb( $post ) {
 	$doctor_meta = get_post_meta( $post->ID );
 
 	if ( isset( $doctor_meta['exps'] ) ) {
-		$doctor_meta['exps'] = unserialize( $doctor_meta['exps'][0] );
+		$doctor_meta['exps'] = maybe_unserialize( $doctor_meta['exps'][0] );
 	}
 
 	wp_nonce_field( 'd2g_meta_box_nonce', 'meta_box_nonce' );
@@ -354,7 +354,7 @@ function d2gc_meta_box_education_cb( $post ) {
 	$doctor_meta = get_post_meta( $post->ID );
 
 	if ( isset( $doctor_meta['edus'] ) ) {
-		$doctor_meta['edus'] = unserialize( $doctor_meta['edus'][0] );
+		$doctor_meta['edus'] = maybe_unserialize( $doctor_meta['edus'][0] );
 	}
 
 	wp_nonce_field( 'd2g_meta_box_nonce', 'meta_box_nonce' );
@@ -443,7 +443,7 @@ function d2gc_meta_box_publications_cb( $post ) {
 	$doctor_meta = get_post_meta( $post->ID );
 
 	if ( isset( $doctor_meta['pubs'] ) ) {
-		$doctor_meta['pubs'] = unserialize( $doctor_meta['pubs'][0] );
+		$doctor_meta['pubs'] = maybe_unserialize( $doctor_meta['pubs'][0] );
 	}
 
 	wp_nonce_field( 'd2g_meta_box_nonce', 'meta_box_nonce' );

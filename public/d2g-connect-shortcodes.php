@@ -89,11 +89,11 @@ class D2gConnect_Shortcodes {
 		$profileStatus = $pubProfile->post_status;
 
 		$doctor_meta = get_post_meta( $pubProfileID );
-        if($doctor_meta["simple_booking_rules"][0] != ''){
-            $simple_booking_rules = unserialize($doctor_meta["simple_booking_rules"][0]);
-        } else {
-            $simple_booking_rules = '';
-        }
+		// no rules yet (new profile): empty array, so the editor loops don't warn
+		$simple_booking_rules = maybe_unserialize( $doctor_meta['simple_booking_rules'][0] ?? '' );
+		if ( ! is_array( $simple_booking_rules ) ) {
+			$simple_booking_rules = array();
+		}
         
 
         //nice_dump($simple_booking_rules);
@@ -136,13 +136,13 @@ class D2gConnect_Shortcodes {
 		$feat_pic_full = wp_get_attachment_image_src( get_post_thumbnail_id( $pubProfileID ), 'd2g-doc-pic' )[0];
 
 		if ( isset( $doctor_meta['edus'] ) ) {
-			$doctor_meta['edus'] = unserialize( $doctor_meta['edus'][0] );
+			$doctor_meta['edus'] = maybe_unserialize( $doctor_meta['edus'][0] );
 		}
 		if ( isset( $doctor_meta['exps'] ) ) {
-			$doctor_meta['exps'] = unserialize( $doctor_meta['exps'][0] );
+			$doctor_meta['exps'] = maybe_unserialize( $doctor_meta['exps'][0] );
 		}
 		if ( isset( $doctor_meta['pubs'] ) ) {
-			$doctor_meta['pubs'] = unserialize( $doctor_meta['pubs'][0] );
+			$doctor_meta['pubs'] = maybe_unserialize( $doctor_meta['pubs'][0] );
 		}
 
 		ob_start();
@@ -427,7 +427,7 @@ class D2gConnect_Shortcodes {
                                                         <?php 
                                                         $types	  = d2gc_get_questionnaire_types();
                                                         foreach ( $types as $type => $label ) { ?>
-                                                            <option <?php echo ( $type == $doctor_meta['written_con_type'][0] ) ? 'selected' : ''; ?> value="<?php echo esc_html( $type ); ?>"><?php echo esc_html( $label ); ?></option>    
+                                                            <option <?php echo ( $type == ( $doctor_meta['written_con_type'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_html( $type ); ?>"><?php echo esc_html( $label ); ?></option>    
                                                         <?php } ?>
                                                     </select>
                                                 </div>
@@ -804,12 +804,12 @@ class D2gConnect_Shortcodes {
                                                     </label>
                                                     <div class="row g-2 align-items-center">
                                                         <div class="col-8">
-                                                            <input type="text" class="form-control price_input" id="video_con_price" value="<?php echo esc_html( $doctor_meta['video_con_price'][0] ); ?>" tabindex="1" name="meta[video_con_price]" placeholder="<?php echo esc_html__( 'Video consultation price', 'doctor2go-connect' ); ?>"/>
+                                                            <input type="text" class="form-control price_input" id="video_con_price" value="<?php echo esc_html( ( $doctor_meta['video_con_price'][0] ?? '' ) ); ?>" tabindex="1" name="meta[video_con_price]" placeholder="<?php echo esc_html__( 'Video consultation price', 'doctor2go-connect' ); ?>"/>
                                                         </div>
                                                         <div class="col-4">
                                                             <select class="form-select" name="meta[video_con_currency]" id="video_con_currency">
                                                                 <?php foreach ( $currencies as $currency ) { ?>
-                                                                    <option <?php echo ( $currency == $doctor_meta['video_con_currency'][0] ) ? 'selected' : ''; ?> value="<?php echo esc_html( $currency ); ?>">
+                                                                    <option <?php echo ( $currency == ( $doctor_meta['video_con_currency'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_html( $currency ); ?>">
                                                                         <?php echo esc_html( $currency ); ?>
                                                                     </option>
                                                                 <?php } ?>
@@ -821,7 +821,7 @@ class D2gConnect_Shortcodes {
 
                                                     <p class="mt-3 mb-4 simple_hide">
                                                         <label class="form-check-label">
-                                                            <input <?php echo ( $doctor_meta['d2g_intake_call'][0] == 1 ) ? 'checked' : ''; ?> class="form-check-input" name="meta[d2g_intake_call]" type="checkbox" value="1">
+                                                            <input <?php echo ( ( $doctor_meta['d2g_intake_call'][0] ?? '' ) == 1 ) ? 'checked' : ''; ?> class="form-check-input" name="meta[d2g_intake_call]" type="checkbox" value="1">
                                                             <span>
                                                                 <?php echo esc_html__( 'I offer a free intake call', 'doctor2go-connect' ); ?>
                                                             </span>
@@ -1142,7 +1142,7 @@ class D2gConnect_Shortcodes {
                                                                         <div class="col-8">
                                                                             <div class="mb-3">
                                                                                 <label class="form-label" for="adv_rule_price"><?php echo esc_html__( 'Price', 'doctor2go-connect' ); ?></label>
-                                                                                <input class="form-control" type="text" inputmode="decimal" id="adv_rule_price" value="<?php echo esc_attr( $doctor_meta['video_con_price'][0] ?? '' ); ?>" placeholder="<?php echo esc_attr__( 'e.g. 40 or 40.50', 'doctor2go-connect' ); ?>">
+                                                                                <input class="form-control" type="text" inputmode="decimal" id="adv_rule_price" value="<?php echo esc_attr( ( $doctor_meta['video_con_price'][0] ?? '' ) ?? '' ); ?>" placeholder="<?php echo esc_attr__( 'e.g. 40 or 40.50', 'doctor2go-connect' ); ?>">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-4">
@@ -1150,7 +1150,7 @@ class D2gConnect_Shortcodes {
                                                                                 <label class="form-label" for="adv_rule_currency"><?php echo esc_html__( 'Currency', 'doctor2go-connect' ); ?></label>
                                                                                 <select class="form-select" id="adv_rule_currency">
                                                                                     <?php foreach ( $currencies as $currency ) { ?>
-                                                                                        <option <?php selected( $currency, $doctor_meta['video_con_currency'][0] ?? '' ); ?> value="<?php echo esc_attr( $currency ); ?>"><?php echo esc_html( $currency ); ?></option>
+                                                                                        <option <?php selected( $currency, ( $doctor_meta['video_con_currency'][0] ?? '' ) ?? '' ); ?> value="<?php echo esc_attr( $currency ); ?>"><?php echo esc_html( $currency ); ?></option>
                                                                                     <?php } ?>
                                                                                 </select>
                                                                             </div>
@@ -2527,7 +2527,7 @@ class D2gConnect_Shortcodes {
 		// patient / user data
 		$currUser  = wp_get_current_user();
 		$user_meta = get_user_meta( $currUser->ID );
-		$tokensAssArray  = unserialize( $user_meta['tokens'][0] );
+		$tokensAssArray  = maybe_unserialize( $user_meta['tokens'][0] );
         
 		$tokensSimpleArr = array();
 		foreach ( $tokensAssArray as $token ) {
@@ -2640,7 +2640,7 @@ class D2gConnect_Shortcodes {
 		// same fallback as the confirmation page: an empty time zone would crash the date display
 		$timezone        = ( $user_meta['p_timezone'][0] ?? '' ) ?: ( d2gc_get_user_timezone() ?: 'Europe/Amsterdam' );
 		$tokensCheck     = $user_meta['tokens'][0];
-		$tokensAssArray  = unserialize( $user_meta['tokens'][0] );
+		$tokensAssArray  = maybe_unserialize( $user_meta['tokens'][0] );
 		$tokensSimpleArr = array();
 		foreach ( $tokensAssArray as $token ) {
 			$tokensSimpleArr[] = $token;
@@ -3046,7 +3046,7 @@ class D2gConnect_Shortcodes {
 		$currUser       = wp_get_current_user();
 		$user_meta      = get_user_meta( $currUser->ID );
 		$tokensCheck    = $user_meta['tokens'][0];
-		$tokensAssArray = unserialize( $user_meta['tokens'][0] );
+		$tokensAssArray = maybe_unserialize( $user_meta['tokens'][0] );
 		foreach ( $tokensAssArray as $org => $token ) {
 			$orgsArray[] = $org;
 		}
