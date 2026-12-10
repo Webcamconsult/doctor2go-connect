@@ -162,7 +162,8 @@ class D2G_ProfileData {
 
 
 	public function d2gc_get_first_avialibility( $docSlots, $return = '' ) {
-		if ( $docSlots ) {
+		// only a list of slots can be sorted; WCC sends an object with a message on errors
+		if ( $docSlots && is_array( $docSlots ) ) {
 			$currUser  = wp_get_current_user();
 			$user_meta = get_user_meta( $currUser->ID );
 

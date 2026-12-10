@@ -50,7 +50,8 @@ class D2gConnect_Worker {
             'd2g_timecode'       => $timecode,
         );
 
-        if ( empty( $availabilityDataObj->availabilities ) ) {
+        // no slots, or an error from WCC (then availabilities is an object with a message instead of a list)
+        if ( empty( $availabilityDataObj->availabilities ) || ! is_array( $availabilityDataObj->availabilities ) ) {
             $meta_updates['d2g_availability_check'] = 0;
             $meta_updates['d2g_first_availability'] = 0;
             $meta_updates['d2g_tariffs']            = 0;
