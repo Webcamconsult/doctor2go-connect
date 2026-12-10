@@ -215,6 +215,52 @@ function d2gc_redirect_single_template( $template ) {
 }
 
 /**
+ * Header for the plugin's own page templates. Classic themes: get_header(). Block themes (e.g. Twenty
+ * Twenty-Five) have no header.php, so get_header() would fall back to WordPress' bare default header;
+ * there the document is opened here and the theme's "header" template part is used.
+ */
+function d2gc_get_header() {
+	if ( ! wp_is_block_theme() ) {
+		get_header();
+		return;
+	}
+	// Render the parts before wp_head(), so the styles they need are printed in the head (as core does).
+	$header = do_blocks( '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->' );
+	$GLOBALS['d2gc_block_footer'] = do_blocks( '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->' );
+	?>
+<!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+	<?php wp_body_open(); ?>
+<div class="wp-site-blocks">
+	<?php
+	echo $header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup
+	echo '<main class="wp-block-group">';
+}
+
+/**
+ * Footer counterpart of d2gc_get_header().
+ */
+function d2gc_get_footer() {
+	if ( ! wp_is_block_theme() ) {
+		get_footer();
+		return;
+	}
+	echo '</main>';
+	echo $GLOBALS['d2gc_block_footer'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup
+	?>
+</div>
+	<?php wp_footer(); ?>
+</body>
+</html>
+	<?php
+}
+
+/**
  * Hook call back for single doctor profile (d2g_doctor). This will be extended for a choice of other template parts.
  *
  * @return void
