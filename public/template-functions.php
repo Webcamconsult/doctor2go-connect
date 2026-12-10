@@ -530,10 +530,12 @@ function d2gc_body_class( $classes, $class ) {
 			'questionnaires',
 			'secure_patient_portal',
 		);
-		if ( in_array( $currMeta['d2g_page_identifier'][0], $dashboardPages ) ) {
+		// pages without identifier (all non-plugin pages) and archives/search: no meta
+		$page_identifier = $currMeta['d2g_page_identifier'][0] ?? '';
+		if ( in_array( $page_identifier, $dashboardPages, true ) ) {
 			$classes[] = 'dashboard_pages';
 		}
-		if ( $currMeta['d2g_page_identifier'][0] == 'doctors' ) {
+		if ( 'doctors' === $page_identifier ) {
 			$classes[] = 'd2g-doctor-overview';
 		}
 	}
