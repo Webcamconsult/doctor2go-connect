@@ -61,8 +61,7 @@ class D2GC_Doctor_Sync {
 				'post_status'      => self::$synced_statuses,
 				'numberposts'      => -1,
 				'fields'           => 'ids',
-				'lang'             => '', // Polylang: all languages
-				'suppress_filters' => true, // WPML: all languages
+				'lang'             => '', // Polylang: all languages (get_posts() suppresses filters by default: WPML all languages too)
 			)
 		);
 

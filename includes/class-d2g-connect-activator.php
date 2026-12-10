@@ -131,7 +131,7 @@ class D2gConnect_Activator {
 				'fields'           => 'ids',
 				'meta_key'         => 'd2g_page_identifier', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
 				'meta_value'       => $page_type, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_value
-				'suppress_filters' => true,
+				'lang'             => '', // Polylang: all languages (get_posts() suppresses filters by default, so WPML doesn't filter either)
 			)
 		);
 		$post_id = $existing ? (int) $existing[0] : 0;

@@ -4,7 +4,7 @@ Tags: online practice, doctors, appointments, telemedicine, booking
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.3
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,17 @@ Please use the support forum of this plugin on WordPress.org.
 3. Patient appointments overview
 
 == Changelog ==
+
+= 1.0.2 =
+* Prefix: shortcodes, options, hooks and functions now use the d2gc_ prefix. Old [d2g_*] shortcodes, d2g_* options and d2g_* hooks keep working.
+* Security: prepared SQL with %i for table names, no interpolated SQL, more escaping and nonces; the debug log is only written with WP_DEBUG.
+* New: e-mail layout as a template, responsive, with a translatable footer, optionally for all site e-mails.
+* New: plugin e-mail templates are chosen in the visitor's language with Polylang and WPML.
+* Fixed: plugin pages are no longer created a second time when the plugin is activated again.
+* Fixed: the doctor detail page shows the theme header and footer with block themes (e.g. Twenty Twenty-Five).
+* Fixed: [d2g_user_name] in the Navigation block of block themes.
+* Fixed: imgix parameters were added to the profile picture although imgix was off.
+* Fixed: PHP warnings for visitors who aren't logged in, and small template bugs.
 
 = 1.0.1 =
 * Security: profile, profile picture, booking rule and vacation updates are only possible for the doctor who owns the profile (or an editor/administrator).

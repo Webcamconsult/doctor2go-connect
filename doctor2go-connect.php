@@ -15,7 +15,7 @@
  * Plugin Name:       Doctor2Go Connect
  * Plugin URI:        https://demo-plugin.doctor2go.online/
  * Description:       Connects your website to doctor2go.online: public doctor profiles, online booking of video, physical and walk-in consultations, e-mail advice and a patient dashboard.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Author:            Webcamconsult
  * Author URI:        https://www.webcamconsult.com
  * License:           GPL-2.0+
@@ -57,13 +57,18 @@ function d2gc_deactivate() {
 register_deactivation_hook( __FILE__, 'd2gc_deactivate' );
 
 /**
- * Translations from the plugin's own languages folder. WordPress itself only looks in wp-content/languages/plugins
- * (translations from wordpress.org or a translation plugin), which still win when they exist.
+ * Bundled translations (languages folder), only as long as there is no language pack: WordPress loads
+ * translations from wp-content/languages/plugins (translate.wordpress.org) by itself, and those win.
  */
 add_action(
 	'init',
 	function () {
-		load_plugin_textdomain( 'doctor2go-connect', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+		$locale = determine_locale();
+		$pack   = WP_LANG_DIR . '/plugins/doctor2go-connect-' . $locale;
+		$own    = D2GC_PLUGIN_DIR . 'languages/doctor2go-connect-' . $locale . '.mo';
+		if ( ! file_exists( $pack . '.mo' ) && ! file_exists( $pack . '.l10n.php' ) && file_exists( $own ) ) {
+			load_textdomain( 'doctor2go-connect', $own, $locale );
+		}
 	}
 );
 

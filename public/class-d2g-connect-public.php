@@ -874,12 +874,10 @@ class D2gConnect_Public {
 			wp_die( esc_html__( 'Login failed', 'doctor2go-connect' ) );
 		}
 
+		// Link from doctor2go.online to a page of this site: only a redirect (wp_safe_redirect to own pages),
+		// nothing is changed, so no nonce is needed.
 		if ( $redirect_url && ! $wcc_redirect ) {
-			if ( ! isset( $_GET['load_data_nonce'] ) &&  $_GET['load_data_nonce'] !== '9OZhbieaoUm7SnBW40io' ) {
-				wp_die( esc_html__( 'Invalid security token.', 'doctor2go-connect' ), 403 );
-			}
-
-			$d2gAdmin  = new D2G_doc_user_profile();
+			$d2gAdmin = new D2G_doc_user_profile();
 			$pageData  = $d2gAdmin::d2gc_page_url( $lang, 'login', true );
 			$pageData2 = $d2gAdmin::d2gc_page_url( $lang, $redirect_to, true );
 

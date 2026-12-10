@@ -282,7 +282,7 @@ class D2GC_Leads {
 			if ( function_exists( 'pll_current_language' ) ) {
 				$language = (string) pll_current_language();
 			} else {
-				$language = (string) apply_filters( 'wpml_current_language', '' );
+				$language = (string) apply_filters( 'wpml_current_language', '' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook
 			}
 		}
 
@@ -293,10 +293,12 @@ class D2GC_Leads {
 				}
 			} elseif ( has_filter( 'wpml_current_language' ) ) {
 				// WPML filters get_posts by its current language, only with suppress_filters false.
+				// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hooks
 				$current = apply_filters( 'wpml_current_language', '' );
 				do_action( 'wpml_switch_language', $language );
 				$found = get_posts( $args + array( 'suppress_filters' => false ) );
 				do_action( 'wpml_switch_language', $current );
+				// phpcs:enable
 			}
 			if ( ! empty( $found ) ) {
 				return $found[0];
@@ -304,7 +306,8 @@ class D2GC_Leads {
 		}
 
 		// Fallback: the template in any language (and the only one on sites without a language plugin).
-		$found = get_posts( $args + array( 'lang' => '', 'suppress_filters' => true ) );
+		// get_posts() suppresses filters by default, so WPML doesn't filter by language here.
+		$found = get_posts( $args + array( 'lang' => '' ) );
 		return $found ? $found[0] : null;
 	}
 
