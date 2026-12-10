@@ -9,8 +9,8 @@
     $content            = get_the_content();
     $post_id            = get_the_ID();
 ?>
-<article data-dockey="<?php echo esc_html($d2g_profile_data->doctor_meta['user_key'][0]) ?>" data-postid="<?php echo esc_html($post_id)?>" data-template='grid' class="d2g_doctor grid <?php echo esc_html(d2gc_getArticleClass())?> <?php echo esc_html($cssClass)?> loading" id="doc_<?php echo esc_html($post_id)?>">
-    <div class="inner_wrapper card border-0 shadow pt-5 my-5 position-relative">
+<article data-dockey="<?php echo esc_html($d2g_profile_data->doctor_meta['user_key'][0]) ?>" data-postid="<?php echo esc_html($post_id)?>" data-template='grid' class="d2g_doctor grid fs-6 <?php echo esc_html(d2gc_getArticleClass())?> <?php echo esc_html($cssClass)?> loading" id="doc_<?php echo esc_html($post_id)?>">
+    <div class="inner_wrapper card border border-3 pt-5 my-5 position-relative">
         <div class="card-body p4">
             <figure class="member-profile position-absolute w-100 text-center">
                 <a href="<?php echo esc_html(get_the_permalink())?>">
@@ -19,11 +19,11 @@
             </figure>
             <div class="entry_content card-text pt-1">
                 <header>
-                    <a href="<?php echo esc_html(get_the_permalink())?>">
-                        <h3 class="member-name mb-2 text-center text-primary font-weight-bold"><?php the_title(); ?></h3>
+                    <a class="text-decoration-none" href="<?php echo esc_html(get_the_permalink())?>">
+                        <h3 class="member-name mb-2 text-center text-primary fw-semibold fs-5"><?php the_title(); ?></h3>
                     </a>
                     <?php if($d2g_profile_data->specialties !== false){ ?>
-                        <h4 class="mb-4 text-center spcialties">
+                        <h4 class="mb-4 text-center specialties column-gap-1">
                             <?php foreach ($d2g_profile_data->specialties as $specialty){ ?>
                                 <span><?php echo esc_html($specialty->name)?></span>
                             <?php } ?>

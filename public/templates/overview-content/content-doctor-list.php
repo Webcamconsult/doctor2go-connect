@@ -9,12 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	$content = get_the_content();
 	$post_id = get_the_ID();
 ?>
-<article data-dockey="<?php echo esc_html( $d2g_profile_data->doctor_meta['user_key'][0] ); ?>" data-postid="<?php echo esc_html( $post_id ); ?>" data-template="list" class="d2g_doctor  <?php echo esc_html( d2gc_getArticleClass() ); ?> list col-sm-12" id="doc_<?php echo esc_html( $post_id ); ?>">
+<article data-dockey="<?php echo esc_html( $d2g_profile_data->doctor_meta['user_key'][0] ); ?>" data-postid="<?php echo esc_html( $post_id ); ?>" data-template="list" class="d2g_doctor fs-6 <?php echo esc_html( d2gc_getArticleClass() ); ?> list col-sm-12" id="doc_<?php echo esc_html( $post_id ); ?>">
 	<div class="inner_wrapper card p-3 mb-5">
 		<div class="row align-items-center">
 			<div class="col-sm-2 text-center">
 				<a href="<?php echo esc_html( get_the_permalink() ); ?>">
-					<figure><img style="width:100%" src="<?php echo esc_html( $d2g_profile_data->feat_pic_square ); ?>" alt="<?php the_title(); ?>"></figure>
+					<figure class="rounded-circle overflow-hidden shadow"><img class="w-100" src="<?php echo esc_html( $d2g_profile_data->feat_pic_square ); ?>" alt="<?php the_title(); ?>"></figure>
 				</a>
 				
 			</div>
@@ -22,9 +22,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<div class="inner_wrapper row">
                     <div class="doc_info_short col-md-5">
                         <header>
-                            <a href="<?php echo esc_html( get_the_permalink() ); ?>"><h3 class="entry_title text-primary"><?php the_title(); ?></h3></a>
+                            <a href="<?php echo esc_html( get_the_permalink() ); ?>"><h3 class="entry_title text-primary fw-semibold fs-5"><?php the_title(); ?></h3></a>
                             <?php if ( $d2g_profile_data->specialties !== false ) { ?>
-                                <h4 class="specialties">
+                                <h4 class="specialties fs-6 fw-medium mb-3">
                                     <?php foreach ( $d2g_profile_data->specialties as $specialty ) { ?>
                                         <span><?php echo esc_html( $specialty->name ); ?></span>
                                     <?php } ?>

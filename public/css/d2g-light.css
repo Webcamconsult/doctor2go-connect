@@ -3,21 +3,7 @@
 .simple_hide{
   display: none;
 }
-h4.lang_opener {
-    margin: 0;
-    font-size: 16px;
-    span{
-      display: none;
-    }
-}
-ul.simple_hide.polylang_langswitcher.dropdown-menu {
-    width: 50px !important;
-    max-width: 50px !important;
-    min-width: 58px;
-    text-align: center;
-    margin-top: 10px;
-}
-/* handles logge din and out users */
+/* menu items with the class logged_in / not_logged_in */
 .logged_in{
   display: none;
 }
@@ -46,20 +32,6 @@ figure {
   padding: 0.375rem 0.75rem !important;
 }
 
-
-
-/* Narrow container (e.g., max 1140px) */
-.container-narrow {
-  --bs-gutter-x: 1.5rem;
-  width: 100%;
-  padding-right: calc(var(--bs-gutter-x) * .5);
-  padding-left: calc(var(--bs-gutter-x) * .5);
-  margin-right: auto;
-  margin-left: auto;
-}
-@media (min-width: 576px) { .container-narrow { max-width: 540px; } }
-@media (min-width: 768px) { .container-narrow { max-width: 720px; } }
-@media (min-width: 992px) { .container-narrow { max-width: 960px; } }
 
 
 form{
@@ -91,6 +63,8 @@ ul.list-unstyled#doctor_filters li {
 
 /***************************/
 /* SECTION: OVERVIEW PAGES */
+/* most of the look comes from Bootstrap classes in the templates;
+   these rules style markup from template-functions.php (info box), which themes share */
 article.d2g_doctor{
     .consult_list{
         li:before{
@@ -111,6 +85,8 @@ article.d2g_doctor{
             line-height: 22px;
         }
     }
+    /* commas between specialties and languages */
+    .specialties,
     .languages{
         span:after{
             content: ', ';
@@ -121,92 +97,43 @@ article.d2g_doctor{
     }
 }
 
-ul.list-unstyled#doctor_filters li {
-    margin-bottom: 10px;
-}
-
 #doctor_wrapper{
-    /* cards use the Bootstrap text size, not the (often larger) text size of the theme */
     .d2g_doctor{
-        font-size: 1rem;
-        h3{
-            font-weight: 600;
-        }
         li.not_available > *{
             opacity: .5;
         }
         span.badge.rounded-pill{
             height: 22px;
         }
+        /* consultation offers: only lines between the offers */
+        .consult_list .list-group-item{
+            border-left: 0;
+            border-right: 0;
+            &:first-child{
+                border-top: 0;
+            }
+            &:last-child{
+                border-bottom: 0;
+            }
+        }
     }
 
     /* GRID */
     .d2g_doctor.grid{
-        .inner_wrapper.card.border-0.shadow.pt-5.my-5.position-relative {
+        .inner_wrapper.card{
             height: calc(100% - 100px);
         }
-        .py-5 {
-            padding-top: 3rem !important;
-            padding-bottom: 3rem !important;
+        a{
+            text-decoration: none;
         }
-        .pt-5 {
-            padding-top: 3rem !important;
-        }
-        .my-5 {
-            margin-top: 3rem !important;
-            margin-bottom: 3rem !important;
-        }
-        .border-0 {
-            border: 0 !important;
-        }
-        .position-relative {
-            position: relative !important;
-        }
-        .shadow-lg {
-            box-shadow: 0 1rem 3rem rgb(0 0 0 / 18%) !important;
-        }
-        .card {
-            position: relative;
-            display: -webkit-flex;
-            display: flex;
-            -webkit-flex-direction: column;
-            flex-direction: column;
-            min-width: 0;
-            word-wrap: break-word;
-            background-color: #fff;
-            background-clip: border-box;
-            border: 1px solid rgba(0,0,0,0.125);
-            border-radius: .25rem;
-        }
+        /* photo half above the card */
         .member-profile {
             top: -50px;
             left: 0;
-        }
-        .text-center {
-            text-align: center !important;
-        }
-        .w-100 {
-            width: 100% !important;
-        }
-        .position-absolute {
-            position: absolute !important;
-        }
-        .member-profile img {
-            width: 100px;
-            height: 100px;
-        }
-        .rounded-circle {
-            border-radius: 50% !important;
-        }
-        .mx-auto {
-            margin-right: auto !important;
-            margin-left: auto !important;
-        }
-        .shadow-sm {
-            box-shadow: 0 0.125rem 0.25rem rgb(0 0 0 / 8%) !important;
-        }
-        h3{
-            font-size: 20px;
+            img{
+                width: 100px;
+                height: 100px;
+            }
         }
         h4{
             font-size: 16px;
@@ -215,16 +142,6 @@ ul.list-unstyled#doctor_filters li {
             align-items: center;
             flex-wrap: wrap;
             justify-content: center;
-        }
-        /* commas between the specialties only, not in the "Consultation offers" heading */
-        header h4{
-            span:after{
-                content: ', ';
-                margin-right: 5px;
-            }
-            span:last-child:after{
-                content: '';
-            }
         }
         .icon_list li:before {
             width: 22px;
@@ -238,61 +155,9 @@ ul.list-unstyled#doctor_filters li {
             border-radius: 100%;
         }
     }
-    
 
-    /* GRID 2*/
-    .d2g_doctor.grid2{
-        margin-bottom: 24px;
-        .card{
-            overflow: hidden;
-            position: relative;
-            height: 100%;
-        }
-        button.like-button {
-            width: 40px;
-            line-height: 36px;
-            padding: 0;
-            border-radius: 100%;
-            position: absolute;
-            top:10px;
-            left:10px;
-        }
-        .inner_wrapper{
-            h3.entry_title {
-                font-size: 20px;
-            }
-        }
-        figure{
-            padding: 12px;
-        }
-        img{
-            box-shadow: 1px 1px 3px #333;
-            border-radius: 100%;
-            overflow: hidden;
-        }
-    }
-
-    /* List */
+    /* LIST */
     .d2g_doctor.list{
-        h3.entry_title{
-            font-size: 22px;
-        }
-        h4.specialties {
-            margin-bottom: 1rem;
-            font-size: 17px;
-            font-weight: 500;
-            span:after{
-                content: ', ';
-            }
-            span:last-child:after{
-                content: '';
-            }
-        }
-        figure {
-            box-shadow: 1px 1px 3px #333;
-            border-radius: 100%;
-            overflow: hidden;
-        }
         /* location, languages, reg. nr.: plain rows, no boxes */
         .doc_info_short ul.icon_list{
             line-height: 1.5;
@@ -300,22 +165,6 @@ ul.list-unstyled#doctor_filters li {
                 border: none;
                 padding-top: 0;
                 padding-bottom: 4px;
-            }
-        }
-        /* consultation offers: only lines between the offers */
-        .doc_consult .list-group-item{
-            border-left: 0;
-            border-right: 0;
-            &:first-child{
-                border-top: 0;
-            }
-            &:last-child{
-                border-bottom: 0;
-            }
-        }
-        .inner_wrapper {
-            .inner_content{
-                margin-bottom: 30px;
             }
         }
         ul.consult_buttons{
@@ -357,14 +206,6 @@ ul.list-unstyled#doctor_filters li {
 /* DETAIL V3 */
 article.doc_details{
     .specialties {
-        span:after{
-            content: ', ';
-        }
-        span:last-child:after{
-            content: '';
-        }
-    }
-    li.icon-globe.list-group-item.col-sm-6{
         span:after{
             content: ', ';
         }
@@ -554,10 +395,6 @@ article.doc_details{
     #location_wrapper{
         display: none;
     }
-    #extra_content{
-        background: #343a40;
-        color:#fff;
-    }
     .top {
        
         div#intro {
@@ -684,7 +521,6 @@ article.doc_details{
         padding-left: 3px;
         font-size: 14px;
         line-height: 15px;
-        font-family: 'assistant-regular';
     }
     .fc-popover-body .fc-daygrid-event-harness{
         .fc-daygrid-event{
