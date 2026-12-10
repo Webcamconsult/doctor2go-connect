@@ -504,6 +504,19 @@
 
         calendar.render();
 
+        // light style: the slots of a day open in a panel under the calendar (see d2g-light.css), scroll to it
+        if( document.getElementById('doctor2go-connect-d2g-light-css') ){
+            $(calendarEl).on('click', '.fc-daygrid-more-link', function(){
+                setTimeout(function(){
+                    var panel = calendarEl.querySelector('.fc-more-popover');
+                    if( panel ){
+                        // native smooth scroll: jQuery's animation stops short on themes with scroll-behavior: smooth
+                        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 50);
+            });
+        }
+
         $('button[data-bs-toggle="tab"]').on('shown.bs.tab', function(){
             calendar.updateSize();
         });

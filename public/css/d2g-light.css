@@ -459,28 +459,6 @@ article.doc_details{
 }
 #calendar{
     font-size: 16px;
-    .fc-theme-standard .fc-popover {
-        top: 50%;
-        left: 50%;
-        margin-left: -110px;
-        margin-top: -150px;
-    }
-
-    .fc .fc-daygrid-more-link {
-        width: 100%;
-    }
-    .fc .fc-daygrid-day-bottom {
-        padding: 0px !important;
-        margin: 0;
-        margin-top: -5px !important;
-    }
-    .fc-daygrid-event-harness {
-        border-bottom: 1px solid #c2c2c2;
-        padding: 6px 0;
-        a{
-            font-size: 14px !important;
-        }
-    }
     .fc-day-future{
         --bs-bg-opacity: 1;
         background-color: rgba(var(--bs-light-rgb), var(--bs-bg-opacity)) !important;
@@ -488,60 +466,88 @@ article.doc_details{
     .fc-day-past {
         background: #efefef;
     }
-    /* Limit popover height and add vertical scroll */
-    .fc-more-popover {
-        max-height: 500px;
-        overflow-y: auto;
-    }
     a{
         color: var(--bs-body-color);
         text-decoration: none;
-    }
-    .btn {
-        width: 100%;
-        font-size: 14px;
-        line-height: 16px;
-        padding: 2px 4px;
-        background: #fff;
-    }
-    .btn:hover{
-        background: var(--bs-btn-hover-bg);
     }
     span.online {
         display: block;
         width: 100%;
     }
-    
     p.address{
         margin-bottom: 5px;
     }
-    .fc-direction-ltr .fc-daygrid-event.fc-event-end, .fc-direction-rtl .fc-daygrid-event.fc-event-start {
-        margin-right: 2px;
-        cursor: pointer;
-        padding-left: 3px;
-        font-size: 14px;
-        line-height: 15px;
-    }
-    .fc-popover-body .fc-daygrid-event-harness{
-        .fc-daygrid-event{
-            font-size: 16px;
-            line-height: 18px;
+    /* slots are taller than one line, so a day cell shows only the "available" link */
+    .fc-daygrid-event-harness {
+        border-bottom: 1px solid #c2c2c2;
+        padding: 6px 0;
+        a{
+            font-size: 14px !important;
         }
     }
-    .fc .fc-daygrid-more-link{
-        display: inline-block;
-        border-radius: 3px;
-        margin-left: 2px;
-        margin-top: 5px;
-        width: calc(100% - 4px);
-        padding-left: 3px;
+
+    /* a day with slots is clickable as a whole: the "available" link gets an invisible layer
+       over the day cell (like Bootstrap's stretched-link), clipped to the cell */
+    .fc-daygrid-day.has-availability{
+        cursor: pointer;
+        .fc-daygrid-day-frame{
+            overflow: hidden;
+        }
+        .fc-daygrid-more-link{
+            position: static;
+            font-size: 14px;
+            &::after{
+                content: '';
+                position: absolute;
+                inset: -100vh -100vw;
+                z-index: 5; /* above the day number (FullCalendar: 4), which links nowhere here */
+            }
+            &:hover::after{
+                background: rgba(var(--bs-primary-rgb), .08);
+            }
+        }
     }
-    .fc-direction-ltr .fc-daygrid-event.fc-event-end:hover, .fc-direction-rtl .fc-daygrid-event.fc-event-start:hover {
-        margin-right: 2px;
+
+    /* the slots of a day: a panel under the calendar, the slots in columns */
+    .fc-more-popover{
+        top: calc(100% + 1rem) !important;
+        left: 0 !important;
+        right: 0;
+        width: 100%;
+        max-width: none;
+        max-height: 360px;
+        overflow-y: auto;
+        z-index: 5;
+        scroll-margin-top: 80px;
+        border-radius: .5rem;
+        .fc-popover-body{
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: .5rem;
+        }
+        .fc-daygrid-event-harness{
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius);
+            padding: .5rem;
+            margin: 0 !important;
+            &:hover{
+                border-color: var(--bs-primary);
+            }
+            .fc-daygrid-event{
+                font-size: 16px;
+                line-height: 1.3;
+                margin: 0;
+                cursor: pointer;
+            }
+        }
     }
-    .fc .fc-daygrid-day-bottom{
-        padding: 0!important;
+    .fc-daygrid-event{
+        cursor: pointer;
     }
+}
+/* room for the slot panel under the calendar */
+#calendar:has(.fc-more-popover){
+    margin-bottom: calc(360px + 2rem);
 }
 
 /***************************/
@@ -665,14 +671,6 @@ a.del_img_link.btn.btn-outline-danger.flaticon-dustbin.mb-2 {
     }
     a.fc-daygrid-more-link.fc-more-link {
         font-size: 11px;
-    }
-    .fc .fc-daygrid-day-number {
-        position: relative;
-        z-index: 4;  
-    }
-    .fc .fc-daygrid-more-link {
-        top: -7px!important;
-        position: relative;
     }
     h1.entry-title {
         font-size: 24px;
