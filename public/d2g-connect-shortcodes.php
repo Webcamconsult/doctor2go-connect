@@ -148,7 +148,7 @@ class D2gConnect_Shortcodes {
 		ob_start();
 		?>
         
-		<div class="d2g_doctor-form container d2g_wrapper">
+		<div class="d2g_doctor-form container d2g_wrapper alignwide">
 			<div class="row">
 				<div class="col-12 outer_form_wrapper">
 					<form id="doctor_post" name="new_post" method="post" action="<?php echo esc_html( $permalink ); ?>" enctype="multipart/form-data">
@@ -2754,7 +2754,7 @@ class D2gConnect_Shortcodes {
 			<p class="alert alert-danger mb-5 mt-5"><?php echo esc_html__( 'Something went wrong, as it seems you do nbot have a valid client, therefor we can not show you your appointment. Please contact the website administrator.', 'doctor2go-connect' ); ?></p>
 		<?php } else { ?>
 			
-				<div class="list_app left single_app_wrapper">
+				<div class="list_app left single_app_wrapper alignwide">
 					<?php
 					if ( $appointments == null ) {
 						?>

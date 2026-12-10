@@ -31,21 +31,22 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
 
 <article id="doctor_wrapper_v3" class="doctor_detail_v3 type-d2g_doctor  doc_details">
 	<div id="content_wrapper">
-		<div class="top mb-2 mb-md-5 <?php echo esc_attr(apply_filters('bootscore/class/container', 'container', 'single')); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of the Bootscore theme ?>">
+		<div class="top mt-4 mt-md-5 mb-2 mb-md-5 <?php echo esc_attr(apply_filters('bootscore/class/container', 'container', 'single')); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of the Bootscore theme ?>">
             <div id="top_content" class="site-content card ">
-                <div class="card-body">
+                <div class="card-body position-relative">
+                    <div class="position-absolute top-0 end-0 m-3"><?php do_action('d2gc_like_button', $post_ID);?></div>
                     <?php // phone header (above the picture); the desktop header sits next to it in #intro ?>
-                        <header class="d-md-none">
-                            <h1 class="entry-title text-primary"><?php the_title(); ?> <?php do_action('d2gc_like_button', $post_ID);?></h1>
+                        <header class="d-md-none pe-5 mb-3">
+                            <h1 class="entry-title text-primary fw-semibold mb-1"><?php the_title(); ?></h1>
                             <?php if ( $d2g_profile_data->specialties !== false ) { ?>
-                                <h2 class="specialties text-primary">
+                                <h2 class="specialties text-primary fs-6 fw-normal mb-0">
                                     <?php foreach ($d2g_profile_data->specialties as $specialty){ ?>
                                         <span><?php echo esc_html($specialty->name); ?></span>
                                     <?php } ?>
                                 </h2>
                             <?php } ?>
                         </header>
-                    <div class="row">
+                    <div class="row align-items-center">
                         <div class="col-4 col-sm-3">
                             <?php
                             // imgix parameters only when imgix is on; otherwise the square image size
@@ -53,31 +54,30 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
                                 ? $d2g_profile_data->feat_pic_full . '&w=230&h=230&fit=crop&crop=faces'
                                 : $d2g_profile_data->feat_pic_square;
                             ?>
-                            <figure><img class="profile_pic" src="<?php echo esc_url( $profile_pic ); ?>" alt="<?php the_title_attribute(); ?>"></figure>
+                            <figure class="mb-0"><img class="profile_pic shadow" src="<?php echo esc_url( $profile_pic ); ?>" alt="<?php the_title_attribute(); ?>"></figure>
                         </div>
                         <div class="col-8 col-sm-9" id="intro">
                             <div class="inner_wrapper">
-                                <?php do_action('d2gc_like_button', $post_ID);?>
-                                    <header class="d-none d-md-block">
-                                        <h1 class="entry-title text-primary"><?php the_title(); ?></h1>
+                                    <header class="d-none d-md-block pe-5 mb-3">
+                                        <h1 class="entry-title text-primary fw-semibold mb-1"><?php the_title(); ?></h1>
                                         <?php if ( $d2g_profile_data->specialties !== false ) { ?>
-                                            <h2 class="specialties text-primary">
+                                            <h2 class="specialties text-primary fs-5 fw-normal mb-0">
                                                 <?php foreach ($d2g_profile_data->specialties as $specialty){ ?>
                                                     <span><?php echo esc_html($specialty->name); ?></span>
                                                 <?php } ?>
                                             </h2>
                                         <?php } ?>
                                     </header>
-                                <div id="short_info">
+                                <div id="short_info" class="fs-6">
                                     <?php do_action( 'd2gc_info_box', 'detail', 'col-2', '', 'top' ); ?>
                                 </div>
                                 
                             </div>
                         </div>
                     </div>
-                    <h3 class="mt-4 mb-3 opener text-primary"><?php echo esc_html__( 'About this doctor', 'doctor2go-connect' ); ?><span class="icon d2cif-Arrow-small-down"></span></h3>
+                    <h3 class="mt-4 mb-0 opener text-primary fs-6 fw-semibold"><?php echo esc_html__( 'About this doctor', 'doctor2go-connect' ); ?><span class="icon d2cif-Arrow-small-down"></span></h3>
                     <div class="simple_hide">
-                        <div class="row">
+                        <div class="row pt-3">
                             <div class="col-sm-3"></div>
                             <div class="col-sm-9">
                                 <div id="bio" class="mb-5">
@@ -92,7 +92,7 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
         </div>
 		<div class="entry-wrapper">
 			<div id="main_content" class="site-content <?php echo esc_attr(apply_filters('bootscore/class/container', 'container', 'single')); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of the Bootscore theme ?> <?php echo esc_attr(apply_filters('bootscore/class/content/spacer', 'pt-3 pb-5', 'single')); ?>">
-				<h2 class="text-primary d-flex mb-3">
+				<h2 class="text-primary d-flex align-items-center fw-semibold mb-3">
 					<?php echo esc_html__( 'Consultation offers', 'doctor2go-connect' ); ?>&nbsp;&nbsp;
 					<a href="#info_content" class="d2g-modal-trigger info_link text-decoration-none" aria-label="<?php echo esc_attr__( 'More info about the consultation types', 'doctor2go-connect' ); ?>">
 						<span class="d2cif-Info-line icon"></span>

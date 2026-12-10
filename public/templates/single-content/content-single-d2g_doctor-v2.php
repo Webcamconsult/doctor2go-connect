@@ -31,10 +31,10 @@ $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 	<div id="content_wrapper">
 		<div class="top mb-5 pt-5 pb-5">
 			<div class="container">
-				<header class="only_mobile">
-					<h1 class="entry-title"><?php the_title(); ?></h1>
+				<header class="d-md-none">
+					<h1 class="entry-title text-white fw-semibold mb-1"><?php the_title(); ?></h1>
 					<?php if ( $d2g_profile_data->specialties !== false ) { ?>
-						<h2 class="specialties mb-3">
+						<h2 class="specialties fs-5 fw-normal text-white-50 mb-3">
 							<?php foreach ( $d2g_profile_data->specialties as $specialty ) { ?>
 								<span><?php echo esc_html( $specialty->name ); ?></span>
 							<?php } ?>
@@ -46,10 +46,10 @@ $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 						<figure><img class="feat_pic card" style="width:100%" src="<?php echo esc_html( $d2g_profile_data->feat_pic_square ); ?>" alt="<?php the_title(); ?>"></figure>
 					</div>
 					<div class="col-sm-9" id="info_top">
-						<header class="not_mobile">
-							<h1 class="entry-title"><?php the_title(); ?></h1>
+						<header class="d-none d-md-block">
+							<h1 class="entry-title text-white fw-semibold mb-1"><?php the_title(); ?></h1>
 							<?php if ( $d2g_profile_data->specialties !== false ) { ?>
-								<h2 class="specialties mb-3">
+								<h2 class="specialties fs-5 fw-normal text-white-50 mb-3">
 									<?php foreach ( $d2g_profile_data->specialties as $specialty ) { ?>
 										<span><?php echo esc_html( $specialty->name ); ?></span>
 									<?php } ?>
@@ -57,7 +57,7 @@ $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 							<?php } ?>
 						</header>
 						<div class="entry_content">
-							<div class="mb-5">
+							<div class="mb-4">
 								<?php do_action( 'd2gc_info_box', 'detail', 'col-2', '', 'top' ); ?>
 							</div>
 							<!--ACTION HOOK consult buttons-->
