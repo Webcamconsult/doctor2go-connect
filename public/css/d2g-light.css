@@ -126,6 +126,20 @@ ul.list-unstyled#doctor_filters li {
 }
 
 #doctor_wrapper{
+    /* cards use the Bootstrap text size, not the (often larger) text size of the theme */
+    .d2g_doctor{
+        font-size: 1rem;
+        h3{
+            font-weight: 600;
+        }
+        li.not_available > *{
+            opacity: .5;
+        }
+        span.badge.rounded-pill{
+            height: 22px;
+        }
+    }
+
     /* GRID */
     .d2g_doctor.grid{
         .inner_wrapper.card.border-0.shadow.pt-5.my-5.position-relative {
@@ -201,8 +215,12 @@ ul.list-unstyled#doctor_filters li {
             align-items: center;
             flex-wrap: wrap;
             justify-content: center;
+        }
+        /* commas between the specialties only, not in the "Consultation offers" heading */
+        header h4{
             span:after{
                 content: ', ';
+                margin-right: 5px;
             }
             span:last-child:after{
                 content: '';
@@ -256,9 +274,13 @@ ul.list-unstyled#doctor_filters li {
 
     /* List */
     .d2g_doctor.list{
+        h3.entry_title{
+            font-size: 22px;
+        }
         h4.specialties {
-            margin-bottom: 30px;
-            font-size: 20px;
+            margin-bottom: 1rem;
+            font-size: 17px;
+            font-weight: 500;
             span:after{
                 content: ', ';
             }
@@ -270,7 +292,26 @@ ul.list-unstyled#doctor_filters li {
             box-shadow: 1px 1px 3px #333;
             border-radius: 100%;
             overflow: hidden;
-            margin: 20px;
+        }
+        /* location, languages, reg. nr.: plain rows, no boxes */
+        .doc_info_short ul.icon_list{
+            line-height: 1.5;
+            li{
+                border: none;
+                padding-top: 0;
+                padding-bottom: 4px;
+            }
+        }
+        /* consultation offers: only lines between the offers */
+        .doc_consult .list-group-item{
+            border-left: 0;
+            border-right: 0;
+            &:first-child{
+                border-top: 0;
+            }
+            &:last-child{
+                border-bottom: 0;
+            }
         }
         .inner_wrapper {
             .inner_content{
