@@ -197,6 +197,7 @@ class D2gConnect {
 
 		// adds custom post type + custom taxonmies
 		$this->loader->add_action( 'init', $plugin_admin, 'd2gc_activate_myplugin_cpt' );
+		$this->loader->add_filter( 'pll_get_post_types', $plugin_admin, 'd2gc_pll_email_post_type', 10, 2 );
 		$this->loader->add_action( 'init', $plugin_admin, 'd2gc_activate_myplugin_tax' );
 
 		// adds image sizes

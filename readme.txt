@@ -175,6 +175,7 @@ Please use the support forum of this plugin on WordPress.org.
 * Fix: availability sync no longer stops with an error when doctor2go.online returns an error instead of time slots.
 * Fix: no PHP warnings for doctor profiles without meta data and for pages without a page identifier.
 * Fix: typos in the profile editor.
+* Security: e-mail templates are no longer public, their texts can only be seen in wp-admin. They stay translatable with Polylang and WPML.
 
 = 1.0.2 =
 * Prefix: shortcodes, options, hooks and functions now use the d2gc_ prefix. Old [d2g_*] shortcodes, d2g_* options and d2g_* hooks keep working.

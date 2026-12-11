@@ -241,17 +241,16 @@ class D2gConnect_Admin {
 		register_post_type( 'd2g_doctor', $args );
 
 		$args = array(
-			'label'           => esc_html__( 'D2GC E-mail', 'doctor2go-connect' ),
-			'public'          => true,
-			'show_ui'         => true,
-			'capability_type' => 'post',
-			'hierarchical'    => false,
-			'menu_icon'       => 'dashicons-email',
-			'rewrite'         => array(
-				'slug'       => 'email',
-				'with_front' => false,
-			),
-			'query_var'       => true,
+			'label'             => esc_html__( 'D2GC E-mail', 'doctor2go-connect' ),
+			// e-mail templates are only edited in wp-admin, never shown on the website
+			'public'            => false,
+			'show_ui'           => true,
+			'show_in_nav_menus' => false,
+			'capability_type'   => 'post',
+			'hierarchical'      => false,
+			'menu_icon'         => 'dashicons-email',
+			'rewrite'           => false,
+			'query_var'         => false,
 			'supports'        => array(
 				'title',
 				'editor',
@@ -263,6 +262,21 @@ class D2gConnect_Admin {
 			),
 		);
 		register_post_type( 'd2g_emails', $args );
+	}
+
+	/**
+	 * Polylang only lists public post types in its settings: keep the (non-public) e-mail templates in that list,
+	 * so they can be translated and the plugin finds the template in the visitor's language.
+	 *
+	 * @param string[] $post_types
+	 * @param bool     $is_settings true on the Polylang settings screen
+	 * @return string[]
+	 */
+	public function d2gc_pll_email_post_type( $post_types, $is_settings ) {
+		if ( $is_settings ) {
+			$post_types['d2g_emails'] = 'd2g_emails';
+		}
+		return $post_types;
 	}
 
 	/*
