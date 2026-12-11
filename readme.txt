@@ -158,9 +158,12 @@ Please use the support forum of this plugin on WordPress.org.
 
 == Screenshots ==
 
-1. Doctor overview page with search filters
-2. Doctor profile page with booking options
-3. Patient appointments overview
+1. Doctor overview with search filters and the consultations each doctor offers.
+2. Doctor profile page with the consultation offers and the e-mail advice form.
+3. Booking calendar for video consultations, with the free days from doctor2go.online.
+4. The patient's appointments, with pay, join and cancel buttons.
+5. Front-end profile editor for doctors.
+6. Plugin settings in wp-admin.
 
 == Changelog ==
 
