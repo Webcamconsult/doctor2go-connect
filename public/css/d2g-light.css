@@ -29,7 +29,7 @@ figure {
     display: none !important;
   }
 }
-#search_error:empty {
+#search_error:empty, #simple_book_msg:empty {
   display: none;
 }
 #questionnaires img {
@@ -138,6 +138,23 @@ figure {
   &::after {
     display: none;
   }
+}
+/* Bootstrap checkboxes and switches (.form-check-input): the theme's checkbox size, thick border and checkmark break them */
+.form-check-input:not(#d2g) {
+  width: 1em;
+  height: 1em;
+  border-width: var(--bs-border-width);
+  background-repeat: no-repeat;
+  background-size: contain;
+  &::after {
+    display: none;
+  }
+  &:focus {
+    outline: 0;
+  }
+}
+.form-switch .form-check-input:not(#d2g) {
+  width: 2em;
 }
 /* close button (popups, alerts): the theme's button colours and padding hide the Bootstrap × icon */
 .btn-close:not(#d2g) {
