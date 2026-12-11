@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+	Doctor2Go Connect – sample e-mail templates (English), one per e-mail type:
+	registration, cancellation_patient, cancellation_doctor, lead_confirmation.
+
+	Import: Tools → Import → WordPress (install the WordPress Importer if asked) → upload this file.
+	The templates appear under D2GC E-mail in the admin menu. Adapt the texts to your practice; for other
+	languages duplicate a template and translate it with Polylang or WPML.
+
+	Placeholders:
+	registration          %to_name% %email% %link% (e-mail confirmation link)
+	cancellation_patient  %to_name% %from_name% (doctor) %app_date% %comment%
+	(the subject of the cancellation e-mails is set by the plugin, the template title is not used)
+	cancellation_doctor   %to_name% %from_name% (patient) %from_email% %app_date% %comment% %link%
+	lead_confirmation     %email% %link% (already a complete link) %site_name%
+-->
+<rss version="2.0"
+	xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:wp="http://wordpress.org/export/1.2/"
+>
+<channel>
+	<title>Doctor2Go Connect sample e-mails</title>
+	<link>https://demo-plugin.doctor2go.online</link>
+	<description></description>
+	<language>en</language>
+	<wp:wxr_version>1.2</wp:wxr_version>
+	<wp:base_site_url>https://demo-plugin.doctor2go.online</wp:base_site_url>
+	<wp:base_blog_url>https://demo-plugin.doctor2go.online</wp:base_blog_url>
+	<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[admin]]></wp:author_login><wp:author_email><![CDATA[]]></wp:author_email><wp:author_display_name><![CDATA[admin]]></wp:author_display_name><wp:author_first_name><![CDATA[]]></wp:author_first_name><wp:author_last_name><![CDATA[]]></wp:author_last_name></wp:author>
+	<item>
+		<title><![CDATA[Welcome, %to_name% – please confirm your e-mail address]]></title>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<description></description>
+		<content:encoded><![CDATA[<p>Dear %to_name%,</p>
+<p>Thank you for registering. Your patient account has been created with the e-mail address %email%.</p>
+<p>Please confirm your e-mail address with this link:<br><a href="%link%">Confirm my e-mail address</a></p>
+<p>With your account you can:</p>
+<ul>
+<li>book video consultations and request advice by e-mail,</li>
+<li>see and manage your appointments,</li>
+<li>save your favourite doctors,</li>
+<li>open the secure patient portal for messages, questionnaires and documents from your doctor.</li>
+</ul>
+<p>Kind regards,<br>The practice team</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>0</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-11 12:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-11 11:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[sample-email-registration]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>1</wp:menu_order>
+		<wp:post_type><![CDATA[d2g_emails]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[d2g_email_identifier]]></wp:meta_key>
+			<wp:meta_value><![CDATA[registration]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+	<item>
+		<title><![CDATA[We have received your cancellation request]]></title>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<description></description>
+		<content:encoded><![CDATA[<p>Dear %to_name%,</p>
+<p>We have received your request to cancel the following appointment:</p>
+<p>Date: %app_date%<br>Doctor: %from_name%</p>
+<p>Your message:<br>%comment%</p>
+<p>We have passed your request on to the doctor. <strong>The appointment is cancelled as soon as the doctor confirms it.</strong> You will receive a confirmation by e-mail.</p>
+<p>If you paid in advance, the refund follows the cancellation terms of the practice.</p>
+<p>You are always welcome to book a new appointment at a time that suits you.</p>
+<p>Kind regards,<br>The practice team</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>0</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-11 12:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-11 11:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[sample-email-cancellation-patient]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>2</wp:menu_order>
+		<wp:post_type><![CDATA[d2g_emails]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[d2g_email_identifier]]></wp:meta_key>
+			<wp:meta_value><![CDATA[cancellation_patient]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+	<item>
+		<title><![CDATA[Cancellation request from %from_name% – action required]]></title>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<description></description>
+		<content:encoded><![CDATA[<p>Dear %to_name%,</p>
+<p>You have received a request to cancel an appointment.</p>
+<p>Patient: %from_name% (%from_email%)<br>Date: %app_date%<br>Appointment: <a href="%link%">%link%</a></p>
+<p>Message from the patient:<br>%comment%</p>
+<p><strong>The cancellation is not final yet.</strong> To confirm it, remove the appointment from your calendar in doctor2go.online. The patient is then informed automatically.</p>
+<p>If the patient paid in advance, please handle the refund according to the cancellation terms of the practice.</p>
+<p>Kind regards,<br>The practice team</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>0</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-11 12:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-11 11:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[sample-email-cancellation-doctor]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>3</wp:menu_order>
+		<wp:post_type><![CDATA[d2g_emails]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[d2g_email_identifier]]></wp:meta_key>
+			<wp:meta_value><![CDATA[cancellation_doctor]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+	<item>
+		<title><![CDATA[Your link from %site_name%]]></title>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<description></description>
+		<content:encoded><![CDATA[<p>Hello,</p>
+<p>You asked us to send you this link on %site_name%:</p>
+<p>%link%</p>
+<p>Click the link to continue where you left off, for example to book a consultation or to request advice by e-mail.</p>
+<p>You received this e-mail because the address %email% was entered on our website. If that was not you, you can ignore this e-mail.</p>
+<p>Kind regards,<br>The practice team</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[]]></excerpt:encoded>
+		<wp:post_id>0</wp:post_id>
+		<wp:post_date><![CDATA[2026-12-11 12:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-12-11 11:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[sample-email-lead-confirmation]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>4</wp:menu_order>
+		<wp:post_type><![CDATA[d2g_emails]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[d2g_email_identifier]]></wp:meta_key>
+			<wp:meta_value><![CDATA[lead_confirmation]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+</channel>
+</rss>

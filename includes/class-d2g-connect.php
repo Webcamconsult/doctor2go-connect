@@ -71,7 +71,7 @@ class D2gConnect {
 	public function __construct() {
 
 		$this->plugin_name = 'doctor2go-connect';
-		$this->version     = '1.0.2';
+		$this->version     = '1.0.3';
 
 		$this->load_dependencies();
 		$this->define_admin_hooks();

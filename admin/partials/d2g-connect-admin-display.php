@@ -78,6 +78,21 @@ if ( $d2gc_has_translations ) {
 <div class="wrap d2g-settings-wrap d2gc-settings">
 	<h1 class="d2gc-settings__title"><?php echo esc_html__( 'Doctor2Go Connect', 'doctor2go-connect' ); ?></h1>
 	<p class="d2gc-settings__subtitle"><?php echo esc_html__( 'Connects your website to the doctor2go.online online practice software.', 'doctor2go-connect' ); ?></p>
+	<p class="d2gc-settings__manuals">
+		<?php echo esc_html__( 'Manuals (PDF):', 'doctor2go-connect' ); ?>
+		<?php
+		$d2gc_manuals = array(
+			'Website-Admin' => __( 'Website admin', 'doctor2go-connect' ),
+			'Doctor'        => __( 'Doctors', 'doctor2go-connect' ),
+			'Patient'       => __( 'Patients', 'doctor2go-connect' ),
+		);
+		$d2gc_links   = array();
+		foreach ( $d2gc_manuals as $d2gc_file => $d2gc_label ) {
+			$d2gc_links[] = '<a href="' . esc_url( 'https://demo-plugin.doctor2go.online/app/uploads/2026/12/Doctor2Go-Connect-' . $d2gc_file . '-Manual.pdf' ) . '" target="_blank" rel="noopener">' . esc_html( $d2gc_label ) . '</a>';
+		}
+		echo wp_kses( implode( ' · ', $d2gc_links ), array( 'a' => array( 'href' => array(), 'target' => array(), 'rel' => array() ) ) );
+		?>
+	</p>
 
 	<nav class="nav-tab-wrapper d2gc-tabs" role="tablist">
 		<?php foreach ( $d2gc_tabs as $d2gc_tab => $d2gc_label ) { ?>
@@ -321,6 +336,7 @@ if ( $d2gc_has_translations ) {
 					<header class="d2gc-card__header">
 						<h2><?php echo esc_html__( 'E-mail settings', 'doctor2go-connect' ); ?></h2>
 						<p><?php echo esc_html__( 'Sender and layout of the e-mails the plugin sends.', 'doctor2go-connect' ); ?></p>
+						<p><?php echo esc_html__( 'Sample texts for all e-mail types: import sample-emails.xml from the plugin folder under Tools → Import → WordPress, then adapt them under D2GC E-mail.', 'doctor2go-connect' ); ?></p>
 					</header>
 					<div class="d2gc-card__body">
 						<?php

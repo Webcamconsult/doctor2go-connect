@@ -15,7 +15,7 @@
  * Plugin Name:       Doctor2Go Connect
  * Plugin URI:        https://demo-plugin.doctor2go.online/
  * Description:       Connects your website to doctor2go.online: public doctor profiles, online booking of video, physical and walk-in consultations, e-mail advice and a patient dashboard.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Author:            Webcamconsult
  * Author URI:        https://www.webcamconsult.com
  * License:           GPL-2.0+

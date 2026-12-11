@@ -164,6 +164,10 @@ input[type="date"] {
 }
 .d2gc-settings .d2gc-settings__subtitle {
 	color: var(--d2gc-muted);
+	margin: 0 0 4px;
+}
+.d2gc-settings .d2gc-settings__manuals {
+	color: var(--d2gc-muted);
 	margin: 0 0 16px;
 }
 .d2gc-settings .d2gc-tabs {

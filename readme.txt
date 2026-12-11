@@ -4,7 +4,7 @@ Tags: online practice, doctors, appointments, telemedicine, booking
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.3
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,16 @@ A doctor2go.online subscription is required. Patient and appointment data is pro
 * **Shortcodes:** place every part (doctor listing, search, calendar, forms, patient pages) on any page.
 * **Multilingual:** compatible with Polylang and WPML.
 
+= Manuals =
+
+Step-by-step manuals (PDF) with screenshots:
+
+* [Website admin manual](https://demo-plugin.doctor2go.online/app/uploads/2026/12/Doctor2Go-Connect-Website-Admin-Manual.pdf): connection, pages and shortcodes, all settings, adapting the look.
+* [Doctor manual](https://demo-plugin.doctor2go.online/app/uploads/2026/12/Doctor2Go-Connect-Doctor-Manual.pdf): the public profile and the front-end profile editor.
+* [Patient manual](https://demo-plugin.doctor2go.online/app/uploads/2026/12/Doctor2Go-Connect-Patient-Manual.pdf): finding a doctor, booking, e-mail advice and the patient account.
+
+A working demo is available at [demo-plugin.doctor2go.online](https://demo-plugin.doctor2go.online/).
+
 = Doctor accounts =
 
 Doctor users and their public profiles are created and updated automatically by doctor2go.online, so the connection details of each doctor are always set correctly. Doctors can log in to your site directly from doctor2go.online (single sign-on), if this option is enabled.
@@ -56,6 +66,7 @@ Some features are optional and need to be enabled on the plugin settings page.
 2. Click **Install Now** and then **Activate**.
 3. Go to **Doctor2Go Connect** in the admin menu and enter the API details of your doctor2go.online account.
 4. Place the shortcodes on your pages. An overview of all shortcodes is available under **Doctor2Go Connect → Shortcodes info**.
+5. Optional: import sample texts for all e-mail templates. Go to **Tools → Import → WordPress** and upload `sample-emails.xml` from the plugin folder, then adapt the texts under **D2GC E-mail**.
 
 To install manually, upload the `doctor2go-connect` folder to `/wp-content/plugins/` and activate the plugin on the Plugins screen.
 
@@ -152,6 +163,15 @@ Please use the support forum of this plugin on WordPress.org.
 3. Patient appointments overview
 
 == Changelog ==
+
+= 1.0.3 =
+* New: sample e-mail templates (`sample-emails.xml`) for import, and links to the admin, doctor and patient manuals on the settings page.
+* Light style: cleaner doctor overview, profile pages, tabs, booking calendar (whole day clickable, time slots in a panel below the calendar) and appointment cards.
+* Consult forms: photo uploads with preview and clear labels in all e-mail advice and intake forms, price shown in the e-mail advice form, gender field with select2, field borders kept after input.
+* Compatibility: theme styles no longer change the checkboxes, switches and close buttons of the plugin.
+* Fix: availability sync no longer stops with an error when doctor2go.online returns an error instead of time slots.
+* Fix: no PHP warnings for doctor profiles without meta data and for pages without a page identifier.
+* Fix: typos in the profile editor.
 
 = 1.0.2 =
 * Prefix: shortcodes, options, hooks and functions now use the d2gc_ prefix. Old [d2g_*] shortcodes, d2g_* options and d2g_* hooks keep working.

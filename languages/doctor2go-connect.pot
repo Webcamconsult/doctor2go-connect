@@ -3634,3 +3634,15 @@ msgstr ""
 
 msgid "Extra photo"
 msgstr ""
+
+#: admin/partials/d2g-connect-admin-display.php
+msgid "Manuals (PDF):"
+msgstr ""
+
+#: admin/partials/d2g-connect-admin-display.php
+msgid "Website admin"
+msgstr ""
+
+#: admin/partials/d2g-connect-admin-display.php
+msgid "Sample texts for all e-mail types: import sample-emails.xml from the plugin folder under Tools → Import → WordPress, then adapt them under D2GC E-mail."
+msgstr ""

@@ -3388,3 +3388,12 @@ msgstr "Fotografie de aproape"
 
 msgid "Extra photo"
 msgstr "Fotografie suplimentară"
+
+msgid "Manuals (PDF):"
+msgstr "Manuale (PDF):"
+
+msgid "Website admin"
+msgstr "Administrare site"
+
+msgid "Sample texts for all e-mail types: import sample-emails.xml from the plugin folder under Tools → Import → WordPress, then adapt them under D2GC E-mail."
+msgstr "Texte exemplu pentru toate tipurile de e-mail: importați sample-emails.xml din folderul pluginului la Instrumente → Importă → WordPress, apoi adaptați-le la D2GC E-mail."

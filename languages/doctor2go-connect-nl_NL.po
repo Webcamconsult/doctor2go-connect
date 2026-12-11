@@ -3736,3 +3736,12 @@ msgstr "Close-up foto"
 
 msgid "Extra photo"
 msgstr "Extra foto"
+
+msgid "Manuals (PDF):"
+msgstr "Handleidingen (PDF):"
+
+msgid "Website admin"
+msgstr "Websitebeheer"
+
+msgid "Sample texts for all e-mail types: import sample-emails.xml from the plugin folder under Tools → Import → WordPress, then adapt them under D2GC E-mail."
+msgstr "Voorbeeldteksten voor alle e-mailtypes: importeer sample-emails.xml uit de pluginmap via Extra → Importeren → WordPress en pas ze daarna aan onder D2GC E-mail."
