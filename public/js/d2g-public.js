@@ -404,8 +404,9 @@ jQuery(document).ready(function ($) {
         $(this).parent().next().slideToggle();
     });
 
-    $('.required').focus(function () {
-        $(this).css('border-color', '#c2c2c2');
+    // clicking a field removes the red error border again (only the inline style, the normal border stays)
+    $('.required, .required_wc, .required_walk').focus(function () {
+        $(this).css('border-color', '');
     });
 
     // Remove buttons (initial rows)
@@ -1208,7 +1209,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     type="button"
                     class="remove-btn"
                     title="Verwijder foto"
-                    style="position:absolute; top:8px; right:8px; width:32px; height:32px; border:none; border-radius:50%; background:#fff; color:#000; font-size:20px; line-height:1; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.2);"
+                    style="position:absolute; top:8px; right:8px; width:32px; height:32px; border:none; border-radius:50%; padding:0; background:#fff; color:#000; font-size:20px; line-height:1; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.2);"
                 >×</button>
             </div>
         `;
@@ -1264,15 +1265,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function initUploadPreviews() {
         setupPreview(
-            ['image_upload_1', 'imageupload1'],
+            ['image_upload_1', 'imageupload1', 'image_1'],
             ['image_placeholder_1', 'imageplaceholder1']
         );
         setupPreview(
-            ['image_upload_2', 'imageupload2'],
+            ['image_upload_2', 'imageupload2', 'image_2'],
             ['image_placeholder_2', 'imageplaceholder2']
         );
         setupPreview(
-            ['image_upload_3', 'imageupload3'],
+            ['image_upload_3', 'imageupload3', 'image_3'],
             ['image_placeholder_3', 'imageplaceholder3']
         );
 

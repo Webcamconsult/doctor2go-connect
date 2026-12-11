@@ -40,18 +40,26 @@ if (is_user_logged_in()) {
                             <strong><?php echo esc_html__('Image uploads (optional), allowed files types: JPG, PNG, GIF ', 'doctor2go-connect')?></strong>
                         </legend>
                         <div class="row mb-3">
-                            <div class="col-md-4">
-                                <label for="image_1" class="form-label"><?php echo esc_html__( 'Upload image 1', 'doctor2go-connect' ); ?></label>
-                                <input class="form-control" type="file" name="image_1" id="image_1" accept="image/*,android/allowCamera">
-                            </div>
-                            <div class="col-md-4">
-                                <label for="image_2" class="form-label"><?php echo esc_html__( 'Upload image 2', 'doctor2go-connect' ); ?></label>
-                                <input class="form-control" type="file" name="image_2" id="image_2" accept="image/*,android/allowCamera">
-                            </div>
-                            <div class="col-md-4">
-                                <label for="image_3" class="form-label"><?php echo esc_html__( 'Upload image 3', 'doctor2go-connect' ); ?></label>
-                                <input class="form-control" type="file" name="image_3" id="image_3" accept="image/*,android/allowCamera">
-                            </div>
+                            <?php
+                            // same look as the derma forms: icon + button (the label opens the hidden file input) + preview
+                            $d2gc_photo_uploads = array(
+                                1 => array( 'picture-top-down-view.svg', __( 'Overview photo', 'doctor2go-connect' ) ),
+                                2 => array( 'picture-side.svg', __( 'Close-up photo', 'doctor2go-connect' ) ),
+                                3 => array( 'Picture-scaled-up-additional.svg', __( 'Extra photo', 'doctor2go-connect' ) ),
+                            );
+                            foreach ( $d2gc_photo_uploads as $i => $d2gc_photo ) {
+                                ?>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <img src="<?php echo esc_url( plugins_url( 'images/' . $d2gc_photo[0], dirname( __FILE__ ) ) ); ?>" alt="" class="img-fluid mb-2">
+                                        <label for="image_<?php echo esc_attr( $i ); ?>" class="form-label btn btn-outline-primary">
+                                            <strong><?php echo esc_html( $d2gc_photo[1] ); ?></strong>
+                                        </label>
+                                        <div class="image_placeholder border rounded mb-2 p-2" id="image_placeholder_<?php echo esc_attr( $i ); ?>"></div>
+                                        <input class="form-control simple_hide" type="file" name="image_<?php echo esc_attr( $i ); ?>" id="image_<?php echo esc_attr( $i ); ?>" accept="image/*,android/allowCamera">
+                                    </div>
+                                </div>
+                            <?php } ?>
                         </div> 
                     </fieldset>
                 </div>
@@ -92,8 +100,8 @@ if (is_user_logged_in()) {
                         </div>
                         <div class="col-sm-4">
                             <div>
-                                <label class="form-label" for="optie_aanhef"><?php echo esc_html__( 'Gender', 'doctor2go-connect' ); ?></label>
-                                <select name="optie_aanhef" class="form-select" id="optie_aanhef">
+                                <label class="form-label" for="written_optie_aanhef"><?php echo esc_html__( 'Gender', 'doctor2go-connect' ); ?></label>
+                                <select name="optie_aanhef" class="form-select" id="written_optie_aanhef">
                                     <option <?php echo ( '0' == ( $userMeta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="0"><?php echo esc_html__( 'make a choice', 'doctor2go-connect' ); ?></option>
                                     <option <?php echo ( 'male' == ( $userMeta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'male', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'male', 'doctor2go-connect' ); ?></option>
                                     <option <?php echo ( 'female' == ( $userMeta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'female', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'female', 'doctor2go-connect' ); ?></option>

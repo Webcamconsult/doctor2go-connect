@@ -3727,3 +3727,12 @@ msgstr "WP Better Emails ist aktiv: Deaktivieren Sie das Plugin, bevor Sie dies 
 #. translators: %s: file name
 msgid "%s is larger than 1.5 MB."
 msgstr "%s ist größer als 1,5 MB."
+
+msgid "Overview photo"
+msgstr "Übersichtsfoto"
+
+msgid "Close-up photo"
+msgstr "Nahaufnahme"
+
+msgid "Extra photo"
+msgstr "Zusätzliches Foto"

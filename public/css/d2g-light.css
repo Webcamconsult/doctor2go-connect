@@ -130,12 +130,30 @@ figure {
   width: 1em;
   height: 1em;
   margin: 0 .25rem 0 0;
+  position: static;
   vertical-align: middle;
   border: revert;
   background: revert;
   accent-color: var(--bs-primary);
   &::after {
     display: none;
+  }
+}
+/* close button (popups, alerts): the theme's button colours and padding hide the Bootstrap × icon */
+.btn-close:not(#d2g) {
+  padding: .25em;
+  color: var(--bs-btn-close-color);
+  background: transparent var(--bs-btn-close-bg) center / 1em auto no-repeat;
+  border: 0;
+  border-radius: .375rem;
+  opacity: var(--bs-btn-close-opacity);
+  &:hover {
+    opacity: var(--bs-btn-close-hover-opacity);
+  }
+  &:focus {
+    outline: 0;
+    box-shadow: var(--bs-btn-close-focus-shadow);
+    opacity: var(--bs-btn-close-focus-opacity);
   }
 }
 .nav-tabs button.nav-link:not(#d2g) {
@@ -673,8 +691,7 @@ article.doc_details{
     }
     #inloop,
     #written_consult{
-        .section_title,
-        .price_wrapper{
+        .section_title{
             display:none;
         }
     }

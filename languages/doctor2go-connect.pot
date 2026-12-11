@@ -3625,3 +3625,12 @@ msgstr ""
 #. translators: %s: file name
 msgid "%s is larger than 1.5 MB."
 msgstr ""
+
+msgid "Overview photo"
+msgstr ""
+
+msgid "Close-up photo"
+msgstr ""
+
+msgid "Extra photo"
+msgstr ""

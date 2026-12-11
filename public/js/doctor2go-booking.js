@@ -523,8 +523,9 @@
     }
 
     function d2gInitBookingForm() {
+        // clicking a field removes the red error border again (only the inline style, the normal border stays)
         $('.myrequired').focus(function () {
-            $(this).css('border', 'none');
+            $(this).css('border', '');
         });
 
         $('#submit_booking').off('click').on('click', function (e) {

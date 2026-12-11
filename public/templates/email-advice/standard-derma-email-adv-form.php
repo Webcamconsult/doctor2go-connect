@@ -64,8 +64,8 @@ if (is_user_logged_in()) {
                         </div>
                         <div class="col-sm-4">
                             <div>
-                                <label class="form-label" for="optie_aanhef"><?php echo esc_html__('Gender', 'doctor2go-connect'); ?></label>
-                                <select name="optie_aanhef" class="form-select" id="optie_aanhef" placeholder="<?php echo esc_attr__('Select your gender', 'doctor2go-connect'); ?>">
+                                <label class="form-label" for="written_optie_aanhef"><?php echo esc_html__('Gender', 'doctor2go-connect'); ?></label>
+                                <select name="optie_aanhef" class="form-select" id="written_optie_aanhef" placeholder="<?php echo esc_attr__('Select your gender', 'doctor2go-connect'); ?>">
                                     <option <?php echo ('0' == ( $userMeta['p_gender'][0] ?? '' )) ? 'selected' : ''; ?> value="0"><?php echo esc_html__('make a choice', 'doctor2go-connect'); ?></option>
                                     <option <?php echo ('male' == ( $userMeta['p_gender'][0] ?? '' )) ? 'selected' : ''; ?> value="<?php echo esc_html__('male', 'doctor2go-connect'); ?>"><?php echo esc_html__('male', 'doctor2go-connect'); ?></option>
                                     <option <?php echo ('female' == ( $userMeta['p_gender'][0] ?? '' )) ? 'selected' : ''; ?> value="<?php echo esc_html__('female', 'doctor2go-connect'); ?>"><?php echo esc_html__('female', 'doctor2go-connect'); ?></option>

@@ -3379,3 +3379,12 @@ msgstr "Folosim adresa dumneavoastră de e-mail doar pentru aceasta, cu excepți
 #. translators: %s: file name
 msgid "%s is larger than 1.5 MB."
 msgstr "%s depășește 1,5 MB."
+
+msgid "Overview photo"
+msgstr "Fotografie de ansamblu"
+
+msgid "Close-up photo"
+msgstr "Fotografie de aproape"
+
+msgid "Extra photo"
+msgstr "Fotografie suplimentară"

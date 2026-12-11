@@ -22,12 +22,23 @@
             </legend>
             <div class="row mb-3">
                 <?php
-                $image_labels = array( 1 => __( 'Upload image 1', 'doctor2go-connect' ), 2 => __( 'Upload image 2', 'doctor2go-connect' ), 3 => __( 'Upload image 3', 'doctor2go-connect' ) );
-                foreach ( $image_labels as $i => $image_label ) {
+                // same look as the derma forms: icon + button (the label opens the hidden file input) + preview
+                $d2gc_photo_uploads = array(
+                    1 => array( 'picture-top-down-view.svg', __( 'Overview photo', 'doctor2go-connect' ) ),
+                    2 => array( 'picture-side.svg', __( 'Close-up photo', 'doctor2go-connect' ) ),
+                    3 => array( 'Picture-scaled-up-additional.svg', __( 'Extra photo', 'doctor2go-connect' ) ),
+                );
+                foreach ( $d2gc_photo_uploads as $i => $d2gc_photo ) {
                     ?>
                     <div class="col-md-4">
-                        <label for="booking_image_<?php echo esc_attr( $i ); ?>" class="form-label"><?php echo esc_html( $image_label ); ?></label>
-                        <input class="form-control" type="file" name="booking_image_<?php echo esc_attr( $i ); ?>" id="booking_image_<?php echo esc_attr( $i ); ?>" accept="image/*,android/allowCamera">
+                        <div class="mb-3">
+                            <img src="<?php echo esc_url( plugins_url( 'images/' . $d2gc_photo[0], dirname( __FILE__ ) ) ); ?>" alt="" class="img-fluid mb-2">
+                            <label for="booking_image_<?php echo esc_attr( $i ); ?>" class="form-label btn btn-outline-primary">
+                                <strong><?php echo esc_html( $d2gc_photo[1] ); ?></strong>
+                            </label>
+                            <div class="image_placeholder border rounded mb-2 p-2" id="booking_image_placeholder_<?php echo esc_attr( $i ); ?>"></div>
+                            <input class="form-control simple_hide" type="file" name="booking_image_<?php echo esc_attr( $i ); ?>" id="booking_image_<?php echo esc_attr( $i ); ?>" accept="image/*,android/allowCamera">
+                        </div>
                     </div>
                 <?php } ?>
             </div>
