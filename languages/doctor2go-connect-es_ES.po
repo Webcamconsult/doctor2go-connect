@@ -1838,7 +1838,7 @@ msgid "Your vacation periods have been saved."
 msgstr "Sus periodos de vacaciones se han guardado."
 
 #: public/class-d2g-profile-data.php:192
-msgid "First availibility"
+msgid "First availability"
 msgstr "Primera disponibilidad"
 
 #: public/d2g-connect-shortcodes.php:73
@@ -1878,7 +1878,7 @@ msgid "Education & working experience"
 msgstr "Educación y experiencia laboral"
 
 #: public/d2g-connect-shortcodes.php:194
-msgid "Booking rules (availibilities & prices)"
+msgid "Booking rules (availabilities & prices)"
 msgstr "Reglas de reserva (disponibilidades y precios)"
 
 #: public/d2g-connect-shortcodes.php:202
@@ -1962,7 +1962,7 @@ msgid "Registration number "
 msgstr "Número de registro"
 
 #: public/d2g-connect-shortcodes.php:403
-msgid "About your self"
+msgid "About yourself"
 msgstr "Sobre ti"
 
 #: public/d2g-connect-shortcodes.php:407
@@ -2078,7 +2078,7 @@ msgid "Updates are processed overnight and active the next day."
 msgstr "Las actualizaciones se procesan durante la noche y están activas al día siguiente."
 
 #: public/d2g-connect-shortcodes.php:999 public/d2g-connect-shortcodes.php:1191
-msgid "Update availabilites"
+msgid "Update availabilities"
 msgstr "Actualizar disponibilidades"
 
 #: public/d2g-connect-shortcodes.php:1001

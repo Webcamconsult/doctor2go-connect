@@ -191,7 +191,7 @@ class D2gConnect_Shortcodes {
                             <?php if ( d2gc_booking_rules_editor_enabled() ) { ?>
                             <li class="nav-item" role="presentation">
 								<button class="nav-link booking_button" id="booking-tab" data-bs-toggle="tab" data-bs-target="#booking-tab-pane" type="button" role="tab" aria-controls="booking-tab-pane" aria-selected="false">
-									<strong><?php echo esc_html( __( 'Booking rules (availibilities & prices)', 'doctor2go-connect' ) ); ?></strong>
+									<strong><?php echo esc_html( __( 'Booking rules (availabilities & prices)', 'doctor2go-connect' ) ); ?></strong>
 								</button>
 							</li>
                             <?php } ?>
@@ -405,7 +405,7 @@ class D2gConnect_Shortcodes {
                                         <div class="card">
                                             <div class="card-body">
                                                 <h3>
-                                                    <?php echo esc_html__( 'About your self', 'doctor2go-connect' ); ?>
+                                                    <?php echo esc_html__( 'About yourself', 'doctor2go-connect' ); ?>
                                                 </h3>
                                                 <p>
                                                     <strong>
@@ -1001,7 +1001,7 @@ class D2gConnect_Shortcodes {
                                                                 <div class="card-footer">
                                                                     <p class="alert alert-info mb-3"><strong><?php esc_html_e('Updates are processed overnight and active the next day.', 'doctor2go-connect')?></strong></p>
                                                                     <button id="save-simple-rules-btn" class="btn btn-primary" type="button">
-                                                                        <span class="btn-label"><?php echo esc_html__( 'Update availabilites', 'doctor2go-connect' ); ?></span>
+                                                                        <span class="btn-label"><?php echo esc_html__( 'Update availabilities', 'doctor2go-connect' ); ?></span>
                                                                         <span class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
                                                                         <span class="visually-hidden"><?php echo esc_html__( 'Loading...', 'doctor2go-connect' ); ?></span>
                                                                     </button>
@@ -1191,7 +1191,7 @@ class D2gConnect_Shortcodes {
                                                                     <p class="alert alert-info mb-3"><strong><?php esc_html_e('Updates are processed overnight and active the next day.', 'doctor2go-connect')?></strong></p>
                                                                     <div id="adv_book_msg" class="mb-3" role="status" aria-live="polite"></div>
                                                                     <button id="save-adv-rules-btn" class="btn btn-primary" type="button">
-                                                                        <span class="btn-label"><?php echo esc_html__( 'Update availabilites', 'doctor2go-connect' ); ?></span>
+                                                                        <span class="btn-label"><?php echo esc_html__( 'Update availabilities', 'doctor2go-connect' ); ?></span>
                                                                         <span class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
                                                                         <span class="visually-hidden"><?php echo esc_html__( 'Loading...', 'doctor2go-connect' ); ?></span>
                                                                     </button>
