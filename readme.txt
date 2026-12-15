@@ -176,6 +176,7 @@ Please use the support forum of this plugin on WordPress.org.
 * Changed: patients after registration and doctors with a login link are logged in with the standard WordPress login cookie, without a filter on the login check.
 * Changed: the settings page no longer hides notices of WordPress and other plugins.
 * Fixed: the doctors in wp-admin can be sorted by first and last name.
+* Fixed: the cancel button no longer shows the loading circle before it is clicked.
 * Removed: the icon font in wp-admin (WordPress' own icons are used) and inline scripts. The readable Bootstrap stylesheet is included.
 * Changed: new placeholder picture for doctors without a photo.
 

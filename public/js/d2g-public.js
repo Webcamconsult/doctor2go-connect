@@ -772,7 +772,7 @@ jQuery(document).ready(function ($) {
             }).fail(function () {
 
                 // On error, restore the button so user can retry
-                $btn.removeClass('disabled').removeAttr('aria-disabled');
+                $btn.removeClass('btn-loading disabled').removeAttr('aria-disabled');
                 $btn.find('.del-label').css('opacity', 1);
                 $btn.find('.del-spinner').hide();
             });
@@ -837,7 +837,7 @@ jQuery(document).ready(function ($) {
             }else {
                 $('#return2').addClass('alert alert-danger');
             }
-            $btn.removeClass('disabled').removeAttr('aria-disabled');
+            $btn.removeClass('btn-loading disabled').removeAttr('aria-disabled');
             $btn.find('.del-label').css('opacity', 1);
             $btn.find('.del-spinner').hide();
             $('#cancellation_form').addClass('simple_hide');

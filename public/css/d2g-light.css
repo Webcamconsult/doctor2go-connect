@@ -34,10 +34,11 @@ figure {
 #doctor_post .payment_settings .select2-container {
   margin: 0 !important;
 }
-.btn-spinner {
+/* .btn in front: Bootstrap of the theme, loaded later, also sets display on .spinner-border */
+.btn .btn-spinner {
     display: none;
 }
-.btn-loading .btn-spinner {
+.btn.btn-loading .btn-spinner {
     display: inline-block;
 }
 .btn-loading .btn-label {
