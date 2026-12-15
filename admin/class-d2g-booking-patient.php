@@ -108,7 +108,7 @@ class D2GC_Booking_User {
         $pdf_files = array( 1 => '', 2 => '', 3 => '' );
         foreach ( array_keys( $pdf_files ) as $i ) {
             $key = 'file_' . $i . '_base64';
-            $raw = ( isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ) ? trim( wp_unslash( $_POST[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated on the next line
+            $raw = ( isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : '';
             $pdf_files[ $i ] = preg_match( '#^data:application/pdf;base64,[A-Za-z0-9+/=]+$#', $raw ) ? $raw : '';
         }
 
@@ -128,9 +128,9 @@ class D2GC_Booking_User {
                 isset( $_FILES[ $file_key ] )
                 && isset( $_FILES[ $file_key ]['tmp_name'], $_FILES[ $file_key ]['name'], $_FILES[ $file_key ]['error'] )
                 && UPLOAD_ERR_OK === (int) $_FILES[ $file_key ]['error']
-                && ! empty( $_FILES[ $file_key ]['tmp_name'] )
+                && is_uploaded_file( sanitize_text_field( $_FILES[ $file_key ]['tmp_name'] ) )
             ) {
-                $tmp_name  = $_FILES[ $file_key ]['tmp_name']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+                $tmp_name  = sanitize_text_field( $_FILES[ $file_key ]['tmp_name'] );
                 $orig_name = sanitize_file_name( wp_unslash( $_FILES[ $file_key ]['name'] ) );
 
                 $file_type = wp_check_filetype_and_ext( $tmp_name, $orig_name );
@@ -148,7 +148,7 @@ class D2GC_Booking_User {
 
             if ( '' === $value && ! empty( $_POST[ $hidden_key ] ) && is_string( $_POST[ $hidden_key ] ) ) {
                 // only an image as data URI (from the AI check), anything else is dropped
-                $hidden_value = trim( wp_unslash( $_POST[ $hidden_key ] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated on the next line
+                $hidden_value = sanitize_text_field( wp_unslash( $_POST[ $hidden_key ] ) );
                 if ( preg_match( '#^data:image/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$#i', $hidden_value ) ) {
                     $value = $hidden_value;
                 }
@@ -724,9 +724,9 @@ class D2GC_Booking_User {
 				isset( $_FILES[ $img ] )
 				&& isset( $_FILES[ $img ]['tmp_name'], $_FILES[ $img ]['name'], $_FILES[ $img ]['error'] )
 				&& UPLOAD_ERR_OK === (int) $_FILES[ $img ]['error']
-				&& ! empty( $_FILES[ $img ]['tmp_name'] )
+				&& is_uploaded_file( sanitize_text_field( $_FILES[ $img ]['tmp_name'] ) )
 			) {
-				$tmp_name  = $_FILES[ $img ]['tmp_name']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				$tmp_name  = sanitize_text_field( $_FILES[ $img ]['tmp_name'] );
 				$orig_name = sanitize_file_name( wp_unslash( $_FILES[ $img ]['name'] ) );
 
 				$file_type = wp_check_filetype_and_ext( $tmp_name, $orig_name );

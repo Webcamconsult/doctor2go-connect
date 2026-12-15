@@ -23,7 +23,7 @@ global $d2gc_profile_data;
 //
 $d2gc_patient        = wp_get_current_user();
 $d2gc_patient_meta   = get_user_meta( $d2gc_patient->ID );
-$d2gc_location_check = $d2gc_profile_data->doctor_meta['locations_to_go'];
+$d2gc_location_check = $d2gc_profile_data->doctor_meta['locations_to_go'] ?? null;
 
 ?>
 <article id="doctor_wrapper_v2" class="doctor_detail_v2 type-d2g_doctor doc_details">
@@ -64,13 +64,13 @@ $d2gc_location_check = $d2gc_profile_data->doctor_meta['locations_to_go'];
 							
 							<!--ACTION HOOK walkin consult form-->
 							<?php
-							if ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] != '' ) {
+							if ( ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) != '' ) {
 									do_action( 'd2gc_doctor_walkin_form' );
 							}
 							?>
 							<!--ACTION HOOK email consult form-->
 							<?php
-							if ( $d2gc_profile_data->doctor_meta['written_con_price'][0] != '' ) {
+							if ( ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) != '' ) {
 									do_action( 'd2gc_doctor_written_con_form' );
 							}
 							?>

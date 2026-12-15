@@ -147,7 +147,7 @@ class D2GC_Lead_Form {
 				'class'           => 'd2gc-lead-popup-doctor',
 			)
 		);
-		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in shortcode()
+		echo wp_kses( $html, d2gc_allowed_form_html() );
 	}
 
 	/**
@@ -212,7 +212,7 @@ class D2GC_Lead_Form {
 		if ( $popup ) {
 			// small box in the corner, shown by d2g-lead-form.js after the visitor did nothing for "delay" seconds
 			?>
-			<div class="d2gc-lead d2gc-lead-popup card bg-white shadow-lg position-fixed bottom-0 end-0 m-3 d-none <?php echo esc_attr( $a['class'] ); ?>" id="<?php echo esc_attr( $id ); ?>" style="z-index:1040;width:min(400px,calc(100% - 2rem));max-height:calc(100% - 2rem);overflow-y:auto" data-popup-delay="<?php echo esc_attr( absint( $a['delay'] ) ); ?>" data-popup-days="<?php echo esc_attr( absint( $a['popup_days'] ) ); ?>" data-popup-key="<?php echo esc_attr( $a['source_type'] ); ?>" role="dialog" aria-labelledby="<?php echo esc_attr( $id ); ?>-title">
+			<div class="d2gc-lead d2gc-lead-popup card bg-white shadow-lg position-fixed bottom-0 end-0 m-3 overflow-auto d-none <?php echo esc_attr( $a['class'] ); ?>" id="<?php echo esc_attr( $id ); ?>" style="z-index:1040;width:min(400px,calc(100% - 2rem));max-height:calc(100% - 2rem)" data-popup-delay="<?php echo esc_attr( absint( $a['delay'] ) ); ?>" data-popup-days="<?php echo esc_attr( absint( $a['popup_days'] ) ); ?>" data-popup-key="<?php echo esc_attr( $a['source_type'] ); ?>" role="dialog" aria-labelledby="<?php echo esc_attr( $id ); ?>-title">
 				<button type="button" class="btn-close position-absolute top-0 end-0 m-3 d2gc-lead-dismiss" aria-label="<?php echo esc_attr__( 'Close', 'doctor2go-connect' ); ?>"></button>
 				<div class="card-body p-3">
 					<div class="d-flex align-items-center gap-2 mb-2 pe-4">

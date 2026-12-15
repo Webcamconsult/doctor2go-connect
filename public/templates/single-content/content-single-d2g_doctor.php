@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since   1.0.0
  */
 global $d2gc_profile_data;
-$d2gc_location_check = $d2gc_profile_data->doctor_meta['locations_to_go'];
+$d2gc_location_check = $d2gc_profile_data->doctor_meta['locations_to_go'] ?? null;
 ?>
 <article id="doctor_wrapper_v1" class="doctor_detail_v1 container  doc_details">
 	<div class="mb-3 only_mobile">
@@ -71,12 +71,12 @@ $d2gc_location_check = $d2gc_profile_data->doctor_meta['locations_to_go'];
 						<?php do_action( 'd2gc_info_box', 'detail', 'col-2' ); ?>
 					</div>
 					<?php
-					if ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] != '' ) {
+					if ( ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) != '' ) {
 							do_action( 'd2gc_doctor_walkin_form' );
 					}
 					?>
 					<?php
-					if ( $d2gc_profile_data->doctor_meta['written_con_price'][0] != '' ) {
+					if ( ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) != '' ) {
 							do_action( 'd2gc_doctor_written_con_form' );
 					}
 					?>

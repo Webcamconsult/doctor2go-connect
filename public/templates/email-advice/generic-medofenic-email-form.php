@@ -18,7 +18,7 @@ if (is_user_logged_in()) {
     <div class="walkin_form_inner_wrapper mb-s">
         <form id="written_con_form" method="post" action="" enctype="multipart/form-data">
             <?php wp_nonce_field( 'email_advice_form_action', 'email_advice_form_nonce' ); ?>
-            <input type="hidden" name="wp_doc_id" value="<?php echo esc_html( $d2gc_profile_data->doctor_profile_ID ); ?>"> 
+            <input type="hidden" name="wp_doc_id" value="<?php echo esc_attr( $d2gc_profile_data->doctor_profile_ID ); ?>"> 
             <div class="card mb-5">
                 <div class="card-body">   
                     <!-- Complaint description -->
@@ -87,7 +87,7 @@ if (is_user_logged_in()) {
                         <label for="history" class="form-label">
                             <?php echo esc_html__('Please mention any important known medical conditions and current treatments.', 'doctor2go-connect')?> *
                         </label>
-                        <textarea id="history" name="medical_history" class="form-control required_wc" rows="3" placeholder="<?php echo esc_html__('For example: diabetes, high blood pressure, thyroid disorders, anticoagulant treatment, or any other important ongoing treatments.', 'doctor2go-connect')?>"></textarea>
+                        <textarea id="history" name="medical_history" class="form-control required_wc" rows="3" placeholder="<?php echo esc_attr__('For example: diabetes, high blood pressure, thyroid disorders, anticoagulant treatment, or any other important ongoing treatments.', 'doctor2go-connect')?>"></textarea>
                     </div>
                 </div>
             </div>
@@ -101,19 +101,19 @@ if (is_user_logged_in()) {
                         <div class="col-sm-4">
                             <div>
                                 <label for="first_name"><?php echo esc_html__( 'First name', 'doctor2go-connect' ); ?> *</label>
-                                <input class="required_wc form-control" type="text" value="<?php echo esc_html( ( $d2gc_user_meta['first_name'][0] ?? '' ) ); ?>" name="first_name" id="first_name">
+                                <input class="required_wc form-control" type="text" value="<?php echo esc_attr( ( $d2gc_user_meta['first_name'][0] ?? '' ) ); ?>" name="first_name" id="first_name">
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div>
                                 <label for="last_name"><?php echo esc_html__( 'Last name', 'doctor2go-connect' ); ?> *</label>
-                                <input class="required_wc form-control" type="text" value="<?php echo esc_html( ( $d2gc_user_meta['last_name'][0] ?? '' ) ); ?>" name="last_name" id="last_name">
+                                <input class="required_wc form-control" type="text" value="<?php echo esc_attr( ( $d2gc_user_meta['last_name'][0] ?? '' ) ); ?>" name="last_name" id="last_name">
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div>
                                 <label for="client_email"><?php echo esc_html__( 'E-mail', 'doctor2go-connect' ); ?> *</label>
-                                <input class="required_wc form-control" type="text" value="<?php echo esc_html( $d2gc_user->data->user_email ?? '' ); ?>" name="client_email" id="client_email_ec">
+                                <input class="required_wc form-control" type="text" value="<?php echo esc_attr( $d2gc_user->data->user_email ?? '' ); ?>" name="client_email" id="client_email_ec">
                             </div>
                         </div>
                     </div>
@@ -121,7 +121,7 @@ if (is_user_logged_in()) {
                         <div class="col-sm-4">
                             <div>
                                 <label class="form-label" for="option_bday"><?php echo esc_html__( 'Date of Birth: month/year  ', 'doctor2go-connect' ); ?></label>
-                                <input class="form-control" type="month" name="option_bday" id="option_bday" value="<?php echo esc_html( ( $d2gc_user_meta['p_bday'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_attr__( 'Select your date of birth', 'doctor2go-connect' ); ?>">
+                                <input class="form-control" type="month" name="option_bday" id="option_bday" value="<?php echo esc_attr( ( $d2gc_user_meta['p_bday'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_attr__( 'Select your date of birth', 'doctor2go-connect' ); ?>">
                                 
                             </div>
                         </div>
@@ -130,9 +130,9 @@ if (is_user_logged_in()) {
                                 <label class="form-label" for="written_optie_aanhef"><?php echo esc_html__( 'Gender', 'doctor2go-connect' ); ?></label>
                                 <select name="optie_aanhef" class="form-select" id="written_optie_aanhef">
                                     <option <?php echo ( '0' == ( $d2gc_user_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="0"><?php echo esc_html__( 'make a choice', 'doctor2go-connect' ); ?></option>
-                                    <option <?php echo ( 'male' == ( $d2gc_user_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'male', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'male', 'doctor2go-connect' ); ?></option>
-                                    <option <?php echo ( 'female' == ( $d2gc_user_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'female', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'female', 'doctor2go-connect' ); ?></option>
-                                    <option <?php echo ( 'other' == ( $d2gc_user_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'other', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'other', 'doctor2go-connect' ); ?></option>
+                                    <option <?php echo ( 'male' == ( $d2gc_user_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr__( 'male', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'male', 'doctor2go-connect' ); ?></option>
+                                    <option <?php echo ( 'female' == ( $d2gc_user_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr__( 'female', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'female', 'doctor2go-connect' ); ?></option>
+                                    <option <?php echo ( 'other' == ( $d2gc_user_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr__( 'other', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'other', 'doctor2go-connect' ); ?></option>
                                 </select>
                             </div>
                         </div>
@@ -161,7 +161,7 @@ if (is_user_logged_in()) {
                     <p class="mb-3 border-top border-bottom py-3 d-flex h4 align-items-center justify-content-between">
                         <span class="me-3"><strong><?php echo esc_html__('E-mail advice', 'doctor2go-connect'); ?></strong></span>
                         <span class="price_wrapper">
-                            <strong><?php echo esc_html($d2gc_profile_data->doctor_meta['written_con_currency'][0] . ' ' . $d2gc_profile_data->doctor_meta['written_con_price'][0]); ?></strong>
+                            <strong><?php echo esc_html(( $d2gc_profile_data->doctor_meta['written_con_currency'][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' )); ?></strong>
                         </span>
                     </p>
                     <?php if (get_option('d2gc_recaptcha_site_key')) { ?>

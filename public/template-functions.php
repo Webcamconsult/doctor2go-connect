@@ -570,7 +570,7 @@ function d2gc_cb_d2g_like_button( $post_id ) {
 		$liked_posts = d2gc_get_liked_posts();
 		$is_liked    = in_array( $post_id, $liked_posts );
 	?>
-	<button class="like-button icon <?php echo $is_liked ? 'd2cif-heart-full' : 'd2cif-heart'; ?>" data-post-id="<?php echo esc_html( $post_id ); ?>">
+	<button class="like-button icon <?php echo $is_liked ? 'd2cif-heart-full' : 'd2cif-heart'; ?>" data-post-id="<?php echo esc_attr( $post_id ); ?>">
 	    <span class="text simple_hide"><?php echo $is_liked ? 'Unlike' : 'Like'; ?></span>
 	</button>
 	<?php
@@ -610,8 +610,8 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
             <li class="list-group-item <?php echo esc_html( $liClass ); ?>">
                 <span class="icon d2cif-home "></span>&nbsp;
                 <span>
-                    <?php echo esc_html( $d2gc_profile_data->doctor_meta['d2g_zip'][0] ); ?> <?php echo esc_html( $d2gc_profile_data->doctor_meta['d2g_city'][0] ); ?> 
-                    <?php if ( $d2gc_profile_data->doctor_meta['d2g_zip'][0] . $d2gc_profile_data->doctor_meta['d2g_city'][0] != '' ) { ?>
+                    <?php echo esc_html( ( $d2gc_profile_data->doctor_meta['d2g_zip'][0] ?? '' ) ); ?> <?php echo esc_html( ( $d2gc_profile_data->doctor_meta['d2g_city'][0] ?? '' ) ); ?> 
+                    <?php if ( ( $d2gc_profile_data->doctor_meta['d2g_zip'][0] ?? '' ) . ( $d2gc_profile_data->doctor_meta['d2g_city'][0] ?? '' ) != '' ) { ?>
                         -
                     <?php } ?>
                     <?php if ( $d2gc_profile_data->countries !== false ) { ?>
@@ -629,24 +629,24 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                     <?php } ?>
                 </li>
             <?php } ?>
-            <?php if ( $d2gc_profile_data->doctor_meta['reg_nr'][0] != '' ) { ?>
+            <?php if ( ( $d2gc_profile_data->doctor_meta['reg_nr'][0] ?? '' ) != '' ) { ?>
                 <li class="list-group-item <?php echo esc_html( $liClass ); ?>">
                     <span class="icon d2cif-reg-no"></span>&nbsp;
-                    <?php echo esc_html__( 'Reg. Nr.', 'doctor2go-connect' ); ?> <?php echo esc_html( $d2gc_profile_data->doctor_meta['reg_nr'][0] ); ?>
+                    <?php echo esc_html__( 'Reg. Nr.', 'doctor2go-connect' ); ?> <?php echo esc_html( ( $d2gc_profile_data->doctor_meta['reg_nr'][0] ?? '' ) ); ?>
                 </li>
             <?php } ?>
-            <?php if ( $d2gc_profile_data->doctor_meta['reg_country'][0] != '' && is_single() ) { ?>
+            <?php if ( ( $d2gc_profile_data->doctor_meta['reg_country'][0] ?? '' ) != '' && is_single() ) { ?>
                 <li class="list-group-item <?php echo esc_html( $liClass ); ?>">
                     <span class="icon d2cif-landmark"></span>&nbsp;
-                    <?php echo esc_html__( 'Reg. country', 'doctor2go-connect' ); ?>: <?php echo esc_html( $d2gc_profile_data->doctor_meta['reg_country'][0] ); ?>
+                    <?php echo esc_html__( 'Reg. country', 'doctor2go-connect' ); ?>: <?php echo esc_html( ( $d2gc_profile_data->doctor_meta['reg_country'][0] ?? '' ) ); ?>
                 </li>
             <?php } ?>
         </ul>
     <?php } ?>   
 	<?php 
 	if($temp_file != 'detail' && ($part == 'bottom' || $part == '')){
-		if($d2gc_profile_data->doctor_meta['d2g_first_availability'][0] != '' && $d2gc_profile_data->doctor_meta['d2g_first_availability'][0] != 0){
-			$datetimeObj = DateTime::createFromFormat( 'Y-m-d\TH:i:s+', $d2gc_profile_data->doctor_meta['d2g_first_availability'][0] );
+		if(( $d2gc_profile_data->doctor_meta['d2g_first_availability'][0] ?? '' ) != '' && ( $d2gc_profile_data->doctor_meta['d2g_first_availability'][0] ?? '' ) != 0){
+			$datetimeObj = DateTime::createFromFormat( 'Y-m-d\TH:i:s+', ( $d2gc_profile_data->doctor_meta['d2g_first_availability'][0] ?? '' ) );
 			$timezone    = ( d2gc_get_user_timezone() != '' ) ? d2gc_get_user_timezone() : 'Europe/Amsterdam';
 
 			if ( ( $user_meta['p_timezone'][0] ?? '' ) ) {
@@ -672,7 +672,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
 		<ul class="icon_list specs consult_list <?php echo ($temp_file != 'detail')?'list-group':''?>  <?php echo esc_html( $rowClass ); ?>" id="icon_list_<?php echo esc_html( $d2gc_profile_data->doctor_profile_ID ); ?>">
 			
 			<?php 
-			if( $d2gc_profile_data->doctor_meta['d2g_tariffs'][0] != '' && $d2gc_profile_data->doctor_meta['d2g_tariffs'][0] != 0 ){
+			if( ( $d2gc_profile_data->doctor_meta['d2g_tariffs'][0] ?? '' ) != '' && ( $d2gc_profile_data->doctor_meta['d2g_tariffs'][0] ?? '' ) != 0 ){
 				$video = true;
 			} else {
 				$video = false;
@@ -696,14 +696,14 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                     <a class="video_con_trigger<?php echo ( $video !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $video ? esc_url(add_query_arg(['consult' => 'video', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                 <?php } ?>
                     <span class="badge text-bg-primary rounded-pill">
-                        <?php echo ( $video == true) ? wp_kses_post( $d2gc_profile_data->doctor_meta['d2g_tariffs'][0] ):esc_html__('n/a', 'doctor2go-connect')?>
+                        <?php echo ( $video == true) ? wp_kses_post( ( $d2gc_profile_data->doctor_meta['d2g_tariffs'][0] ?? '' ) ):esc_html__('n/a', 'doctor2go-connect')?>
                     </span>
                 <?php if($video == true){ ?>
                     </a>
                 <?php } ?>
 			</li>
 			<?php 
-			if( $d2gc_profile_data->doctor_meta['written_con_price'][0] != '' ){
+			if( ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) != '' ){
 				$email = true;
 			} else {
 				$email = false;
@@ -725,14 +725,14 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                     <a class="email_con_trigger<?php echo ( $email !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $email ? esc_url(add_query_arg(['consult' => 'email', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                 <?php } ?>
                     <span class="badge text-bg-primary rounded-pill">
-                        <?php echo ($email == true) ? esc_html( $d2gc_profile_data->doctor_meta['written_con_currency'][0] ).' '. esc_html( $d2gc_profile_data->doctor_meta['written_con_price'][0] ):esc_html__('n/a', 'doctor2go-connect')?>
+                        <?php echo ($email == true) ? esc_html( ( $d2gc_profile_data->doctor_meta['written_con_currency'][0] ?? '' ) ).' '. esc_html( ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) ):esc_html__('n/a', 'doctor2go-connect')?>
                     </span>
                 <?php if($email == true){ ?>
                     </a>
                 <?php } ?>
 			</li>
 			<?php 
-			if( $d2gc_profile_data->doctor_meta['d2g_walk_in'][0] != '' && $d2gc_profile_data->doctor_meta['d2g_walk_in'][0] != 0 && $d2gc_profile_data->doctor_meta['walk_in_price'][0] != '' ){
+			if( ( $d2gc_profile_data->doctor_meta['d2g_walk_in'][0] ?? '' ) != '' && ( $d2gc_profile_data->doctor_meta['d2g_walk_in'][0] ?? '' ) != 0 && ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) != '' ){
 				$walkin = true;
 			} else {
 				$walkin = false;
@@ -754,7 +754,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                     <a class="walkin_con_trigger<?php echo ( $walkin !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $walkin ? esc_url(add_query_arg(['consult' => 'walkin', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                 <?php } ?>
                         <span class="badge text-bg-primary rounded-pill">
-                            <?php echo ($walkin == true) ? esc_html( $d2gc_profile_data->doctor_meta['walk_in_currency'][0] ).' '. esc_html( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ):esc_html__('n/a', 'doctor2go-connect')?>
+                            <?php echo ($walkin == true) ? esc_html( ( $d2gc_profile_data->doctor_meta['walk_in_currency'][0] ?? '' ) ).' '. esc_html( ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) ):esc_html__('n/a', 'doctor2go-connect')?>
                         </span>
                 <?php if($walkin == true){ ?>
                     </a>
@@ -783,7 +783,7 @@ function d2gc_cb_d2g_single_sidebar( $d2gc_profile_data = '' ) {
 				<span class="css_shape_doctor"></span>
 			<?php } ?>
 			<figure class="card p-5 mb-3">
-				<img style="width:100%; border-radius:100%;" src="<?php echo esc_url( $doc_pic ); ?>" alt="<?php echo esc_html( get_the_title() ); ?>">
+				<img style="width:100%; border-radius:100%;" src="<?php echo esc_url( $doc_pic ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>">
 				<?php do_action( 'd2gc_like_button', $post_id ); ?>
 			</figure>
 			<?php do_action( 'd2gc_consult_buttons', 'detail', 'small' ); ?>
@@ -837,7 +837,7 @@ function d2gc_show_doctor_locations_by_id( $docID = '', $show_title = true ) {
 			<?php } ?>
 			
 			<?php foreach ( $locations as $location ) { ?>
-				<div class="d2g_tab_content_wrapper <?php echo ( count( $locations ) > 0 && $checker != 0 ) ? 'hide' : ''; ?>" id="<?php echo esc_html( $location['_id'] ); ?>">
+				<div class="d2g_tab_content_wrapper <?php echo ( count( $locations ) > 0 && $checker != 0 ) ? 'hide' : ''; ?>" id="<?php echo esc_attr( $location['_id'] ); ?>">
 					<div class="d2g_tab_content">
 						<div class="row">
 							<div class="col-sm-8 no_pad_right">
@@ -1102,31 +1102,31 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
                                     <?php } ?>
                                     <div class="col-md-6">
                                         <label class="form-label" for="patient_fname"><?php echo esc_html__( 'First name  ', 'doctor2go-connect' ); ?></label>
-                                        <input autocomplete="off" type="text" class="form-control myrequired noMargBot" id="patient_fname" value="<?php echo esc_html( ( $patient_meta['first_name'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_html__( 'First name', 'doctor2go-connect' ); ?> *">
+                                        <input autocomplete="off" type="text" class="form-control myrequired noMargBot" id="patient_fname" value="<?php echo esc_attr( ( $patient_meta['first_name'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_attr__( 'First name', 'doctor2go-connect' ); ?> *">
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label" for="patient_lname"><?php echo esc_html__( 'Last name  ', 'doctor2go-connect' ); ?></label>
-                                        <input autocomplete="off" type="text" class="form-control myrequired noMargBot" id="patient_lname" value="<?php echo esc_html( ( $patient_meta['last_name'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_html__( 'Last name', 'doctor2go-connect' ); ?> *">
+                                        <input autocomplete="off" type="text" class="form-control myrequired noMargBot" id="patient_lname" value="<?php echo esc_attr( ( $patient_meta['last_name'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_attr__( 'Last name', 'doctor2go-connect' ); ?> *">
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label" for="patient_email"><?php echo esc_html__( 'E-mail  ', 'doctor2go-connect' ); ?></label>
-                                        <input autocomplete="off" type="text" class="form-control myrequired" id="patient_email" value="<?php echo esc_html( $patient->data->user_email ?? '' ); ?>" placeholder="<?php echo esc_html__( 'E-mail', 'doctor2go-connect' ); ?> *">
+                                        <input autocomplete="off" type="text" class="form-control myrequired" id="patient_email" value="<?php echo esc_attr( $patient->data->user_email ?? '' ); ?>" placeholder="<?php echo esc_attr__( 'E-mail', 'doctor2go-connect' ); ?> *">
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label" for="p_tel"><?php echo esc_html__( 'Tel  ', 'doctor2go-connect' ); ?></label>
-                                        <input autocomplete="off" type="text" class="form-control" id="p_tel" value="<?php echo esc_html( ( $patient_meta['p_tel'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_html__( 'Tel', 'doctor2go-connect' ); ?>">
+                                        <input autocomplete="off" type="text" class="form-control" id="p_tel" value="<?php echo esc_attr( ( $patient_meta['p_tel'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_attr__( 'Tel', 'doctor2go-connect' ); ?>">
                                     </div>
                                     <div class="col-sm-6">
                                         <label class="form-label" for="booking_option_bday"><?php echo esc_html__( 'Date of Birth: month/year  ', 'doctor2go-connect' ); ?></label>
-                                        <input class="form-control" type="month" name="booking_option_bday" id="booking_option_bday" value="<?php echo esc_html( ( $patient_meta['p_bday'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_attr__( 'Select your date of birth', 'doctor2go-connect' ); ?>">
+                                        <input class="form-control" type="month" name="booking_option_bday" id="booking_option_bday" value="<?php echo esc_attr( ( $patient_meta['p_bday'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_attr__( 'Select your date of birth', 'doctor2go-connect' ); ?>">
                                     </div>
                                     <div class="col-sm-6">                                        
                                         <label class="form-label" for="booking_optie_aanhef"><?php echo esc_html__( 'Gender', 'doctor2go-connect' ); ?></label>
                                         <select name="booking_optie_aanhef" class="form-select" id="booking_optie_aanhef" placeholder="<?php echo esc_attr__( 'Select your gender', 'doctor2go-connect' ); ?>">
                                             <option <?php echo ( '0' == ( $patient_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="0"><?php echo esc_html__( 'make a choice', 'doctor2go-connect' ); ?></option>
-                                            <option <?php echo ( 'male' == ( $patient_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'male', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'male', 'doctor2go-connect' ); ?></option>
-                                            <option <?php echo ( 'female' == ( $patient_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'female', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'female', 'doctor2go-connect' ); ?></option>
-                                            <option <?php echo ( 'other' == ( $patient_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_html__( 'other', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'other', 'doctor2go-connect' ); ?></option>
+                                            <option <?php echo ( 'male' == ( $patient_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr__( 'male', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'male', 'doctor2go-connect' ); ?></option>
+                                            <option <?php echo ( 'female' == ( $patient_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr__( 'female', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'female', 'doctor2go-connect' ); ?></option>
+                                            <option <?php echo ( 'other' == ( $patient_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr__( 'other', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'other', 'doctor2go-connect' ); ?></option>
                                         </select>
                                     </div>
                                 </div>
@@ -1164,8 +1164,8 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
                         </p>
                         <p class="text-muted mt-3"><?php echo esc_html__( '* These are mandatory fields', 'doctor2go-connect' ); ?></p>
                         <div class="simple_hide">
-                            <input readonly type="text" id="wp_doc_id" class="form-control mb-2" value="<?php echo esc_html( $post_id ); ?>">
-                            <input readonly type="text" id="wp_user_id" class="form-control mb-2" value="<?php echo esc_html( $patient->ID ?: '' ); ?>">
+                            <input readonly type="text" id="wp_doc_id" class="form-control mb-2" value="<?php echo esc_attr( $post_id ); ?>">
+                            <input readonly type="text" id="wp_user_id" class="form-control mb-2" value="<?php echo esc_attr( $patient->ID ?: '' ); ?>">
                             <input readonly type="text" id="location_id" class="form-control mb-2" value="">
                             <input readonly type="text" id="start_str" class="form-control mb-2">
                             <input readonly type="text" id="end_str" class="form-control mb-2">
@@ -1347,24 +1347,24 @@ function d2gc_show_walkin_form( $context = '' ) {
                 
                 <div class="error simple_hide alert alert-danger" id="walkin_error"></div>
                 <?php wp_nonce_field( 'walkin_form_action', 'walkin_form_nonce' ); ?>
-                <input type="hidden" name="wp_doc_id" value="<?php echo esc_html( $d2gc_profile_data->doctor_profile_ID ); ?>"> 
+                <input type="hidden" name="wp_doc_id" value="<?php echo esc_attr( $d2gc_profile_data->doctor_profile_ID ); ?>"> 
                 <div class="row mb-3">
                     <div class="col-sm-4">
                         <div>
                             <label class="form-label" for="client_name"><?php echo esc_html__( 'Patient name', 'doctor2go-connect' ); ?> *</label>
-                            <input class="required_walk form-control" type="text" value="<?php echo esc_html( ( $userMeta['first_name'][0] ?? '' ) . ' ' . ( $userMeta['last_name'][0] ?? '' ) ); ?>" name="client_name" id="client_name">
+                            <input class="required_walk form-control" type="text" value="<?php echo esc_attr( ( $userMeta['first_name'][0] ?? '' ) . ' ' . ( $userMeta['last_name'][0] ?? '' ) ); ?>" name="client_name" id="client_name">
                         </div>
                     </div>
                     <div class="col-sm-4">
                         <div>
                             <label class="form-label" for="client_email"><?php echo esc_html__( 'Patient email', 'doctor2go-connect' ); ?> *</label>
-                            <input class="required_walk form-control" type="text" value="<?php echo esc_html( $user_email ); ?>" name="client_email" id="client_email">
+                            <input class="required_walk form-control" type="text" value="<?php echo esc_attr( $user_email ); ?>" name="client_email" id="client_email">
                         </div>
                     </div>
                     <div class="col-sm-4">
                         <div>
                             <label class="form-label" for="optie_telefoonnummer"><?php echo esc_html__( 'Patient phone', 'doctor2go-connect' ); ?></label>
-                            <input class="form-control" type="text" value="<?php echo esc_html( ( $userMeta['p_tel'][0] ?? '' ) ); ?>" name="optie_telefoonnummer" id="optie_telefoonnummer">
+                            <input class="form-control" type="text" value="<?php echo esc_attr( ( $userMeta['p_tel'][0] ?? '' ) ); ?>" name="optie_telefoonnummer" id="optie_telefoonnummer">
                         </div>
                     </div>
                 </div>
@@ -1372,7 +1372,7 @@ function d2gc_show_walkin_form( $context = '' ) {
                     <div class="col-sm-4">
                         <div>
                             <label class="form-label" for="optie_geboortedatum"><?php echo esc_html__( 'Date of Birth: day/month/year  ', 'doctor2go-connect' ); ?> *</label>
-                            <input class="required_walk form-control" type="date"  name="optie_geboortedatum" id="optie_geboortedatum"  value="<?php echo esc_html( preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $userMeta['p_bday'][0] ?? '' ) ) ? $userMeta['p_bday'][0] : '' ); // a full date only: accounts store month/year ?>">
+                            <input class="required_walk form-control" type="date"  name="optie_geboortedatum" id="optie_geboortedatum"  value="<?php echo esc_attr( preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) ( $userMeta['p_bday'][0] ?? '' ) ) ? $userMeta['p_bday'][0] : '' ); // a full date only: accounts store month/year ?>">
                         </div>
                     </div>
                     <div class="col-sm-4">
@@ -1398,7 +1398,7 @@ function d2gc_show_walkin_form( $context = '' ) {
                                         $selected = 'selected';
                                     }
                                     ?>
-                                    <option <?php echo esc_html( $selected ); ?> value="<?php echo esc_html( $slug ); ?>"><?php echo esc_html( $name ); ?></option>
+                                    <option <?php echo esc_html( $selected ); ?> value="<?php echo esc_attr( $slug ); ?>"><?php echo esc_html( $name ); ?></option>
                                     <?php
                                 }
                                 ?>
@@ -1432,7 +1432,7 @@ function d2gc_show_walkin_form( $context = '' ) {
                 <p class="mb-3 border-top border-bottom py-3 d-flex h4 align-items-center justify-content-between">
                     <span class="me-3"><strong><?php echo esc_html__( 'Walk-in consult', 'doctor2go-connect' ); ?></strong></span>
                     <span class="price_wrapper">
-                        <strong><?php echo esc_html( $d2gc_profile_data->doctor_meta['walk_in_currency'][0] . ' ' . $d2gc_profile_data->doctor_meta['walk_in_price'][0] ); ?></strong>                    
+                        <strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta['walk_in_currency'][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) ); ?></strong>                    
                     </span>
                 </p>
 
@@ -1514,12 +1514,12 @@ function d2gc_show_consultancy_tabs($post = '', $stand_alone = false){
 	$post_ID		 = $d2gc_profile_data->doctor_profile_ID;
 	?>
 	<ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
-		<?php if ( $d2gc_profile_data->doctor_meta['written_con_price'][0] != '' ) {?>
+		<?php if ( ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) != '' ) {?>
 			<li class="nav-item" role="presentation">
 				<button class="nav-link active" id="email-tab" data-bs-toggle="tab" data-bs-target="#email-tab-pane" type="button" role="tab" aria-controls="email-tab-pane" aria-selected="true">
                     <span class="icon d2cif-mail font-medium"></span>
                     <span class="not_mobile me-2"><?php echo esc_html__( 'E-mail advice', 'doctor2go-connect' ); ?></span>
-					<strong><?php echo esc_html( $d2gc_profile_data->doctor_meta['written_con_currency'][0] . ' ' . $d2gc_profile_data->doctor_meta['written_con_price'][0] ); ?></strong>
+					<strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta['written_con_currency'][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) ); ?></strong>
 				</button>
 			</li>
 		<?php } ?>
@@ -1527,27 +1527,27 @@ function d2gc_show_consultancy_tabs($post = '', $stand_alone = false){
 			<button class="nav-link" id="calendar-tab" data-bs-toggle="tab" data-bs-target="#calendar-tab-pane" type="button" role="tab" aria-controls="calendar-tab-pane" aria-selected="false">
                 <span class="icon d2cif-video font-medium"></span>
                 <span class="not_mobile me-2"><?php echo esc_html__( 'Video consult', 'doctor2go-connect' ); ?></span>
-				<strong class="fillup_<?php echo esc_html( $post_ID ); ?>"><?php echo  wp_kses_post($d2gc_profile_data->doctor_meta['d2g_tariffs'][0]) ; ?></strong>
+				<strong class="fillup_<?php echo esc_html( $post_ID ); ?>"><?php echo  wp_kses_post(( $d2gc_profile_data->doctor_meta['d2g_tariffs'][0] ?? '' )) ; ?></strong>
 			</button>
 		</li>
-		<?php if ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] != '' ) { ?>
+		<?php if ( ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) != '' ) { ?>
 			<li class="nav-item  walk_in_button simple_hide" role="presentation">
 				<button class="nav-link" id="walkin-tab" data-bs-toggle="tab" data-bs-target="#walkin-tab-pane" type="button" role="tab" aria-controls="walkin-tab-pane" aria-selected="false">
                     <span class="icon d2cif-Video-waiting font-medium"></span>
                     <span class="not_mobile me-2"><?php echo esc_html__( 'Walk-in consult', 'doctor2go-connect' ); ?></span>
-					<strong><?php echo esc_html( $d2gc_profile_data->doctor_meta['walk_in_currency'][0] . ' ' . $d2gc_profile_data->doctor_meta['walk_in_price'][0] ); ?></strong>
+					<strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta['walk_in_currency'][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) ); ?></strong>
 				</button>
 			</li>
 		<?php } ?>
 	</ul>
 
 	<div class="tab-content mb-5" id="myTabContent">
-		<?php if ( $d2gc_profile_data->doctor_meta['written_con_price'][0] != '' ) {?>
+		<?php if ( ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) != '' ) {?>
 			<div class="tab-pane fade show active" id="email-tab-pane" role="tabpanel" aria-labelledby="email-tab" tabindex="0">
 				<?php $vacation_notice = d2gc_get_vacation_notice_html( $post_ID ); ?>
 				<?php if ( $vacation_notice ) { ?>
 					<?php // no e-mail advice during a vacation period, the notice explains why and from when it is available again ?>
-					<?php echo $vacation_notice; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in d2gc_get_vacation_notice_html() ?>
+					<?php echo wp_kses( $vacation_notice, d2gc_allowed_form_html() ); ?>
 				<?php } else { ?>
                 <div class="card alert alert-info mb-5" role="alert">
                     <h3 class="mb-0"><?php echo esc_html__( 'Request e-mail advice from:', 'doctor2go-connect' ); ?> <?php the_title(); ?></h3>
@@ -1566,7 +1566,7 @@ function d2gc_show_consultancy_tabs($post = '', $stand_alone = false){
 				do_action( 'd2gc_booking_calendar' );
 			} ?>
 		</div>
-		<?php if ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] != '' ) {?>
+		<?php if ( ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) != '' ) {?>
 			<div class="tab-pane fade" id="walkin-tab-pane" role="tabpanel" aria-labelledby="walkin-tab" tabindex="0">
                 <div class="card alert alert-info mb-5" role="alert">
                     <h3 class="mb-0"><?php echo esc_html__( 'You are lucky the doctor is now available for a walk-in consultation:', 'doctor2go-connect' ); ?> <?php the_title(); ?></h3>
@@ -1590,8 +1590,8 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 	$location_check = array();
 	$holiday        = false;
 
-	if ( $d2gc_profile_data->doctor_meta['locations_to_go'][0] ) {
-		$location_check = maybe_unserialize( $d2gc_profile_data->doctor_meta['locations_to_go'][0] );
+	if ( ( $d2gc_profile_data->doctor_meta['locations_to_go'][0] ?? '' ) ) {
+		$location_check = maybe_unserialize( ( $d2gc_profile_data->doctor_meta['locations_to_go'][0] ?? '' ) );
 	}
 
 	// e-mail advice is not offered during a vacation period (set in the "Extended absence settings" of the profile editor)
@@ -1604,13 +1604,13 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 		'walk_in'      => array(
 			'image'       => ( $size == 'small' ) ? 'walk-in-small.png' : 'walk-in.png',
 			'name'        => __( 'Walk-in Consult', 'doctor2go-connect' ),
-			'show'        => ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] != '' ) ? true : false,
+			'show'        => ( ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) != '' ) ? true : false,
 			'li_class'    => 'simple_hide',
 			'a_class'     => ( $template == 'detail' ) ? 'd2g-modal-trigger variant' : 'variant',
 			'a_class_out' => 'd2g-modal-trigger',
 			'link'        => ( $template == 'detail' ) ? '#walkin_form' : $detail_link . '?open=walk_in_link',
-			'price'       => $d2gc_profile_data->doctor_meta['walk_in_price'][0],
-			'currency'    => $d2gc_profile_data->doctor_meta['walk_in_currency'][0],
+			'price'       => ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ),
+			'currency'    => ( $d2gc_profile_data->doctor_meta['walk_in_currency'][0] ?? '' ),
 			'link_login'  => $pageLogin['url'] . '?redirect_to=' . urlencode( $detail_link . '?open=walk_in_link' ),
 			'link_regis'  => $pageRegis['url'] . '?redirect_to=' . urlencode( $detail_link . '?open=walk_in_link' ),
 			'price_class' => '',
@@ -1618,13 +1618,13 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 		'written_con'  => array(
 			'image'       => ( $size == 'small' ) ? 'written-consult-small.png' : 'written-consult.png',
 			'name'        => __( 'E-mail advice', 'doctor2go-connect' ),
-			'show'        => ( $d2gc_profile_data->doctor_meta['written_con_price'][0] != '' && $holiday == false ) ? true : false,
+			'show'        => ( ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) != '' && $holiday == false ) ? true : false,
 			'li_class'    => '',
 			'a_class'     => ( $template == 'detail' ) ? 'd2g-modal-trigger' : '',
 			'a_class_out' => 'd2g-modal-trigger',
 			'link'        => ( $template == 'detail' ) ? '#written_consult' : $detail_link . '?open=written_con_link',
-			'price'       => $d2gc_profile_data->doctor_meta['written_con_price'][0],
-			'currency'    => $d2gc_profile_data->doctor_meta['written_con_currency'][0],
+			'price'       => ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ),
+			'currency'    => ( $d2gc_profile_data->doctor_meta['written_con_currency'][0] ?? '' ),
 			'link_login'  => $pageLogin['url'] . '?redirect_to=' . urlencode( $detail_link . '?open=written_con_link' ),
 			'link_regis'  => $pageRegis['url'] . '?redirect_to=' . urlencode( $detail_link . '?open=written_con_link' ),
 			'price_class' => '',
@@ -1672,8 +1672,8 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 			}
 			?>
 			<?php if ( $button['show'] == true ) { ?> 
-				<li id="<?php echo esc_html( $id ); ?>_button" class="<?php echo esc_html( $id ); ?>_button <?php echo esc_html( $button['li_class'] ); ?>">
-					<a id="<?php echo esc_html( $id . '_link' ); ?>" class="<?php echo esc_html( $id . '_link' ); ?> btn btn-primary button <?php echo ( is_user_logged_in() ) ? esc_html( $button['a_class'] ) : esc_html( $button['a_class_out'] ); ?>" href="<?php echo esc_url( $myLink ); ?>">
+				<li id="<?php echo esc_attr( $id ); ?>_button" class="<?php echo esc_attr( $id ); ?>_button <?php echo esc_html( $button['li_class'] ); ?>">
+					<a id="<?php echo esc_attr( $id . '_link' ); ?>" class="<?php echo esc_attr( $id . '_link' ); ?> btn btn-primary button <?php echo ( is_user_logged_in() ) ? esc_html( $button['a_class'] ) : esc_html( $button['a_class_out'] ); ?>" href="<?php echo esc_url( $myLink ); ?>">
 						<div class="image"><img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'images/' . $button['image'] ); ?>"></div>
 						<div class="name"><?php echo esc_html( $button['name'] ); ?></div>
 						<div class="price <?php echo esc_html( $button['price_class'] . '_' . get_the_ID() ); ?>" id="price_<?php echo esc_html( $id ); ?>"><?php echo esc_html( $button['currency'] . '&nbsp;' . $button['price'] ); ?></div>
@@ -1690,7 +1690,7 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 	</div>
 	<?php foreach ( $consult_buttons as $id => $button ) { ?>
 		<?php if ( $id != 'show_doc' && $id != 'walk_in' ) { ?>
-			<div class="simple_hide" id="<?php echo esc_html( $id . '_message_' . $post_id ); ?>" style="max-width:400px;">
+			<div class="simple_hide" id="<?php echo esc_attr( $id . '_message_' . $post_id ); ?>" style="max-width:400px;">
 				<h3 class="mb-m error center"><?php echo esc_html__( 'To start your choosen consult, you first need to login or register an account.', 'doctor2go-connect' ); ?></h3>
 				<div class="btn_wrapper center">
 					<a class="btn btn-default button" href="<?php echo esc_url( $button['link_login'] ); ?>"><?php echo esc_html__( 'login', 'doctor2go-connect' ); ?></a>&nbsp;&nbsp;&nbsp;
@@ -2276,7 +2276,7 @@ function d2gc_load_availability_data() {
 
 	$profileClass         = new D2GC_Profile_Data( $doc_id );
 	$doctor_meta          = get_post_meta( $doc_id );
-	$availabilityDataJson = $profileClass->d2gc_get_availability_data( $doctor_meta['user_key'][0] );
+	$availabilityDataJson = $profileClass->d2gc_get_availability_data( ( $doctor_meta['user_key'][0] ?? '' ) );
 	$availabilityDataObj  = json_decode( $availabilityDataJson );
 
 	$walk_in_check          = '';
@@ -2388,6 +2388,35 @@ function d2gc_get_post_text( $key ) {
         : '';
 }
 
+
+/**
+ * Allowed HTML for wp_kses(): the same as in posts, plus form fields and SVG icons.
+ *
+ * @return array
+ */
+function d2gc_allowed_form_html() {
+	$allowed = wp_kses_allowed_html( 'post' );
+	$common  = array_fill_keys( array( 'id', 'class', 'style', 'title', 'role', 'hidden', 'tabindex', 'data-*', 'aria-*', 'aria-hidden', 'aria-label', 'aria-labelledby', 'aria-describedby', 'aria-live' ), true );
+	$fields  = array(
+		'form'     => array( 'method', 'action', 'novalidate', 'autocomplete' ),
+		'input'    => array( 'type', 'name', 'value', 'placeholder', 'required', 'checked', 'disabled', 'readonly', 'autocomplete', 'maxlength', 'inputmode' ),
+		'select'   => array( 'name', 'required', 'disabled' ),
+		'option'   => array( 'value', 'selected' ),
+		'textarea' => array( 'name', 'rows', 'cols', 'placeholder', 'required' ),
+		'label'    => array( 'for' ),
+		'button'   => array( 'type', 'name', 'value', 'disabled' ),
+		'svg'      => array( 'xmlns', 'width', 'height', 'viewbox', 'fill', 'stroke', 'focusable' ),
+		'g'        => array( 'fill', 'stroke' ),
+		'path'     => array( 'd', 'fill', 'fill-rule', 'clip-rule', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin' ),
+		'circle'   => array( 'cx', 'cy', 'r', 'fill', 'stroke', 'stroke-width' ),
+		'rect'     => array( 'x', 'y', 'width', 'height', 'rx', 'ry', 'fill', 'stroke', 'stroke-width' ),
+		'line'     => array( 'x1', 'x2', 'y1', 'y2', 'stroke', 'stroke-width' ),
+	);
+	foreach ( $fields as $tag => $attributes ) {
+		$allowed[ $tag ] = array_merge( (array) ( $allowed[ $tag ] ?? array() ), $common, array_fill_keys( $attributes, true ) );
+	}
+	return $allowed;
+}
 
 /**
  * Sets the profile data of the current doctor for the templates: $d2gc_profile_data.

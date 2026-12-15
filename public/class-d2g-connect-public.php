@@ -958,7 +958,7 @@ class D2gConnect_Public {
 
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$redirect_to = isset( $_GET['redirect_to'] )
-				? wp_validate_redirect( wp_unslash( $_GET['redirect_to'] ), home_url() ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.InputNotValidated
+				? wp_validate_redirect( esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ), home_url() ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- redirect target after the login
 				: home_url();
 
 			$redirect_url = add_query_arg(
@@ -974,8 +974,8 @@ class D2gConnect_Public {
 
 			$pageData = $d2gAdmin::d2gc_page_url( $currLang, 'login', true );
 
-			$redirect_to = isset( $_GET['redirect_to'] )// phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-				? wp_validate_redirect( wp_unslash( $_GET['redirect_to'] ), '' )// phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.InputNotValidated
+			$redirect_to = isset( $_GET['redirect_to'] )// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- redirect target after the login
+				? wp_validate_redirect( esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ), '' )// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- redirect target after the login
 				: '';
 
 			// Valid custom redirect (not login page itself)
