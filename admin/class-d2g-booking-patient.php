@@ -29,6 +29,20 @@ class D2GC_Booking_User {
 		add_action( 'wp_ajax_nopriv_d2gc_create_wcc_written_cosnsult', array( __CLASS__, 'd2gc_create_wcc_written_cosnsult' ) );
 	}
 
+	/**
+	 * A file the form scripts send as data URI (base64). Anything that is not a PDF or an image is dropped. Only called
+	 * after the nonce check.
+	 *
+	 * @param string $key  POST field name
+	 * @param string $type pdf or image
+	 * @return string '' when there is no valid file
+	 */
+	private static function get_posted_file( $key, $type ) {
+		$file = d2gc_get_post_text( $key );
+		$mime = 'pdf' === $type ? 'application/pdf' : 'image/[a-z0-9.+-]+';
+		return preg_match( '#^data:' . $mime . ';base64,[A-Za-z0-9+/=]+$#i', $file ) ? $file : '';
+	}
+
 	/*
 	* this function creates an appointment in the WCC, with the intake answers of the booking form (intake type of the doctor)
 	*/
@@ -107,9 +121,7 @@ class D2GC_Booking_User {
         // PDFs of the long generic intake, base64 from JS (file_X_base64) like the e-mail advice; only a PDF data URI is accepted
         $pdf_files = array( 1 => '', 2 => '', 3 => '' );
         foreach ( array_keys( $pdf_files ) as $i ) {
-            $key = 'file_' . $i . '_base64';
-            $raw = ( isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : '';
-            $pdf_files[ $i ] = preg_match( '#^data:application/pdf;base64,[A-Za-z0-9+/=]+$#', $raw ) ? $raw : '';
+            $pdf_files[ $i ] = self::get_posted_file( 'file_' . $i . '_base64', 'pdf' );
         }
 
         // Images: uploaded file wins; if not present, fall back to hidden base64.
@@ -145,12 +157,8 @@ class D2GC_Booking_User {
                 }
             }
 
-            if ( '' === $value && ! empty( $_POST[ $hidden_key ] ) && is_string( $_POST[ $hidden_key ] ) ) {
-                // only an image as data URI (from the AI check), anything else is dropped
-                $hidden_value = sanitize_text_field( wp_unslash( $_POST[ $hidden_key ] ) );
-                if ( preg_match( '#^data:image/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+$#i', $hidden_value ) ) {
-                    $value = $hidden_value;
-                }
+            if ( '' === $value ) {
+                $value = self::get_posted_file( $hidden_key, 'image' ); // from the AI check
             }
 
             if ( 'booking_image_1' === $file_key ) {
@@ -733,10 +741,7 @@ class D2GC_Booking_User {
 
 			// 2) If no uploaded file was used, fall back to hidden field derma_pic_X (base64 already).
 			if ( '' === $value ) {
-				$hidden_key = 'derma_pic_' . ( $index + 1 );
-				if ( ! empty( $_POST[ $hidden_key ] ) ) {
-					$value = sanitize_text_field( wp_unslash( $_POST[ $hidden_key ] ) );
-				}
+				$value = self::get_posted_file( 'derma_pic_' . ( $index + 1 ), 'image' );
 			}
 
 			// 3) Assign into the correct variable $image_1, $image_2, $image_3.
@@ -749,10 +754,10 @@ class D2GC_Booking_User {
 			}
 		}
 
-		// NEW: PDFs already base64 from JS (file_X_base64)
-		$file_1_base64 = isset( $_POST['file_1_base64'] ) ? wp_kses_post( wp_unslash( $_POST['file_1_base64'] ) ) : '';
-		$file_2_base64 = isset( $_POST['file_2_base64'] ) ? wp_kses_post( wp_unslash( $_POST['file_2_base64'] ) ) : '';
-		$file_3_base64 = isset( $_POST['file_3_base64'] ) ? wp_kses_post( wp_unslash( $_POST['file_3_base64'] ) ) : '';
+		// PDFs, already base64 from JS
+		$file_1_base64 = self::get_posted_file( 'file_1_base64', 'pdf' );
+		$file_2_base64 = self::get_posted_file( 'file_2_base64', 'pdf' );
+		$file_3_base64 = self::get_posted_file( 'file_3_base64', 'pdf' );
 
 		$docKey    = get_post_meta( $wpDocID, 'user_key', true );
 		$docOrgKey = get_post_meta( $wpDocID, 'organisation_key', true );
@@ -794,7 +799,6 @@ class D2GC_Booking_User {
 			'image_1'             => $image_1,
 			'image_2'             => $image_2,
 			'image_3'             => $image_3,
-			// NEW: PDFs
 			'file_1'              => $file_1_base64,
 			'file_2'              => $file_2_base64,
 			'file_3'              => $file_3_base64,
