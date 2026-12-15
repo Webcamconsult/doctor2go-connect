@@ -1985,10 +1985,12 @@ function d2gc_user_email( $type, $user_email, $user_name, $admin_email = '', $li
 	// set header for confirmation mail (visitor / patient) and send mail
 	$sender  = d2gc_mail_sender();
 	$headers = 'From: ' . $sender['name'] . ' <' . $sender['email'] . '>' . "\r\n";
+	$headers .= 'Content-Type: text/html; charset=UTF-8' . "\r\n";
 	wp_mail( $user_email, $title, $msg, $headers );
 
 	// set headers for admin notification mail and send mail
 	$headers = 'From: ' . $user_name . ' <' . $user_email . '>' . "\r\n";
+	$headers .= 'Content-Type: text/html; charset=UTF-8' . "\r\n";
 	wp_mail( get_option( 'd2gc_recipient_address' ), $title, d2gc_html_email( $admin_content ), $headers );
 
 	return 'mail send';

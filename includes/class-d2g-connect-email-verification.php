@@ -131,6 +131,7 @@ class D2GC_Email_Verification {
 
 		$sender  = d2gc_mail_sender();
 		$headers = 'From: ' . $sender['name'] . ' <' . $sender['email'] . '>' . "\r\n";
+		$headers .= 'Content-Type: text/html; charset=UTF-8' . "\r\n";
 		return wp_mail( $user->user_email, __( 'Please confirm your e-mail address', 'doctor2go-connect' ), d2gc_html_email( $content ), $headers );
 	}
 

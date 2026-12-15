@@ -813,7 +813,10 @@ class D2gConnect_Public {
 	
 
 		// set header for email and send mail (names/addresses are sanitized, so no header injection)
-		$headers = array( 'From: ' . $from_name . ' <' . $from_email . '>' );
+		$headers = array(
+			'Content-Type: text/html; charset=UTF-8',
+			'From: ' . $from_name . ' <' . $from_email . '>',
+		);
 		if ( is_email( $reply_to ) ) {
 			$headers[] = 'Reply-To: ' . $reply_to;
 		}
