@@ -143,7 +143,7 @@ class D2GC_Privacy {
 	/** A patient account: role patient, and nothing that makes it a doctor or an admin. */
 	private static function is_patient_account( $user ) {
 		$roles = (array) $user->roles;
-		return in_array( 'patient', $roles, true ) && ! in_array( 'doctor', $roles, true ) && ! user_can( $user, 'edit_posts' );
+		return in_array( d2gc_name( 'patient_role' ), $roles, true ) && ! in_array( d2gc_name( 'doctor_role' ), $roles, true ) && ! user_can( $user, 'edit_posts' );
 	}
 
 	public static function export_account( $email ) {

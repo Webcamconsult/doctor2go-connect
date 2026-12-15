@@ -1004,7 +1004,7 @@ class D2GC_Booking_User {
 			'first_name'   => $user_data['user_first_name'],
 			'last_name'    => $user_data['user_last_name'],
 			'display_name' => $user_data['user_full_name'],
-			'role'         => 'patient',
+			'role'         => d2gc_name( 'patient_role' ),
 		);
 
 		$user = wp_insert_user( $user_input );

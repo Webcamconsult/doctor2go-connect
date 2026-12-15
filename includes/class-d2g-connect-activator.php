@@ -70,33 +70,20 @@ class D2gConnect_Activator {
 		flush_rewrite_rules();
 
 		add_role(
-			'doctor',
+			d2gc_name( 'doctor_role' ),
 			__( 'Doctor', 'doctor2go-connect' ),
 			array(
-				'read'                 => true,
-				'view_admin_dashboard' => false,
-				'activate_plugins'     => false,
-				'deactivate_plugins'   => false,
-				'd2g_capability'       => true,
-				'edit_posts'           => true,
-				'upload_files'         => true,
-				'publish_posts'        => true,
+				'read'          => true,
+				'edit_posts'    => true,
+				'upload_files'  => true,
+				'publish_posts' => true,
 			)
 		);
 
 		add_role(
-			'patient',
+			d2gc_name( 'patient_role' ),
 			__( 'Patient', 'doctor2go-connect' ),
-			array(
-				'read'                 => true,
-				'view_admin_dashboard' => false,
-				'activate_plugins'     => false,
-				'deactivate_plugins'   => false,
-				'd2g_capability'       => false,
-				'edit_posts'           => false,
-				'upload_files'         => false,
-				'publish_posts'        => false,
-			)
+			array( 'read' => true )
 		);
 	}
 

@@ -138,7 +138,7 @@ class D2GC_Doctor_Profile {
 	public static function d2gc_create_doc_profile_locally( $user_id, $userdata ) {
 
 		$user = get_userdata( $user_id );
-		if ( $user && in_array( 'doctor', (array) $user->roles, true ) && current_user_can( 'create_users' ) ) {
+		if ( $user && in_array( d2gc_name( 'doctor_role' ), (array) $user->roles, true ) && current_user_can( 'create_users' ) ) {
 
 			// creates the doctor profile post and sets some meta data (user_id and email)
 			$post = array(
@@ -169,7 +169,7 @@ class D2GC_Doctor_Profile {
 			'first_name'   => $user_data['user_first_name'],
 			'last_name'    => $user_data['user_last_name'],
 			'display_name' => $user_data['user_full_name'],
-			'role'         => 'doctor',
+			'role'         => d2gc_name( 'doctor_role' ),
 		);
 
 		$user = wp_insert_user( $user_input );
@@ -814,7 +814,7 @@ class D2GC_Doctor_Profile {
 	public static function d2gc_redirect_doctor() {
 		$currUser = wp_get_current_user();
 
-		if ( in_array( 'doctor', $currUser->roles, true ) ) {
+		if ( in_array( d2gc_name( 'doctor_role' ), $currUser->roles, true ) ) {
 			wp_safe_redirect( self::d2gc_page_url() );
 			exit;
 		}
@@ -831,7 +831,7 @@ class D2GC_Doctor_Profile {
 
 			$currUser = wp_get_current_user();
 
-			if ( in_array( 'doctor', $currUser->roles ) ) {
+			if ( in_array( d2gc_name( 'doctor_role' ), $currUser->roles ) ) {
 				if ( get_option( 'd2gc_admin_access' ) == 1 ) {
 					return;
 				}

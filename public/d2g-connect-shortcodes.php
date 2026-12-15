@@ -2327,7 +2327,7 @@ class D2gConnect_Shortcodes {
 						'user_email' => $email,
 						'first_name' => isset( $_POST['meta']['first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['meta']['first_name'] ) ) : '',
 						'last_name'  => isset( $_POST['meta']['last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['meta']['last_name'] ) ) : '',
-						'role'       => 'patient',
+						'role'       => d2gc_name( 'patient_role' ),
 					);
 
 					$user_id = wp_insert_user( $user_input );

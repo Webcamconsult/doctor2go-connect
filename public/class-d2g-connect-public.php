@@ -989,7 +989,7 @@ class D2gConnect_Public {
 				exit;
 			}
 
-			if ( in_array( 'patient', $user->roles, true ) ) {
+			if ( in_array( d2gc_name( 'patient_role' ), $user->roles, true ) ) {
 
 				$pageData = $d2gAdmin::d2gc_page_url( $currLang, 'patient_dashboard', true );
 

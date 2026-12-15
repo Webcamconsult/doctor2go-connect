@@ -1050,7 +1050,7 @@ class D2gConnect_Admin {
 		$user = wp_get_current_user();
 		/*@ Fetch only roles */
 		$currentUserRoles = $user->roles;
-		if ( in_array( 'doctor', $currentUserRoles ) || in_array( 'patient', $currentUserRoles ) || in_array( 'subscriber', $currentUserRoles ) ) {
+		if ( in_array( d2gc_name( 'doctor_role' ), $currentUserRoles ) || in_array( d2gc_name( 'patient_role' ), $currentUserRoles ) || in_array( 'subscriber', $currentUserRoles ) ) {
 			add_filter( 'show_admin_bar', '__return_false' );
 		}
 	}
