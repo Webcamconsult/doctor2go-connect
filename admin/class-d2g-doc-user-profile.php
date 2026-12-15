@@ -26,7 +26,7 @@ class D2GC_Doctor_Profile {
 		// this redirects the user with a doctor role to his profile edit page
 		add_action( 'wp_login', array( __CLASS__, 'd2gc_redirect_doctor' ), 10 );
 
-		// this resticts the admin access so that (this needs to become optional)
+		// doctors and patients do not use wp-admin
 		add_action( 'admin_init', array( __CLASS__, 'd2gc_restict_admin' ), 12 );
 
 		// adapt edit URL when polylang is used
@@ -43,22 +43,28 @@ class D2GC_Doctor_Profile {
 
 
 	/**
-	 * Meta keys that are managed by the WCC sync and may not be changed via the front-end profile form.
+	 * The fields of the front-end profile editor (shortcode d2gc_profile_edit) that are saved. Everything else in the
+	 * request is ignored, e.g. the fields that doctor2go.online manages (keys, locations, tariffs, status).
+	 *
+	 * @return string[] meta keys
 	 */
-	const D2GC_PROTECTED_DOC_META = array(
-		'd2g_user_id',
-		'user_key',
-		'wcc_user_id',
-		'wcc_status',
-		'organisation_key',
-		'organisation_subdomain',
-		'tariffs',
-		'vat_rules',
-		'locations_to_go',
-		'simple_booking_rules',
-		'd2g_vacation_periods',
-		'd2g_edit_url',
-	);
+	private static function d2gc_get_profile_fields() {
+		$fields = array(
+			'd2g_organisation', 'd2g_first_name', 'd2g_last_name', 'd2g_emp_title', 'd2g_address', 'd2g_zip', 'd2g_city',
+			'tel', 'd2g_mobile', 'd2g_main_email', 'sub_title', 'reg_nr', 'reg_country', 'reg_link',
+			'written_con_type', 'intake_type', 'edus', 'exps', 'pubs',
+		);
+		// editor off: the prices come from doctor2go.online
+		if ( d2gc_booking_rules_editor_enabled() ) {
+			$fields = array_merge( $fields, array( 'd2g_cal_code', 'd2g_intake_call', 'walk_in_price', 'walk_in_currency', 'written_con_price', 'written_con_currency', 'video_con_price', 'video_con_currency' ) );
+		}
+		/**
+		 * Filters the meta keys a doctor can save in the front-end profile editor.
+		 *
+		 * @param string[] $fields
+		 */
+		return (array) apply_filters( 'd2gc_doctor_profile_fields', $fields );
+	}
 
 	/**
 	 * Whether the current user may edit the given doctor profile.
@@ -546,18 +552,18 @@ class D2GC_Doctor_Profile {
 	public static function d2gc_update_doc() {
 		$nonce = isset($_POST['_wpnonce']) ? sanitize_text_field(wp_unslash($_POST['_wpnonce'])) : ''; if (!$nonce || !wp_verify_nonce($nonce, 'doc-update')) { wp_die('Invalid nonce'); }
 		
-		$post_data = wp_unslash($_POST);
-		$update_id = isset($post_data['update_id']) ? absint($post_data['update_id']) : 0;
+		$update_id = isset($_POST['update_id']) ? absint($_POST['update_id']) : 0;
 		if (!$update_id) wp_die('Invalid ID');
 		if (!self::d2gc_current_user_can_edit_doctor($update_id)) wp_die(esc_html__('You are not allowed to edit this profile.', 'doctor2go-connect'), 403);
-		$currLang = isset($post_data['d2g_lang']) ? sanitize_key($post_data['d2g_lang']) : '';
+		$currLang = sanitize_key(d2gc_get_post_text('d2g_lang'));
 
-		// META (sync-managed and private keys can not be changed from the front-end)
+		// META (only the fields of the profile editor)
 		$doc_data_meta = [];
-		if (isset($post_data['meta']) && is_array($post_data['meta'])) {
-			foreach ($post_data['meta'] as $meta_key => $meta_value) {
-				$meta_key = sanitize_key($meta_key);
-				if ('' === $meta_key || '_' === $meta_key[0] || in_array($meta_key, self::D2GC_PROTECTED_DOC_META, true)) continue;
+		if (isset($_POST['meta']) && is_array($_POST['meta'])) {
+			foreach (self::d2gc_get_profile_fields() as $meta_key) {
+				if (!isset($_POST['meta'][$meta_key])) continue;
+				$meta_value = map_deep(wp_unslash($_POST['meta'][$meta_key]), 'sanitize_text_field');
+				if (is_array($meta_value) !== in_array($meta_key, ['edus', 'exps', 'pubs'], true)) continue;
 				if ('edus' === $meta_key && is_array($meta_value)) {
 					$clean_items = [];
 					foreach ($meta_value as $item) if (is_array($item)) $clean_items[] = [
@@ -580,20 +586,20 @@ class D2GC_Doctor_Profile {
 					$doc_data_meta[$meta_key] = $clean_items;
 				} elseif ('pubs' === $meta_key && is_array($meta_value)) {
 					$clean_items = [];
-					foreach ($meta_value as $item) if (is_array($item)) $clean_items[] = [
+					foreach ($meta_value as $row => $item) if (is_array($item)) $clean_items[] = [
 						'd2g_pub_title'   => sanitize_text_field($item['d2g_pub_title'] ?? ''),
-						'd2g_pub_link'    => esc_url_raw($item['d2g_pub_link'] ?? ''),
+						'd2g_pub_link'    => isset($_POST['meta']['pubs'][$row]['d2g_pub_link']) ? esc_url_raw(wp_unslash($_POST['meta']['pubs'][$row]['d2g_pub_link'])) : '',
 						'd2g_pub_journal' => sanitize_text_field($item['d2g_pub_journal'] ?? ''),
 						'd2g_pub_type'    => sanitize_text_field($item['d2g_pub_type'] ?? ''),
 						'd2g_pub_author'  => sanitize_text_field($item['d2g_pub_author'] ?? ''),
 						'd2g_pub_date'    => sanitize_text_field($item['d2g_pub_date'] ?? ''),
 					];
 					$doc_data_meta[$meta_key] = $clean_items;
-				} elseif ('reg_link' === $meta_key && is_string($meta_value)) {
+				} elseif ('reg_link' === $meta_key) {
 					// a URL: sanitize_text_field() would remove the %xx parts and break the link
-					$doc_data_meta[$meta_key] = esc_url_raw($meta_value);
+					$doc_data_meta[$meta_key] = isset($_POST['meta']['reg_link']) ? esc_url_raw(wp_unslash($_POST['meta']['reg_link'])) : '';
 				} else {
-					$doc_data_meta[$meta_key] = is_array($meta_value) ? array_map('sanitize_text_field', $meta_value) : sanitize_text_field($meta_value);
+					$doc_data_meta[$meta_key] = $meta_value;
 				}
 			}
 		}
@@ -601,27 +607,26 @@ class D2GC_Doctor_Profile {
 		// TAX (only the doctor taxonomies shown in the UI, so e.g. the Polylang language can not be changed)
 		$doc_tax     = [];
 		$allowed_tax = array_keys(wp_filter_object_list(get_object_taxonomies(d2gc_name( 'doctor' ), 'objects'), ['show_ui' => true]));
-		if (isset($post_data['tax']) && is_array($post_data['tax'])) {
-			foreach ($post_data['tax'] as $tax_key => $tax_value) {
+		if (isset($_POST['tax']) && is_array($_POST['tax'])) {
+			foreach (map_deep(wp_unslash($_POST['tax']), 'sanitize_text_field') as $tax_key => $tax_value) {
 				$tax_key = sanitize_key($tax_key);
 				$tax_key = D2gConnect_Admin::d2gc_get_d2g_taxonomies()[$tax_key] ?? $tax_key;
 				if (!in_array($tax_key, $allowed_tax, true)) continue;
-				if (is_array($tax_value)) $doc_tax[$tax_key] = array_map('sanitize_text_field', $tax_value);
-				else $doc_tax[$tax_key] = sanitize_text_field($tax_value);
+				$doc_tax[$tax_key] = $tax_value;
 			}
 		}
 
 		// STATUS (doctors can not publish a profile that has been deactivated in WCC)
 		$current_status = get_post_status($update_id);
-		$post_status    = sanitize_key($post_data['post_status'] ?? $current_status);
+		$post_status    = isset($_POST['post_status']) ? sanitize_key(wp_unslash($_POST['post_status'])) : $current_status;
 		if (!in_array($post_status, ['draft', 'pending', 'publish'], true)) $post_status = $current_status;
 		if ('publish' === $post_status && 'publish' !== $current_status && 'inactive' === get_post_meta($update_id, 'wcc_status', true) && !current_user_can('edit_others_posts')) $post_status = $current_status;
 
 		// Prepare Post Update
 		$my_update = [
 			'ID'           => $update_id,
-			'post_title'   => sanitize_text_field($post_data['post_title'] ?? ''),
-			'post_content' => wp_kses_post($post_data['docdesc'] ?? ''),
+			'post_title'   => d2gc_get_post_text('post_title'),
+			'post_content' => isset($_POST['docdesc']) ? wp_kses_post(wp_unslash($_POST['docdesc'])) : '',
 			'post_status'  => $post_status,
 		];
 		$insertID = wp_update_post($my_update, true);
@@ -820,31 +825,32 @@ class D2GC_Doctor_Profile {
 		}
 	}
 
-	// this needs to become optional
+	/**
+	 * (admin_init) Doctors and patients use the pages on the website instead of wp-admin: doctors go to their profile
+	 * editor (unless the setting allows them in wp-admin), patients to the home page. Users who can also edit pages
+	 * (editors, administrators) and all other roles are not affected, nor are forms that are sent to admin-post.php.
+	 */
 	public static function d2gc_restict_admin() {
+		global $pagenow;
 
-		$new_url = self::d2gc_page_url();
-
-		if ( wp_doing_ajax() || current_user_can( 'delete_pages' ) || current_user_can( 'delete_others_posts' ) ) {
+		if ( wp_doing_ajax() || 'admin-post.php' === $pagenow || current_user_can( 'delete_pages' ) || current_user_can( 'delete_others_posts' ) ) {
 			return;
-		} else {
-
-			$currUser = wp_get_current_user();
-
-			if ( in_array( d2gc_name( 'doctor_role' ), $currUser->roles ) ) {
-				if ( get_option( 'd2gc_admin_access' ) == 1 ) {
-					return;
-				}
-				$new_url = self::d2gc_page_url();
-			} else {
-				$new_url = home_url();
-			}
-			header( 'Refresh: 2; ' . esc_url( $new_url ) );
-
-			wp_die(
-				esc_html( 'You will now be redirected to your profile edit page', 'doctor2go-connect' ),
-			);
 		}
+
+		$roles = (array) wp_get_current_user()->roles;
+		if ( in_array( d2gc_name( 'doctor_role' ), $roles, true ) ) {
+			if ( 1 === (int) get_option( 'd2gc_admin_access' ) ) {
+				return;
+			}
+			$url = self::d2gc_page_url();
+		} elseif ( in_array( d2gc_name( 'patient_role' ), $roles, true ) ) {
+			$url = home_url( '/' );
+		} else {
+			return;
+		}
+
+		wp_safe_redirect( $url ? $url : home_url( '/' ) );
+		exit;
 	}
 }
 
