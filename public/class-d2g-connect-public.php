@@ -1005,7 +1005,7 @@ class D2gConnect_Public {
 				wp_safe_redirect( $pageData['url'] );
 				exit;
 
-			} elseif ( in_array( 'administrator', $user->roles, true ) ) {
+			} elseif ( user_can( $user, 'manage_options' ) ) { // also network admins without a role on this site
 
 				wp_safe_redirect( admin_url() );
 				exit;
