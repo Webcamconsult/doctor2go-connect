@@ -2569,16 +2569,16 @@ class D2gConnect_Shortcodes {
         }
         ?>
 		<div class="alignwide p_dashboard mt-5">
-			<div class="row">
+			<div class="row g-4">
 				<?php
 				foreach ( $pages as $page => $image ) {
 					$pageData = $d2gAdmin::d2gc_page_url( $currLang, $page, true );
 					?>
-					<div class="col-sm-3">
-						<div class="card p-5 text-center h-100">
+					<div class="col-sm-6 col-lg-3">
+						<div class="card p-4 text-center h-100">
 							<a class="text-decoration-none" href="<?php echo esc_url( $pageData['url'] ); ?>">
 								<span class="icon <?php echo esc_attr( $image ); ?> display-4"></span>
-								<h3 class="card-title text-primary"><?php echo esc_html( $pageData['title'] ); ?></h3>
+								<h3 class="card-title text-primary fs-4"><?php echo esc_html( $pageData['title'] ); ?></h3>
 							</a>
 						</div>
 					</div>

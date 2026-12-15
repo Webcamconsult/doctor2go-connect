@@ -1,19 +1,14 @@
 /***************************/
 /* SECTION: General */
-.simple_hide{
+/* class twice: stronger than the layout classes of themes (.row, .alert), and scripts can still show it */
+.simple_hide.simple_hide{
   display: none;
 }
-/* menu items with the class logged_in / not_logged_in */
-.logged_in{
+/* menu items with the class logged_in / not_logged_in / doctor (not for patients) */
+body:not(.logged-in) .logged_in,
+body.logged-in .not_logged_in,
+body.logged_patient:not(.logged_doctor) :is(.menu-item, .wp-block-navigation-item).doctor{
   display: none;
-}
-body.logged-in{
-  .not_logged_in{
-    display: none;
-  }
-  .logged_in{
-    display: block;
-  }
 }
 figure {
     margin: 0;
