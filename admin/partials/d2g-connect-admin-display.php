@@ -556,7 +556,7 @@ if ( $d2gc_has_translations ) {
 						<p><?php echo esc_html__( 'Only enable while investigating an issue.', 'doctor2go-connect' ); ?></p>
 					</header>
 					<div class="d2gc-card__body">
-						<?php $d2gc_toggle( 'd2g_debug', __( 'Activate debug logging', 'doctor2go-connect' ), __( 'Writes extra details to the PHP error log when a request fails (e.g. the written consultation form). Only enable temporarily while investigating an issue.', 'doctor2go-connect' ) ); ?>
+						<?php $d2gc_toggle( 'd2gc_debug', __( 'Activate debug logging', 'doctor2go-connect' ), __( 'Writes extra details to the PHP error log when a request fails (e.g. the written consultation form). Only enable temporarily while investigating an issue.', 'doctor2go-connect' ) ); ?>
 					</div>
 				</section>
 

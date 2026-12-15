@@ -65,7 +65,7 @@ class D2GC_Profile_Data {
 			$this->edus = $this->d2gc_unserialzer_checker( $this->doctor_meta['edus'] ?? '' );
 			$this->pubs = $this->d2gc_unserialzer_checker( $this->doctor_meta['pubs'] ?? '' );
 		} else {
-			if ( get_option( 'd2g_debug' ) == 1 ) {
+			if ( get_option( 'd2gc_debug' ) == 1 ) {
 				error_log( 'Warning: $this->doctor is not an object: ' . print_r( $this->doctor, true ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log,WordPress.PHP.DevelopmentFunctions.error_log_print_r -- Debug logging.
 			}
 			$this->doctor_profile_ID = null; // fallback
@@ -191,7 +191,7 @@ class D2GC_Profile_Data {
 			$timeZoneChange = new DateTimeZone( $timezone );
 			$datetimeObj->setTimezone( $timeZoneChange );
 
-			$this->firstAvailibility = $datetimeObj->format( 'd/m/Y' ) . ' ' . esc_html__( ' at ', 'doctor2go-connect' ) . ' ' . $datetimeObj->format( 'H:i' ) . '  (' . explode( '/', $timezone )[1] . ') ' . '<span class=" icon-info"></span><div class="hidden_info simple_hide">' . esc_html__( 'First availability', 'doctor2go-connect' ) . '</div>';
+			$this->firstAvailibility = $datetimeObj->format( 'd/m/Y' ) . ' ' . esc_html__( ' at ', 'doctor2go-connect' ) . ' ' . $datetimeObj->format( 'H:i' ) . '  (' . d2gc_get_timezone_city( $timezone ) . ') ' . '<span class=" icon-info"></span><div class="hidden_info simple_hide">' . esc_html__( 'First availability', 'doctor2go-connect' ) . '</div>';
 			return $this->firstAvailibility;
 
 		}

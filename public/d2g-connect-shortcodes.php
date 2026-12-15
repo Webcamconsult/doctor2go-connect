@@ -40,6 +40,9 @@ class D2gConnect_Shortcodes {
 	 */
 	private $version;
 
+	/** @var string[]|null errors of the account settings form, null = not submitted */
+	private $account_errors = null;
+
 	/**
 	 * Initialize the class and set its properties.
 	 *
@@ -2154,11 +2157,8 @@ class D2gConnect_Shortcodes {
 				return '<p class="error">' . esc_html__( 'Security check failed. Please reload the page and try again.', 'doctor2go-connect' ) . '</p>';
 			}
 
-			// passwords are never sanitized, that would change them
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$new_password = isset( $_POST['new_password'] ) ? wp_unslash( $_POST['new_password'] ) : '';
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$confirm_password = isset( $_POST['confirm_password'] ) ? wp_unslash( $_POST['confirm_password'] ) : '';
+			$new_password     = d2gc_get_post_password( 'new_password' );
+			$confirm_password = d2gc_get_post_password( 'confirm_password' );
 
 			if ( '' === $new_password || '' === $confirm_password ) {
 				return '<p class="error">' . esc_html__( 'Please enter your new password twice.', 'doctor2go-connect' ) . '</p>' .
@@ -2167,6 +2167,11 @@ class D2gConnect_Shortcodes {
 
 			if ( $new_password !== $confirm_password ) {
 				return '<p class="error">' . esc_html__( 'Passwords do not match. Please try again.', 'doctor2go-connect' ) . '</p>' .
+					$this->custom_reset_password_form_html( $login, $reset_key );
+			}
+
+			if ( ! d2gc_is_strong_password( $new_password ) ) {
+				return '<p class="error">' . esc_html( d2gc_password_rules_text() ) . '</p>' .
 					$this->custom_reset_password_form_html( $login, $reset_key );
 			}
 
@@ -2210,16 +2215,22 @@ class D2gConnect_Shortcodes {
 				<input type="hidden" name="key" value="<?php echo esc_attr( $reset_key ); ?>">
 
 				<div class="mb-3">
+                    <div class="alert alert-info">
+                        <?php echo esc_html( d2gc_password_rules_text() ); ?>
+                    </div>
+
 					<label for="new_password" class="form-label">
 						<?php echo esc_html__( 'New Password', 'doctor2go-connect' ); ?>
 					</label>
                     <div class="input-group">
-                        <input type="password" name="new_password" id="new_password" class="form-control js-password-field" required>
+                        <input type="password" name="new_password" id="new_password" class="form-control js-password-field pass1" required>
                         <button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="Show password">
                             <i class="icon d2cif-eye"></i>
                         </button>
                     </div>
 				</div>
+
+				<div id="result" class="info alert alert-danger simple_hide" style="width:100%!important;"></div>
 
 				<div class="mb-3">
 					<label for="confirm_password" class="form-label">
@@ -2266,8 +2277,8 @@ class D2gConnect_Shortcodes {
 
 				$email              = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
 				$username           = ( ! empty( $email ) && is_email( $email ) ) ? explode( '@', $email )[0] . time() : '';
-				$password           = isset( $_POST['password'] ) ? sanitize_text_field( wp_unslash( $_POST['password'] ) ) : '';
-				$confirm_password   = isset( $_POST['confirm_password'] ) ? sanitize_text_field( wp_unslash( $_POST['confirm_password'] ) ) : '';
+				$password           = d2gc_get_post_password( 'password' );
+				$confirm_password   = d2gc_get_post_password( 'confirm_password' );
 				$recaptcha_response = isset( $_POST['g-recaptcha-response'] ) ? sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) ) : '';
 
 				if ( get_option( 'd2gc_recaptcha_site_key' ) ) {
@@ -2298,6 +2309,10 @@ class D2gConnect_Shortcodes {
 
 				if ( $password !== $confirm_password ) {
 					$errors[] = __( 'Passwords do not match.', 'doctor2go-connect' );
+				}
+
+				if ( ! empty( $password ) && ! d2gc_is_strong_password( $password ) ) {
+					$errors[] = d2gc_password_rules_text();
 				}
 
 				if ( username_exists( $username ) || email_exists( $email ) ) {
@@ -2443,7 +2458,7 @@ class D2gConnect_Shortcodes {
 
 				<div class="mb-3">
                     <div class="alert alert-info">
-                        <?php echo esc_html__( 'Your password must be at least 12 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character.', 'doctor2go-connect' ); ?>
+                        <?php echo esc_html( d2gc_password_rules_text() ); ?>
                     </div>
 
 					<label for="pass1" class="form-label">
@@ -2497,7 +2512,7 @@ class D2gConnect_Shortcodes {
 			'd2gcRegistrationVars',
 			array(
 				'msg_required'      => esc_html__( 'Please fill in all marked fields. ', 'doctor2go-connect' ),
-				'msg_pass_short'    => esc_html__( 'Your password is too short. ', 'doctor2go-connect' ),
+				'msg_pass_short'    => esc_html( d2gc_password_rules_text() ),
 				'msg_pass_match'    => esc_html__( 'Your passwords do not match. ', 'doctor2go-connect' ),
 				'msg_email_invalid' => esc_html__( 'You have entered an invalid e-mail. ', 'doctor2go-connect' ),
 				'msg_privacy'       => esc_html__( 'You must accept the privacy rules. ', 'doctor2go-connect' ),
@@ -2573,7 +2588,7 @@ class D2gConnect_Shortcodes {
         <?php if ( '1' === get_option( 'd2gc_activate_2fa_link' ) ) { ?>
 			<div class="btn_wrapper alignwide mt-5 mb-5 alert alert-info">
                 <h4 class="h4"><?php esc_html_e( 'For your security, we recommend that you enable two-factor authentication (2FA) for your account.', 'doctor2go-connect' ); ?></h4>
-				<a class="btn btn-primary" href="/wp/wp-login.php?itsec_after_interstitial=2fa-on-board"><?php esc_html_e( 'configure 2FA', 'doctor2go-connect' ); ?></a>
+				<a class="btn btn-primary" href="<?php echo esc_url( site_url( 'wp-login.php?itsec_after_interstitial=2fa-on-board', 'login' ) ); ?>"><?php esc_html_e( 'configure 2FA', 'doctor2go-connect' ); ?></a>
 			</div>
 		<?php } ?>
 		<?php
@@ -2821,6 +2836,55 @@ class D2gConnect_Shortcodes {
 		}
 	}
 
+	/**
+	 * (template_redirect) Saves the account settings form. Before any output, so the login cookie can be renewed after
+	 * a password change. The errors are shown by the shortcode.
+	 */
+	public function d2gc_save_account_settings() {
+		if ( ! is_user_logged_in() || ! isset( $_SERVER['REQUEST_METHOD'] ) || 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) || ! isset( $_POST['custom_registration'] ) ) {
+			return;
+		}
+
+		$user_id = get_current_user_id();
+		$errors  = array();
+
+		if ( ! isset( $_POST['d2g_account_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['d2g_account_nonce'] ) ), 'd2g_account_action') ) {
+			$errors[] = __( 'Security check failed. Please refresh the page and try again.', 'doctor2go-connect' );
+		}
+
+		$email            = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+		$password         = d2gc_get_post_password( 'password' );
+		$confirm_password = d2gc_get_post_password( 'confirm_password' );
+
+		if ( empty( $email ) ) {
+			$errors[] = __( 'All fields are required.', 'doctor2go-connect' );
+		} elseif ( ! is_email( $email ) ) {
+			$errors[] = __( 'Please provide a valid email address.', 'doctor2go-connect' );
+		}
+
+		if ( ! empty( $password ) || ! empty( $confirm_password ) ) {
+			if ( empty( $password ) || empty( $confirm_password ) ) {
+				$errors[] = __( 'Please fill in both password fields.', 'doctor2go-connect' );
+			} elseif ( $password !== $confirm_password ) {
+				$errors[] = __( 'Passwords do not match.', 'doctor2go-connect' );
+			} elseif ( ! d2gc_is_strong_password( $password ) ) {
+				$errors[] = d2gc_password_rules_text();
+			}
+		}
+
+		if ( empty( $errors ) ) {
+			$this->save_patient_meta( $user_id );
+
+			if ( ! empty( $password ) ) {
+				wp_set_password( $password, $user_id );
+				// the old login cookie is no longer valid: set a new one for the same session
+				wp_set_auth_cookie( $user_id, false, '', wp_get_session_token() );
+			}
+		}
+
+		$this->account_errors = $errors;
+	}
+
 	//
 	// shortcode account settings
 	public function d2gc_account_settings() {
@@ -2830,39 +2894,7 @@ class D2gConnect_Shortcodes {
 
 		$user_id   = get_current_user_id();
 		$timezones = d2gc_timezones();
-		$errors    = array();
-
-		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) && isset( $_POST['custom_registration'] )) {
-			if ( ! isset( $_POST['d2g_account_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['d2g_account_nonce'] ) ), 'd2g_account_action') ) {
-				$errors[] = __( 'Security check failed. Please refresh the page and try again.', 'doctor2go-connect' );
-			}
-
-			$email            = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
-			$password         = isset( $_POST['password'] ) ? sanitize_text_field( wp_unslash( $_POST['password'] ) ) : '';
-			$confirm_password = isset( $_POST['confirm_password'] ) ? sanitize_text_field( wp_unslash( $_POST['confirm_password'] ) ) : '';
-
-			if ( empty( $email ) ) {
-				$errors[] = __( 'All fields are required.', 'doctor2go-connect' );
-			} elseif ( ! is_email( $email ) ) {
-				$errors[] = __( 'Please provide a valid email address.', 'doctor2go-connect' );
-			}
-
-			if ( ! empty( $password ) || ! empty( $confirm_password ) ) {
-				if ( empty( $password ) || empty( $confirm_password ) ) {
-					$errors[] = __( 'Please fill in both password fields.', 'doctor2go-connect' );
-				} elseif ( $password !== $confirm_password ) {
-					$errors[] = __( 'Passwords do not match.', 'doctor2go-connect' );
-				}
-			}
-
-			if ( empty( $errors ) ) {
-				$this->save_patient_meta( $user_id );
-			}
-
-			if ( empty( $errors ) && ! empty( $password ) ) {
-				wp_set_password( $password, $user_id );
-			}
-		}
+		$errors    = (array) $this->account_errors;
 
 		$current_user = wp_get_current_user();
 		$user_meta    = get_user_meta( $user_id );
@@ -2876,11 +2908,7 @@ class D2gConnect_Shortcodes {
                     foreach ( $errors as $error ) {
                         echo '<p class="alert alert-danger">' . esc_html( $error ) . '</p>';
                     }
-                } elseif (
-                    isset( $_SERVER['REQUEST_METHOD'] ) &&
-                    'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) &&
-                    isset( $_POST['custom_registration'] )
-                ) {
+                } elseif ( null !== $this->account_errors ) {
                     echo '<p class="success">' . esc_html__( 'Update was successful.', 'doctor2go-connect' ) . '</p>';
                 }
                 ?>
@@ -2942,6 +2970,10 @@ class D2gConnect_Shortcodes {
 
                     <p class="mb-3 text-warning"><?php echo esc_html__( 'Only fill in the password fields, if you want to change your password.', 'doctor2go-connect' ); ?></p>
 
+                    <div class="alert alert-info">
+                        <?php echo esc_html( d2gc_password_rules_text() ); ?>
+                    </div>
+
                     <div class="mb-3">
                         <label for="password" class="form-label"><?php echo esc_html__( 'Password', 'doctor2go-connect' ); ?></label>
                         <div class="input-group">
@@ -2975,7 +3007,7 @@ class D2gConnect_Shortcodes {
 		<?php if ( '1' === get_option( 'd2gc_activate_2fa_link' ) ) { ?>
 			<div class="btn_wrapper alignwide mt-5 mb-5 alert alert-info">
                 <h4 class="h4"><?php esc_html_e( 'For your security, we recommend that you enable two-factor authentication (2FA) for your account.', 'doctor2go-connect' ); ?></h4>
-				<a class="btn btn-primary" href="/wp/wp-login.php?itsec_after_interstitial=2fa-on-board"><?php esc_html_e( 'configure 2FA', 'doctor2go-connect' ); ?></a>
+				<a class="btn btn-primary" href="<?php echo esc_url( site_url( 'wp-login.php?itsec_after_interstitial=2fa-on-board', 'login' ) ); ?>"><?php esc_html_e( 'configure 2FA', 'doctor2go-connect' ); ?></a>
 			</div>
 		<?php } ?>
 

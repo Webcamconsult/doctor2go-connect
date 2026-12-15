@@ -1,23 +1,16 @@
+// Keeps the timezone of the visitor in a cookie (30 days), PHP reads it with d2gc_get_user_timezone().
 document.addEventListener('DOMContentLoaded', () => {
-    // Detect the user's timezone
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (!timezone) {
+        return;
+    }
 
-    // Send the timezone to WordPress via AJAX
-    fetch(d2gcTimezone.ajax_url, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: new URLSearchParams({
-            action: 'd2gc_save_user_timezone',
-            timezone: timezone,
-        }),
-    })
-    .then(response => response.json())
-    .then(data => {
-        //console.log('Timezone saved:', data);
-    })
-    .catch(error => {
-        console.error('Error saving timezone:', error);
-    });
+    let cookie = 'd2gc_user_timezone=' + encodeURIComponent(timezone) + '; max-age=' + (30 * 24 * 60 * 60) + '; path=' + d2gcTimezone.path + '; SameSite=Lax';
+    if (d2gcTimezone.domain) {
+        cookie += '; domain=' + d2gcTimezone.domain;
+    }
+    if (window.location.protocol === 'https:') {
+        cookie += '; Secure';
+    }
+    document.cookie = cookie;
 });

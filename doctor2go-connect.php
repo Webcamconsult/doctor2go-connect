@@ -80,21 +80,31 @@ add_action(
 add_action(
 	'plugins_loaded',
 	function () {
-		if ( get_option( 'd2gc_options_migrated' ) ) {
+		$migrated = (int) get_option( 'd2gc_options_migrated' );
+		if ( $migrated >= 2 ) {
 			return;
 		}
+
+		// 2: the debug setting and the cron jobs got the d2gc_ prefix in 1.0.4 (missing jobs are scheduled again on init)
+		if ( null === get_option( 'd2gc_debug', null ) && null !== get_option( 'd2g_debug', null ) ) {
+			add_option( 'd2gc_debug', (int) get_option( 'd2g_debug' ) );
+		}
+		wp_unschedule_hook( 'd2g_sync_doctors' );
+		wp_unschedule_hook( 'd2g_sync_single_doctor' );
+		wp_unschedule_hook( 'd2gc_retry_leads' ); // used the old interval
+		update_option( 'd2gc_options_migrated', 2 );
+		if ( 1 === $migrated ) {
+			return;
+		}
+
 		global $wpdb;
 		$old = $wpdb->get_results( $wpdb->prepare( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'd2g_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		foreach ( $old as $row ) {
-			if ( 'd2g_debug' === $row->option_name ) {
-				continue; // still used under its old name
-			}
 			$new = 'd2gc_' . substr( $row->option_name, 4 );
 			if ( null === get_option( $new, null ) ) {
 				add_option( $new, maybe_unserialize( $row->option_value ) );
 			}
 		}
-		update_option( 'd2gc_options_migrated', 1 );
 	}
 );
 

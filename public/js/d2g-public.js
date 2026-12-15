@@ -702,7 +702,7 @@ jQuery(document).ready(function ($) {
             }
         });
 
-        if (pass.length < 8) {
+        if (checkStrength(pass).check !== 'OK') {
             checker = true;
             checker_message += ' ' + d2gcRegistrationVars.msg_pass_short;
         }

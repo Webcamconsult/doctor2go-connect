@@ -178,6 +178,13 @@ Please use the support forum of this plugin on WordPress.org.
 * Fixed: monthly booking rules (advanced editor) were saved as weekly rules on the website.
 * Fixed: PHP warnings for new pages, the users list, patients without bookings and doctors without data.
 * Fixed: the placeholder image for doctors without a photo.
+* Security: saving doctors, pages and e-mail templates in wp-admin also checks the permission of the user.
+* Security: new passwords need at least 12 characters with upper and lower case letters, a number and a special character, in all forms. Existing passwords keep working.
+* Fixed: passwords with special characters work after registration, password reset and in the account settings.
+* Fixed: you stay logged in after changing your password in the account settings.
+* Fixed: the 2FA button works on every website, also when WordPress is not in the folder /wp.
+* Changed: the browser stores the timezone of the visitor itself, without a request to the website.
+* Changed: prefixes for the cron jobs and the debug setting, existing websites switch by themselves.
 * Translations completed: Romanian, German, Spanish and Dutch.
 
 = 1.0.3 =

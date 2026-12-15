@@ -1,0 +1,5 @@
+# not in the release zip (git archive)
+.gitattributes export-ignore
+.gitignore export-ignore
+phpcs.xml export-ignore
+public/js/derm2check-register-zoeken.user.js export-ignore

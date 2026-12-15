@@ -308,10 +308,10 @@ class D2gConnect {
 		$this->loader->add_filter('cron_schedules', $cron, 'add_cron_schedules');
 
 		// Queue all doctors (main cron)
-		$this->loader->add_action('d2g_sync_doctors', $cron, 'queue_doctors');
+		$this->loader->add_action( D2gConnect_Cron::HOOK, $cron, 'queue_doctors');
 
 		// Background worker: 1 doctor = 1 job
-		$this->loader->add_action('d2g_sync_single_doctor', $worker, 'sync_single_doctor', 10, 1);
+		$this->loader->add_action( D2gConnect_Cron::DOCTOR_HOOK, $worker, 'sync_single_doctor', 10, 1);
 
 		// Reschedule the main cron when it got lost (it used to be scheduled on activation only)
 		$this->loader->add_action('init', $cron, 'ensure_scheduled');

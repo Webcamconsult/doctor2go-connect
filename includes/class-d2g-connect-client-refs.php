@@ -290,7 +290,7 @@ class D2GC_Client_Refs {
 				'created_at'     => gmdate( 'Y-m-d H:i:s', $now ),
 			)
 		);
-		if ( ! $saved && get_option( 'd2g_debug' ) == 1 ) {
+		if ( ! $saved && get_option( 'd2gc_debug' ) == 1 ) {
 			error_log( 'D2GC client refs: row could not be saved: ' . $wpdb->last_error ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug logging.
 		}
 

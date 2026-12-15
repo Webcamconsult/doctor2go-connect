@@ -86,7 +86,7 @@ class D2GC_Rest {
 
 		$payload = self::get_payload( $request );
 		$data    = $response->get_data();
-		$debug   = 1 === (int) get_option( 'd2g_debug' );
+		$debug   = 1 === (int) get_option( 'd2gc_debug' );
 
 		$entry = array(
 			'time'         => current_time( 'mysql' ),

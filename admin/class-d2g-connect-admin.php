@@ -620,7 +620,11 @@ class D2gConnect_Admin {
 		}
 
 		if ( 'd2g_edit_url' === $column ) {
-			echo wp_kses_post( get_post_meta( $post_id, 'd2g_edit_url', true ) );
+			// the profile editor in the language of this doctor
+			$url = D2GC_Doctor_Profile::d2gc_page_url( (string) D2GC_Translations::get_post_language( $post_id ) );
+			if ( $url ) {
+				echo '<a target="_blank" href="' . esc_url( add_query_arg( 'edit', $post_id, $url ) ) . '">' . esc_html__( 'edit', 'doctor2go-connect' ) . '</a>';
+			}
 		}
 
 		if ( 'organisation_subdomain' === $column ) {
@@ -779,7 +783,7 @@ class D2gConnect_Admin {
 			'd2gc_activate_custom_password_mail' => 'absint',
 			'd2gc_activate_custom_login_registration' => 'absint',
 			'd2gc_disable_booking_rules_editor' => 'absint',
-			'd2g_debug' => 'absint',
+			'd2gc_debug' => 'absint',
 			'd2gc_newsletter_signup' => 'absint',
 			D2GC_Lead_Form::OPT_DOCTOR => 'absint',
 			D2GC_Lead_Form::OPT_DOCTOR_DELAY => array( $this, 'd2gc_sanitize_number_or_empty' ),
@@ -973,17 +977,12 @@ class D2gConnect_Admin {
 
 		if ( in_array( get_post_type( $post_id ), $included_cpts ) ) {
 
-			// the profile editor in the language of this post (not of the current request, e.g. a REST call from WCC)
-			$new_url = D2GC_Doctor_Profile::d2gc_page_url( (string) D2GC_Translations::get_post_language( $post_id ) );
-
-			update_post_meta( $post_id, 'd2g_edit_url', '<a target="_blank" href="' . $new_url . '?edit=' . $post_id . '">edit</a>' );
-
-			// if our nonce isn't there, or we can't verify it, bail
+			// only the form of the meta boxes, by a user who may edit this post
 			$nonce = isset( $_POST['meta_box_nonce'] )
 				? sanitize_text_field( wp_unslash( $_POST['meta_box_nonce'] ) )
 				: '';
 
-			if ( ! wp_verify_nonce( $nonce, 'd2g_meta_box_nonce' ) ) {
+			if ( ! wp_verify_nonce( $nonce, 'd2g_meta_box_nonce' ) || ! current_user_can( 'edit_post', $post_id ) ) {
 				return;
 			}
 

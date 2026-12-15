@@ -7,9 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @package d2g-connect
  */
-// Register AJAX callback + script for saving timezone
-add_action( 'wp_ajax_d2gc_save_user_timezone', 'd2gc_save_user_timezone' );
-add_action( 'wp_ajax_nopriv_d2gc_save_user_timezone', 'd2gc_save_user_timezone' );
+// script that keeps the timezone of the visitor in a cookie
 add_action( 'wp_enqueue_scripts', 'd2gc_enqueue_timezone_script' );
 
 add_action( 'after_setup_theme', 'd2gc_load_single_d2g_doctor_hooks' );
@@ -655,7 +653,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
 
 			$timeZoneChange = new DateTimeZone( $timezone );
 			$datetimeObj->setTimezone( $timeZoneChange );
-			$firstAvailibility = $datetimeObj->format( 'd/m/Y' ) . ' ' . esc_html__( ' - ', 'doctor2go-connect' ) . ' ' . $datetimeObj->format( 'H:i' ) . '  (' . explode( '/', $timezone )[1] . ')';
+			$firstAvailibility = $datetimeObj->format( 'd/m/Y' ) . ' ' . esc_html__( ' - ', 'doctor2go-connect' ) . ' ' . $datetimeObj->format( 'H:i' ) . '  (' . d2gc_get_timezone_city( $timezone ) . ')';
 
 		} else {
 			$firstAvailibility = '';
@@ -1258,7 +1256,7 @@ function d2gc_newsletter_subscribe( $email, $first_name = '', $last_name = '' ) 
 	);
 
 	if ( is_wp_error( $result ) ) {
-		if ( get_option( 'd2g_debug' ) == 1 ) {
+		if ( get_option( 'd2gc_debug' ) == 1 ) {
 			error_log( 'D2GC newsletter sign up failed: ' . $result->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug logging.
 		}
 		return false;
@@ -2116,51 +2114,31 @@ function d2gc_sort_terms_hierarchicaly( array $cats, $parentId = 0 ) {
 }
 
 
-function d2gc_save_user_timezone() {
-
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing
-	$timezone = isset( $_POST['timezone'] )
-		? sanitize_text_field( wp_unslash( $_POST['timezone'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Missing
-		: '';
-
-	if ( $timezone !== '' ) {
-
-		// Store in cookie for 30 days
-		setcookie(
-			'd2g_user_timezone',
-			$timezone,
-			time() + MONTH_IN_SECONDS,
-			COOKIEPATH,
-			COOKIE_DOMAIN
-		);
-
-		wp_send_json_success(
-			array(
-				'message'  => 'Timezone saved successfully!',
-				'timezone' => $timezone,
-			)
-		);
-	}
-
-	wp_send_json_error( array( 'message' => 'Timezone not provided.' ) );
-}
-
-
 function d2gc_enqueue_timezone_script() {
 	wp_enqueue_script( 'd2gc-timezone', D2GC_PLUGIN_URL . 'public/js/timezone.js', array(), (string) filemtime( D2GC_PLUGIN_DIR . 'public/js/timezone.js' ), true );
 
-	// Pass the AJAX URL to the script
-	wp_localize_script( 'd2gc-timezone', 'd2gcTimezone', array( 'ajax_url' => admin_url( 'admin-ajax.php' ) ) );
+	// where the cookie is valid
+	wp_localize_script( 'd2gc-timezone', 'd2gcTimezone', array( 'path' => COOKIEPATH ? COOKIEPATH : '/', 'domain' => (string) COOKIE_DOMAIN ) );
 }
 
 
-// retrive user timezone in php
+/**
+ * Timezone of the visitor from the cookie, only when PHP knows it.
+ *
+ * @return string e.g. Europe/Amsterdam, '' when unknown
+ */
 function d2gc_get_user_timezone() {
-	if ( isset( $_COOKIE['d2g_user_timezone'] ) ) {
-		return sanitize_text_field( wp_unslash( $_COOKIE['d2g_user_timezone'] ) );
-	}
+	$timezone = isset( $_COOKIE['d2gc_user_timezone'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['d2gc_user_timezone'] ) ) : '';
+	return in_array( $timezone, timezone_identifiers_list( DateTimeZone::ALL_WITH_BC ), true ) ? $timezone : '';
+}
 
-	return '';
+/**
+ * @param string $timezone e.g. Europe/Amsterdam
+ * @return string Amsterdam; the whole name when there is no city (UTC)
+ */
+function d2gc_get_timezone_city( $timezone ) {
+	$parts = explode( '/', $timezone );
+	return $parts[1] ?? $timezone;
 }
 
 // creates an array for timezones
@@ -2388,6 +2366,40 @@ function d2gc_get_post_text( $key ) {
         : '';
 }
 
+
+/**
+ * A posted password, read the same way as wp-login.php does: not sanitized and not unslashed, otherwise the saved
+ * password differs from the one typed at the next login. The nonce is verified in the calling form.
+ *
+ * @param string $key
+ * @return string
+ */
+function d2gc_get_post_password( $key ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- see above
+	return isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? trim( $_POST[ $key ] ) : '';
+}
+
+/**
+ * The password rule, shown in the forms and as error. Same rule as checkStrength() in d2g-public.js.
+ *
+ * @return string
+ */
+function d2gc_password_rules_text() {
+	return __( 'Your password must be at least 12 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character.', 'doctor2go-connect' );
+}
+
+/**
+ * @param string $password from d2gc_get_post_password()
+ * @return bool
+ */
+function d2gc_is_strong_password( $password ) {
+	$password = wp_unslash( $password );
+	return mb_strlen( $password ) >= 12
+		&& preg_match( '/[a-z]/', $password )
+		&& preg_match( '/[A-Z]/', $password )
+		&& preg_match( '/[0-9]/', $password )
+		&& preg_match( '/[^A-Za-z0-9]/', $password );
+}
 
 /**
  * Allowed HTML for wp_kses(): the same as in posts, plus form fields and SVG icons.

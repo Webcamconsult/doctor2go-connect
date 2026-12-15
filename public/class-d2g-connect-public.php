@@ -384,6 +384,7 @@ class D2gConnect_Public {
 			add_shortcode( 'd2gc_registration_form', array( $this->shortcode_loader, 'd2gc_registration_form' ) );
 		}
 		add_shortcode( 'd2gc_account_settings', array( $this->shortcode_loader, 'd2gc_account_settings' ) );
+		add_action( 'template_redirect', array( $this->shortcode_loader, 'd2gc_save_account_settings' ) );
 		add_shortcode( 'd2gc_patient_appointments', array( $this->shortcode_loader, 'd2gc_patient_appointments' ) );
 		add_shortcode( 'd2gc_patient_dashboard', array( $this->shortcode_loader, 'd2gc_patient_dashbaord' ) );
 		// old misspelled name, kept so existing pages keep working

@@ -69,7 +69,7 @@ class D2GC_Leads {
 	}
 
 	public static function add_schedule( $schedules ) {
-		$schedules['fifteen_minutes'] = array(
+		$schedules[ D2gConnect_Cron::SCHEDULE ] = array(
 			'interval' => 900,
 			'display'  => 'Every 15 minutes',
 		);
@@ -81,7 +81,7 @@ class D2GC_Leads {
 	 */
 	public static function ensure_scheduled() {
 		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
-			wp_schedule_event( time() + 300, 'fifteen_minutes', self::CRON_HOOK );
+			wp_schedule_event( time() + 300, D2gConnect_Cron::SCHEDULE, self::CRON_HOOK );
 		}
 	}
 
@@ -383,7 +383,7 @@ class D2GC_Leads {
 			array( 'lead_id' => $lead_id )
 		);
 
-		if ( '' !== $error && 1 === (int) get_option( 'd2g_debug' ) ) {
+		if ( '' !== $error && 1 === (int) get_option( 'd2gc_debug' ) ) {
 			error_log( 'D2GC lead ' . $lead_id . ' attempt ' . $attempts . ': ' . $error ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 		}
 

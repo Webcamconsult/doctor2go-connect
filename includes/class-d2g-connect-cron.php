@@ -6,7 +6,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 class D2gConnect_Cron {
 
     /** The recurring job that queues the availability sync of all doctors. */
-    const HOOK = 'd2g_sync_doctors';
+    const HOOK = 'd2gc_sync_doctors';
+
+    /** The job that syncs one doctor. */
+    const DOCTOR_HOOK = 'd2gc_sync_single_doctor';
+
+    /** Interval of the recurring jobs, also used by D2GC_Leads. */
+    const SCHEDULE = 'd2gc_fifteen_minutes';
 
     /** Time (unix) the job last queued the doctors. */
     const LAST_RUN_OPTION = 'd2gc_sync_last_queued';
@@ -26,12 +32,12 @@ class D2gConnect_Cron {
         }
 
         foreach ($doctors as $doctor_id) {
-            wp_schedule_single_event( time(), 'd2g_sync_single_doctor', [$doctor_id] );
+            wp_schedule_single_event( time(), self::DOCTOR_HOOK, [$doctor_id] );
         }
     }
 
     public function add_cron_schedules($schedules) {
-        $schedules['fifteen_minutes'] = [
+        $schedules[ self::SCHEDULE ] = [
             'interval' => 900,
             'display'  => 'Every 15 minutes'
         ];
@@ -44,7 +50,7 @@ class D2gConnect_Cron {
      */
     public function ensure_scheduled() {
         if ( ! wp_next_scheduled( self::HOOK ) ) {
-            wp_schedule_event( time(), 'fifteen_minutes', self::HOOK );
+            wp_schedule_event( time(), self::SCHEDULE, self::HOOK );
         }
     }
 
