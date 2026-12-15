@@ -81,7 +81,7 @@ This plugin is the WordPress front end of the doctor2go.online online practice s
 Data is exchanged in the following situations:
 
 * Doctor profiles: when a doctor account is created or changed in doctor2go.online, doctor2go.online sends the doctor's name, e-mail address, organisation, locations and tariffs to your site, where the WordPress user and the public doctor profile are created or updated.
-* Doctor availability: every 15 minutes for each doctor connected to doctor2go.online, and when a doctor profile, doctor listing or booking calendar is shown, the plugin requests the doctor's available time slots. Only the doctor's key is sent, no visitor data.
+* Doctor availability: every 15 minutes for each doctor connected to doctor2go.online, and when a doctor profile, doctor listing or booking calendar is shown or a booking is made, the plugin requests the doctor's available time slots. Only the doctor's key is sent, no visitor data.
 * Booking an appointment (video, physical or walk-in consultation): the patient's name, e-mail address, phone number, date of birth, salutation, country, language, time zone and reason for the consultation are sent, together with the chosen doctor, date, location and price. The patient is looked up by e-mail address in doctor2go.online and a patient record is created there if it does not exist yet.
 * E-mail advice (written consultation): the patient's details listed above, plus the health information entered in the form: description of the complaint, location on the body, when it was first noticed, medical and treatment history, an optional AI assessment, and the uploaded photos and PDF files.
 * Patient dashboard: when a logged-in patient opens the dashboard, the patient's appointments and portal links are requested. Registering an account on your site only creates a WordPress user and sends nothing to doctor2go.online.
@@ -191,6 +191,7 @@ Please use the support forum of this plugin on WordPress.org.
 * Changed: the browser stores the timezone of the visitor itself, without a request to the website.
 * Changed: the texts for patients speak of a doctor. Websites with dermatologists only keep the old texts with the filter `d2gc_dermatology_texts`.
 * Changed: prefixes for the cron jobs and the debug setting, existing websites switch by themselves.
+* Security: the price of a video booking is taken from the time slot in doctor2go.online, not from the browser.
 * Security: the booking form only updates the account of the logged-in patient.
 * Security: the doctor profile form only saves the fields of the profile. Themes with extra fields add them with the filter `d2gc_doctor_profile_fields`.
 * Security: uploaded photos and PDF files of the e-mail advice are checked as strictly as those of a booking.

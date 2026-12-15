@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Doctor2Go Connect\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doctor2go-connect\n"
-"POT-Creation-Date: 2026-12-15T20:20:50+00:00\n"
+"POT-Creation-Date: 2026-12-15T20:32:02+00:00\n"
 "PO-Revision-Date: 2026-12-15 17:00+0100\n"
 "Last-Translator: Thomas Wiese\n"
 "Language-Team: Dutch\n"
@@ -46,25 +46,29 @@ msgstr "https://www.webcamconsult.com"
 msgid "CAPTCHA verification failed. Please try again."
 msgstr "CAPTCHA-verificatie is mislukt. Probeer het opnieuw."
 
-#: admin/class-d2g-booking-patient.php:420
-#: admin/class-d2g-booking-patient.php:454
-#: admin/class-d2g-booking-patient.php:465
+#: admin/class-d2g-booking-patient.php:337
+msgid "This time is no longer available. Please reload the page and choose another time."
+msgstr "Dit tijdstip is niet meer beschikbaar. Laad de pagina opnieuw en kies een ander tijdstip."
+
+#: admin/class-d2g-booking-patient.php:458
+#: admin/class-d2g-booking-patient.php:492
+#: admin/class-d2g-booking-patient.php:503
 msgid "Your appointment could not be canceled. Please contact your doctor."
 msgstr "Uw afspraak kon niet worden geannuleerd. Neem contact op met uw arts."
 
-#: admin/class-d2g-booking-patient.php:463
+#: admin/class-d2g-booking-patient.php:501
 msgid "Your appointment has been canceled."
 msgstr "Uw afspraak is geannuleerd."
 
-#: admin/class-d2g-booking-patient.php:480
+#: admin/class-d2g-booking-patient.php:518
 #: public/d2g-connect-shortcodes.php:2851
 msgid "Security check failed. Please refresh the page and try again."
 msgstr "Beveiligingscontrole mislukt. Vernieuw de pagina en probeer het opnieuw."
 
-#: admin/class-d2g-booking-patient.php:568
-#: admin/class-d2g-booking-patient.php:596
-#: admin/class-d2g-booking-patient.php:829
+#: admin/class-d2g-booking-patient.php:606
+#: admin/class-d2g-booking-patient.php:634
 #: admin/class-d2g-booking-patient.php:867
+#: admin/class-d2g-booking-patient.php:905
 msgid "There has been an error."
 msgstr "Er is een fout opgetreden."
 

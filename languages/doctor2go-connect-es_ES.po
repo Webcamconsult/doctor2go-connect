@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Doctor2Go Connect\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doctor2go-connect\n"
-"POT-Creation-Date: 2026-12-15T20:20:50+00:00\n"
+"POT-Creation-Date: 2026-12-15T20:32:02+00:00\n"
 "PO-Revision-Date: 2026-12-15 17:00+0100\n"
 "Last-Translator: Thomas Wiese\n"
 "Language-Team: Spanish (Spain)\n"
@@ -46,25 +46,29 @@ msgstr "https://www.webcamconsult.com"
 msgid "CAPTCHA verification failed. Please try again."
 msgstr "La verificación CAPTCHA falló. Por favor, inténtelo de nuevo."
 
-#: admin/class-d2g-booking-patient.php:420
-#: admin/class-d2g-booking-patient.php:454
-#: admin/class-d2g-booking-patient.php:465
+#: admin/class-d2g-booking-patient.php:337
+msgid "This time is no longer available. Please reload the page and choose another time."
+msgstr "Esta hora ya no está disponible. Por favor, recarga la página y elige otra hora."
+
+#: admin/class-d2g-booking-patient.php:458
+#: admin/class-d2g-booking-patient.php:492
+#: admin/class-d2g-booking-patient.php:503
 msgid "Your appointment could not be canceled. Please contact your doctor."
 msgstr "Su cita no pudo ser cancelada. Por favor, contacte a su médico."
 
-#: admin/class-d2g-booking-patient.php:463
+#: admin/class-d2g-booking-patient.php:501
 msgid "Your appointment has been canceled."
 msgstr "Su cita ha sido cancelada."
 
-#: admin/class-d2g-booking-patient.php:480
+#: admin/class-d2g-booking-patient.php:518
 #: public/d2g-connect-shortcodes.php:2851
 msgid "Security check failed. Please refresh the page and try again."
 msgstr "La comprobación de seguridad ha fallado. Por favor, actualice la página e inténtelo de nuevo."
 
-#: admin/class-d2g-booking-patient.php:568
-#: admin/class-d2g-booking-patient.php:596
-#: admin/class-d2g-booking-patient.php:829
+#: admin/class-d2g-booking-patient.php:606
+#: admin/class-d2g-booking-patient.php:634
 #: admin/class-d2g-booking-patient.php:867
+#: admin/class-d2g-booking-patient.php:905
 msgid "There has been an error."
 msgstr "Ha ocurrido un error."
 

@@ -637,14 +637,14 @@
                     };
 
                     $.post(ajax_url, data, function (response) {
-                        if (response !== 'error') {
+                        if (response && response !== 'error' && !response.error_message) {
                             d2gStoreBookingConfirmation(response);
                             d2gRenderBookingConfirmation();
                             $('#loader_booking').hide();
                             $btn.prop('disabled', false);
                             $('#booking_form_wrapper').addClass('simple_hide');
                         } else {
-                            var answer = '<p>' + d2gcBookingVars.i18n.error_general + '</p>';
+                            var answer = $('<p>').text((response && response.error_message) || $('<p>').html(d2gcBookingVars.i18n.error_general).text());
                             $('#error').html(answer).removeClass('simple_hide');
                             $('#loader_booking').hide();
                             $('#booking_form').removeClass('loading');

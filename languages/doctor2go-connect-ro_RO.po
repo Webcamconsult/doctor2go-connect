@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Doctor2Go Connect\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doctor2go-connect\n"
-"POT-Creation-Date: 2026-12-15T20:20:50+00:00\n"
+"POT-Creation-Date: 2026-12-15T20:32:02+00:00\n"
 "PO-Revision-Date: 2026-12-15 17:00+0100\n"
 "Last-Translator: Thomas Wiese\n"
 "Language-Team: Romanian\n"
@@ -46,25 +46,29 @@ msgstr "https://www.webcamconsult.com"
 msgid "CAPTCHA verification failed. Please try again."
 msgstr "Verificarea CAPTCHA a eșuat. Vă rugăm să încercați din nou."
 
-#: admin/class-d2g-booking-patient.php:420
-#: admin/class-d2g-booking-patient.php:454
-#: admin/class-d2g-booking-patient.php:465
+#: admin/class-d2g-booking-patient.php:337
+msgid "This time is no longer available. Please reload the page and choose another time."
+msgstr "Această oră nu mai este disponibilă. Te rugăm să reîncarci pagina și să alegi altă oră."
+
+#: admin/class-d2g-booking-patient.php:458
+#: admin/class-d2g-booking-patient.php:492
+#: admin/class-d2g-booking-patient.php:503
 msgid "Your appointment could not be canceled. Please contact your doctor."
 msgstr "Programarea dumneavoastră nu a putut fi anulată. Vă rugăm să contactați medicul dumneavoastră."
 
-#: admin/class-d2g-booking-patient.php:463
+#: admin/class-d2g-booking-patient.php:501
 msgid "Your appointment has been canceled."
 msgstr "Programarea dumneavoastră a fost anulată."
 
-#: admin/class-d2g-booking-patient.php:480
+#: admin/class-d2g-booking-patient.php:518
 #: public/d2g-connect-shortcodes.php:2851
 msgid "Security check failed. Please refresh the page and try again."
 msgstr "Verificarea de securitate a eșuat. Vă rugăm să reîmprospătați pagina și să încercați din nou."
 
-#: admin/class-d2g-booking-patient.php:568
-#: admin/class-d2g-booking-patient.php:596
-#: admin/class-d2g-booking-patient.php:829
+#: admin/class-d2g-booking-patient.php:606
+#: admin/class-d2g-booking-patient.php:634
 #: admin/class-d2g-booking-patient.php:867
+#: admin/class-d2g-booking-patient.php:905
 msgid "There has been an error."
 msgstr "A apărut o eroare."
 

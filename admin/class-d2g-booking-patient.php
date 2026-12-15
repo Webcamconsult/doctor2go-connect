@@ -102,9 +102,17 @@ class D2GC_Booking_User {
         $patient_fname      = d2gc_get_post_text( 'patient_fname' );
         $patient_lname      = d2gc_get_post_text( 'patient_lname' );
         $location_id        = d2gc_get_post_text( 'location_id' );
-        $docPrice           = d2gc_get_post_text( 'docPrice' );
-        $currency           = d2gc_get_post_text( 'currency' );
-        $vat                = d2gc_get_post_text( 'vat' );
+
+        // price, currency and VAT come from the slot in WCC, never from the browser
+        $slot = self::get_bookable_slot( $wpDocID, $docKey, $appointment_date, $endDate, $location_id, d2gc_get_post_text( 'docPrice' ), d2gc_get_post_text( 'currency' ) );
+        if ( is_wp_error( $slot ) ) {
+            d2gc_log( 'D2GC booking: ' . $slot->get_error_code() . ' (doctor ' . $wpDocID . ', ' . $appointment_date . ')' );
+            wp_send_json( 'slot_gone' === $slot->get_error_code() ? array( 'error_message' => $slot->get_error_message() ) : 'error' );
+        }
+        $docPrice = (string) ( $slot->payment_price ?? '' );
+        $currency = (string) ( $slot->payment_currency ?? '' );
+        $vat      = (string) ( $slot->payment_vat ?? '' );
+
         // intake form of the doctor; the questionnaire of the calendar slot is ignored, WCC creates the questionnaire
         $intake_type        = d2gc_get_post_text( 'intake_type' );
         $intake_type        = array_key_exists( $intake_type, d2gc_get_questionnaire_types( true ) ) ? $intake_type : 'none';
@@ -298,6 +306,36 @@ class D2GC_Booking_User {
 
         wp_die();
     }
+
+	/**
+	 * The free slot the patient chose, fetched again from WCC. The price the patient saw only selects between slots at
+	 * the same time; it has to be the price of a real slot.
+	 *
+	 * @return object|WP_Error 'no_answer' or 'slot_gone' (taken, or changed since the calendar was loaded)
+	 */
+	private static function get_bookable_slot( $doc_id, $doc_key, $start, $end, $location_id, $seen_price, $seen_currency ) {
+		$profile = new D2GC_Profile_Data( $doc_id );
+		$data    = $doc_key ? json_decode( $profile->d2gc_get_availability_data( $doc_key ) ) : null;
+		if ( ! isset( $data->availabilities ) || ! is_array( $data->availabilities ) ) {
+			return new WP_Error( 'no_answer' );
+		}
+
+		$start = strtotime( $start );
+		$end   = strtotime( $end );
+		foreach ( $data->availabilities as $slot ) {
+			if ( $start && $end
+				&& strtotime( $slot->start ?? '' ) === $start
+				&& strtotime( $slot->end ?? '' ) === $end
+				&& (string) ( $slot->location->location_id ?? '' ) === $location_id
+				&& abs( (float) ( $slot->payment_price ?? 0 ) - (float) $seen_price ) < 0.001
+				&& (string) ( $slot->payment_currency ?? '' ) === $seen_currency
+			) {
+				return $slot;
+			}
+		}
+
+		return new WP_Error( 'slot_gone', __( 'This time is no longer available. Please reload the page and choose another time.', 'doctor2go-connect' ) );
+	}
 
 	/**
 	 * WCC client tokens of the patient making the request:

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Doctor2Go Connect 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doctor2go-connect\n"
-"POT-Creation-Date: 2026-12-15T20:09:09+00:00\n"
+"POT-Creation-Date: 2026-12-15T20:32:02+00:00\n"
 "PO-Revision-Date: 2026-12-15 21:00+0100\n"
 "Last-Translator: Webcamconsult\n"
 "Language-Team: Portuguese (Portugal)\n"
@@ -14,8 +14,7 @@ msgstr ""
 "X-Domain: doctor2go-connect\n"
 
 #. Plugin Name of the plugin
-#: doctor2go-connect.php:15
-#: admin/partials/d2g-connect-admin-display.php:79
+#: doctor2go-connect.php:15 admin/partials/d2g-connect-admin-display.php:79
 msgid "Doctor2Go Connect"
 msgstr "Doctor2Go Connect"
 
@@ -44,104 +43,83 @@ msgstr "https://www.webcamconsult.com"
 msgid "CAPTCHA verification failed. Please try again."
 msgstr "A verificação CAPTCHA falhou. Tente novamente."
 
-#: admin/class-d2g-booking-patient.php:420
-#: admin/class-d2g-booking-patient.php:454
-#: admin/class-d2g-booking-patient.php:465
+#: admin/class-d2g-booking-patient.php:337
+msgid "This time is no longer available. Please reload the page and choose another time."
+msgstr "Este horário já não está disponível. Recarregue a página e escolha outra hora."
+
+#: admin/class-d2g-booking-patient.php:458
+#: admin/class-d2g-booking-patient.php:492
+#: admin/class-d2g-booking-patient.php:503
 msgid "Your appointment could not be canceled. Please contact your doctor."
 msgstr "Não foi possível cancelar a sua consulta. Contacte o seu médico."
 
-#: admin/class-d2g-booking-patient.php:463
+#: admin/class-d2g-booking-patient.php:501
 msgid "Your appointment has been canceled."
 msgstr "A sua consulta foi cancelada."
 
-#: admin/class-d2g-booking-patient.php:480
+#: admin/class-d2g-booking-patient.php:518
 #: public/d2g-connect-shortcodes.php:2851
 msgid "Security check failed. Please refresh the page and try again."
 msgstr "A verificação de segurança falhou. Atualize a página e tente novamente."
 
-#: admin/class-d2g-booking-patient.php:568
-#: admin/class-d2g-booking-patient.php:596
-#: admin/class-d2g-booking-patient.php:829
+#: admin/class-d2g-booking-patient.php:606
+#: admin/class-d2g-booking-patient.php:634
 #: admin/class-d2g-booking-patient.php:867
+#: admin/class-d2g-booking-patient.php:905
 msgid "There has been an error."
 msgstr "Ocorreu um erro."
 
-#: admin/class-d2g-connect-admin.php:128
-#: admin/partials/metaboxes.php:279
-#: admin/partials/metaboxes.php:305
-#: admin/partials/metaboxes.php:329
-#: admin/partials/metaboxes.php:368
-#: admin/partials/metaboxes.php:394
-#: admin/partials/metaboxes.php:418
-#: public/class-d2g-connect-public.php:355
-#: public/d2g-connect-shortcodes.php:491
-#: public/d2g-connect-shortcodes.php:518
-#: public/d2g-connect-shortcodes.php:585
-#: public/d2g-connect-shortcodes.php:612
+#: admin/class-d2g-connect-admin.php:128 admin/partials/metaboxes.php:279
+#: admin/partials/metaboxes.php:305 admin/partials/metaboxes.php:329
+#: admin/partials/metaboxes.php:368 admin/partials/metaboxes.php:394
+#: admin/partials/metaboxes.php:418 public/class-d2g-connect-public.php:355
+#: public/d2g-connect-shortcodes.php:491 public/d2g-connect-shortcodes.php:518
+#: public/d2g-connect-shortcodes.php:585 public/d2g-connect-shortcodes.php:612
 msgid "start date"
 msgstr "data de início"
 
-#: admin/class-d2g-connect-admin.php:129
-#: admin/partials/metaboxes.php:282
-#: admin/partials/metaboxes.php:308
-#: admin/partials/metaboxes.php:332
-#: admin/partials/metaboxes.php:371
-#: admin/partials/metaboxes.php:397
-#: admin/partials/metaboxes.php:421
-#: public/class-d2g-connect-public.php:356
-#: public/d2g-connect-shortcodes.php:494
-#: public/d2g-connect-shortcodes.php:521
-#: public/d2g-connect-shortcodes.php:588
-#: public/d2g-connect-shortcodes.php:615
+#: admin/class-d2g-connect-admin.php:129 admin/partials/metaboxes.php:282
+#: admin/partials/metaboxes.php:308 admin/partials/metaboxes.php:332
+#: admin/partials/metaboxes.php:371 admin/partials/metaboxes.php:397
+#: admin/partials/metaboxes.php:421 public/class-d2g-connect-public.php:356
+#: public/d2g-connect-shortcodes.php:494 public/d2g-connect-shortcodes.php:521
+#: public/d2g-connect-shortcodes.php:588 public/d2g-connect-shortcodes.php:615
 msgid "end date"
 msgstr "data de fim"
 
-#: admin/class-d2g-connect-admin.php:130
-#: admin/partials/metaboxes.php:376
-#: admin/partials/metaboxes.php:402
-#: admin/partials/metaboxes.php:426
+#: admin/class-d2g-connect-admin.php:130 admin/partials/metaboxes.php:376
+#: admin/partials/metaboxes.php:402 admin/partials/metaboxes.php:426
 #: public/class-d2g-connect-public.php:357
-#: public/d2g-connect-shortcodes.php:467
-#: public/d2g-connect-shortcodes.php:500
+#: public/d2g-connect-shortcodes.php:467 public/d2g-connect-shortcodes.php:500
 #: public/d2g-connect-shortcodes.php:527
 msgid "study area"
 msgstr "área de estudo"
 
-#: admin/class-d2g-connect-admin.php:131
-#: admin/partials/metaboxes.php:379
-#: admin/partials/metaboxes.php:405
-#: admin/partials/metaboxes.php:429
+#: admin/class-d2g-connect-admin.php:131 admin/partials/metaboxes.php:379
+#: admin/partials/metaboxes.php:405 admin/partials/metaboxes.php:429
 #: public/class-d2g-connect-public.php:358
-#: public/d2g-connect-shortcodes.php:470
-#: public/d2g-connect-shortcodes.php:504
+#: public/d2g-connect-shortcodes.php:470 public/d2g-connect-shortcodes.php:504
 #: public/d2g-connect-shortcodes.php:531
 msgid "degree"
 msgstr "grau académico"
 
-#: admin/class-d2g-connect-admin.php:132
-#: admin/partials/metaboxes.php:382
-#: admin/partials/metaboxes.php:408
-#: admin/partials/metaboxes.php:432
+#: admin/class-d2g-connect-admin.php:132 admin/partials/metaboxes.php:382
+#: admin/partials/metaboxes.php:408 admin/partials/metaboxes.php:432
 #: public/class-d2g-connect-public.php:359
-#: public/d2g-connect-shortcodes.php:473
-#: public/d2g-connect-shortcodes.php:508
+#: public/d2g-connect-shortcodes.php:473 public/d2g-connect-shortcodes.php:508
 #: public/d2g-connect-shortcodes.php:535
 msgid "institution"
 msgstr "instituição"
 
-#: admin/class-d2g-connect-admin.php:133
-#: admin/partials/metaboxes.php:287
+#: admin/class-d2g-connect-admin.php:133 admin/partials/metaboxes.php:287
 #: public/class-d2g-connect-public.php:360
 #: public/d2g-connect-shortcodes.php:561
 msgid "expertise"
 msgstr "especialização"
 
-#: admin/class-d2g-connect-admin.php:134
-#: admin/partials/metaboxes.php:290
-#: admin/partials/metaboxes.php:316
-#: public/class-d2g-connect-public.php:361
-#: public/d2g-connect-shortcodes.php:564
-#: public/d2g-connect-shortcodes.php:598
+#: admin/class-d2g-connect-admin.php:134 admin/partials/metaboxes.php:290
+#: admin/partials/metaboxes.php:316 public/class-d2g-connect-public.php:361
+#: public/d2g-connect-shortcodes.php:564 public/d2g-connect-shortcodes.php:598
 msgid "position"
 msgstr "cargo"
 
@@ -150,67 +128,48 @@ msgstr "cargo"
 msgid "organisation / company"
 msgstr "organização / empresa"
 
-#: admin/class-d2g-connect-admin.php:136
-#: admin/partials/metaboxes.php:340
-#: admin/partials/metaboxes.php:455
-#: admin/partials/metaboxes.php:480
-#: admin/partials/metaboxes.php:503
-#: public/class-d2g-connect-public.php:363
-#: public/d2g-connect-shortcodes.php:625
-#: public/d2g-connect-shortcodes.php:652
-#: public/d2g-connect-shortcodes.php:681
-#: public/d2g-connect-shortcodes.php:709
+#: admin/class-d2g-connect-admin.php:136 admin/partials/metaboxes.php:340
+#: admin/partials/metaboxes.php:455 admin/partials/metaboxes.php:480
+#: admin/partials/metaboxes.php:503 public/class-d2g-connect-public.php:363
+#: public/d2g-connect-shortcodes.php:625 public/d2g-connect-shortcodes.php:652
+#: public/d2g-connect-shortcodes.php:681 public/d2g-connect-shortcodes.php:709
 #: public/template-functions.php:962
 msgid "title"
 msgstr "título"
 
-#: admin/class-d2g-connect-admin.php:137
-#: admin/partials/metaboxes.php:458
-#: admin/partials/metaboxes.php:483
-#: admin/partials/metaboxes.php:506
+#: admin/class-d2g-connect-admin.php:137 admin/partials/metaboxes.php:458
+#: admin/partials/metaboxes.php:483 admin/partials/metaboxes.php:506
 #: public/class-d2g-connect-public.php:364
-#: public/d2g-connect-shortcodes.php:655
-#: public/d2g-connect-shortcodes.php:685
+#: public/d2g-connect-shortcodes.php:655 public/d2g-connect-shortcodes.php:685
 #: public/d2g-connect-shortcodes.php:713
 msgid "web link"
 msgstr "ligação web"
 
-#: admin/class-d2g-connect-admin.php:138
-#: admin/partials/metaboxes.php:461
-#: admin/partials/metaboxes.php:486
-#: admin/partials/metaboxes.php:509
+#: admin/class-d2g-connect-admin.php:138 admin/partials/metaboxes.php:461
+#: admin/partials/metaboxes.php:486 admin/partials/metaboxes.php:509
 #: public/class-d2g-connect-public.php:365
-#: public/d2g-connect-shortcodes.php:658
-#: public/d2g-connect-shortcodes.php:689
+#: public/d2g-connect-shortcodes.php:658 public/d2g-connect-shortcodes.php:689
 #: public/d2g-connect-shortcodes.php:717
 msgid "journal"
 msgstr "revista"
 
-#: admin/class-d2g-connect-admin.php:139
-#: admin/partials/metaboxes.php:464
-#: admin/partials/metaboxes.php:489
-#: admin/partials/metaboxes.php:512
+#: admin/class-d2g-connect-admin.php:139 admin/partials/metaboxes.php:464
+#: admin/partials/metaboxes.php:489 admin/partials/metaboxes.php:512
 #: public/class-d2g-connect-public.php:366
-#: public/d2g-connect-shortcodes.php:661
-#: public/d2g-connect-shortcodes.php:693
-#: public/d2g-connect-shortcodes.php:721
-#: public/template-functions.php:968
+#: public/d2g-connect-shortcodes.php:661 public/d2g-connect-shortcodes.php:693
+#: public/d2g-connect-shortcodes.php:721 public/template-functions.php:968
 msgid "type of publication"
 msgstr "tipo de publicação"
 
-#: admin/class-d2g-connect-admin.php:140
-#: admin/partials/metaboxes.php:467
-#: admin/partials/metaboxes.php:492
-#: admin/partials/metaboxes.php:515
+#: admin/class-d2g-connect-admin.php:140 admin/partials/metaboxes.php:467
+#: admin/partials/metaboxes.php:492 admin/partials/metaboxes.php:515
 #: public/class-d2g-connect-public.php:367
-#: public/d2g-connect-shortcodes.php:664
-#: public/d2g-connect-shortcodes.php:697
+#: public/d2g-connect-shortcodes.php:664 public/d2g-connect-shortcodes.php:697
 #: public/d2g-connect-shortcodes.php:725
 msgid "author"
 msgstr "autor"
 
-#: admin/class-d2g-connect-admin.php:141
-#: admin/partials/metaboxes.php:495
+#: admin/class-d2g-connect-admin.php:141 admin/partials/metaboxes.php:495
 #: public/class-d2g-connect-public.php:368
 #: public/d2g-connect-shortcodes.php:701
 msgid "publication date"
@@ -302,12 +261,9 @@ msgctxt "taxonomy singular name"
 msgid "Counytry of operations"
 msgstr "País de atividade"
 
-#: admin/class-d2g-connect-admin.php:424
-#: admin/class-d2g-connect-admin.php:438
-#: admin/class-d2g-connect-admin.php:452
-#: admin/class-d2g-connect-admin.php:466
-#: admin/class-d2g-connect-admin.php:480
-#: admin/class-d2g-connect-admin.php:494
+#: admin/class-d2g-connect-admin.php:424 admin/class-d2g-connect-admin.php:438
+#: admin/class-d2g-connect-admin.php:452 admin/class-d2g-connect-admin.php:466
+#: admin/class-d2g-connect-admin.php:480 admin/class-d2g-connect-admin.php:494
 #: admin/class-d2g-connect-admin.php:508
 #: admin/class-d2g-connect-client-refs-admin.php:160
 #: admin/class-d2g-connect-leads-admin.php:118
@@ -315,76 +271,54 @@ msgstr "País de atividade"
 msgid "Search"
 msgstr "Pesquisar"
 
-#: admin/class-d2g-connect-admin.php:425
-#: admin/class-d2g-connect-admin.php:439
-#: admin/class-d2g-connect-admin.php:453
-#: admin/class-d2g-connect-admin.php:467
-#: admin/class-d2g-connect-admin.php:481
-#: admin/class-d2g-connect-admin.php:495
+#: admin/class-d2g-connect-admin.php:425 admin/class-d2g-connect-admin.php:439
+#: admin/class-d2g-connect-admin.php:453 admin/class-d2g-connect-admin.php:467
+#: admin/class-d2g-connect-admin.php:481 admin/class-d2g-connect-admin.php:495
 #: admin/class-d2g-connect-admin.php:509
 msgid "All"
 msgstr "Todos"
 
-#: admin/class-d2g-connect-admin.php:426
-#: admin/class-d2g-connect-admin.php:440
-#: admin/class-d2g-connect-admin.php:454
-#: admin/class-d2g-connect-admin.php:468
-#: admin/class-d2g-connect-admin.php:482
-#: admin/class-d2g-connect-admin.php:496
+#: admin/class-d2g-connect-admin.php:426 admin/class-d2g-connect-admin.php:440
+#: admin/class-d2g-connect-admin.php:454 admin/class-d2g-connect-admin.php:468
+#: admin/class-d2g-connect-admin.php:482 admin/class-d2g-connect-admin.php:496
 #: admin/class-d2g-connect-admin.php:510
 msgid "Parent"
 msgstr "Superior"
 
-#: admin/class-d2g-connect-admin.php:427
-#: admin/class-d2g-connect-admin.php:441
-#: admin/class-d2g-connect-admin.php:455
-#: admin/class-d2g-connect-admin.php:469
-#: admin/class-d2g-connect-admin.php:483
-#: admin/class-d2g-connect-admin.php:497
+#: admin/class-d2g-connect-admin.php:427 admin/class-d2g-connect-admin.php:441
+#: admin/class-d2g-connect-admin.php:455 admin/class-d2g-connect-admin.php:469
+#: admin/class-d2g-connect-admin.php:483 admin/class-d2g-connect-admin.php:497
 #: admin/class-d2g-connect-admin.php:511
 msgid "Parent:"
 msgstr "Superior:"
 
-#: admin/class-d2g-connect-admin.php:428
-#: admin/class-d2g-connect-admin.php:442
-#: admin/class-d2g-connect-admin.php:456
-#: admin/class-d2g-connect-admin.php:470
-#: admin/class-d2g-connect-admin.php:484
-#: admin/class-d2g-connect-admin.php:498
-#: admin/class-d2g-connect-admin.php:512
-#: public/d2g-connect-shortcodes.php:882
+#: admin/class-d2g-connect-admin.php:428 admin/class-d2g-connect-admin.php:442
+#: admin/class-d2g-connect-admin.php:456 admin/class-d2g-connect-admin.php:470
+#: admin/class-d2g-connect-admin.php:484 admin/class-d2g-connect-admin.php:498
+#: admin/class-d2g-connect-admin.php:512 public/d2g-connect-shortcodes.php:882
 #: public/d2g-connect-shortcodes.php:1180
 #: public/d2g-connect-shortcodes.php:1209
 msgid "Edit"
 msgstr "Editar"
 
-#: admin/class-d2g-connect-admin.php:429
-#: admin/class-d2g-connect-admin.php:443
-#: admin/class-d2g-connect-admin.php:457
-#: admin/class-d2g-connect-admin.php:471
-#: admin/class-d2g-connect-admin.php:485
-#: admin/class-d2g-connect-admin.php:499
+#: admin/class-d2g-connect-admin.php:429 admin/class-d2g-connect-admin.php:443
+#: admin/class-d2g-connect-admin.php:457 admin/class-d2g-connect-admin.php:471
+#: admin/class-d2g-connect-admin.php:485 admin/class-d2g-connect-admin.php:499
 #: admin/class-d2g-connect-admin.php:513
 #: public/class-d2g-connect-public.php:211
 msgid "Update"
 msgstr "Atualizar"
 
-#: admin/class-d2g-connect-admin.php:430
-#: admin/class-d2g-connect-admin.php:444
-#: admin/class-d2g-connect-admin.php:458
-#: admin/class-d2g-connect-admin.php:472
-#: admin/class-d2g-connect-admin.php:486
-#: admin/class-d2g-connect-admin.php:500
+#: admin/class-d2g-connect-admin.php:430 admin/class-d2g-connect-admin.php:444
+#: admin/class-d2g-connect-admin.php:458 admin/class-d2g-connect-admin.php:472
+#: admin/class-d2g-connect-admin.php:486 admin/class-d2g-connect-admin.php:500
 #: admin/class-d2g-connect-admin.php:514
 msgid "Add New"
 msgstr "Adicionar novo"
 
-#: admin/class-d2g-connect-admin.php:431
-#: admin/class-d2g-connect-admin.php:445
-#: admin/class-d2g-connect-admin.php:459
-#: admin/class-d2g-connect-admin.php:473
-#: admin/class-d2g-connect-admin.php:487
-#: admin/class-d2g-connect-admin.php:501
+#: admin/class-d2g-connect-admin.php:431 admin/class-d2g-connect-admin.php:445
+#: admin/class-d2g-connect-admin.php:459 admin/class-d2g-connect-admin.php:473
+#: admin/class-d2g-connect-admin.php:487 admin/class-d2g-connect-admin.php:501
 #: admin/class-d2g-connect-admin.php:515
 msgid "New"
 msgstr "Novo"
@@ -417,8 +351,7 @@ msgctxt "taxonomy singular name"
 msgid "Language"
 msgstr "Idioma"
 
-#: admin/class-d2g-connect-admin.php:460
-#: public/d2g-connect-shortcodes.php:305
+#: admin/class-d2g-connect-admin.php:460 public/d2g-connect-shortcodes.php:305
 msgid "Languages"
 msgstr "Idiomas"
 
@@ -490,10 +423,8 @@ msgstr "ID de utilizador WP"
 msgid "Image"
 msgstr "Imagem"
 
-#: admin/class-d2g-connect-admin.php:541
-#: admin/class-d2g-connect-admin.php:657
-#: admin/class-d2g-connect-admin.php:688
-#: admin/class-d2g-connect-admin.php:964
+#: admin/class-d2g-connect-admin.php:541 admin/class-d2g-connect-admin.php:657
+#: admin/class-d2g-connect-admin.php:688 admin/class-d2g-connect-admin.php:964
 #: admin/partials/d2g-connect-admin-display.php:515
 #: admin/partials/metaboxes.php:20
 #: includes/class-d2g-connect-doctor-sync.php:168
@@ -504,39 +435,33 @@ msgstr "Título"
 msgid "Fist name"
 msgstr "Nome próprio"
 
-#: admin/class-d2g-connect-admin.php:543
-#: admin/class-d2g-connect-admin.php:963
+#: admin/class-d2g-connect-admin.php:543 admin/class-d2g-connect-admin.php:963
 #: admin/partials/metaboxes.php:19
 #: includes/class-d2g-connect-doctor-sync.php:167
 #: public/d2g-connect-shortcodes.php:2413
-#: public/d2g-connect-shortcodes.php:2924
-#: public/template-functions.php:1115
+#: public/d2g-connect-shortcodes.php:2924 public/template-functions.php:1115
 #: public/templates/email-advice/generic-medofenic-email-form.php:107
 #: public/templates/email-advice/generic-short-email-form.php:79
 #: public/templates/email-advice/standard-derma-email-adv-form.php:44
 msgid "Last name"
 msgstr "Apelido"
 
-#: admin/class-d2g-connect-admin.php:544
-#: admin/class-d2g-connect-admin.php:689
+#: admin/class-d2g-connect-admin.php:544 admin/class-d2g-connect-admin.php:689
 #: admin/class-d2g-connect-admin.php:970
 #: admin/class-d2g-connect-client-refs-admin.php:178
 #: admin/class-d2g-connect-leads-admin.php:135
 #: admin/partials/d2g-connect-admin-display.php:70
 #: admin/partials/metaboxes.php:26
 #: includes/class-d2g-connect-doctor-sync.php:175
-#: public/d2g-connect-shortcodes.php:2116
-#: public/template-functions.php:1119
+#: public/d2g-connect-shortcodes.php:2116 public/template-functions.php:1119
 #: public/templates/email-advice/generic-medofenic-email-form.php:113
 #: public/templates/email-advice/generic-short-email-form.php:85
 #: public/templates/email-advice/standard-derma-email-adv-form.php:50
 msgid "E-mail"
 msgstr "E-mail"
 
-#: admin/class-d2g-connect-admin.php:545
-#: public/d2g-connect-shortcodes.php:266
-#: public/template-functions.php:1391
-#: public/template-functions.php:1393
+#: admin/class-d2g-connect-admin.php:545 public/d2g-connect-shortcodes.php:266
+#: public/template-functions.php:1391 public/template-functions.php:1393
 msgid "Country"
 msgstr "País"
 
@@ -564,8 +489,7 @@ msgstr "ID de utilizador D2G"
 msgid "D2G user key"
 msgstr "Chave de utilizador D2G"
 
-#: admin/class-d2g-connect-admin.php:552
-#: admin/class-d2g-connect-admin.php:660
+#: admin/class-d2g-connect-admin.php:552 admin/class-d2g-connect-admin.php:660
 msgid "Author"
 msgstr "Autor"
 
@@ -594,29 +518,24 @@ msgstr "Identificador"
 msgid "This field cannot be empty."
 msgstr "Este campo não pode ficar vazio."
 
-#: admin/class-d2g-connect-admin.php:854
-#: admin/class-d2g-connect-admin.php:922
+#: admin/class-d2g-connect-admin.php:854 admin/class-d2g-connect-admin.php:922
 msgid "Prices"
 msgstr "Preços"
 
-#: admin/class-d2g-connect-admin.php:855
-#: admin/class-d2g-connect-admin.php:923
+#: admin/class-d2g-connect-admin.php:855 admin/class-d2g-connect-admin.php:923
 #: public/d2g-connect-shortcodes.php:425
 msgid "Questionnaires"
 msgstr "Questionários"
 
-#: admin/class-d2g-connect-admin.php:859
-#: admin/class-d2g-connect-admin.php:924
+#: admin/class-d2g-connect-admin.php:859 admin/class-d2g-connect-admin.php:924
 msgid "Availability & holiday"
 msgstr "Disponibilidade e férias"
 
-#: admin/class-d2g-connect-admin.php:860
-#: admin/class-d2g-connect-admin.php:921
+#: admin/class-d2g-connect-admin.php:860 admin/class-d2g-connect-admin.php:921
 msgid "Filters"
 msgstr "Filtros"
 
-#: admin/class-d2g-connect-admin.php:918
-#: public/d2g-connect-shortcodes.php:219
+#: admin/class-d2g-connect-admin.php:918 public/d2g-connect-shortcodes.php:219
 #: public/templates/email-advice/generic-medofenic-email-form.php:96
 #: public/templates/email-advice/generic-short-email-form.php:68
 #: public/templates/email-advice/standard-derma-email-adv-form.php:33
@@ -631,78 +550,64 @@ msgstr "Biografia"
 msgid "Education & experience"
 msgstr "Formação e experiência"
 
-#: admin/class-d2g-connect-admin.php:962
-#: admin/partials/metaboxes.php:18
+#: admin/class-d2g-connect-admin.php:962 admin/partials/metaboxes.php:18
 #: includes/class-d2g-connect-doctor-sync.php:166
 #: public/d2g-connect-shortcodes.php:2408
-#: public/d2g-connect-shortcodes.php:2919
-#: public/template-functions.php:1111
+#: public/d2g-connect-shortcodes.php:2919 public/template-functions.php:1111
 #: public/templates/email-advice/generic-medofenic-email-form.php:101
 #: public/templates/email-advice/generic-short-email-form.php:73
 #: public/templates/email-advice/standard-derma-email-adv-form.php:38
 msgid "First name"
 msgstr "Nome próprio"
 
-#: admin/class-d2g-connect-admin.php:965
-#: admin/partials/metaboxes.php:21
+#: admin/class-d2g-connect-admin.php:965 admin/partials/metaboxes.php:21
 #: includes/class-d2g-connect-doctor-sync.php:170
-#: public/d2g-connect-shortcodes.php:247
-#: public/d2g-connect-shortcodes.php:249
+#: public/d2g-connect-shortcodes.php:247 public/d2g-connect-shortcodes.php:249
 #: public/template-functions.php:859
 msgid "Address"
 msgstr "Morada"
 
-#: admin/class-d2g-connect-admin.php:966
-#: admin/partials/metaboxes.php:22
+#: admin/class-d2g-connect-admin.php:966 admin/partials/metaboxes.php:22
 #: includes/class-d2g-connect-doctor-sync.php:171
 #: public/d2g-connect-shortcodes.php:254
 msgid "Zip code"
 msgstr "Código postal"
 
-#: admin/class-d2g-connect-admin.php:967
-#: admin/partials/metaboxes.php:23
+#: admin/class-d2g-connect-admin.php:967 admin/partials/metaboxes.php:23
 msgid "city"
 msgstr "cidade"
 
-#: admin/class-d2g-connect-admin.php:968
-#: admin/partials/metaboxes.php:24
+#: admin/class-d2g-connect-admin.php:968 admin/partials/metaboxes.php:24
 #: includes/class-d2g-connect-doctor-sync.php:173
 #: public/d2g-connect-shortcodes.php:2423
 #: public/d2g-connect-shortcodes.php:2934
 msgid "Phone"
 msgstr "Telefone"
 
-#: admin/class-d2g-connect-admin.php:969
-#: admin/partials/metaboxes.php:25
+#: admin/class-d2g-connect-admin.php:969 admin/partials/metaboxes.php:25
 #: includes/class-d2g-connect-doctor-sync.php:174
 msgid "Mobile"
 msgstr "Telemóvel"
 
-#: admin/class-d2g-connect-admin.php:971
-#: admin/partials/metaboxes.php:27
+#: admin/class-d2g-connect-admin.php:971 admin/partials/metaboxes.php:27
 #: includes/class-d2g-connect-doctor-sync.php:169
-#: public/d2g-connect-shortcodes.php:222
-#: public/d2g-connect-shortcodes.php:224
+#: public/d2g-connect-shortcodes.php:222 public/d2g-connect-shortcodes.php:224
 msgid "Organisation"
 msgstr "Organização"
 
-#: admin/class-d2g-connect-admin.php:972
-#: admin/partials/metaboxes.php:28
+#: admin/class-d2g-connect-admin.php:972 admin/partials/metaboxes.php:28
 #: includes/class-d2g-connect-doctor-sync.php:176
 #: public/d2g-connect-shortcodes.php:392
 msgid "Registration number"
 msgstr "Número de registo"
 
-#: admin/class-d2g-connect-admin.php:973
-#: admin/partials/metaboxes.php:29
+#: admin/class-d2g-connect-admin.php:973 admin/partials/metaboxes.php:29
 #: includes/class-d2g-connect-doctor-sync.php:177
-#: public/d2g-connect-shortcodes.php:397
-#: public/d2g-connect-shortcodes.php:399
+#: public/d2g-connect-shortcodes.php:397 public/d2g-connect-shortcodes.php:399
 msgid "Country of registration"
 msgstr "País de registo"
 
-#: admin/class-d2g-connect-admin.php:974
-#: admin/partials/metaboxes.php:30
+#: admin/class-d2g-connect-admin.php:974 admin/partials/metaboxes.php:30
 #: includes/class-d2g-connect-doctor-sync.php:178
 #: public/d2g-connect-shortcodes.php:402
 msgid "Registration link"
@@ -724,8 +629,7 @@ msgid "Event Log"
 msgstr "Registo de eventos"
 
 #: admin/class-d2g-connect-client-refs-admin.php:48
-#: public/template-functions.php:1166
-#: public/template-functions.php:1529
+#: public/template-functions.php:1166 public/template-functions.php:1529
 msgid "Video consult"
 msgstr "Consulta por vídeo"
 
@@ -859,8 +763,7 @@ msgstr "Marcado por"
 #: admin/class-d2g-connect-client-refs-admin.php:410
 #: admin/partials/d2g-connect-admin-display.php:580
 #: includes/class-d2g-connect-activator.php:75
-#: includes/class-d2g-connect-privacy.php:91
-#: public/template-functions.php:1066
+#: includes/class-d2g-connect-privacy.php:91 public/template-functions.php:1066
 msgid "Doctor"
 msgstr "Médico"
 
@@ -980,8 +883,7 @@ msgstr "Mostrar tudo"
 
 #: admin/class-d2g-connect-client-refs-admin.php:336
 #: admin/class-d2g-connect-leads-admin.php:134
-#: includes/class-d2g-connect-privacy.php:118
-#: public/template-functions.php:892
+#: includes/class-d2g-connect-privacy.php:118 public/template-functions.php:892
 #: public/template-functions.php:927
 msgid "Date"
 msgstr "Data"
@@ -1900,15 +1802,12 @@ msgstr "Utilize este shortcode para mostrar o portal do paciente, onde o pacient
 msgid "Open doctor2go.online dashboard"
 msgstr "Abrir o painel de doctor2go.online"
 
-#: admin/partials/metaboxes.php:77
-#: public/template-functions.php:1341
+#: admin/partials/metaboxes.php:77 public/template-functions.php:1341
 msgid "Walk-in consultation"
 msgstr "Consulta sem marcação"
 
-#: admin/partials/metaboxes.php:78
-#: public/template-functions.php:724
-#: public/template-functions.php:1521
-#: public/template-functions.php:1620
+#: admin/partials/metaboxes.php:78 public/template-functions.php:724
+#: public/template-functions.php:1521 public/template-functions.php:1620
 #: public/template-functions.php:1910
 #: public/templates/email-advice/generic-medofenic-email-form.php:160
 #: public/templates/email-advice/generic-short-email-form.php:132
@@ -1916,8 +1815,7 @@ msgstr "Consulta sem marcação"
 msgid "E-mail advice"
 msgstr "Aconselhamento por e-mail"
 
-#: admin/partials/metaboxes.php:82
-#: admin/partials/metaboxes.php:117
+#: admin/partials/metaboxes.php:82 admin/partials/metaboxes.php:117
 msgid "Video consultation (standard price)"
 msgstr "Consulta por vídeo (preço padrão)"
 
@@ -1925,17 +1823,13 @@ msgstr "Consulta por vídeo (preço padrão)"
 msgid "The prices of a doctor are set in the doctor2go.online software and sent to this website automatically."
 msgstr "Os preços de um médico são definidos no software doctor2go.online e enviados automaticamente para este site."
 
-#: admin/partials/metaboxes.php:91
-#: admin/partials/metaboxes.php:106
-#: admin/partials/metaboxes.php:119
-#: public/d2g-connect-shortcodes.php:1146
+#: admin/partials/metaboxes.php:91 admin/partials/metaboxes.php:106
+#: admin/partials/metaboxes.php:119 public/d2g-connect-shortcodes.php:1146
 msgid "Price"
 msgstr "Preço"
 
-#: admin/partials/metaboxes.php:92
-#: admin/partials/metaboxes.php:107
-#: admin/partials/metaboxes.php:120
-#: public/d2g-connect-shortcodes.php:1152
+#: admin/partials/metaboxes.php:92 admin/partials/metaboxes.php:107
+#: admin/partials/metaboxes.php:120 public/d2g-connect-shortcodes.php:1152
 msgid "Currency"
 msgstr "Moeda"
 
@@ -1943,8 +1837,7 @@ msgstr "Moeda"
 msgid "Set in the profile editor together with the booking rules (availabilities), a different price can be set per booking rule."
 msgstr "Define-se no editor de perfil juntamente com as regras de marcação (disponibilidades); é possível definir um preço diferente para cada regra de marcação."
 
-#: admin/partials/metaboxes.php:138
-#: public/d2g-connect-shortcodes.php:427
+#: admin/partials/metaboxes.php:138 public/d2g-connect-shortcodes.php:427
 msgid "E-mail consult questionnaire"
 msgstr "Questionário da consulta por e-mail"
 
@@ -1952,8 +1845,7 @@ msgstr "Questionário da consulta por e-mail"
 msgid "The form patients fill in when they request e-mail advice."
 msgstr "O formulário que os pacientes preenchem quando pedem aconselhamento por e-mail."
 
-#: admin/partials/metaboxes.php:147
-#: public/d2g-connect-shortcodes.php:438
+#: admin/partials/metaboxes.php:147 public/d2g-connect-shortcodes.php:438
 msgid "Intake for video consultations"
 msgstr "Questionário inicial para consultas por vídeo"
 
@@ -1999,32 +1891,24 @@ msgstr "ativo agora"
 msgid "upcoming"
 msgstr "futuro"
 
-#: admin/partials/metaboxes.php:293
-#: admin/partials/metaboxes.php:319
-#: admin/partials/metaboxes.php:343
-#: public/d2g-connect-shortcodes.php:567
-#: public/d2g-connect-shortcodes.php:602
-#: public/d2g-connect-shortcodes.php:629
+#: admin/partials/metaboxes.php:293 admin/partials/metaboxes.php:319
+#: admin/partials/metaboxes.php:343 public/d2g-connect-shortcodes.php:567
+#: public/d2g-connect-shortcodes.php:602 public/d2g-connect-shortcodes.php:629
 msgid "company"
 msgstr "empresa"
 
-#: admin/partials/metaboxes.php:313
-#: admin/partials/metaboxes.php:337
-#: public/d2g-connect-shortcodes.php:594
-#: public/d2g-connect-shortcodes.php:621
+#: admin/partials/metaboxes.php:313 admin/partials/metaboxes.php:337
+#: public/d2g-connect-shortcodes.php:594 public/d2g-connect-shortcodes.php:621
 msgid "exptertise"
 msgstr "especialização"
 
-#: admin/partials/metaboxes.php:470
-#: admin/partials/metaboxes.php:518
-#: public/d2g-connect-shortcodes.php:667
-#: public/d2g-connect-shortcodes.php:729
+#: admin/partials/metaboxes.php:470 admin/partials/metaboxes.php:518
+#: public/d2g-connect-shortcodes.php:667 public/d2g-connect-shortcodes.php:729
 #: public/template-functions.php:971
 msgid "publication Date"
 msgstr "data de publicação"
 
-#: admin/partials/metaboxes.php:523
-#: public/d2g-connect-shortcodes.php:735
+#: admin/partials/metaboxes.php:523 public/d2g-connect-shortcodes.php:735
 msgid "add an extra publication"
 msgstr "adicionar outra publicação"
 
@@ -2032,8 +1916,7 @@ msgstr "adicionar outra publicação"
 msgid "All pages used by the D2G connect plugin need a page type! Otherwise links in the front end might be broken!"
 msgstr "Todas as páginas utilizadas pelo plugin D2G Connect precisam de um tipo de página! Caso contrário, algumas ligações do site podem não funcionar!"
 
-#: admin/partials/metaboxes.php:559
-#: admin/partials/metaboxes.php:587
+#: admin/partials/metaboxes.php:559 admin/partials/metaboxes.php:587
 #: public/d2g-connect-shortcodes.php:2957
 msgid "make a selection"
 msgstr "faça uma seleção"
@@ -2510,8 +2393,7 @@ msgstr "As marcações de consultas online são válidas durante 24 horas e têm
 msgid "Click here to manage your appointment."
 msgstr "Clique aqui para gerir a sua consulta."
 
-#: public/class-d2g-connect-public.php:259
-#: public/template-functions.php:1784
+#: public/class-d2g-connect-public.php:259 public/template-functions.php:1784
 msgid "pay now"
 msgstr "pagar agora"
 
@@ -2647,8 +2529,7 @@ msgid "Security check failed."
 msgstr "A verificação de segurança falhou."
 
 #: public/class-d2g-connect-public.php:773
-#: public/class-d2g-profile-data.php:191
-#: public/template-functions.php:1757
+#: public/class-d2g-profile-data.php:191 public/template-functions.php:1757
 msgid " at "
 msgstr " às "
 
@@ -2728,28 +2609,23 @@ msgstr "Inicie sessão para editar o seu perfil."
 msgid "No doctor profile found that you are allowed to edit."
 msgstr "Não foi encontrado nenhum perfil de médico que possa editar."
 
-#: public/d2g-connect-shortcodes.php:162
-#: public/d2g-connect-shortcodes.php:1237
+#: public/d2g-connect-shortcodes.php:162 public/d2g-connect-shortcodes.php:1237
 msgid "save as draft"
 msgstr "guardar como rascunho"
 
-#: public/d2g-connect-shortcodes.php:165
-#: public/d2g-connect-shortcodes.php:1240
+#: public/d2g-connect-shortcodes.php:165 public/d2g-connect-shortcodes.php:1240
 msgid "publish profile"
 msgstr "publicar perfil"
 
-#: public/d2g-connect-shortcodes.php:169
-#: public/d2g-connect-shortcodes.php:1244
+#: public/d2g-connect-shortcodes.php:169 public/d2g-connect-shortcodes.php:1244
 msgid "save profile"
 msgstr "guardar perfil"
 
-#: public/d2g-connect-shortcodes.php:172
-#: public/d2g-connect-shortcodes.php:1247
+#: public/d2g-connect-shortcodes.php:172 public/d2g-connect-shortcodes.php:1247
 msgid "unpublish profile"
 msgstr "anular publicação do perfil"
 
-#: public/d2g-connect-shortcodes.php:176
-#: public/d2g-connect-shortcodes.php:1251
+#: public/d2g-connect-shortcodes.php:176 public/d2g-connect-shortcodes.php:1251
 msgid "preview profile"
 msgstr "pré-visualizar perfil"
 
@@ -2769,23 +2645,19 @@ msgstr "Regras de marcação (disponibilidades e preços)"
 msgid "Back to the dashboard"
 msgstr "Voltar ao painel"
 
-#: public/d2g-connect-shortcodes.php:227
-#: public/d2g-connect-shortcodes.php:229
+#: public/d2g-connect-shortcodes.php:227 public/d2g-connect-shortcodes.php:229
 msgid "First name *"
 msgstr "Nome próprio *"
 
-#: public/d2g-connect-shortcodes.php:232
-#: public/d2g-connect-shortcodes.php:234
+#: public/d2g-connect-shortcodes.php:232 public/d2g-connect-shortcodes.php:234
 msgid "Last name *"
 msgstr "Apelido *"
 
-#: public/d2g-connect-shortcodes.php:237
-#: public/d2g-connect-shortcodes.php:239
+#: public/d2g-connect-shortcodes.php:237 public/d2g-connect-shortcodes.php:239
 msgid "Title *"
 msgstr "Título *"
 
-#: public/d2g-connect-shortcodes.php:242
-#: public/d2g-connect-shortcodes.php:244
+#: public/d2g-connect-shortcodes.php:242 public/d2g-connect-shortcodes.php:244
 msgid "Display name"
 msgstr "Nome a apresentar"
 
@@ -2817,8 +2689,7 @@ msgstr "Número de telemóvel (opcional)"
 msgid "Mobile "
 msgstr "Telemóvel "
 
-#: public/d2g-connect-shortcodes.php:296
-#: public/d2g-connect-shortcodes.php:298
+#: public/d2g-connect-shortcodes.php:296 public/d2g-connect-shortcodes.php:298
 msgid "E-mail *"
 msgstr "E-mail *"
 
@@ -2862,8 +2733,7 @@ msgstr "Escreva uma breve biografia que apresente aos visitantes o seu percurso 
 msgid "education"
 msgstr "formação"
 
-#: public/d2g-connect-shortcodes.php:464
-#: public/d2g-connect-shortcodes.php:558
+#: public/d2g-connect-shortcodes.php:464 public/d2g-connect-shortcodes.php:558
 msgid "start & end date"
 msgstr "data de início e de fim"
 
@@ -2951,8 +2821,7 @@ msgstr "Ainda não foram adicionados períodos de férias."
 msgid "Save vacation periods"
 msgstr "Guardar períodos de férias"
 
-#: public/d2g-connect-shortcodes.php:883
-#: public/d2g-connect-shortcodes.php:1181
+#: public/d2g-connect-shortcodes.php:883 public/d2g-connect-shortcodes.php:1181
 #: public/d2g-connect-shortcodes.php:1210
 msgid "Remove"
 msgstr "Remover"
@@ -2961,8 +2830,7 @@ msgstr "Remover"
 msgid "Simple Availability Settings"
 msgstr "Definições simples de disponibilidade"
 
-#: public/d2g-connect-shortcodes.php:958
-#: public/d2g-connect-shortcodes.php:2955
+#: public/d2g-connect-shortcodes.php:958 public/d2g-connect-shortcodes.php:2955
 msgid "Timezone"
 msgstr "Fuso horário"
 
@@ -3033,8 +2901,7 @@ msgstr "consulta por vídeo"
 msgid "walkin video consult"
 msgstr "consulta por vídeo sem marcação"
 
-#: public/d2g-connect-shortcodes.php:1705
-#: public/template-functions.php:1856
+#: public/d2g-connect-shortcodes.php:1705 public/template-functions.php:1856
 msgid "Doctor name"
 msgstr "Nome do médico"
 
@@ -3177,8 +3044,7 @@ msgid "Email"
 msgstr "E-mail"
 
 #: public/d2g-connect-shortcodes.php:2428
-#: public/d2g-connect-shortcodes.php:2939
-#: public/template-functions.php:1126
+#: public/d2g-connect-shortcodes.php:2939 public/template-functions.php:1126
 #: public/templates/email-advice/generic-medofenic-email-form.php:121
 #: public/templates/email-advice/generic-short-email-form.php:93
 #: public/templates/email-advice/standard-derma-email-adv-form.php:58
@@ -3186,8 +3052,7 @@ msgid "Date of Birth: month/year  "
 msgstr "Data de nascimento: mês/ano  "
 
 #: public/d2g-connect-shortcodes.php:2429
-#: public/d2g-connect-shortcodes.php:2941
-#: public/template-functions.php:1127
+#: public/d2g-connect-shortcodes.php:2941 public/template-functions.php:1127
 #: public/templates/email-advice/generic-medofenic-email-form.php:122
 #: public/templates/email-advice/generic-short-email-form.php:94
 #: public/templates/email-advice/standard-derma-email-adv-form.php:59
@@ -3195,8 +3060,7 @@ msgid "Select your date of birth"
 msgstr "Selecione a sua data de nascimento"
 
 #: public/d2g-connect-shortcodes.php:2433
-#: public/d2g-connect-shortcodes.php:2945
-#: public/template-functions.php:1130
+#: public/d2g-connect-shortcodes.php:2945 public/template-functions.php:1130
 #: public/template-functions.php:1380
 #: public/templates/email-advice/generic-medofenic-email-form.php:128
 #: public/templates/email-advice/generic-short-email-form.php:100
@@ -3205,8 +3069,7 @@ msgid "Gender"
 msgstr "Sexo"
 
 #: public/d2g-connect-shortcodes.php:2435
-#: public/d2g-connect-shortcodes.php:2947
-#: public/template-functions.php:1132
+#: public/d2g-connect-shortcodes.php:2947 public/template-functions.php:1132
 #: public/template-functions.php:1382
 #: public/templates/email-advice/generic-medofenic-email-form.php:130
 #: public/templates/email-advice/generic-short-email-form.php:102
@@ -3215,8 +3078,7 @@ msgid "make a choice"
 msgstr "faça uma escolha"
 
 #: public/d2g-connect-shortcodes.php:2436
-#: public/d2g-connect-shortcodes.php:2948
-#: public/template-functions.php:1133
+#: public/d2g-connect-shortcodes.php:2948 public/template-functions.php:1133
 #: public/template-functions.php:1383
 #: public/templates/email-advice/generic-medofenic-email-form.php:131
 #: public/templates/email-advice/generic-short-email-form.php:103
@@ -3225,8 +3087,7 @@ msgid "male"
 msgstr "masculino"
 
 #: public/d2g-connect-shortcodes.php:2437
-#: public/d2g-connect-shortcodes.php:2949
-#: public/template-functions.php:1134
+#: public/d2g-connect-shortcodes.php:2949 public/template-functions.php:1134
 #: public/template-functions.php:1384
 #: public/templates/email-advice/generic-medofenic-email-form.php:132
 #: public/templates/email-advice/generic-short-email-form.php:104
@@ -3235,8 +3096,7 @@ msgid "female"
 msgstr "feminino"
 
 #: public/d2g-connect-shortcodes.php:2438
-#: public/d2g-connect-shortcodes.php:2950
-#: public/template-functions.php:1135
+#: public/d2g-connect-shortcodes.php:2950 public/template-functions.php:1135
 #: public/template-functions.php:1385
 #: public/templates/email-advice/generic-medofenic-email-form.php:133
 #: public/templates/email-advice/generic-short-email-form.php:105
@@ -3442,8 +3302,7 @@ msgstr "Consulta por vídeo com marcação"
 msgid "first availability: "
 msgstr "primeira disponibilidade: "
 
-#: public/template-functions.php:705
-#: public/template-functions.php:734
+#: public/template-functions.php:705 public/template-functions.php:734
 #: public/template-functions.php:763
 msgid "n/a"
 msgstr "n/d"
@@ -3469,8 +3328,7 @@ msgstr "Informação resumida"
 msgid "About"
 msgstr "Sobre"
 
-#: public/template-functions.php:800
-#: public/template-functions.php:835
+#: public/template-functions.php:800 public/template-functions.php:835
 msgid "Location(s)"
 msgstr "Local/locais"
 
@@ -3478,13 +3336,11 @@ msgstr "Local/locais"
 msgid "Experience"
 msgstr "Experiência"
 
-#: public/template-functions.php:806
-#: public/template-functions.php:924
+#: public/template-functions.php:806 public/template-functions.php:924
 msgid "Education"
 msgstr "Formação"
 
-#: public/template-functions.php:809
-#: public/template-functions.php:959
+#: public/template-functions.php:809 public/template-functions.php:959
 msgid "Publications"
 msgstr "Publicações"
 
@@ -3613,8 +3469,7 @@ msgstr "Tel."
 msgid "Select your gender"
 msgstr "Selecione o seu sexo"
 
-#: public/template-functions.php:1158
-#: public/template-functions.php:1419
+#: public/template-functions.php:1158 public/template-functions.php:1419
 #: public/templates/email-advice/generic-medofenic-email-form.php:145
 #: public/templates/email-advice/generic-short-email-form.php:117
 #: public/templates/email-advice/standard-derma-email-adv-form.php:188
@@ -3657,13 +3512,11 @@ msgstr "voltar à lista"
 msgid "This doctor is currently available for an immediate walk-in consultation. Complete the form and click “Pay and Continue” to proceed."
 msgstr "Este médico está atualmente disponível para uma consulta imediata sem marcação. Preencha o formulário e clique em “Pagar e continuar” para prosseguir."
 
-#: public/template-functions.php:1354
-#: public/template-functions.php:1844
+#: public/template-functions.php:1354 public/template-functions.php:1844
 msgid "Patient name"
 msgstr "Nome do paciente"
 
-#: public/template-functions.php:1360
-#: public/template-functions.php:1850
+#: public/template-functions.php:1360 public/template-functions.php:1850
 msgid "Patient email"
 msgstr "E-mail do paciente"
 
@@ -3683,8 +3536,7 @@ msgstr "Motivo da consulta"
 msgid "After your payment is confirmed, you’ll be placed in the waiting room. If others are ahead of you, a short wait may apply."
 msgstr "Depois de o pagamento ser confirmado, entrará na sala de espera. Se houver outras pessoas à sua frente, poderá haver uma curta espera."
 
-#: public/template-functions.php:1433
-#: public/template-functions.php:1537
+#: public/template-functions.php:1433 public/template-functions.php:1537
 msgid "Walk-in consult"
 msgstr "Consulta sem marcação"
 
@@ -3762,8 +3614,7 @@ msgid ""
 "\t\tIf the cancellation option is no longer available, you may still contact the doctor using the Contact Doctor button."
 msgstr "Os cancelamentos são geralmente permitidos até 24 horas antes da consulta agendada. Consulte a nossa política de cancelamento e reembolso na página Termos e condições. Se a opção de cancelamento já não estiver disponível, pode ainda contactar o médico através do botão Contactar o médico."
 
-#: public/template-functions.php:1768
-#: public/template-functions.php:1779
+#: public/template-functions.php:1768 public/template-functions.php:1779
 msgid "cancellation deactivated"
 msgstr "cancelamento desativado"
 
