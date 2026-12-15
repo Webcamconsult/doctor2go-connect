@@ -1,0 +1,4155 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Doctor2Go Connect 1.0.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doctor2go-connect\n"
+"POT-Creation-Date: 2026-12-15T20:09:09+00:00\n"
+"PO-Revision-Date: 2026-12-15 21:00+0100\n"
+"Last-Translator: Webcamconsult\n"
+"Language-Team: Italian (Italy)\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: doctor2go-connect\n"
+
+#. Plugin Name of the plugin
+#: doctor2go-connect.php:15
+#: admin/partials/d2g-connect-admin-display.php:79
+msgid "Doctor2Go Connect"
+msgstr "Doctor2Go Connect"
+
+#. Plugin URI of the plugin
+#: doctor2go-connect.php:16
+msgid "https://demo-plugin.doctor2go.online/"
+msgstr "https://demo-plugin.doctor2go.online/"
+
+#. Description of the plugin
+#: doctor2go-connect.php:17
+msgid "Connects your website to doctor2go.online: public doctor profiles, online booking of video, physical and walk-in consultations, e-mail advice and a patient dashboard."
+msgstr "Collega il Suo sito web a doctor2go.online: profili pubblici dei medici, prenotazione online di videoconsulti, visite in studio e consulti senza appuntamento, consulenza via e-mail e un’area personale per i pazienti."
+
+#. Author of the plugin
+#: doctor2go-connect.php:19
+msgid "Webcamconsult"
+msgstr "Webcamconsult"
+
+#. Author URI of the plugin
+#: doctor2go-connect.php:20
+msgid "https://www.webcamconsult.com"
+msgstr "https://www.webcamconsult.com"
+
+#: admin/class-d2g-booking-patient.php:84
+#: public/d2g-connect-shortcodes.php:2297
+msgid "CAPTCHA verification failed. Please try again."
+msgstr "Verifica CAPTCHA non riuscita. Riprovi."
+
+#: admin/class-d2g-booking-patient.php:420
+#: admin/class-d2g-booking-patient.php:454
+#: admin/class-d2g-booking-patient.php:465
+msgid "Your appointment could not be canceled. Please contact your doctor."
+msgstr "Non è stato possibile annullare l’appuntamento. Contatti il Suo medico."
+
+#: admin/class-d2g-booking-patient.php:463
+msgid "Your appointment has been canceled."
+msgstr "Il Suo appuntamento è stato annullato."
+
+#: admin/class-d2g-booking-patient.php:480
+#: public/d2g-connect-shortcodes.php:2851
+msgid "Security check failed. Please refresh the page and try again."
+msgstr "Controllo di sicurezza non riuscito. Aggiorni la pagina e riprovi."
+
+#: admin/class-d2g-booking-patient.php:568
+#: admin/class-d2g-booking-patient.php:596
+#: admin/class-d2g-booking-patient.php:829
+#: admin/class-d2g-booking-patient.php:867
+msgid "There has been an error."
+msgstr "Si è verificato un errore."
+
+#: admin/class-d2g-connect-admin.php:128
+#: admin/partials/metaboxes.php:279
+#: admin/partials/metaboxes.php:305
+#: admin/partials/metaboxes.php:329
+#: admin/partials/metaboxes.php:368
+#: admin/partials/metaboxes.php:394
+#: admin/partials/metaboxes.php:418
+#: public/class-d2g-connect-public.php:355
+#: public/d2g-connect-shortcodes.php:491
+#: public/d2g-connect-shortcodes.php:518
+#: public/d2g-connect-shortcodes.php:585
+#: public/d2g-connect-shortcodes.php:612
+msgid "start date"
+msgstr "data di inizio"
+
+#: admin/class-d2g-connect-admin.php:129
+#: admin/partials/metaboxes.php:282
+#: admin/partials/metaboxes.php:308
+#: admin/partials/metaboxes.php:332
+#: admin/partials/metaboxes.php:371
+#: admin/partials/metaboxes.php:397
+#: admin/partials/metaboxes.php:421
+#: public/class-d2g-connect-public.php:356
+#: public/d2g-connect-shortcodes.php:494
+#: public/d2g-connect-shortcodes.php:521
+#: public/d2g-connect-shortcodes.php:588
+#: public/d2g-connect-shortcodes.php:615
+msgid "end date"
+msgstr "data di fine"
+
+#: admin/class-d2g-connect-admin.php:130
+#: admin/partials/metaboxes.php:376
+#: admin/partials/metaboxes.php:402
+#: admin/partials/metaboxes.php:426
+#: public/class-d2g-connect-public.php:357
+#: public/d2g-connect-shortcodes.php:467
+#: public/d2g-connect-shortcodes.php:500
+#: public/d2g-connect-shortcodes.php:527
+msgid "study area"
+msgstr "area di studio"
+
+#: admin/class-d2g-connect-admin.php:131
+#: admin/partials/metaboxes.php:379
+#: admin/partials/metaboxes.php:405
+#: admin/partials/metaboxes.php:429
+#: public/class-d2g-connect-public.php:358
+#: public/d2g-connect-shortcodes.php:470
+#: public/d2g-connect-shortcodes.php:504
+#: public/d2g-connect-shortcodes.php:531
+msgid "degree"
+msgstr "titolo di studio"
+
+#: admin/class-d2g-connect-admin.php:132
+#: admin/partials/metaboxes.php:382
+#: admin/partials/metaboxes.php:408
+#: admin/partials/metaboxes.php:432
+#: public/class-d2g-connect-public.php:359
+#: public/d2g-connect-shortcodes.php:473
+#: public/d2g-connect-shortcodes.php:508
+#: public/d2g-connect-shortcodes.php:535
+msgid "institution"
+msgstr "istituto"
+
+#: admin/class-d2g-connect-admin.php:133
+#: admin/partials/metaboxes.php:287
+#: public/class-d2g-connect-public.php:360
+#: public/d2g-connect-shortcodes.php:561
+msgid "expertise"
+msgstr "competenza"
+
+#: admin/class-d2g-connect-admin.php:134
+#: admin/partials/metaboxes.php:290
+#: admin/partials/metaboxes.php:316
+#: public/class-d2g-connect-public.php:361
+#: public/d2g-connect-shortcodes.php:564
+#: public/d2g-connect-shortcodes.php:598
+msgid "position"
+msgstr "posizione"
+
+#: admin/class-d2g-connect-admin.php:135
+#: public/class-d2g-connect-public.php:362
+msgid "organisation / company"
+msgstr "organizzazione / azienda"
+
+#: admin/class-d2g-connect-admin.php:136
+#: admin/partials/metaboxes.php:340
+#: admin/partials/metaboxes.php:455
+#: admin/partials/metaboxes.php:480
+#: admin/partials/metaboxes.php:503
+#: public/class-d2g-connect-public.php:363
+#: public/d2g-connect-shortcodes.php:625
+#: public/d2g-connect-shortcodes.php:652
+#: public/d2g-connect-shortcodes.php:681
+#: public/d2g-connect-shortcodes.php:709
+#: public/template-functions.php:962
+msgid "title"
+msgstr "titolo"
+
+#: admin/class-d2g-connect-admin.php:137
+#: admin/partials/metaboxes.php:458
+#: admin/partials/metaboxes.php:483
+#: admin/partials/metaboxes.php:506
+#: public/class-d2g-connect-public.php:364
+#: public/d2g-connect-shortcodes.php:655
+#: public/d2g-connect-shortcodes.php:685
+#: public/d2g-connect-shortcodes.php:713
+msgid "web link"
+msgstr "link web"
+
+#: admin/class-d2g-connect-admin.php:138
+#: admin/partials/metaboxes.php:461
+#: admin/partials/metaboxes.php:486
+#: admin/partials/metaboxes.php:509
+#: public/class-d2g-connect-public.php:365
+#: public/d2g-connect-shortcodes.php:658
+#: public/d2g-connect-shortcodes.php:689
+#: public/d2g-connect-shortcodes.php:717
+msgid "journal"
+msgstr "rivista"
+
+#: admin/class-d2g-connect-admin.php:139
+#: admin/partials/metaboxes.php:464
+#: admin/partials/metaboxes.php:489
+#: admin/partials/metaboxes.php:512
+#: public/class-d2g-connect-public.php:366
+#: public/d2g-connect-shortcodes.php:661
+#: public/d2g-connect-shortcodes.php:693
+#: public/d2g-connect-shortcodes.php:721
+#: public/template-functions.php:968
+msgid "type of publication"
+msgstr "tipo di pubblicazione"
+
+#: admin/class-d2g-connect-admin.php:140
+#: admin/partials/metaboxes.php:467
+#: admin/partials/metaboxes.php:492
+#: admin/partials/metaboxes.php:515
+#: public/class-d2g-connect-public.php:367
+#: public/d2g-connect-shortcodes.php:664
+#: public/d2g-connect-shortcodes.php:697
+#: public/d2g-connect-shortcodes.php:725
+msgid "author"
+msgstr "autore"
+
+#: admin/class-d2g-connect-admin.php:141
+#: admin/partials/metaboxes.php:495
+#: public/class-d2g-connect-public.php:368
+#: public/d2g-connect-shortcodes.php:701
+msgid "publication date"
+msgstr "data di pubblicazione"
+
+#: admin/class-d2g-connect-admin.php:144
+msgid "All translations are aligned."
+msgstr "Tutte le traduzioni sono allineate."
+
+#. translators: 1: doctors with differences, 2: doctors with translations
+#: admin/class-d2g-connect-admin.php:146
+#, php-format
+msgid "%1$d of %2$d doctors with translations have differences."
+msgstr "%1$d medici su %2$d con traduzioni presentano differenze."
+
+#. translators: %d: number of languages
+#: admin/class-d2g-connect-admin.php:148
+#, php-format
+msgid "%d languages"
+msgstr "%d lingue"
+
+#: admin/class-d2g-connect-admin.php:149
+msgid "differs in:"
+msgstr "differenze in:"
+
+#: admin/class-d2g-connect-admin.php:150
+msgid "align"
+msgstr "allinea"
+
+#. translators: 1: aligned doctors, 2: total
+#: admin/class-d2g-connect-admin.php:152
+#, php-format
+msgid "Aligning… %1$d of %2$d"
+msgstr "Allineamento… %1$d di %2$d"
+
+#: admin/class-d2g-connect-admin.php:153
+msgid "Something went wrong, please try again."
+msgstr "Qualcosa è andato storto, riprovi."
+
+#. translators: 1: synced doctors, 2: total
+#: admin/class-d2g-connect-admin.php:156
+#, php-format
+msgid "Syncing… %1$d of %2$d doctors"
+msgstr "Sincronizzazione… %1$d di %2$d medici"
+
+#. translators: %d: number of synced doctors
+#: admin/class-d2g-connect-admin.php:158
+#, php-format
+msgid "%d doctors synced."
+msgstr "%d medici sincronizzati."
+
+#: admin/class-d2g-connect-admin.php:159
+msgid "Not synced (no answer from doctor2go.online or no doctor key):"
+msgstr "Non sincronizzati (nessuna risposta da doctor2go.online o nessuna chiave del medico):"
+
+#: admin/class-d2g-connect-admin.php:160
+msgid "No doctors linked to doctor2go.online found."
+msgstr "Nessun medico collegato a doctor2go.online trovato."
+
+#. translators: %s: list of filters, e.g. "Countries, Languages"
+#: admin/class-d2g-connect-admin.php:163
+#, php-format
+msgid "Please choose at least one value for: %s"
+msgstr "Scelga almeno un valore per: %s"
+
+#: admin/class-d2g-connect-admin.php:214
+#: admin/partials/d2g-connect-admin-display.php:68
+#: admin/partials/d2g-connect-admin-display.php:86
+msgid "Doctors"
+msgstr "Medici"
+
+#: admin/class-d2g-connect-admin.php:238
+msgid "D2GC E-mail"
+msgstr "E-mail D2GC"
+
+#. translators: %s: list of filters, e.g. "Countries, Languages"
+#: admin/class-d2g-connect-admin.php:411
+#, php-format
+msgid "The profile was saved as draft and not published: please choose at least one value for %s (Filters tab)."
+msgstr "Il profilo è stato salvato come bozza e non pubblicato: scelga almeno un valore per %s (scheda Filtri)."
+
+#: admin/class-d2g-connect-admin.php:422
+msgctxt "taxonomy general name"
+msgid "Counytries of operations"
+msgstr "Paesi di attività"
+
+#: admin/class-d2g-connect-admin.php:423
+msgctxt "taxonomy singular name"
+msgid "Counytry of operations"
+msgstr "Paese di attività"
+
+#: admin/class-d2g-connect-admin.php:424
+#: admin/class-d2g-connect-admin.php:438
+#: admin/class-d2g-connect-admin.php:452
+#: admin/class-d2g-connect-admin.php:466
+#: admin/class-d2g-connect-admin.php:480
+#: admin/class-d2g-connect-admin.php:494
+#: admin/class-d2g-connect-admin.php:508
+#: admin/class-d2g-connect-client-refs-admin.php:160
+#: admin/class-d2g-connect-leads-admin.php:118
+#: public/d2g-connect-shortcodes.php:1732
+msgid "Search"
+msgstr "Cerca"
+
+#: admin/class-d2g-connect-admin.php:425
+#: admin/class-d2g-connect-admin.php:439
+#: admin/class-d2g-connect-admin.php:453
+#: admin/class-d2g-connect-admin.php:467
+#: admin/class-d2g-connect-admin.php:481
+#: admin/class-d2g-connect-admin.php:495
+#: admin/class-d2g-connect-admin.php:509
+msgid "All"
+msgstr "Tutti"
+
+#: admin/class-d2g-connect-admin.php:426
+#: admin/class-d2g-connect-admin.php:440
+#: admin/class-d2g-connect-admin.php:454
+#: admin/class-d2g-connect-admin.php:468
+#: admin/class-d2g-connect-admin.php:482
+#: admin/class-d2g-connect-admin.php:496
+#: admin/class-d2g-connect-admin.php:510
+msgid "Parent"
+msgstr "Genitore"
+
+#: admin/class-d2g-connect-admin.php:427
+#: admin/class-d2g-connect-admin.php:441
+#: admin/class-d2g-connect-admin.php:455
+#: admin/class-d2g-connect-admin.php:469
+#: admin/class-d2g-connect-admin.php:483
+#: admin/class-d2g-connect-admin.php:497
+#: admin/class-d2g-connect-admin.php:511
+msgid "Parent:"
+msgstr "Genitore:"
+
+#: admin/class-d2g-connect-admin.php:428
+#: admin/class-d2g-connect-admin.php:442
+#: admin/class-d2g-connect-admin.php:456
+#: admin/class-d2g-connect-admin.php:470
+#: admin/class-d2g-connect-admin.php:484
+#: admin/class-d2g-connect-admin.php:498
+#: admin/class-d2g-connect-admin.php:512
+#: public/d2g-connect-shortcodes.php:882
+#: public/d2g-connect-shortcodes.php:1180
+#: public/d2g-connect-shortcodes.php:1209
+msgid "Edit"
+msgstr "Modifica"
+
+#: admin/class-d2g-connect-admin.php:429
+#: admin/class-d2g-connect-admin.php:443
+#: admin/class-d2g-connect-admin.php:457
+#: admin/class-d2g-connect-admin.php:471
+#: admin/class-d2g-connect-admin.php:485
+#: admin/class-d2g-connect-admin.php:499
+#: admin/class-d2g-connect-admin.php:513
+#: public/class-d2g-connect-public.php:211
+msgid "Update"
+msgstr "Aggiorna"
+
+#: admin/class-d2g-connect-admin.php:430
+#: admin/class-d2g-connect-admin.php:444
+#: admin/class-d2g-connect-admin.php:458
+#: admin/class-d2g-connect-admin.php:472
+#: admin/class-d2g-connect-admin.php:486
+#: admin/class-d2g-connect-admin.php:500
+#: admin/class-d2g-connect-admin.php:514
+msgid "Add New"
+msgstr "Aggiungi nuovo"
+
+#: admin/class-d2g-connect-admin.php:431
+#: admin/class-d2g-connect-admin.php:445
+#: admin/class-d2g-connect-admin.php:459
+#: admin/class-d2g-connect-admin.php:473
+#: admin/class-d2g-connect-admin.php:487
+#: admin/class-d2g-connect-admin.php:501
+#: admin/class-d2g-connect-admin.php:515
+msgid "New"
+msgstr "Nuovo"
+
+#: admin/class-d2g-connect-admin.php:432
+msgid "Counytry of operations"
+msgstr "Paese di attività"
+
+#: admin/class-d2g-connect-admin.php:436
+msgctxt "taxonomy general name"
+msgid "Country of origin"
+msgstr "Paesi di origine"
+
+#: admin/class-d2g-connect-admin.php:437
+msgctxt "taxonomy singular name"
+msgid "Country of origin"
+msgstr "Paese di origine"
+
+#: admin/class-d2g-connect-admin.php:446
+msgid "Country of origin"
+msgstr "Paese di origine"
+
+#: admin/class-d2g-connect-admin.php:450
+msgctxt "taxonomy general name"
+msgid "Languages"
+msgstr "Lingue"
+
+#: admin/class-d2g-connect-admin.php:451
+msgctxt "taxonomy singular name"
+msgid "Language"
+msgstr "Lingua"
+
+#: admin/class-d2g-connect-admin.php:460
+#: public/d2g-connect-shortcodes.php:305
+msgid "Languages"
+msgstr "Lingue"
+
+#: admin/class-d2g-connect-admin.php:464
+msgctxt "taxonomy general name"
+msgid "Diseases"
+msgstr "Malattie"
+
+#: admin/class-d2g-connect-admin.php:465
+msgctxt "taxonomy singular name"
+msgid "Disease"
+msgstr "Malattia"
+
+#: admin/class-d2g-connect-admin.php:474
+msgid "Diseases"
+msgstr "Malattie"
+
+#: admin/class-d2g-connect-admin.php:478
+msgctxt "taxonomy general name"
+msgid "Degrees"
+msgstr "Titoli di studio"
+
+#: admin/class-d2g-connect-admin.php:479
+msgctxt "taxonomy singular name"
+msgid "Degree"
+msgstr "Titolo di studio"
+
+#: admin/class-d2g-connect-admin.php:488
+msgid "Degrees"
+msgstr "Titoli di studio"
+
+#: admin/class-d2g-connect-admin.php:492
+msgctxt "taxonomy general name"
+msgid "Specialties"
+msgstr "Specializzazioni"
+
+#: admin/class-d2g-connect-admin.php:493
+msgctxt "taxonomy singular name"
+msgid "Specialty"
+msgstr "Specializzazione"
+
+#: admin/class-d2g-connect-admin.php:502
+msgid "Specialties"
+msgstr "Specializzazioni"
+
+#: admin/class-d2g-connect-admin.php:506
+msgctxt "taxonomy general name"
+msgid "Body parts"
+msgstr "Parti del corpo"
+
+#: admin/class-d2g-connect-admin.php:507
+msgctxt "taxonomy singular name"
+msgid "Body part"
+msgstr "Parte del corpo"
+
+#: admin/class-d2g-connect-admin.php:516
+msgid "Body parts"
+msgstr "Parti del corpo"
+
+#: admin/class-d2g-connect-admin.php:538
+msgid "Profile ID"
+msgstr "ID profilo"
+
+#: admin/class-d2g-connect-admin.php:539
+msgid "WP user ID"
+msgstr "ID utente WP"
+
+#: admin/class-d2g-connect-admin.php:540
+msgid "Image"
+msgstr "Immagine"
+
+#: admin/class-d2g-connect-admin.php:541
+#: admin/class-d2g-connect-admin.php:657
+#: admin/class-d2g-connect-admin.php:688
+#: admin/class-d2g-connect-admin.php:964
+#: admin/partials/d2g-connect-admin-display.php:515
+#: admin/partials/metaboxes.php:20
+#: includes/class-d2g-connect-doctor-sync.php:168
+msgid "Title"
+msgstr "Titolo"
+
+#: admin/class-d2g-connect-admin.php:542
+msgid "Fist name"
+msgstr "Nome"
+
+#: admin/class-d2g-connect-admin.php:543
+#: admin/class-d2g-connect-admin.php:963
+#: admin/partials/metaboxes.php:19
+#: includes/class-d2g-connect-doctor-sync.php:167
+#: public/d2g-connect-shortcodes.php:2413
+#: public/d2g-connect-shortcodes.php:2924
+#: public/template-functions.php:1115
+#: public/templates/email-advice/generic-medofenic-email-form.php:107
+#: public/templates/email-advice/generic-short-email-form.php:79
+#: public/templates/email-advice/standard-derma-email-adv-form.php:44
+msgid "Last name"
+msgstr "Cognome"
+
+#: admin/class-d2g-connect-admin.php:544
+#: admin/class-d2g-connect-admin.php:689
+#: admin/class-d2g-connect-admin.php:970
+#: admin/class-d2g-connect-client-refs-admin.php:178
+#: admin/class-d2g-connect-leads-admin.php:135
+#: admin/partials/d2g-connect-admin-display.php:70
+#: admin/partials/metaboxes.php:26
+#: includes/class-d2g-connect-doctor-sync.php:175
+#: public/d2g-connect-shortcodes.php:2116
+#: public/template-functions.php:1119
+#: public/templates/email-advice/generic-medofenic-email-form.php:113
+#: public/templates/email-advice/generic-short-email-form.php:85
+#: public/templates/email-advice/standard-derma-email-adv-form.php:50
+msgid "E-mail"
+msgstr "E-mail"
+
+#: admin/class-d2g-connect-admin.php:545
+#: public/d2g-connect-shortcodes.php:266
+#: public/template-functions.php:1391
+#: public/template-functions.php:1393
+msgid "Country"
+msgstr "Paese"
+
+#: admin/class-d2g-connect-admin.php:546
+msgid "Language"
+msgstr "Lingua"
+
+#: admin/class-d2g-connect-admin.php:547
+msgid "Specialisation"
+msgstr "Specializzazione"
+
+#: admin/class-d2g-connect-admin.php:548
+msgid "D2G domain"
+msgstr "Dominio D2G"
+
+#: admin/class-d2g-connect-admin.php:549
+msgid "D2G org. key"
+msgstr "Chiave org. D2G"
+
+#: admin/class-d2g-connect-admin.php:550
+msgid "D2G user ID"
+msgstr "ID utente D2G"
+
+#: admin/class-d2g-connect-admin.php:551
+msgid "D2G user key"
+msgstr "Chiave utente D2G"
+
+#: admin/class-d2g-connect-admin.php:552
+#: admin/class-d2g-connect-admin.php:660
+msgid "Author"
+msgstr "Autore"
+
+#: admin/class-d2g-connect-admin.php:553
+msgid "Action"
+msgstr "Azione"
+
+#: admin/class-d2g-connect-admin.php:607
+#: admin/class-d2g-doc-user-profile.php:638
+msgid "edit"
+msgstr "modifica"
+
+#: admin/class-d2g-connect-admin.php:656
+msgid "Page ID"
+msgstr "ID pagina"
+
+#: admin/class-d2g-connect-admin.php:658
+msgid "Access"
+msgstr "Accesso"
+
+#: admin/class-d2g-connect-admin.php:659
+msgid "Identifier"
+msgstr "Identificatore"
+
+#: admin/class-d2g-connect-admin.php:805
+msgid "This field cannot be empty."
+msgstr "Questo campo non può essere vuoto."
+
+#: admin/class-d2g-connect-admin.php:854
+#: admin/class-d2g-connect-admin.php:922
+msgid "Prices"
+msgstr "Prezzi"
+
+#: admin/class-d2g-connect-admin.php:855
+#: admin/class-d2g-connect-admin.php:923
+#: public/d2g-connect-shortcodes.php:425
+msgid "Questionnaires"
+msgstr "Questionari"
+
+#: admin/class-d2g-connect-admin.php:859
+#: admin/class-d2g-connect-admin.php:924
+msgid "Availability & holiday"
+msgstr "Disponibilità e ferie"
+
+#: admin/class-d2g-connect-admin.php:860
+#: admin/class-d2g-connect-admin.php:921
+msgid "Filters"
+msgstr "Filtri"
+
+#: admin/class-d2g-connect-admin.php:918
+#: public/d2g-connect-shortcodes.php:219
+#: public/templates/email-advice/generic-medofenic-email-form.php:96
+#: public/templates/email-advice/generic-short-email-form.php:68
+#: public/templates/email-advice/standard-derma-email-adv-form.php:33
+msgid "Personal information"
+msgstr "Informazioni personali"
+
+#: admin/class-d2g-connect-admin.php:919
+msgid "Bio"
+msgstr "Biografia"
+
+#: admin/class-d2g-connect-admin.php:920
+msgid "Education & experience"
+msgstr "Formazione ed esperienza"
+
+#: admin/class-d2g-connect-admin.php:962
+#: admin/partials/metaboxes.php:18
+#: includes/class-d2g-connect-doctor-sync.php:166
+#: public/d2g-connect-shortcodes.php:2408
+#: public/d2g-connect-shortcodes.php:2919
+#: public/template-functions.php:1111
+#: public/templates/email-advice/generic-medofenic-email-form.php:101
+#: public/templates/email-advice/generic-short-email-form.php:73
+#: public/templates/email-advice/standard-derma-email-adv-form.php:38
+msgid "First name"
+msgstr "Nome"
+
+#: admin/class-d2g-connect-admin.php:965
+#: admin/partials/metaboxes.php:21
+#: includes/class-d2g-connect-doctor-sync.php:170
+#: public/d2g-connect-shortcodes.php:247
+#: public/d2g-connect-shortcodes.php:249
+#: public/template-functions.php:859
+msgid "Address"
+msgstr "Indirizzo"
+
+#: admin/class-d2g-connect-admin.php:966
+#: admin/partials/metaboxes.php:22
+#: includes/class-d2g-connect-doctor-sync.php:171
+#: public/d2g-connect-shortcodes.php:254
+msgid "Zip code"
+msgstr "CAP"
+
+#: admin/class-d2g-connect-admin.php:967
+#: admin/partials/metaboxes.php:23
+msgid "city"
+msgstr "città"
+
+#: admin/class-d2g-connect-admin.php:968
+#: admin/partials/metaboxes.php:24
+#: includes/class-d2g-connect-doctor-sync.php:173
+#: public/d2g-connect-shortcodes.php:2423
+#: public/d2g-connect-shortcodes.php:2934
+msgid "Phone"
+msgstr "Telefono"
+
+#: admin/class-d2g-connect-admin.php:969
+#: admin/partials/metaboxes.php:25
+#: includes/class-d2g-connect-doctor-sync.php:174
+msgid "Mobile"
+msgstr "Cellulare"
+
+#: admin/class-d2g-connect-admin.php:971
+#: admin/partials/metaboxes.php:27
+#: includes/class-d2g-connect-doctor-sync.php:169
+#: public/d2g-connect-shortcodes.php:222
+#: public/d2g-connect-shortcodes.php:224
+msgid "Organisation"
+msgstr "Organizzazione"
+
+#: admin/class-d2g-connect-admin.php:972
+#: admin/partials/metaboxes.php:28
+#: includes/class-d2g-connect-doctor-sync.php:176
+#: public/d2g-connect-shortcodes.php:392
+msgid "Registration number"
+msgstr "Numero di iscrizione"
+
+#: admin/class-d2g-connect-admin.php:973
+#: admin/partials/metaboxes.php:29
+#: includes/class-d2g-connect-doctor-sync.php:177
+#: public/d2g-connect-shortcodes.php:397
+#: public/d2g-connect-shortcodes.php:399
+msgid "Country of registration"
+msgstr "Paese di iscrizione"
+
+#: admin/class-d2g-connect-admin.php:974
+#: admin/partials/metaboxes.php:30
+#: includes/class-d2g-connect-doctor-sync.php:178
+#: public/d2g-connect-shortcodes.php:402
+msgid "Registration link"
+msgstr "Link di iscrizione"
+
+#: admin/class-d2g-connect-admin.php:975
+msgid "Average price"
+msgstr "Prezzo medio"
+
+#: admin/class-d2g-connect-client-refs-admin.php:34
+#: admin/class-d2g-connect-client-refs-admin.php:132
+msgid "Client references"
+msgstr "Referenze dei clienti"
+
+#: admin/class-d2g-connect-client-refs-admin.php:35
+#: admin/class-d2g-connect-client-refs-admin.php:153
+#: admin/class-d2g-connect-client-refs-admin.php:270
+msgid "Event Log"
+msgstr "Registro eventi"
+
+#: admin/class-d2g-connect-client-refs-admin.php:48
+#: public/template-functions.php:1166
+#: public/template-functions.php:1529
+msgid "Video consult"
+msgstr "Videoconsulto"
+
+#: admin/class-d2g-connect-client-refs-admin.php:49
+#: public/template-functions.php:379
+msgid "Email advice"
+msgstr "Consulenza via e-mail"
+
+#: admin/class-d2g-connect-client-refs-admin.php:50
+msgid "Walk-in"
+msgstr "Senza appuntamento"
+
+#: admin/class-d2g-connect-client-refs-admin.php:56
+msgid "Guest"
+msgstr "Ospite"
+
+#: admin/class-d2g-connect-client-refs-admin.php:57
+msgid "Logged in"
+msgstr "Connesso"
+
+#: admin/class-d2g-connect-client-refs-admin.php:58
+msgid "Logged in, other e-mail"
+msgstr "Connesso, altra e-mail"
+
+#: admin/class-d2g-connect-client-refs-admin.php:64
+msgid "Booked"
+msgstr "Prenotato"
+
+#: admin/class-d2g-connect-client-refs-admin.php:65
+msgid "Linked to account"
+msgstr "Collegato all’account"
+
+#: admin/class-d2g-connect-client-refs-admin.php:66
+msgid "Expired without account"
+msgstr "Scaduto senza account"
+
+#: admin/class-d2g-connect-client-refs-admin.php:67
+msgid "Deleted with account"
+msgstr "Eliminato con l’account"
+
+#: admin/class-d2g-connect-client-refs-admin.php:68
+msgid "Deleted by admin"
+msgstr "Eliminato dall’amministratore"
+
+#: admin/class-d2g-connect-client-refs-admin.php:69
+msgid "Deleted on request"
+msgstr "Eliminato su richiesta"
+
+#: admin/class-d2g-connect-client-refs-admin.php:88
+#: admin/class-d2g-connect-leads-admin.php:40
+#: includes/class-d2g-connect-cron.php:135
+#: includes/class-d2g-connect-doctor-sync.php:195
+msgid "You are not allowed to do this."
+msgstr "Non è autorizzato a eseguire questa operazione."
+
+#. translators: %d: number of days
+#: admin/class-d2g-connect-client-refs-admin.php:136
+#, php-format
+msgid "Bookings whose doctor2go.online client is kept here: guest bookings waiting until the owner of the e-mail address has a confirmed account (deleted automatically after %d days), and confirmation links that are still active. The access tokens are stored encrypted and are never shown."
+msgstr "Prenotazioni il cui cliente doctor2go.online viene conservato qui: prenotazioni di ospiti in attesa che il titolare dell’indirizzo e-mail abbia un account confermato (eliminate automaticamente dopo %d giorni) e link di conferma ancora attivi. I token di accesso sono salvati in forma cifrata e non vengono mai mostrati."
+
+#: admin/class-d2g-connect-client-refs-admin.php:138
+msgid "To delete everything about a person (deletion request), use Tools → Erase Personal Data."
+msgstr "Per eliminare tutti i dati di una persona (richiesta di cancellazione), usi Strumenti → Cancella dati personali."
+
+#. translators: %d: number of entries
+#: admin/class-d2g-connect-client-refs-admin.php:145
+#, php-format
+msgid "%d entry deleted."
+msgid_plural "%d entries deleted."
+msgstr[0] "%d voce eliminata."
+msgstr[1] "%d voci eliminate."
+
+#: admin/class-d2g-connect-client-refs-admin.php:151
+#: admin/class-d2g-connect-client-refs-admin.php:204
+msgid "Waiting for linking"
+msgstr "In attesa di collegamento"
+
+#: admin/class-d2g-connect-client-refs-admin.php:152
+msgid "Appointment link active"
+msgstr "Link all’appuntamento attivo"
+
+#: admin/class-d2g-connect-client-refs-admin.php:158
+#: admin/class-d2g-connect-leads-admin.php:116
+msgid "Search by e-mail address"
+msgstr "Cerca per indirizzo e-mail"
+
+#: admin/class-d2g-connect-client-refs-admin.php:159
+#: admin/class-d2g-connect-leads-admin.php:117
+msgid "E-mail address"
+msgstr "Indirizzo e-mail"
+
+#: admin/class-d2g-connect-client-refs-admin.php:165
+msgid "Delete all entries of this e-mail address?"
+msgstr "Eliminare tutte le voci di questo indirizzo e-mail?"
+
+#. translators: %d: number of entries
+#: admin/class-d2g-connect-client-refs-admin.php:168
+#, php-format
+msgid "Delete the %d entry of this e-mail address"
+msgid_plural "Delete all %d entries of this e-mail address"
+msgstr[0] "Elimina la %d voce di questo indirizzo e-mail"
+msgstr[1] "Elimina tutte le %d voci di questo indirizzo e-mail"
+
+#: admin/class-d2g-connect-client-refs-admin.php:176
+#: admin/class-d2g-connect-client-refs-admin.php:411
+#: includes/class-d2g-connect-privacy.php:92
+msgid "Booked on"
+msgstr "Prenotato il"
+
+#: admin/class-d2g-connect-client-refs-admin.php:177
+#: admin/class-d2g-connect-client-refs-admin.php:337
+#: admin/class-d2g-connect-client-refs-admin.php:408
+#: includes/class-d2g-connect-privacy.php:89
+msgid "Booking"
+msgstr "Prenotazione"
+
+#: admin/class-d2g-connect-client-refs-admin.php:179
+#: admin/class-d2g-connect-client-refs-admin.php:339
+#: admin/class-d2g-connect-client-refs-admin.php:409
+#: includes/class-d2g-connect-privacy.php:90
+msgid "Type"
+msgstr "Tipo"
+
+#: admin/class-d2g-connect-client-refs-admin.php:180
+msgid "Booked by"
+msgstr "Prenotato da"
+
+#: admin/class-d2g-connect-client-refs-admin.php:181
+#: admin/class-d2g-connect-client-refs-admin.php:341
+#: admin/class-d2g-connect-client-refs-admin.php:410
+#: admin/partials/d2g-connect-admin-display.php:580
+#: includes/class-d2g-connect-activator.php:75
+#: includes/class-d2g-connect-privacy.php:91
+#: public/template-functions.php:1066
+msgid "Doctor"
+msgstr "Medico"
+
+#: admin/class-d2g-connect-client-refs-admin.php:182
+#: admin/class-d2g-connect-leads-admin.php:137
+#: admin/partials/d2g-connect-admin-display.php:578
+#: includes/class-d2g-connect-privacy.php:120
+msgid "Status"
+msgstr "Stato"
+
+#: admin/class-d2g-connect-client-refs-admin.php:183
+#: includes/class-d2g-connect-privacy.php:93
+msgid "Deleted on"
+msgstr "Eliminato il"
+
+#: admin/class-d2g-connect-client-refs-admin.php:188
+#: admin/class-d2g-connect-client-refs-admin.php:346
+msgid "No entries found."
+msgstr "Nessuna voce trovata."
+
+#: admin/class-d2g-connect-client-refs-admin.php:201
+msgid "Already in the account"
+msgstr "Già nell’account"
+
+#. translators: %s: date and time
+#: admin/class-d2g-connect-client-refs-admin.php:202
+#, php-format
+msgid "kept only for the appointment link in the confirmation box, deleted on %s"
+msgstr "conservato solo per il link all’appuntamento nel riquadro di conferma, eliminato il %s"
+
+#. translators: %s: date and time
+#: admin/class-d2g-connect-client-refs-admin.php:206
+#, php-format
+msgid "appointment link in the confirmation box active until %s"
+msgstr "link all’appuntamento nel riquadro di conferma attivo fino al %s"
+
+#: admin/class-d2g-connect-client-refs-admin.php:212
+msgid "Delete this entry? A guest can then no longer link this booking to an account."
+msgstr "Eliminare questa voce? L’ospite non potrà più collegare questa prenotazione a un account."
+
+#: admin/class-d2g-connect-client-refs-admin.php:212
+#: admin/class-d2g-connect-leads-admin.php:163
+msgid "Delete"
+msgstr "Elimina"
+
+#: admin/class-d2g-connect-client-refs-admin.php:240
+#: admin/class-d2g-connect-client-refs-admin.php:400
+msgid "Confirmed registration"
+msgstr "Registrazione confermata"
+
+#: admin/class-d2g-connect-client-refs-admin.php:241
+#: admin/class-d2g-connect-client-refs-admin.php:401
+#: public/d2g-connect-shortcodes.php:2035
+#: public/d2g-connect-shortcodes.php:2190
+msgid "Login"
+msgstr "Accesso"
+
+#. translators: %d: number of days
+#: admin/class-d2g-connect-client-refs-admin.php:274
+#, php-format
+msgid "What happened with the bookings, without personal data (no e-mail address, name or account). Entries are deleted automatically after %d days."
+msgstr "Cosa è successo con le prenotazioni, senza dati personali (nessun indirizzo e-mail, nome o account). Le voci vengono eliminate automaticamente dopo %d giorni."
+
+#: admin/class-d2g-connect-client-refs-admin.php:281
+msgid "This month"
+msgstr "Questo mese"
+
+#: admin/class-d2g-connect-client-refs-admin.php:282
+msgid "Last 12 months"
+msgstr "Ultimi 12 mesi"
+
+#: admin/class-d2g-connect-client-refs-admin.php:296
+msgid "Guests who later created an account:"
+msgstr "Ospiti che in seguito hanno creato un account:"
+
+#. translators: 1: linked bookings, 2: guest bookings, 3: percentage
+#: admin/class-d2g-connect-client-refs-admin.php:299
+#, php-format
+msgid "%1$d of %2$d guest bookings in the last 12 months (%3$s%%)"
+msgstr "%1$d prenotazioni di ospiti su %2$d negli ultimi 12 mesi (%3$s%%)"
+
+#. translators: %s: number of days
+#: admin/class-d2g-connect-client-refs-admin.php:302
+#, php-format
+msgid "On average linked %s days after booking."
+msgstr "Collegate in media %s giorni dopo la prenotazione."
+
+#. translators: %d: number of bookings
+#: admin/class-d2g-connect-client-refs-admin.php:304
+#, php-format
+msgid "Guest bookings waiting for linking now: %d"
+msgstr "Prenotazioni di ospiti attualmente in attesa di collegamento: %d"
+
+#: admin/class-d2g-connect-client-refs-admin.php:310
+msgid "All events"
+msgstr "Tutti gli eventi"
+
+#: admin/class-d2g-connect-client-refs-admin.php:316
+msgid "All types"
+msgstr "Tutti i tipi"
+
+#: admin/class-d2g-connect-client-refs-admin.php:322
+msgid "All months"
+msgstr "Tutti i mesi"
+
+#: admin/class-d2g-connect-client-refs-admin.php:327
+msgid "Booking, e.g. B-7F3K9Q"
+msgstr "Prenotazione, ad es. B-7F3K9Q"
+
+#: admin/class-d2g-connect-client-refs-admin.php:328
+msgid "Filter"
+msgstr "Filtra"
+
+#: admin/class-d2g-connect-client-refs-admin.php:330
+msgid "Show all"
+msgstr "Mostra tutto"
+
+#: admin/class-d2g-connect-client-refs-admin.php:336
+#: admin/class-d2g-connect-leads-admin.php:134
+#: includes/class-d2g-connect-privacy.php:118
+#: public/template-functions.php:892
+#: public/template-functions.php:927
+msgid "Date"
+msgstr "Data"
+
+#: admin/class-d2g-connect-client-refs-admin.php:338
+msgid "Event"
+msgstr "Evento"
+
+#: admin/class-d2g-connect-client-refs-admin.php:340
+msgid "User type"
+msgstr "Tipo di utente"
+
+#: admin/class-d2g-connect-client-refs-admin.php:342
+msgid "Days until linked"
+msgstr "Giorni fino al collegamento"
+
+#: admin/class-d2g-connect-client-refs-admin.php:390
+msgid "E-mail confirmation"
+msgstr "Conferma e-mail"
+
+#: admin/class-d2g-connect-client-refs-admin.php:391
+msgid "Not confirmed yet: this person has not clicked the link in the registration mail. Until then appointments and medical records are not shown and guest bookings are not linked."
+msgstr "Non ancora confermato: questa persona non ha cliccato sul link nell’e-mail di registrazione. Fino ad allora gli appuntamenti e le cartelle cliniche non vengono mostrati e le prenotazioni come ospite non vengono collegate."
+
+#: admin/class-d2g-connect-client-refs-admin.php:404
+msgid "Guest bookings before the account"
+msgstr "Prenotazioni come ospite prima dell’account"
+
+#: admin/class-d2g-connect-client-refs-admin.php:405
+msgid "Bookings this person made as a guest, with the same e-mail address, that were linked to this account."
+msgstr "Prenotazioni effettuate da questa persona come ospite, con lo stesso indirizzo e-mail, che sono state collegate a questo account."
+
+#: admin/class-d2g-connect-client-refs-admin.php:412
+msgid "Linked on"
+msgstr "Collegato il"
+
+#: admin/class-d2g-connect-client-refs-admin.php:413
+msgid "Linked by"
+msgstr "Collegato da"
+
+#: admin/class-d2g-connect-client-refs-admin.php:433
+msgid "E-mail confirmed"
+msgstr "E-mail confermata"
+
+#: admin/class-d2g-connect-client-refs-admin.php:434
+msgid "Guest before"
+msgstr "Ospite in precedenza"
+
+#: admin/class-d2g-connect-client-refs-admin.php:445
+#: includes/class-d2g-connect-privacy.php:155
+msgid "Yes"
+msgstr "Sì"
+
+#: admin/class-d2g-connect-client-refs-admin.php:446
+#: includes/class-d2g-connect-privacy.php:155
+msgid "No"
+msgstr "No"
+
+#. translators: 1: number of bookings, 2: date of the first one
+#: admin/class-d2g-connect-client-refs-admin.php:457
+#, php-format
+msgid "%1$d booking, since %2$s"
+msgid_plural "%1$d bookings, since %2$s"
+msgstr[0] "%1$d prenotazione, dal %2$s"
+msgstr[1] "%1$d prenotazioni, dal %2$s"
+
+#: admin/class-d2g-connect-leads-admin.php:24
+#: admin/class-d2g-connect-leads-admin.php:88
+msgid "Leads"
+msgstr "Contatti"
+
+#: admin/class-d2g-connect-leads-admin.php:80
+msgid "Sent"
+msgstr "Inviato"
+
+#: admin/class-d2g-connect-leads-admin.php:81
+msgid "Waiting for retry"
+msgstr "In attesa di un nuovo tentativo"
+
+#: admin/class-d2g-connect-leads-admin.php:82
+msgid "Failed"
+msgstr "Non riuscito"
+
+#. translators: %d: number of days
+#: admin/class-d2g-connect-leads-admin.php:92
+#, php-format
+msgid "E-mail addresses that visitors left to receive a link from doctor2go.online. Leads are deleted automatically after %d days."
+msgstr "Indirizzi e-mail lasciati dai visitatori per ricevere un link da doctor2go.online. I contatti vengono eliminati automaticamente dopo %d giorni."
+
+#: admin/class-d2g-connect-leads-admin.php:94
+msgid "Deleting a lead here does not delete it at doctor2go.online; for a deletion request, also ask doctor2go.online."
+msgstr "Eliminare un contatto qui non lo elimina su doctor2go.online; per una richiesta di cancellazione si rivolga anche a doctor2go.online."
+
+#. translators: %d: number of leads
+#: admin/class-d2g-connect-leads-admin.php:101
+#, php-format
+msgid "%d lead deleted."
+msgid_plural "%d leads deleted."
+msgstr[0] "%d contatto eliminato."
+msgstr[1] "%d contatti eliminati."
+
+#: admin/class-d2g-connect-leads-admin.php:105
+msgid "The lead has been sent."
+msgstr "Il contatto è stato inviato."
+
+#: admin/class-d2g-connect-leads-admin.php:105
+msgid "Sending failed again, see the error in the list."
+msgstr "L’invio non è riuscito di nuovo, veda l’errore nell’elenco."
+
+#: admin/class-d2g-connect-leads-admin.php:123
+msgid "Delete all leads of this e-mail address?"
+msgstr "Eliminare tutti i contatti di questo indirizzo e-mail?"
+
+#. translators: %d: number of leads
+#: admin/class-d2g-connect-leads-admin.php:126
+#, php-format
+msgid "Delete the %d lead of this e-mail address"
+msgid_plural "Delete all %d leads of this e-mail address"
+msgstr[0] "Elimina il %d contatto di questo indirizzo e-mail"
+msgstr[1] "Elimina tutti i %d contatti di questo indirizzo e-mail"
+
+#: admin/class-d2g-connect-leads-admin.php:136
+#: includes/class-d2g-connect-privacy.php:119
+msgid "Source"
+msgstr "Origine"
+
+#: admin/class-d2g-connect-leads-admin.php:138
+msgid "Attempts"
+msgstr "Tentativi"
+
+#: admin/class-d2g-connect-leads-admin.php:139
+msgid "Last error"
+msgstr "Ultimo errore"
+
+#: admin/class-d2g-connect-leads-admin.php:144
+msgid "No leads found."
+msgstr "Nessun contatto trovato."
+
+#. translators: %s: date and time
+#: admin/class-d2g-connect-leads-admin.php:154
+#, php-format
+msgid "next: %s"
+msgstr "prossimo: %s"
+
+#: admin/class-d2g-connect-leads-admin.php:161
+msgid "Send again"
+msgstr "Invia di nuovo"
+
+#: admin/class-d2g-connect-leads-admin.php:163
+msgid "Delete this lead?"
+msgstr "Eliminare questo contatto?"
+
+#: admin/class-d2g-doc-user-profile.php:556
+#: public/class-d2g-connect-public.php:1148
+#: public/class-d2g-connect-public.php:1393
+msgid "You are not allowed to edit this profile."
+msgstr "Non è autorizzato a modificare questo profilo."
+
+#: admin/partials/d2g-connect-admin-display.php:66
+msgid "Connection"
+msgstr "Connessione"
+
+#: admin/partials/d2g-connect-admin-display.php:67
+msgid "Display"
+msgstr "Visualizzazione"
+
+#: admin/partials/d2g-connect-admin-display.php:69
+#: admin/partials/d2g-connect-admin-display.php:87
+msgid "Patients"
+msgstr "Pazienti"
+
+#: admin/partials/d2g-connect-admin-display.php:71
+msgid "Security"
+msgstr "Sicurezza"
+
+#: admin/partials/d2g-connect-admin-display.php:72
+msgid "Advanced"
+msgstr "Avanzate"
+
+#: admin/partials/d2g-connect-admin-display.php:75
+msgid "Translations"
+msgstr "Traduzioni"
+
+#: admin/partials/d2g-connect-admin-display.php:80
+msgid "Connects your website to the doctor2go.online online practice software."
+msgstr "Collega il Suo sito web al software per studi medici online doctor2go.online."
+
+#: admin/partials/d2g-connect-admin-display.php:82
+msgid "Manuals (PDF):"
+msgstr "Manuali (PDF):"
+
+#: admin/partials/d2g-connect-admin-display.php:85
+msgid "Website admin"
+msgstr "Amministratore del sito"
+
+#: admin/partials/d2g-connect-admin-display.php:114
+msgid "doctor2go.online API"
+msgstr "API doctor2go.online"
+
+#: admin/partials/d2g-connect-admin-display.php:115
+msgid "The connection to your doctor2go.online account. You receive these details from doctor2go.online."
+msgstr "La connessione al Suo account doctor2go.online. Riceve questi dati da doctor2go.online."
+
+#: admin/partials/d2g-connect-admin-display.php:119
+msgid "Organisation API"
+msgstr "API dell’organizzazione"
+
+#: admin/partials/d2g-connect-admin-display.php:120
+msgid "URL used for API"
+msgstr "URL usato per l’API"
+
+#: admin/partials/d2g-connect-admin-display.php:121
+msgid "URL used for waiting room from the Doctor2go software"
+msgstr "URL usato per la sala d’attesa del software Doctor2go"
+
+#: admin/partials/d2g-connect-admin-display.php:122
+msgid "Base URL from the Doctor2go software"
+msgstr "URL di base del software Doctor2go"
+
+#: admin/partials/d2g-connect-admin-display.php:125
+msgid "Doctor sync URL"
+msgstr "URL di sincronizzazione dei medici"
+
+#: admin/partials/d2g-connect-admin-display.php:127
+msgid "doctor2go.online sends new and changed doctors to this address."
+msgstr "doctor2go.online invia i medici nuovi e modificati a questo indirizzo."
+
+#: admin/partials/d2g-connect-admin-display.php:130
+msgid "Doctor status URL"
+msgstr "URL di stato dei medici"
+
+#: admin/partials/d2g-connect-admin-display.php:132
+msgid "doctor2go.online reads the status of a doctor profile and its translations from this address, and takes the profile online or offline."
+msgstr "doctor2go.online legge da questo indirizzo lo stato di un profilo medico e delle sue traduzioni, e mette il profilo online o offline."
+
+#: admin/partials/d2g-connect-admin-display.php:149
+msgid "How doctor data is synced"
+msgstr "Come vengono sincronizzati i dati dei medici"
+
+#: admin/partials/d2g-connect-admin-display.php:150
+msgid "doctor2go.online is the source for doctor accounts, booking rules, vacation periods and prices."
+msgstr "doctor2go.online è la fonte per gli account dei medici, le regole di prenotazione, i periodi di ferie e i prezzi."
+
+#: admin/partials/d2g-connect-admin-display.php:154
+msgid "doctor2go.online sends a doctor to the doctor sync URL whenever the doctor is created or changed there: profile data, booking rules, vacation periods and prices. The website stores it in the doctor profile and in all its translations."
+msgstr "doctor2go.online invia un medico all’URL di sincronizzazione ogni volta che il medico viene creato o modificato lì: dati del profilo, regole di prenotazione, periodi di ferie e prezzi. Il sito web li salva nel profilo del medico e in tutte le sue traduzioni."
+
+#: admin/partials/d2g-connect-admin-display.php:155
+msgid "doctor2go.online uses the doctor status URL to check whether a profile is online, whether all translations exist and whether the required fields are filled in, and to take a profile online or offline."
+msgstr "doctor2go.online usa l’URL di stato dei medici per verificare se un profilo è online, se esistono tutte le traduzioni e se i campi obbligatori sono compilati, e per mettere un profilo online o offline."
+
+#: admin/partials/d2g-connect-admin-display.php:156
+msgid "Every 15 minutes the website fetches the free slots and the walk-in status of each doctor (see \"Availability sync\" on the Doctors tab)."
+msgstr "Ogni 15 minuti il sito web recupera gli orari liberi e lo stato senza appuntamento di ogni medico (veda “Sincronizzazione delle disponibilità” nella scheda Medici)."
+
+#: admin/partials/d2g-connect-admin-display.php:157
+msgid "Data received from doctor2go.online is never sent back."
+msgstr "I dati ricevuti da doctor2go.online non vengono mai rispediti."
+
+#: admin/partials/d2g-connect-admin-display.php:159
+msgid "Profile editor (Doctors tab):"
+msgstr "Editor del profilo (scheda Medici):"
+
+#: admin/partials/d2g-connect-admin-display.php:161
+msgid "\"Booking rules\" tab deactivated: booking rules, vacation periods and prices are only edited in doctor2go.online. On the website they are read-only."
+msgstr "Scheda “Regole di prenotazione” disattivata: le regole di prenotazione, i periodi di ferie e i prezzi si modificano solo in doctor2go.online. Sul sito web sono in sola lettura."
+
+#: admin/partials/d2g-connect-admin-display.php:162
+msgid "\"Booking rules\" tab active: doctors can also edit them on the website. Booking rules and vacation periods are sent to doctor2go.online when they are saved. The next update from doctor2go.online always wins."
+msgstr "Scheda “Regole di prenotazione” attiva: i medici possono modificarle anche sul sito web. Le regole di prenotazione e i periodi di ferie vengono inviati a doctor2go.online al momento del salvataggio. Prevale sempre il successivo aggiornamento da doctor2go.online."
+
+#: admin/partials/d2g-connect-admin-display.php:165
+msgid "Last update received:"
+msgstr "Ultimo aggiornamento ricevuto:"
+
+#: admin/partials/d2g-connect-admin-display.php:170
+msgid "none yet"
+msgstr "ancora nessuno"
+
+#: admin/partials/d2g-connect-admin-display.php:173
+msgid "All requests are listed in the doctor sync log on the Advanced tab."
+msgstr "Tutte le richieste sono elencate nel registro di sincronizzazione dei medici nella scheda Avanzate."
+
+#: admin/partials/d2g-connect-admin-display.php:185
+msgid "CSS & JS"
+msgstr "CSS e JS"
+
+#: admin/partials/d2g-connect-admin-display.php:186
+msgid "You can Choose to load the custom doctor styling or not, it is an extension to the bootstarp 5 styles."
+msgstr "Può scegliere se caricare o meno lo stile personalizzato per i medici; è un’estensione degli stili di Bootstrap 5."
+
+#: admin/partials/d2g-connect-admin-display.php:190
+msgid "Doctor styling"
+msgstr "Stile per i medici"
+
+#: admin/partials/d2g-connect-admin-display.php:192
+msgid "load extra custom styles (light)"
+msgstr "carica stili personalizzati aggiuntivi (chiaro)"
+
+#: admin/partials/d2g-connect-admin-display.php:193
+msgid "no extra styling"
+msgstr "nessuno stile aggiuntivo"
+
+#: admin/partials/d2g-connect-admin-display.php:197
+msgid "Deactivate bootstrap css"
+msgstr "Disattiva il CSS di Bootstrap"
+
+#: admin/partials/d2g-connect-admin-display.php:197
+msgid "You can deactivate the following css file if your theme already contains a bootstrap css."
+msgstr "Può disattivare il seguente file CSS se il Suo tema contiene già un CSS di Bootstrap."
+
+#: admin/partials/d2g-connect-admin-display.php:198
+msgid "Deactivate bootstrap JS"
+msgstr "Disattiva il JS di Bootstrap"
+
+#: admin/partials/d2g-connect-admin-display.php:198
+msgid "You can deactivate the following JS file if your theme already contains a bootstrap5 JS file."
+msgstr "Può disattivare il seguente file JS se il Suo tema contiene già un file JS di Bootstrap 5."
+
+#: admin/partials/d2g-connect-admin-display.php:205
+msgid "Detail page settings"
+msgstr "Impostazioni della pagina di dettaglio"
+
+#: admin/partials/d2g-connect-admin-display.php:206
+msgid "Layout of the doctor profile pages."
+msgstr "Layout delle pagine dei profili dei medici."
+
+#: admin/partials/d2g-connect-admin-display.php:210
+msgid "Layout"
+msgstr "Layout"
+
+#: admin/partials/d2g-connect-admin-display.php:213
+msgid "Full width (no sidebar, hidden forms in a popup)"
+msgstr "Larghezza piena (senza barra laterale, moduli nascosti in un popup)"
+
+#: admin/partials/d2g-connect-admin-display.php:214
+msgid "Full width (no sidebar, consultation tabs)"
+msgstr "Larghezza piena (senza barra laterale, schede dei consulti)"
+
+#: admin/partials/d2g-connect-admin-display.php:217
+msgid "Deactivate header and footer in single-d2g_doctor.php"
+msgstr "Disattiva intestazione e piè di pagina in single-d2g_doctor.php"
+
+#: admin/partials/d2g-connect-admin-display.php:217
+msgid "If you are using a base file in your theme, where you load the footer and header, than you can deactivate loading those in youre single-d2g_doctor.php file."
+msgstr "Se nel Suo tema usa un file di base in cui carica intestazione e piè di pagina, può disattivarne il caricamento nel file single-d2g_doctor.php."
+
+#: admin/partials/d2g-connect-admin-display.php:228
+msgid "Doctor accounts"
+msgstr "Account dei medici"
+
+#: admin/partials/d2g-connect-admin-display.php:229
+msgid "How doctor users and their public profiles are created and how doctors log in."
+msgstr "Come vengono creati gli utenti medici e i loro profili pubblici e come accedono i medici."
+
+#: admin/partials/d2g-connect-admin-display.php:233
+msgid "Create doctor user and profile locally"
+msgstr "Crea utente e profilo del medico localmente"
+
+#: admin/partials/d2g-connect-admin-display.php:233
+msgid "If you create the user account and profile locally you will not need to set the API connection"
+msgstr "Se crea l’account utente e il profilo localmente, non è necessario impostare la connessione API"
+
+#: admin/partials/d2g-connect-admin-display.php:234
+msgid "Give doctor access to wp-admin"
+msgstr "Dai ai medici accesso a wp-admin"
+
+#: admin/partials/d2g-connect-admin-display.php:235
+msgid "Activate Single Sign On Login for doctors"
+msgstr "Attiva l’accesso Single Sign-On per i medici"
+
+#: admin/partials/d2g-connect-admin-display.php:235
+msgid "Doctors can log in to your site directly from doctor2go.online."
+msgstr "I medici possono accedere al Suo sito direttamente da doctor2go.online."
+
+#: admin/partials/d2g-connect-admin-display.php:242
+msgid "Profile editor"
+msgstr "Editor del profilo"
+
+#: admin/partials/d2g-connect-admin-display.php:243
+msgid "What doctors can edit in the profile editor on the website."
+msgstr "Cosa possono modificare i medici nell’editor del profilo sul sito web."
+
+#: admin/partials/d2g-connect-admin-display.php:249
+msgid "Deactivate the \"Booking rules (availabilities & prices)\" tab"
+msgstr "Disattiva la scheda “Regole di prenotazione (disponibilità e prezzi)”"
+
+#: admin/partials/d2g-connect-admin-display.php:250
+msgid "Doctors can also set their availabilities, prices and vacation periods in the doctor2go.online software. Turn this on if they should do that there: the tab is hidden in the profile editor and nothing is sent from the website. The questionnaires are on the first tab of the profile editor and stay editable."
+msgstr "I medici possono impostare disponibilità, prezzi e periodi di ferie anche nel software doctor2go.online. Attivi questa opzione se devono farlo lì: la scheda viene nascosta nell’editor del profilo e dal sito web non viene inviato nulla. I questionari si trovano nella prima scheda dell’editor del profilo e restano modificabili."
+
+#: admin/partials/d2g-connect-admin-display.php:257
+msgid "Placeholder image for doctors"
+msgstr "Immagine segnaposto per i medici"
+
+#: admin/partials/d2g-connect-admin-display.php:258
+msgid "Shown for doctors without a profile picture."
+msgstr "Mostrata per i medici senza foto del profilo."
+
+#: admin/partials/d2g-connect-admin-display.php:266
+#: admin/partials/d2g-connect-admin-display.php:354
+msgid "Upload"
+msgstr "Carica"
+
+#: admin/partials/d2g-connect-admin-display.php:273
+#: admin/partials/d2g-connect-admin-display.php:293
+#: admin/partials/d2g-connect-admin-display.php:297
+msgid "never"
+msgstr "mai"
+
+#: admin/partials/d2g-connect-admin-display.php:278
+msgid "Availability sync"
+msgstr "Sincronizzazione delle disponibilità"
+
+#: admin/partials/d2g-connect-admin-display.php:279
+msgid "Every 15 minutes the plugin fetches the free slots and the walk-in status of each doctor from doctor2go.online (via WP-Cron). Here you can see when that last happened and run it right away."
+msgstr "Ogni 15 minuti il plugin recupera da doctor2go.online gli orari liberi e lo stato senza appuntamento di ogni medico (tramite WP-Cron). Qui può vedere quando è avvenuto l’ultima volta ed eseguirlo subito."
+
+#: admin/partials/d2g-connect-admin-display.php:284
+msgid "Next automatic run"
+msgstr "Prossima esecuzione automatica"
+
+#: admin/partials/d2g-connect-admin-display.php:285
+msgid "not scheduled"
+msgstr "non pianificata"
+
+#: admin/partials/d2g-connect-admin-display.php:288
+msgid "Last automatic run"
+msgstr "Ultima esecuzione automatica"
+
+#: admin/partials/d2g-connect-admin-display.php:292
+msgid "Most recently synced doctor"
+msgstr "Medico sincronizzato più di recente"
+
+#: admin/partials/d2g-connect-admin-display.php:296
+msgid "Longest not synced doctor"
+msgstr "Medico non sincronizzato da più tempo"
+
+#. translators: %d: number of doctors
+#: admin/partials/d2g-connect-admin-display.php:304
+#, php-format
+msgid "Sync all doctors now (%d)"
+msgstr "Sincronizza ora tutti i medici (%d)"
+
+#: admin/partials/d2g-connect-admin-display.php:320
+msgid "Patient accounts"
+msgstr "Account dei pazienti"
+
+#: admin/partials/d2g-connect-admin-display.php:321
+msgid "Registration and login for patients."
+msgstr "Registrazione e accesso per i pazienti."
+
+#: admin/partials/d2g-connect-admin-display.php:325
+msgid "Activate custom login and registration for patients"
+msgstr "Attiva accesso e registrazione personalizzati per i pazienti"
+
+#: admin/partials/d2g-connect-admin-display.php:337
+msgid "E-mail settings"
+msgstr "Impostazioni e-mail"
+
+#: admin/partials/d2g-connect-admin-display.php:338
+msgid "Sender and layout of the e-mails the plugin sends."
+msgstr "Mittente e layout delle e-mail inviate dal plugin."
+
+#: admin/partials/d2g-connect-admin-display.php:339
+msgid "Sample texts for all e-mail types: import sample-emails.xml from the plugin folder under Tools → Import → WordPress, then adapt them under D2GC E-mail."
+msgstr "Testi di esempio per tutti i tipi di e-mail: importi sample-emails.xml dalla cartella del plugin in Strumenti → Importa → WordPress, poi li adatti in E-mail D2GC."
+
+#: admin/partials/d2g-connect-admin-display.php:343
+msgid "sender address"
+msgstr "indirizzo del mittente"
+
+#: admin/partials/d2g-connect-admin-display.php:344
+msgid "sender name"
+msgstr "nome del mittente"
+
+#: admin/partials/d2g-connect-admin-display.php:345
+msgid "recipient address"
+msgstr "indirizzo del destinatario"
+
+#: admin/partials/d2g-connect-admin-display.php:346
+msgid "Activate custom password reset email"
+msgstr "Attiva l’e-mail personalizzata per reimpostare la password"
+
+#: admin/partials/d2g-connect-admin-display.php:349
+msgid "logo used in e-mail"
+msgstr "logo usato nelle e-mail"
+
+#: admin/partials/d2g-connect-admin-display.php:361
+msgid "E-mail layout"
+msgstr "Layout delle e-mail"
+
+#: admin/partials/d2g-connect-admin-display.php:362
+msgid "The layout with the logo is used for all e-mails of the plugin. To change it, copy templates/email/email-template.php of the plugin to d2g/email/email-template.php in your theme."
+msgstr "Il layout con il logo viene usato per tutte le e-mail del plugin. Per modificarlo, copi templates/email/email-template.php del plugin in d2g/email/email-template.php nel Suo tema."
+
+#: admin/partials/d2g-connect-admin-display.php:366
+msgid "Footer text"
+msgstr "Testo a piè di pagina"
+
+#: admin/partials/d2g-connect-admin-display.php:370
+msgid "Shown below every e-mail, e.g. your contact details. E-mail addresses and links become clickable, simple HTML is allowed. Empty = no footer."
+msgstr "Mostrato sotto ogni e-mail, ad es. i Suoi recapiti. Gli indirizzi e-mail e i link diventano cliccabili, è consentito HTML semplice. Vuoto = nessun piè di pagina."
+
+#: admin/partials/d2g-connect-admin-display.php:372
+msgid "After saving, translate it with your multilingual plugin (Polylang: Languages → Translations, WPML: String Translation)."
+msgstr "Dopo il salvataggio, lo traduca con il Suo plugin multilingue (Polylang: Lingue → Traduzioni, WPML: String Translation)."
+
+#: admin/partials/d2g-connect-admin-display.php:380
+msgid "Use this layout for all e-mails of the website"
+msgstr "Usa questo layout per tutte le e-mail del sito web"
+
+#: admin/partials/d2g-connect-admin-display.php:381
+msgid "Also for e-mails of other plugins (e.g. Contact Form 7) and of WordPress itself (e.g. password reset). E-mails that already have their own layout stay as they are."
+msgstr "Anche per le e-mail di altri plugin (ad es. Contact Form 7) e di WordPress stesso (ad es. reimpostazione della password). Le e-mail che hanno già un proprio layout restano invariate."
+
+#: admin/partials/d2g-connect-admin-display.php:386
+msgid "Contact Form 7"
+msgstr "Contact Form 7"
+
+#: admin/partials/d2g-connect-admin-display.php:388
+msgid "With the switch on, the e-mails of all forms get this layout and footer automatically, nothing to change per form."
+msgstr "Con l’opzione attiva, le e-mail di tutti i moduli ricevono automaticamente questo layout e il piè di pagina, senza modificare i singoli moduli."
+
+#: admin/partials/d2g-connect-admin-display.php:389
+msgid "Form → Mail tab, \"Use HTML content type\": ticked, you can use HTML in the message body (e.g. <strong>, links). Not ticked, the message is plain text; line breaks stay and e-mail addresses and links become clickable."
+msgstr "Modulo → scheda Mail, “Usa tipo di contenuto HTML”: se selezionato, può usare HTML nel corpo del messaggio (ad es. <strong>, link). Se non selezionato, il messaggio è testo semplice; le interruzioni di riga restano e gli indirizzi e-mail e i link diventano cliccabili."
+
+#: admin/partials/d2g-connect-admin-display.php:390
+msgid "Only write the message itself in the message body, no complete HTML page with its own layout: such an e-mail keeps its own layout and gets no footer."
+msgstr "Scriva nel corpo del messaggio solo il messaggio stesso, non una pagina HTML completa con un proprio layout: un’e-mail di questo tipo mantiene il proprio layout e non riceve il piè di pagina."
+
+#: admin/partials/d2g-connect-admin-display.php:391
+msgid "The footer is in the language of the page on which the form was sent."
+msgstr "Il piè di pagina è nella lingua della pagina da cui è stato inviato il modulo."
+
+#: admin/partials/d2g-connect-admin-display.php:398
+msgid "WP Better Emails is active: deactivate it before you switch this on, otherwise e-mails can get two layouts."
+msgstr "WP Better Emails è attivo: lo disattivi prima di attivare questa opzione, altrimenti le e-mail possono ricevere due layout."
+
+#: admin/partials/d2g-connect-admin-display.php:412
+msgid "ALTCHA spam protection"
+msgstr "Protezione antispam ALTCHA"
+
+#: admin/partials/d2g-connect-admin-display.php:413
+msgid "This plugin is compatible with ALTCHA, a privacy-friendly alternative to Google reCAPTCHA."
+msgstr "Questo plugin è compatibile con ALTCHA, un’alternativa a Google reCAPTCHA rispettosa della privacy."
+
+#: admin/partials/d2g-connect-admin-display.php:418
+msgid "Status:"
+msgstr "Stato:"
+
+#: admin/partials/d2g-connect-admin-display.php:421
+msgid "ALTCHA is active."
+msgstr "ALTCHA è attivo."
+
+#: admin/partials/d2g-connect-admin-display.php:422
+msgid "ALTCHA is not installed or not active."
+msgstr "ALTCHA non è installato o non è attivo."
+
+#: admin/partials/d2g-connect-admin-display.php:426
+msgid "You only need the settings of the ALTCHA plugin itself, nothing has to be set here. The login, registration and password reset forms of this plugin show the ALTCHA widget automatically."
+msgstr "Servono solo le impostazioni del plugin ALTCHA stesso, qui non è necessario impostare nulla. I moduli di accesso, registrazione e reimpostazione della password di questo plugin mostrano automaticamente il widget ALTCHA."
+
+#: admin/partials/d2g-connect-admin-display.php:427
+msgid "Depending on your theme, different ALTCHA settings might be needed (for example which forms or pages are protected)."
+msgstr "A seconda del tema possono essere necessarie impostazioni ALTCHA diverse (ad esempio quali moduli o pagine sono protetti)."
+
+#: admin/partials/d2g-connect-admin-display.php:428
+msgid "Recommended: always protect the doctor detail pages with ALTCHA, they contain many forms (booking, e-mail advice, walk-in)."
+msgstr "Consigliato: protegga sempre le pagine di dettaglio dei medici con ALTCHA, perché contengono molti moduli (prenotazione, consulenza via e-mail, senza appuntamento)."
+
+#: admin/partials/d2g-connect-admin-display.php:436
+msgid "Google reCAPTCHA"
+msgstr "Google reCAPTCHA"
+
+#: admin/partials/d2g-connect-admin-display.php:437
+msgid "Create a Google reCAPTCHA account specifically for your website and enter the generated keys into the appropriate settings within your site’s configuration."
+msgstr "Crei un account Google reCAPTCHA specifico per il Suo sito web e inserisca le chiavi generate nelle apposite impostazioni della configurazione del sito."
+
+#: admin/partials/d2g-connect-admin-display.php:441
+msgid "site key"
+msgstr "chiave del sito"
+
+#: admin/partials/d2g-connect-admin-display.php:442
+msgid "secret key"
+msgstr "chiave segreta"
+
+#: admin/partials/d2g-connect-admin-display.php:443
+msgid "Deactivate loading google recaptcha script"
+msgstr "Disattiva il caricamento dello script Google reCAPTCHA"
+
+#: admin/partials/d2g-connect-admin-display.php:443
+msgid "You can deactivate the loading from the Google recaptcha script  if necessary, particularly if it is already being loaded from another source."
+msgstr "Se necessario può disattivare il caricamento dello script Google reCAPTCHA, in particolare se viene già caricato da un’altra fonte."
+
+#: admin/partials/d2g-connect-admin-display.php:450
+msgid "Two-factor authentication"
+msgstr "Autenticazione a due fattori"
+
+#: admin/partials/d2g-connect-admin-display.php:451
+msgid "Install the \"Solid Security Basic\" plugin and configure two-factor authentication (2FA) for all individuals with access to the user accounts. This is can be crucial to ensure the highest level of security for sensitive patient data."
+msgstr "Installi il plugin “Solid Security Basic” e configuri l’autenticazione a due fattori (2FA) per tutte le persone che hanno accesso agli account utente. Questo può essere fondamentale per garantire il massimo livello di sicurezza dei dati sensibili dei pazienti."
+
+#: admin/partials/d2g-connect-admin-display.php:454
+msgid "I have installed \"Solid Security Basic\" and I have activated 2FA"
+msgstr "Ho installato “Solid Security Basic” e ho attivato la 2FA"
+
+#: admin/partials/d2g-connect-admin-display.php:465
+msgid "Special settings"
+msgstr "Impostazioni speciali"
+
+#: admin/partials/d2g-connect-admin-display.php:466
+msgid "Site wide options, use with care."
+msgstr "Opzioni valide per l’intero sito, da usare con cautela."
+
+#: admin/partials/d2g-connect-admin-display.php:470
+msgid "Use imgix image processing"
+msgstr "Usa l’elaborazione delle immagini di imgix"
+
+#: admin/partials/d2g-connect-admin-display.php:470
+msgid "Please find more info's about imigix on their website."
+msgstr "Maggiori informazioni su imgix sono disponibili sul loro sito web."
+
+#: admin/partials/d2g-connect-admin-display.php:477
+msgid "Newsletter"
+msgstr "Newsletter"
+
+#: admin/partials/d2g-connect-admin-display.php:478
+msgid "Works with the Newsletter plugin."
+msgstr "Funziona con il plugin Newsletter."
+
+#: admin/partials/d2g-connect-admin-display.php:478
+msgid "Read more"
+msgstr "Leggi di più"
+
+#: admin/partials/d2g-connect-admin-display.php:482
+#: admin/partials/d2g-connect-admin-display.php:492
+msgid "Newsletter sign up in the consult forms"
+msgstr "Iscrizione alla newsletter nei moduli dei consulti"
+
+#: admin/partials/d2g-connect-admin-display.php:482
+msgid "Shows a checkbox \"I want to sign up for the newsletter\" below the terms in the video consult, walk-in and e-mail advice forms. Double opt-in and the confirmation e-mail follow the settings of the Newsletter plugin."
+msgstr "Mostra una casella “Desidero iscrivermi alla newsletter” sotto le condizioni nei moduli per videoconsulto, consulto senza appuntamento e consulenza via e-mail. Il double opt-in e l’e-mail di conferma seguono le impostazioni del plugin Newsletter."
+
+#: admin/partials/d2g-connect-admin-display.php:483
+msgid "Newsletter subscription settings"
+msgstr "Impostazioni di iscrizione alla newsletter"
+
+#: admin/partials/d2g-connect-admin-display.php:493
+msgid "The Newsletter plugin is not installed or not active. Activate it to use this option."
+msgstr "Il plugin Newsletter non è installato o non è attivo. Lo attivi per usare questa opzione."
+
+#: admin/partials/d2g-connect-admin-display.php:496
+msgid "Newsletter plugin on wordpress.org"
+msgstr "Plugin Newsletter su wordpress.org"
+
+#: admin/partials/d2g-connect-admin-display.php:503
+msgid "Lead boxes"
+msgstr "Riquadri per contatti"
+
+#: admin/partials/d2g-connect-admin-display.php:504
+msgid "Boxes where visitors leave their e-mail address to receive a link by e-mail (see Leads). Each box only appears when it is switched on."
+msgstr "Riquadri in cui i visitatori lasciano il loro indirizzo e-mail per ricevere un link via e-mail (veda Contatti). Ogni riquadro compare solo se attivato."
+
+#: admin/partials/d2g-connect-admin-display.php:508
+msgid "Lead box on doctor pages"
+msgstr "Riquadro per contatti sulle pagine dei medici"
+
+#: admin/partials/d2g-connect-admin-display.php:508
+msgid "A small box in the corner of the doctor pages, after the visitor did nothing for a while. The visitor receives a link to this doctor by e-mail."
+msgstr "Un piccolo riquadro nell’angolo delle pagine dei medici, dopo un periodo di inattività del visitatore. Il visitatore riceve via e-mail un link a questo medico."
+
+#: admin/partials/d2g-connect-admin-display.php:513
+msgid "Seconds without activity before the box appears"
+msgstr "Secondi di inattività prima che compaia il riquadro"
+
+#: admin/partials/d2g-connect-admin-display.php:514
+msgid "Days the box stays away after it was closed or sent"
+msgstr "Giorni in cui il riquadro non ricompare dopo la chiusura o l’invio"
+
+#: admin/partials/d2g-connect-admin-display.php:516
+msgid "Text"
+msgstr "Testo"
+
+#: admin/partials/d2g-connect-admin-display.php:517
+msgid "Button"
+msgstr "Pulsante"
+
+#: admin/partials/d2g-connect-admin-display.php:518
+msgid "Consent checkbox"
+msgstr "Casella di consenso"
+
+#: admin/partials/d2g-connect-admin-display.php:536
+msgid "Empty fields use the default text shown in grey."
+msgstr "I campi vuoti usano il testo predefinito mostrato in grigio."
+
+#: admin/partials/d2g-connect-admin-display.php:538
+msgid "Texts you enter can be translated with your multilingual plugin (Polylang: Languages → Translations)."
+msgstr "I testi inseriti possono essere tradotti con il Suo plugin multilingue (Polylang: Lingue → Traduzioni)."
+
+#: admin/partials/d2g-connect-admin-display.php:555
+msgid "Troubleshooting"
+msgstr "Risoluzione dei problemi"
+
+#: admin/partials/d2g-connect-admin-display.php:556
+msgid "Only enable while investigating an issue."
+msgstr "Da attivare solo durante l’analisi di un problema."
+
+#: admin/partials/d2g-connect-admin-display.php:559
+msgid "Activate debug logging"
+msgstr "Attiva il registro di debug"
+
+#: admin/partials/d2g-connect-admin-display.php:559
+msgid "Writes extra details to the PHP error log when a request fails (e.g. the written consultation form). Only enable temporarily while investigating an issue."
+msgstr "Scrive dettagli aggiuntivi nel registro errori di PHP quando una richiesta non riesce (ad es. il modulo del consulto scritto). Da attivare solo temporaneamente durante l’analisi di un problema."
+
+#: admin/partials/d2g-connect-admin-display.php:565
+msgid "Doctor sync log"
+msgstr "Registro di sincronizzazione dei medici"
+
+#: admin/partials/d2g-connect-admin-display.php:566
+msgid "The last 50 requests from doctor2go.online to the doctor sync and doctor status URLs, newest first. With \"Activate debug logging\" on, the full request is stored too (hash, keys and passwords shortened)."
+msgstr "Le ultime 50 richieste di doctor2go.online agli URL di sincronizzazione e di stato dei medici, dalla più recente. Con “Attiva il registro di debug” attivo viene salvata anche la richiesta completa (hash, chiavi e password abbreviati)."
+
+#: admin/partials/d2g-connect-admin-display.php:571
+msgid "No requests yet."
+msgstr "Ancora nessuna richiesta."
+
+#: admin/partials/d2g-connect-admin-display.php:577
+msgid "Time"
+msgstr "Ora"
+
+#: admin/partials/d2g-connect-admin-display.php:579
+msgid "Result"
+msgstr "Risultato"
+
+#: admin/partials/d2g-connect-admin-display.php:581
+msgid "Request"
+msgstr "Richiesta"
+
+#: admin/partials/d2g-connect-admin-display.php:596
+msgid "Request and response"
+msgstr "Richiesta e risposta"
+
+#: admin/partials/d2g-connect-admin-display.php:622
+msgid "Translations of doctor profiles"
+msgstr "Traduzioni dei profili dei medici"
+
+#: admin/partials/d2g-connect-admin-display.php:624
+msgid "Doctor data that is the same in every language (contact details, prices, booking rules, vacation periods, profile picture, specialties, languages and country) is kept the same in all translations when a profile is saved."
+msgstr "I dati del medico uguali in ogni lingua (recapiti, prezzi, regole di prenotazione, periodi di ferie, foto del profilo, specializzazioni, lingue e paese) vengono mantenuti uguali in tutte le traduzioni quando si salva un profilo."
+
+#: admin/partials/d2g-connect-admin-display.php:625
+msgid "Here you can check existing doctors and align their translations. The most recently edited translation of a doctor is used as the source. The publication status is not changed."
+msgstr "Qui può controllare i medici esistenti e allineare le loro traduzioni. Come fonte viene usata la traduzione di un medico modificata più di recente. Lo stato di pubblicazione non viene modificato."
+
+#: admin/partials/d2g-connect-admin-display.php:630
+msgid "Check translations"
+msgstr "Controlla le traduzioni"
+
+#: admin/partials/d2g-connect-admin-display.php:631
+msgid "Align all"
+msgstr "Allinea tutto"
+
+#: admin/partials/d2g-connect-shortcode-help.php:29
+msgid "Basic shortcodes"
+msgstr "Shortcode di base"
+
+#: admin/partials/d2g-connect-shortcode-help.php:30
+msgid "The following shortcodes can be used in the pages of your website."
+msgstr "I seguenti shortcode possono essere usati nelle pagine del Suo sito web."
+
+#: admin/partials/d2g-connect-shortcode-help.php:32
+msgid "Use this shortcode to display a list of doctors on a page. It includes a \"Load More Doctors\" button that loads additional doctors based on the \"posts_per_page\" setting."
+msgstr "Usi questo shortcode per mostrare un elenco di medici su una pagina. Include un pulsante “Carica altri medici” che carica altri medici in base all’impostazione “posts_per_page”."
+
+#: admin/partials/d2g-connect-shortcode-help.php:33
+msgid "Following parameters can be used to change the view from the listing"
+msgstr "I seguenti parametri possono essere usati per modificare la visualizzazione dell’elenco"
+
+#: admin/partials/d2g-connect-shortcode-help.php:37
+#: admin/partials/d2g-connect-shortcode-help.php:116
+#: admin/partials/d2g-connect-shortcode-help.php:136
+#: admin/partials/d2g-connect-shortcode-help.php:165
+msgid "Parameter"
+msgstr "Parametro"
+
+#: admin/partials/d2g-connect-shortcode-help.php:40
+#: admin/partials/d2g-connect-shortcode-help.php:119
+#: admin/partials/d2g-connect-shortcode-help.php:139
+#: admin/partials/d2g-connect-shortcode-help.php:168
+msgid "Possible values"
+msgstr "Valori possibili"
+
+#: admin/partials/d2g-connect-shortcode-help.php:48
+#: admin/partials/d2g-connect-shortcode-help.php:57
+msgid "default"
+msgstr "predefinito"
+
+#: admin/partials/d2g-connect-shortcode-help.php:54
+msgid "Amount of columns (only applicable with the grid template.)"
+msgstr "Numero di colonne (applicabile solo con il modello a griglia)."
+
+#: admin/partials/d2g-connect-shortcode-help.php:63
+msgid "Amount of doctors shown on a page."
+msgstr "Numero di medici mostrati su una pagina."
+
+#: admin/partials/d2g-connect-shortcode-help.php:66
+msgid "Any number larger than 0 (6 = default)"
+msgstr "Qualsiasi numero maggiore di 0 (6 = predefinito)"
+
+#: admin/partials/d2g-connect-shortcode-help.php:67
+msgid "All doctors will be shown."
+msgstr "Verranno mostrati tutti i medici."
+
+#: admin/partials/d2g-connect-shortcode-help.php:73
+#: admin/partials/d2g-connect-shortcode-help.php:153
+#: admin/partials/d2g-connect-shortcode-help.php:182
+msgid "css class used for the outer wrapper (optional)"
+msgstr "classe CSS usata per il contenitore esterno (facoltativa)"
+
+#: admin/partials/d2g-connect-shortcode-help.php:76
+#: admin/partials/d2g-connect-shortcode-help.php:156
+#: admin/partials/d2g-connect-shortcode-help.php:185
+msgid "Any string"
+msgstr "Qualsiasi stringa"
+
+#: admin/partials/d2g-connect-shortcode-help.php:82
+msgid "orderby (optional) this follows the general WordPress ordering rules"
+msgstr "orderby (facoltativo) segue le regole generali di ordinamento di WordPress"
+
+#: admin/partials/d2g-connect-shortcode-help.php:85
+msgid "default orderby is \"title\", you can use any orderby as described in the WordPress codex, when you want use orderby for a meta field you have to use orderby=\"meta_value\" and you will have to set for instance the meta_key=\"written_con_price\""
+msgstr "il valore predefinito di orderby è “title”; può usare qualsiasi orderby descritto nel codex di WordPress. Per ordinare in base a un campo meta deve usare orderby=\"meta_value\" e impostare ad esempio meta_key=\"written_con_price\""
+
+#: admin/partials/d2g-connect-shortcode-help.php:91
+msgid "order (optional) this follows the general WordPress order rules"
+msgstr "order (facoltativo) segue le regole generali di ordinamento di WordPress"
+
+#: admin/partials/d2g-connect-shortcode-help.php:94
+msgid "ASC (ascending) or DESC (descending)"
+msgstr "ASC (crescente) o DESC (decrescente)"
+
+#: admin/partials/d2g-connect-shortcode-help.php:100
+msgid "Use this shortcode to display the form doctors use to create or update their profiles. No parameters are required."
+msgstr "Usi questo shortcode per mostrare il modulo con cui i medici creano o aggiornano il proprio profilo. Non sono necessari parametri."
+
+#: admin/partials/d2g-connect-shortcode-help.php:104
+msgid "More shortcodes"
+msgstr "Altri shortcode"
+
+#: admin/partials/d2g-connect-shortcode-help.php:107
+msgid "Use this shortcode to display the search form on the doctor overview page. It must be used with the listing shortcode. No parameters are required."
+msgstr "Usi questo shortcode per mostrare il modulo di ricerca nella pagina con l’elenco dei medici. Deve essere usato insieme allo shortcode dell’elenco. Non sono necessari parametri."
+
+#: admin/partials/d2g-connect-shortcode-help.php:112
+msgid "Use this shortcode to display a single doctor in a compact format, similar to the grid overview on the front end. It can be placed anywhere on your website, such as the sidebar."
+msgstr "Usi questo shortcode per mostrare un singolo medico in formato compatto, simile alla griglia dell’elenco sul sito. Può essere inserito ovunque nel Suo sito web, ad esempio nella barra laterale."
+
+#: admin/partials/d2g-connect-shortcode-help.php:127
+#: admin/partials/d2g-connect-shortcode-help.php:147
+#: admin/partials/d2g-connect-shortcode-help.php:176
+msgid "ID from doctor post, can be found in the backend overview from the doctors"
+msgstr "ID del post del medico, si trova nell’elenco dei medici nel backend"
+
+#: admin/partials/d2g-connect-shortcode-help.php:132
+msgid "Use this shortcode to display a doctor's locations, similar to the locations section on the doctor detail page. Ideal for a contact page or website footer."
+msgstr "Usi questo shortcode per mostrare le sedi di un medico, come nella sezione sedi della pagina di dettaglio. Ideale per una pagina dei contatti o il piè di pagina del sito."
+
+#: admin/partials/d2g-connect-shortcode-help.php:161
+msgid "Use this shortcode to display a doctor's calendar, similar to the calendar section on the doctor detail page. Ideal for a front page or website sidebar."
+msgstr "Usi questo shortcode per mostrare il calendario di un medico, come nella sezione calendario della pagina di dettaglio. Ideale per la home page o la barra laterale del sito."
+
+#: admin/partials/d2g-connect-shortcode-help.php:191
+msgid "Use this shortcode to display the registration form for patients. No parameters are required."
+msgstr "Usi questo shortcode per mostrare il modulo di registrazione per i pazienti. Non sono necessari parametri."
+
+#: admin/partials/d2g-connect-shortcode-help.php:194
+msgid "Use this shortcode to display the login form. No parameters are required."
+msgstr "Usi questo shortcode per mostrare il modulo di accesso. Non sono necessari parametri."
+
+#: admin/partials/d2g-connect-shortcode-help.php:197
+msgid "Use this shortcode to display the lost password form. No parameters are required."
+msgstr "Usi questo shortcode per mostrare il modulo per la password dimenticata. Non sono necessari parametri."
+
+#: admin/partials/d2g-connect-shortcode-help.php:200
+msgid "Use this shortcode to display the reset password form. No parameters are required."
+msgstr "Usi questo shortcode per mostrare il modulo per reimpostare la password. Non sono necessari parametri."
+
+#: admin/partials/d2g-connect-shortcode-help.php:203
+msgid "Use this shortcode to display a menu form the patient pages. Ideal it is used with in combination with the following shortcodes: d2gc_account_settings / d2gc_patient_appointments / d2gc_liked_posts / d2gc_patient_dashbaord . No parameters are required."
+msgstr "Usi questo shortcode per mostrare un menu delle pagine dei pazienti. È ideale in combinazione con i seguenti shortcode: d2gc_account_settings / d2gc_patient_appointments / d2gc_liked_posts / d2gc_patient_dashbaord . Non sono necessari parametri."
+
+#: admin/partials/d2g-connect-shortcode-help.php:206
+msgid "Use this shortcode to display the patient dashboard, the page patients are redirected to after logging in. No parameters are required."
+msgstr "Usi questo shortcode per mostrare l’area personale del paziente, la pagina a cui i pazienti vengono indirizzati dopo l’accesso. Non sono necessari parametri."
+
+#: admin/partials/d2g-connect-shortcode-help.php:209
+msgid "Use this shortcode to display the account settings form, allowing patients to update their email, phone number, and password. No parameters are required."
+msgstr "Usi questo shortcode per mostrare il modulo delle impostazioni dell’account, con cui i pazienti possono aggiornare e-mail, numero di telefono e password. Non sono necessari parametri."
+
+#: admin/partials/d2g-connect-shortcode-help.php:212
+msgid "Use this shortcode to display the appointments of the logged-in patient. No parameters are required."
+msgstr "Usi questo shortcode per mostrare gli appuntamenti del paziente connesso. Non sono necessari parametri."
+
+#: admin/partials/d2g-connect-shortcode-help.php:215
+msgid "Use this shortcode to display the liked doctor's from a patient. No parameters are required."
+msgstr "Usi questo shortcode per mostrare i medici preferiti di un paziente. Non sono necessari parametri."
+
+#: admin/partials/d2g-connect-shortcode-help.php:218
+msgid "Use this shortcode to display the patient portal where the patient can chat with doctors and receive medical documents from, where he/she has a connection with. No parameters are required."
+msgstr "Usi questo shortcode per mostrare il portale pazienti, in cui il paziente può chattare con i medici a cui è collegato e ricevere da loro documenti medici. Non sono necessari parametri."
+
+#: admin/partials/metaboxes.php:64
+msgid "Open doctor2go.online dashboard"
+msgstr "Apri la dashboard di doctor2go.online"
+
+#: admin/partials/metaboxes.php:77
+#: public/template-functions.php:1341
+msgid "Walk-in consultation"
+msgstr "Consulto senza appuntamento"
+
+#: admin/partials/metaboxes.php:78
+#: public/template-functions.php:724
+#: public/template-functions.php:1521
+#: public/template-functions.php:1620
+#: public/template-functions.php:1910
+#: public/templates/email-advice/generic-medofenic-email-form.php:160
+#: public/templates/email-advice/generic-short-email-form.php:132
+#: public/templates/email-advice/standard-derma-email-adv-form.php:203
+msgid "E-mail advice"
+msgstr "Consulenza via e-mail"
+
+#: admin/partials/metaboxes.php:82
+#: admin/partials/metaboxes.php:117
+msgid "Video consultation (standard price)"
+msgstr "Videoconsulto (prezzo standard)"
+
+#: admin/partials/metaboxes.php:84
+msgid "The prices of a doctor are set in the doctor2go.online software and sent to this website automatically."
+msgstr "I prezzi di un medico vengono impostati nel software doctor2go.online e inviati automaticamente a questo sito web."
+
+#: admin/partials/metaboxes.php:91
+#: admin/partials/metaboxes.php:106
+#: admin/partials/metaboxes.php:119
+#: public/d2g-connect-shortcodes.php:1146
+msgid "Price"
+msgstr "Prezzo"
+
+#: admin/partials/metaboxes.php:92
+#: admin/partials/metaboxes.php:107
+#: admin/partials/metaboxes.php:120
+#: public/d2g-connect-shortcodes.php:1152
+msgid "Currency"
+msgstr "Valuta"
+
+#: admin/partials/metaboxes.php:122
+msgid "Set in the profile editor together with the booking rules (availabilities), a different price can be set per booking rule."
+msgstr "Si imposta nell’editor del profilo insieme alle regole di prenotazione (disponibilità); per ogni regola di prenotazione si può impostare un prezzo diverso."
+
+#: admin/partials/metaboxes.php:138
+#: public/d2g-connect-shortcodes.php:427
+msgid "E-mail consult questionnaire"
+msgstr "Questionario per il consulto via e-mail"
+
+#: admin/partials/metaboxes.php:144
+msgid "The form patients fill in when they request e-mail advice."
+msgstr "Il modulo che i pazienti compilano quando richiedono una consulenza via e-mail."
+
+#: admin/partials/metaboxes.php:147
+#: public/d2g-connect-shortcodes.php:438
+msgid "Intake for video consultations"
+msgstr "Questionario iniziale per i videoconsulti"
+
+#: admin/partials/metaboxes.php:154
+msgid "The questions in the booking form of a video consultation."
+msgstr "Le domande nel modulo di prenotazione di un videoconsulto."
+
+#: admin/partials/metaboxes.php:204
+msgid "Fields marked with * need at least one value before the profile can be published."
+msgstr "I campi contrassegnati con * richiedono almeno un valore prima che il profilo possa essere pubblicato."
+
+#: admin/partials/metaboxes.php:230
+msgid "The availabilities (booking rules, incl. the video consultation prices) and the vacation periods of a doctor are set in the profile editor on the website, because they are sent to doctor2go.online when they are saved."
+msgstr "Le disponibilità (regole di prenotazione, inclusi i prezzi dei videoconsulti) e i periodi di ferie di un medico si impostano nell’editor del profilo sul sito web, perché vengono inviati a doctor2go.online al momento del salvataggio."
+
+#: admin/partials/metaboxes.php:232
+msgid "Open profile editor"
+msgstr "Apri l’editor del profilo"
+
+#: admin/partials/metaboxes.php:235
+msgid "The availabilities (booking rules, incl. the video consultation prices) and the vacation periods of a doctor are set in the doctor2go.online software (see Doctor2Go Connect settings, Doctors tab)."
+msgstr "Le disponibilità (regole di prenotazione, inclusi i prezzi dei videoconsulti) e i periodi di ferie di un medico si impostano nel software doctor2go.online (veda le impostazioni di Doctor2Go Connect, scheda Medici)."
+
+#: admin/partials/metaboxes.php:239
+#: includes/class-d2g-connect-doctor-sync.php:183
+#: public/d2g-connect-shortcodes.php:866
+msgid "Vacation periods"
+msgstr "Periodi di ferie"
+
+#: admin/partials/metaboxes.php:241
+msgid "No vacation periods."
+msgstr "Nessun periodo di ferie."
+
+#: admin/partials/metaboxes.php:249
+msgid "past"
+msgstr "passato"
+
+#: admin/partials/metaboxes.php:251
+msgid "active now"
+msgstr "attivo ora"
+
+#: admin/partials/metaboxes.php:253
+msgid "upcoming"
+msgstr "in arrivo"
+
+#: admin/partials/metaboxes.php:293
+#: admin/partials/metaboxes.php:319
+#: admin/partials/metaboxes.php:343
+#: public/d2g-connect-shortcodes.php:567
+#: public/d2g-connect-shortcodes.php:602
+#: public/d2g-connect-shortcodes.php:629
+msgid "company"
+msgstr "azienda"
+
+#: admin/partials/metaboxes.php:313
+#: admin/partials/metaboxes.php:337
+#: public/d2g-connect-shortcodes.php:594
+#: public/d2g-connect-shortcodes.php:621
+msgid "exptertise"
+msgstr "competenza"
+
+#: admin/partials/metaboxes.php:470
+#: admin/partials/metaboxes.php:518
+#: public/d2g-connect-shortcodes.php:667
+#: public/d2g-connect-shortcodes.php:729
+#: public/template-functions.php:971
+msgid "publication Date"
+msgstr "data di pubblicazione"
+
+#: admin/partials/metaboxes.php:523
+#: public/d2g-connect-shortcodes.php:735
+msgid "add an extra publication"
+msgstr "aggiungi un’altra pubblicazione"
+
+#: admin/partials/metaboxes.php:557
+msgid "All pages used by the D2G connect plugin need a page type! Otherwise links in the front end might be broken!"
+msgstr "Tutte le pagine usate dal plugin D2G Connect hanno bisogno di un tipo di pagina! Altrimenti alcuni link sul sito potrebbero non funzionare!"
+
+#: admin/partials/metaboxes.php:559
+#: admin/partials/metaboxes.php:587
+#: public/d2g-connect-shortcodes.php:2957
+msgid "make a selection"
+msgstr "effettui una selezione"
+
+#: admin/partials/metaboxes.php:579
+msgid "Cancellation for doctor"
+msgstr "Annullamento per il medico"
+
+#: admin/partials/metaboxes.php:580
+msgid "Cancellation for patient"
+msgstr "Annullamento per il paziente"
+
+#: admin/partials/metaboxes.php:581
+msgid "Confirmation for patient registration"
+msgstr "Conferma della registrazione del paziente"
+
+#: admin/partials/metaboxes.php:582
+msgid "Confirmation for a lead (e-mail link form)"
+msgstr "Conferma per un contatto (modulo link via e-mail)"
+
+#: admin/partials/metaboxes.php:585
+msgid "Define which email this template is for."
+msgstr "Definisca a quale e-mail si riferisce questo modello."
+
+#: includes/class-d2g-connect-activator.php:86
+msgid "Patient"
+msgstr "Paziente"
+
+#: includes/class-d2g-connect-doctor-sync.php:172
+#: public/d2g-connect-shortcodes.php:257
+msgid "City"
+msgstr "Città"
+
+#: includes/class-d2g-connect-doctor-sync.php:179
+msgid "Walk-in price"
+msgstr "Prezzo senza appuntamento"
+
+#: includes/class-d2g-connect-doctor-sync.php:180
+msgid "E-mail advice price"
+msgstr "Prezzo della consulenza via e-mail"
+
+#: includes/class-d2g-connect-doctor-sync.php:181
+#: public/d2g-connect-shortcodes.php:809
+msgid "Video consultation price"
+msgstr "Prezzo del videoconsulto"
+
+#: includes/class-d2g-connect-doctor-sync.php:182
+msgid "Booking rules"
+msgstr "Regole di prenotazione"
+
+#: includes/class-d2g-connect-doctor-sync.php:184
+msgid "Profile picture"
+msgstr "Foto del profilo"
+
+#. translators: %s: name
+#: includes/class-d2g-connect-email-verification.php:126
+#, php-format
+msgid "Hello %s,"
+msgstr "Buongiorno %s,"
+
+#: includes/class-d2g-connect-email-verification.php:127
+msgid "Please confirm your e-mail address with the link below. After that you can see your appointments and medical records in your account."
+msgstr "Confermi il Suo indirizzo e-mail con il link qui sotto. Dopo potrà vedere gli appuntamenti e le cartelle cliniche nel Suo account."
+
+#: includes/class-d2g-connect-email-verification.php:128
+#: public/template-functions.php:1972
+msgid "Confirm my e-mail address"
+msgstr "Conferma il mio indirizzo e-mail"
+
+#. translators: %d: number of days
+#: includes/class-d2g-connect-email-verification.php:129
+#, php-format
+msgid "The link works once and for %d days."
+msgstr "Il link funziona una sola volta e per %d giorni."
+
+#: includes/class-d2g-connect-email-verification.php:134
+msgid "Please confirm your e-mail address"
+msgstr "Confermi il Suo indirizzo e-mail"
+
+#: includes/class-d2g-connect-email-verification.php:143
+msgid "Please confirm your e-mail address first. We have sent you an e-mail with a confirmation link. After that you will see your appointments and medical records here."
+msgstr "Confermi prima il Suo indirizzo e-mail. Le abbiamo inviato un’e-mail con un link di conferma. Dopo vedrà qui i Suoi appuntamenti e le Sue cartelle cliniche."
+
+#: includes/class-d2g-connect-email-verification.php:150
+msgid "Send the confirmation e-mail again"
+msgstr "Invia di nuovo l’e-mail di conferma"
+
+#: includes/class-d2g-connect-email-verification.php:163
+msgid "Thank you, your e-mail address is confirmed."
+msgstr "Grazie, il Suo indirizzo e-mail è confermato."
+
+#: includes/class-d2g-connect-email-verification.php:165
+msgid "This confirmation link is no longer valid. Please log in and request a new one."
+msgstr "Questo link di conferma non è più valido. Acceda e ne richieda uno nuovo."
+
+#: includes/class-d2g-connect-email-verification.php:168
+msgid "We have sent you a new confirmation e-mail."
+msgstr "Le abbiamo inviato una nuova e-mail di conferma."
+
+#: includes/class-d2g-connect-email-verification.php:170
+msgid "The confirmation e-mail could not be sent. Please try again later."
+msgstr "Non è stato possibile inviare l’e-mail di conferma. Riprovi più tardi."
+
+#: includes/class-d2g-connect-lead-form.php:84
+msgid "Stay informed"
+msgstr "Resti informato"
+
+#: includes/class-d2g-connect-lead-form.php:86
+msgid "We will e-mail you a link to this doctor, so you can easily come back later. Sign up for our newsletter too, to stay informed."
+msgstr "Le invieremo via e-mail un link a questo medico, così potrà ritrovarlo facilmente in seguito. Si iscriva anche alla nostra newsletter per restare informato."
+
+#: includes/class-d2g-connect-lead-form.php:87
+msgid "We will e-mail you a link to this doctor, so you can easily come back later."
+msgstr "Le invieremo via e-mail un link a questo medico, così potrà ritrovarlo facilmente in seguito."
+
+#: includes/class-d2g-connect-lead-form.php:88
+#: includes/class-d2g-connect-lead-form.php:175
+msgid "Send me the link"
+msgstr "Inviatemi il link"
+
+#: includes/class-d2g-connect-lead-form.php:89
+msgid "I agree that my e-mail address is used to send me the link to this doctor."
+msgstr "Accetto che il mio indirizzo e-mail venga usato per inviarmi il link a questo medico."
+
+#: includes/class-d2g-connect-lead-form.php:170
+msgid "I agree that my e-mail address is used to send me this link."
+msgstr "Accetto che il mio indirizzo e-mail venga usato per inviarmi questo link."
+
+#: includes/class-d2g-connect-lead-form.php:171
+msgid "For later"
+msgstr "Per dopo"
+
+#: includes/class-d2g-connect-lead-form.php:172
+msgid "Not ready yet?"
+msgstr "Non è ancora pronto?"
+
+#: includes/class-d2g-connect-lead-form.php:173
+msgid "Save this for later."
+msgstr "Lo salvi per dopo."
+
+#: includes/class-d2g-connect-lead-form.php:174
+msgid "We will send you a secure link by e-mail, so you can come back to it later."
+msgstr "Le invieremo un link sicuro via e-mail, così potrà tornarci in seguito."
+
+#: includes/class-d2g-connect-lead-form.php:177
+msgid "We only use your e-mail address for this, unless you sign up for the newsletter."
+msgstr "Usiamo il Suo indirizzo e-mail solo per questo, a meno che non si iscriva alla newsletter."
+
+#: includes/class-d2g-connect-lead-form.php:178
+msgid "We only use your e-mail address for this. No newsletter."
+msgstr "Usiamo il Suo indirizzo e-mail solo per questo. Nessuna newsletter."
+
+#: includes/class-d2g-connect-lead-form.php:180
+msgid "Also send me one reminder to come back to it."
+msgstr "Inviatemi anche un promemoria per tornarci."
+
+#: includes/class-d2g-connect-lead-form.php:181
+msgid "No thanks, I will look at it now"
+msgstr "No grazie, lo guardo adesso"
+
+#: includes/class-d2g-connect-lead-form.php:199
+#: includes/class-d2g-connect-lead-form.php:390
+#: public/class-d2g-connect-public.php:344
+msgid "Something went wrong. Please try again."
+msgstr "Qualcosa è andato storto. Riprovi."
+
+#: includes/class-d2g-connect-lead-form.php:200
+msgid "Sending…"
+msgstr "Invio in corso…"
+
+#: includes/class-d2g-connect-lead-form.php:216
+#: public/template-functions.php:1932
+msgid "Close"
+msgstr "Chiudi"
+
+#: includes/class-d2g-connect-lead-form.php:268
+msgid "Your e-mail address"
+msgstr "Il Suo indirizzo e-mail"
+
+#: includes/class-d2g-connect-lead-form.php:271
+msgid "name@example.com"
+msgstr "nome@example.com"
+
+#: includes/class-d2g-connect-lead-form.php:283
+msgid "Privacy statement"
+msgstr "Informativa sulla privacy"
+
+#: includes/class-d2g-connect-lead-form.php:296
+#: public/template-functions.php:1224
+msgid "I want to sign up for the newsletter"
+msgstr "Desidero iscrivermi alla newsletter"
+
+#: includes/class-d2g-connect-lead-form.php:331
+#: includes/class-d2g-connect-leads.php:156
+msgid "Please enter a valid e-mail address."
+msgstr "Inserisca un indirizzo e-mail valido."
+
+#: includes/class-d2g-connect-lead-form.php:334
+msgid "Please agree that we may use your e-mail address for this."
+msgstr "Accetti che possiamo usare il Suo indirizzo e-mail per questo scopo."
+
+#: includes/class-d2g-connect-lead-form.php:348
+msgid "Too many requests. Please try again later."
+msgstr "Troppe richieste. Riprovi più tardi."
+
+#: includes/class-d2g-connect-lead-form.php:402
+msgid "Thank you! You will receive the link by e-mail shortly."
+msgstr "Grazie! Riceverà a breve il link via e-mail."
+
+#: includes/class-d2g-connect-privacy.php:29
+#: includes/class-d2g-connect-privacy.php:45
+msgid "Doctor2Go bookings"
+msgstr "Prenotazioni Doctor2Go"
+
+#: includes/class-d2g-connect-privacy.php:33
+#: includes/class-d2g-connect-privacy.php:49
+msgid "Doctor2Go leads"
+msgstr "Contatti Doctor2Go"
+
+#: includes/class-d2g-connect-privacy.php:37
+#: includes/class-d2g-connect-privacy.php:57
+#: includes/class-d2g-connect-privacy.php:173
+msgid "Doctor2Go patient account"
+msgstr "Account paziente Doctor2Go"
+
+#: includes/class-d2g-connect-privacy.php:86
+msgid "Bookings kept by Doctor2Go"
+msgstr "Prenotazioni conservate da Doctor2Go"
+
+#: includes/class-d2g-connect-privacy.php:115
+msgid "E-mail sign-ups (leads)"
+msgstr "Iscrizioni via e-mail (contatti)"
+
+#: includes/class-d2g-connect-privacy.php:132
+msgid "Leads already sent to doctor2go.online are not deleted there; ask doctor2go.online for that."
+msgstr "I contatti già inviati a doctor2go.online non vengono eliminati lì; si rivolga a doctor2go.online per questo."
+
+#: includes/class-d2g-connect-privacy.php:154
+msgid "E-mail address confirmed"
+msgstr "Indirizzo e-mail confermato"
+
+#: includes/class-d2g-connect-privacy.php:158
+msgid "Connected doctor organisations"
+msgstr "Organizzazioni mediche collegate"
+
+#: includes/class-d2g-connect-privacy.php:165
+msgid "Guest booking before the account"
+msgstr "Prenotazione come ospite prima dell’account"
+
+#. translators: %s: roles
+#: includes/class-d2g-connect-privacy.php:195
+#, php-format
+msgid "The account was kept because it is not a patient account (role: %s). Delete it under Users if needed."
+msgstr "L’account è stato mantenuto perché non è un account paziente (ruolo: %s). Se necessario, lo elimini in Utenti."
+
+#: includes/class-d2g-connect-privacy.php:199
+msgid "The patient account has been deleted."
+msgstr "L’account paziente è stato eliminato."
+
+#: includes/class-d2g-connect-privacy.php:199
+msgid "The patient account could not be deleted."
+msgstr "Non è stato possibile eliminare l’account paziente."
+
+#: public/class-d2g-connect-public.php:176
+#: public/d2g-connect-shortcodes.php:995
+msgid "Unavailable"
+msgstr "Non disponibile"
+
+#: public/class-d2g-connect-public.php:177
+msgid "End time must be after the start time."
+msgstr "L’ora di fine deve essere successiva all’ora di inizio."
+
+#: public/class-d2g-connect-public.php:178
+msgid "This time window overlaps with an existing slot on this day."
+msgstr "Questa fascia oraria si sovrappone a una esistente in questo giorno."
+
+#: public/class-d2g-connect-public.php:179
+msgid "d2gcBookingRulesData.ajax.url is missing"
+msgstr "d2gcBookingRulesData.ajax.url è mancante"
+
+#: public/class-d2g-connect-public.php:180
+msgid "Request failed"
+msgstr "Richiesta non riuscita"
+
+#: public/class-d2g-connect-public.php:181
+msgid "Could not parse incoming rules data for simple layout:"
+msgstr "Impossibile leggere i dati delle regole ricevute per il layout semplice:"
+
+#: public/class-d2g-connect-public.php:182
+msgid "Could not parse existing rules:"
+msgstr "Impossibile leggere le regole esistenti:"
+
+#: public/class-d2g-connect-public.php:183
+msgid "Add Rule to List"
+msgstr "Aggiungi regola all’elenco"
+
+#: public/class-d2g-connect-public.php:184
+msgid "Update Rule"
+msgstr "Aggiorna regola"
+
+#: public/class-d2g-connect-public.php:185
+#: public/d2g-connect-shortcodes.php:940
+msgid "Sunday"
+msgstr "Domenica"
+
+#: public/class-d2g-connect-public.php:186
+#: public/d2g-connect-shortcodes.php:934
+msgid "Monday"
+msgstr "Lunedì"
+
+#: public/class-d2g-connect-public.php:187
+#: public/d2g-connect-shortcodes.php:935
+msgid "Tuesday"
+msgstr "Martedì"
+
+#: public/class-d2g-connect-public.php:188
+#: public/d2g-connect-shortcodes.php:936
+msgid "Wednesday"
+msgstr "Mercoledì"
+
+#: public/class-d2g-connect-public.php:189
+#: public/d2g-connect-shortcodes.php:937
+msgid "Thursday"
+msgstr "Giovedì"
+
+#: public/class-d2g-connect-public.php:190
+#: public/d2g-connect-shortcodes.php:938
+msgid "Friday"
+msgstr "Venerdì"
+
+#: public/class-d2g-connect-public.php:191
+#: public/d2g-connect-shortcodes.php:939
+msgid "Saturday"
+msgstr "Sabato"
+
+#: public/class-d2g-connect-public.php:192
+msgid "1st"
+msgstr "1º"
+
+#: public/class-d2g-connect-public.php:193
+msgid "2nd"
+msgstr "2º"
+
+#: public/class-d2g-connect-public.php:194
+msgid "3rd"
+msgstr "3º"
+
+#: public/class-d2g-connect-public.php:195
+msgid "4th"
+msgstr "4º"
+
+#: public/class-d2g-connect-public.php:196
+msgid "Last"
+msgstr "Ultimo"
+
+#: public/class-d2g-connect-public.php:197
+#: public/d2g-connect-shortcodes.php:1178
+msgid "between"
+msgstr "tra le"
+
+#: public/class-d2g-connect-public.php:198
+#: public/d2g-connect-shortcodes.php:1178
+msgid "and"
+msgstr "e le"
+
+#: public/class-d2g-connect-public.php:199
+msgid "Every"
+msgstr "Ogni"
+
+#: public/class-d2g-connect-public.php:200
+msgid "week"
+msgstr "settimana"
+
+#: public/class-d2g-connect-public.php:201
+msgid "weeks"
+msgstr "settimane"
+
+#: public/class-d2g-connect-public.php:202
+msgid "on"
+msgstr "il"
+
+#: public/class-d2g-connect-public.php:203
+msgid "of the month"
+msgstr "del mese"
+
+#: public/class-d2g-connect-public.php:204
+msgid "month"
+msgstr "mese"
+
+#: public/class-d2g-connect-public.php:205
+msgid "months"
+msgstr "mesi"
+
+#: public/class-d2g-connect-public.php:206
+msgid "the"
+msgstr "giorno"
+
+#: public/class-d2g-connect-public.php:207
+msgid "th day"
+msgstr " del mese"
+
+#: public/class-d2g-connect-public.php:208
+msgid "Custom Rule"
+msgstr "Regola personalizzata"
+
+#: public/class-d2g-connect-public.php:209
+msgid "Please choose a start and an end date."
+msgstr "Scelga una data di inizio e una di fine."
+
+#: public/class-d2g-connect-public.php:210
+msgid "The end date cannot be before the start date."
+msgstr "La data di fine non può precedere la data di inizio."
+
+#: public/class-d2g-connect-public.php:212
+#: public/d2g-connect-shortcodes.php:862
+msgid "Add"
+msgstr "Aggiungi"
+
+#: public/class-d2g-connect-public.php:213
+#: public/class-d2g-connect-public.php:1174
+msgid "Please enter a valid video consultation price and currency first."
+msgstr "Inserisca prima un prezzo e una valuta validi per il videoconsulto."
+
+#: public/class-d2g-connect-public.php:214
+msgid "Your booking rules have been saved, it can take up to 24 hours to become active."
+msgstr "Le Sue regole di prenotazione sono state salvate; possono essere necessarie fino a 24 ore prima che diventino attive."
+
+#: public/class-d2g-connect-public.php:247
+msgid "walk-in consult"
+msgstr "consulto senza appuntamento"
+
+#: public/class-d2g-connect-public.php:248
+msgid "not available"
+msgstr "non disponibile"
+
+#: public/class-d2g-connect-public.php:249
+msgid "at"
+msgstr "alle"
+
+#: public/class-d2g-connect-public.php:250
+msgid "Video"
+msgstr "Video"
+
+#: public/class-d2g-connect-public.php:251
+msgid "Video consultation confirmation"
+msgstr "Conferma del videoconsulto"
+
+#: public/class-d2g-connect-public.php:252
+msgid "Your appointment"
+msgstr "Il Suo appuntamento"
+
+#: public/class-d2g-connect-public.php:253
+#: public/d2g-connect-shortcodes.php:2513
+msgid "Please fill in all marked fields. "
+msgstr "Compili tutti i campi contrassegnati. "
+
+#: public/class-d2g-connect-public.php:254
+msgid " You have entered an invalid e-mail. "
+msgstr " Ha inserito un indirizzo e-mail non valido. "
+
+#: public/class-d2g-connect-public.php:255
+msgid " Please verify that you are not a robot. "
+msgstr " Confermi di non essere un robot. "
+
+#: public/class-d2g-connect-public.php:256
+msgid "Your reservation has been completed successfully."
+msgstr "La Sua prenotazione è stata completata con successo."
+
+#: public/class-d2g-connect-public.php:257
+msgid "Online consultation reservations are valid for 24 hours and require payment within this period. Otherwise, they will be canceled."
+msgstr "Le prenotazioni dei consulti online sono valide per 24 ore e devono essere pagate entro questo periodo. In caso contrario verranno annullate."
+
+#: public/class-d2g-connect-public.php:258
+msgid "Click here to manage your appointment."
+msgstr "Clicchi qui per gestire il Suo appuntamento."
+
+#: public/class-d2g-connect-public.php:259
+#: public/template-functions.php:1784
+msgid "pay now"
+msgstr "paga ora"
+
+#: public/class-d2g-connect-public.php:260
+msgid "There has been an error, please try another slot or try later. In case of further issues, please contact the support."
+msgstr "Si è verificato un errore; provi un altro orario o riprovi più tardi. Se il problema persiste, contatti l’assistenza."
+
+#: public/class-d2g-connect-public.php:261
+msgid "available"
+msgstr "disponibile"
+
+#: public/class-d2g-connect-public.php:262
+#: public/class-d2g-connect-public.php:331
+#: public/class-d2g-connect-public.php:332
+#: public/class-d2g-connect-public.php:333
+msgid "You must accept the privacy rules, disclaimer and the terms and conditions."
+msgstr "Deve accettare le norme sulla privacy, l’esclusione di responsabilità e i termini e condizioni."
+
+#. translators: %s: file name
+#: public/class-d2g-connect-public.php:264
+#: public/class-d2g-connect-public.php:346
+#, php-format
+msgid "%s is larger than 1.5 MB."
+msgstr "%s supera 1,5 MB."
+
+#: public/class-d2g-connect-public.php:327
+msgid "Kindly review all fields, as some required information is still missing."
+msgstr "Controlli tutti i campi, mancano ancora alcune informazioni obbligatorie."
+
+#: public/class-d2g-connect-public.php:328
+msgid "You need to provide us with information about the languages that you speak."
+msgstr "Deve indicarci le lingue che parla."
+
+#: public/class-d2g-connect-public.php:329
+msgid "Please make sure to fill in all required fields."
+msgstr "Compili tutti i campi obbligatori."
+
+#: public/class-d2g-connect-public.php:334
+msgid "Please verify that you are not a robot."
+msgstr "Confermi di non essere un robot."
+
+#: public/class-d2g-connect-public.php:336
+#: public/class-d2g-connect-public.php:782
+#: public/class-d2g-connect-public.php:789
+msgid "Cancellation request for appointment."
+msgstr "Richiesta di annullamento dell’appuntamento."
+
+#: public/class-d2g-connect-public.php:337
+msgid "Mail to patient has successfully been send."
+msgstr "L’e-mail al paziente è stata inviata con successo."
+
+#: public/class-d2g-connect-public.php:338
+msgid "There has been a problem sending the mail to the patient."
+msgstr "Si è verificato un problema nell’invio dell’e-mail al paziente."
+
+#: public/class-d2g-connect-public.php:339
+msgid "Mail to doctor has successfully been send."
+msgstr "L’e-mail al medico è stata inviata con successo."
+
+#: public/class-d2g-connect-public.php:340
+msgid "There has been a problem sending the mail to the doctor."
+msgstr "Si è verificato un problema nell’invio dell’e-mail al medico."
+
+#: public/class-d2g-connect-public.php:343
+msgid "You have entered an invalid e-mail."
+msgstr "Ha inserito un indirizzo e-mail non valido."
+
+#: public/class-d2g-connect-public.php:347
+msgid "An error occurred while processing the files."
+msgstr "Si è verificato un errore durante l’elaborazione dei file."
+
+#: public/class-d2g-connect-public.php:348
+#: public/d2g-connect-shortcodes.php:2003
+#: public/d2g-connect-shortcodes.php:2226
+#: public/d2g-connect-shortcodes.php:2240
+#: public/d2g-connect-shortcodes.php:2469
+#: public/d2g-connect-shortcodes.php:2481
+#: public/d2g-connect-shortcodes.php:2980
+#: public/d2g-connect-shortcodes.php:2992
+msgid "Show password"
+msgstr "Mostra password"
+
+#: public/class-d2g-connect-public.php:349
+msgid "Hide password"
+msgstr "Nascondi password"
+
+#: public/class-d2g-connect-public.php:350
+msgid "The image is too big (max 10MB), please upload a smaller image."
+msgstr "L’immagine è troppo grande (max 10 MB), carichi un’immagine più piccola."
+
+#: public/class-d2g-connect-public.php:373
+msgid "Your password is too short!"
+msgstr "La Sua password è troppo corta!"
+
+#: public/class-d2g-connect-public.php:374
+msgid "Your password is weak!"
+msgstr "La Sua password è debole!"
+
+#: public/class-d2g-connect-public.php:375
+msgid "Your password is good!"
+msgstr "La Sua password è buona!"
+
+#: public/class-d2g-connect-public.php:376
+msgid "Your password is strong!"
+msgstr "La Sua password è sicura!"
+
+#: public/class-d2g-connect-public.php:555
+msgid "We are very sorry but we could not find any doctors for your search query. Please try using less filters to find a suitable doctor."
+msgstr "Ci dispiace molto, ma non abbiamo trovato medici per la Sua ricerca. Provi a usare meno filtri per trovare un medico adatto."
+
+#: public/class-d2g-connect-public.php:708
+msgid "Someone has requested a password reset."
+msgstr "Qualcuno ha richiesto la reimpostazione della password."
+
+#: public/class-d2g-connect-public.php:709
+msgid "Website name: "
+msgstr "Nome del sito web: "
+
+#: public/class-d2g-connect-public.php:710
+msgid "User name: "
+msgstr "Nome utente: "
+
+#: public/class-d2g-connect-public.php:711
+msgid "If this was not intended, simply ignore this e-mail. Nothing will happen. "
+msgstr "Se non era intenzionale, ignori semplicemente questa e-mail. Non succederà nulla. "
+
+#: public/class-d2g-connect-public.php:712
+msgid "To reset your password, visit the following address: "
+msgstr "Per reimpostare la password, visiti il seguente indirizzo: "
+
+#: public/class-d2g-connect-public.php:737
+msgid "Security check failed."
+msgstr "Controllo di sicurezza non riuscito."
+
+#: public/class-d2g-connect-public.php:773
+#: public/class-d2g-profile-data.php:191
+#: public/template-functions.php:1757
+msgid " at "
+msgstr " alle "
+
+#: public/class-d2g-connect-public.php:793
+msgid "use IBAN from where the payment was done"
+msgstr "usare l’IBAN da cui è stato effettuato il pagamento"
+
+#: public/class-d2g-connect-public.php:794
+msgid "use BIC from where the payment was done"
+msgstr "usare il BIC da cui è stato effettuato il pagamento"
+
+#: public/class-d2g-connect-public.php:866
+#: public/class-d2g-connect-public.php:895
+msgid "Login failed"
+msgstr "Accesso non riuscito"
+
+#: public/class-d2g-connect-public.php:869
+msgid "A wrong login hash has been sent"
+msgstr "È stato inviato un hash di accesso errato"
+
+#: public/class-d2g-connect-public.php:872
+msgid "The link is not valid anymore"
+msgstr "Il link non è più valido"
+
+#: public/class-d2g-connect-public.php:1127
+#: public/class-d2g-connect-public.php:1388
+msgid "Booking rules are managed in doctor2go.online."
+msgstr "Le regole di prenotazione sono gestite in doctor2go.online."
+
+#: public/class-d2g-connect-public.php:1248
+msgid "Remote request failed."
+msgstr "Richiesta remota non riuscita."
+
+#: public/class-d2g-connect-public.php:1261
+#: public/class-d2g-connect-public.php:1281
+#: public/class-d2g-connect-public.php:1368
+msgid "API returned an unexpected status code."
+msgstr "L’API ha restituito un codice di stato inatteso."
+
+#: public/class-d2g-connect-public.php:1273
+msgid "Booking rules updated successfully."
+msgstr "Regole di prenotazione aggiornate con successo."
+
+#: public/class-d2g-connect-public.php:1297
+msgid "Invalid vacation periods."
+msgstr "Periodi di ferie non validi."
+
+#: public/class-d2g-connect-public.php:1311
+msgid "Every vacation period needs a valid start and end date, the end date cannot be before the start date."
+msgstr "Ogni periodo di ferie richiede una data di inizio e una di fine valide; la data di fine non può precedere la data di inizio."
+
+#: public/class-d2g-connect-public.php:1336
+msgid "Doctor token not found."
+msgstr "Token del medico non trovato."
+
+#: public/class-d2g-connect-public.php:1375
+msgid "The online practice software could not save the vacation periods."
+msgstr "Il software per studi medici online non è riuscito a salvare i periodi di ferie."
+
+#: public/class-d2g-connect-public.php:1410
+msgid "The vacation periods were saved, but could not be sent to the online practice software."
+msgstr "I periodi di ferie sono stati salvati, ma non è stato possibile inviarli al software per studi medici online."
+
+#: public/class-d2g-connect-public.php:1419
+msgid "Your vacation periods have been saved."
+msgstr "I Suoi periodi di ferie sono stati salvati."
+
+#: public/class-d2g-profile-data.php:191
+msgid "First availability"
+msgstr "Prima disponibilità"
+
+#: public/d2g-connect-shortcodes.php:76
+msgid "Please log in to edit your profile."
+msgstr "Acceda per modificare il Suo profilo."
+
+#: public/d2g-connect-shortcodes.php:89
+msgid "No doctor profile found that you are allowed to edit."
+msgstr "Nessun profilo medico trovato che Lei sia autorizzato a modificare."
+
+#: public/d2g-connect-shortcodes.php:162
+#: public/d2g-connect-shortcodes.php:1237
+msgid "save as draft"
+msgstr "salva come bozza"
+
+#: public/d2g-connect-shortcodes.php:165
+#: public/d2g-connect-shortcodes.php:1240
+msgid "publish profile"
+msgstr "pubblica profilo"
+
+#: public/d2g-connect-shortcodes.php:169
+#: public/d2g-connect-shortcodes.php:1244
+msgid "save profile"
+msgstr "salva profilo"
+
+#: public/d2g-connect-shortcodes.php:172
+#: public/d2g-connect-shortcodes.php:1247
+msgid "unpublish profile"
+msgstr "ritira profilo dalla pubblicazione"
+
+#: public/d2g-connect-shortcodes.php:176
+#: public/d2g-connect-shortcodes.php:1251
+msgid "preview profile"
+msgstr "anteprima profilo"
+
+#: public/d2g-connect-shortcodes.php:185
+msgid "Basic personal information"
+msgstr "Informazioni personali di base"
+
+#: public/d2g-connect-shortcodes.php:190
+msgid "Education & working experience"
+msgstr "Formazione ed esperienza lavorativa"
+
+#: public/d2g-connect-shortcodes.php:196
+msgid "Booking rules (availabilities & prices)"
+msgstr "Regole di prenotazione (disponibilità e prezzi)"
+
+#: public/d2g-connect-shortcodes.php:204
+msgid "Back to the dashboard"
+msgstr "Torna alla dashboard"
+
+#: public/d2g-connect-shortcodes.php:227
+#: public/d2g-connect-shortcodes.php:229
+msgid "First name *"
+msgstr "Nome *"
+
+#: public/d2g-connect-shortcodes.php:232
+#: public/d2g-connect-shortcodes.php:234
+msgid "Last name *"
+msgstr "Cognome *"
+
+#: public/d2g-connect-shortcodes.php:237
+#: public/d2g-connect-shortcodes.php:239
+msgid "Title *"
+msgstr "Titolo *"
+
+#: public/d2g-connect-shortcodes.php:242
+#: public/d2g-connect-shortcodes.php:244
+msgid "Display name"
+msgstr "Nome visualizzato"
+
+#: public/d2g-connect-shortcodes.php:252
+msgid "Zip"
+msgstr "CAP"
+
+#: public/d2g-connect-shortcodes.php:259
+msgid "City *"
+msgstr "Città *"
+
+#: public/d2g-connect-shortcodes.php:262
+msgid "Country *"
+msgstr "Paese *"
+
+#: public/d2g-connect-shortcodes.php:286
+msgid "Practice phone number (optional but recommended for use with a reception)"
+msgstr "Numero di telefono dello studio (facoltativo, ma consigliato se c’è una reception)"
+
+#: public/d2g-connect-shortcodes.php:288
+msgid "Tel "
+msgstr "Tel. "
+
+#: public/d2g-connect-shortcodes.php:291
+msgid "Mobile phone number  (optional)"
+msgstr "Numero di cellulare (facoltativo)"
+
+#: public/d2g-connect-shortcodes.php:293
+msgid "Mobile "
+msgstr "Cellulare "
+
+#: public/d2g-connect-shortcodes.php:296
+#: public/d2g-connect-shortcodes.php:298
+msgid "E-mail *"
+msgstr "E-mail *"
+
+#: public/d2g-connect-shortcodes.php:329
+msgid "I offer subtitles (this is a standard function within webcamconsult)"
+msgstr "Offro i sottotitoli (è una funzione standard di webcamconsult)"
+
+#: public/d2g-connect-shortcodes.php:338
+msgid "Fields of study"
+msgstr "Aree di studio"
+
+#: public/d2g-connect-shortcodes.php:366
+msgid "Profile image"
+msgstr "Immagine del profilo"
+
+#: public/d2g-connect-shortcodes.php:372
+msgid "To upload your image you first need to choose one and than save your profile. The image will be displayed after the pagereload."
+msgstr "Per caricare la Sua immagine deve prima sceglierne una e poi salvare il profilo. L’immagine verrà mostrata dopo il ricaricamento della pagina."
+
+#: public/d2g-connect-shortcodes.php:376
+msgid "Before you can upload a new image, please first delete the old one."
+msgstr "Prima di caricare una nuova immagine, elimini quella precedente."
+
+#: public/d2g-connect-shortcodes.php:388
+msgid "Registration information"
+msgstr "Informazioni sull’iscrizione"
+
+#: public/d2g-connect-shortcodes.php:394
+msgid "Registration number "
+msgstr "Numero di iscrizione "
+
+#: public/d2g-connect-shortcodes.php:410
+msgid "About yourself"
+msgstr "Su di Lei"
+
+#: public/d2g-connect-shortcodes.php:414
+msgid "Please provide a brief biography highlighting your background and strengths for visitors."
+msgstr "Fornisca una breve biografia che illustri ai visitatori il Suo percorso e i Suoi punti di forza."
+
+#: public/d2g-connect-shortcodes.php:459
+msgid "education"
+msgstr "formazione"
+
+#: public/d2g-connect-shortcodes.php:464
+#: public/d2g-connect-shortcodes.php:558
+msgid "start & end date"
+msgstr "data di inizio e di fine"
+
+#: public/d2g-connect-shortcodes.php:541
+msgid "add an extra education"
+msgstr "aggiungi un’altra formazione"
+
+#: public/d2g-connect-shortcodes.php:553
+msgid "working experience"
+msgstr "esperienza lavorativa"
+
+#: public/d2g-connect-shortcodes.php:637
+msgid "add an extra working experience"
+msgstr "aggiungi un’altra esperienza lavorativa"
+
+#: public/d2g-connect-shortcodes.php:647
+msgid "publications"
+msgstr "pubblicazioni"
+
+#: public/d2g-connect-shortcodes.php:747
+msgid "Code for booking calendar"
+msgstr "Codice per il calendario delle prenotazioni"
+
+#: public/d2g-connect-shortcodes.php:750
+msgid "Shortcode or iframe for booking calendar"
+msgstr "Shortcode o iframe per il calendario delle prenotazioni"
+
+#: public/d2g-connect-shortcodes.php:760
+msgid "Payment & extra consult settings"
+msgstr "Pagamento e altre impostazioni dei consulti"
+
+#: public/d2g-connect-shortcodes.php:764
+msgid "Tariffs for the booking calendar are configured in your Webcamconsult / Doctor2Go dashboard, as outlined in the Getting Started guide. However, prices for email and walk-in consultations must be set separately here, as they are special consults."
+msgstr "Le tariffe per il calendario delle prenotazioni si configurano nella Sua dashboard Webcamconsult / Doctor2Go, come descritto nella guida introduttiva. I prezzi per i consulti via e-mail e senza appuntamento, invece, devono essere impostati separatamente qui, perché sono consulti speciali."
+
+#: public/d2g-connect-shortcodes.php:769
+msgid "Walk-in price & currency"
+msgstr "Prezzo e valuta senza appuntamento"
+
+#: public/d2g-connect-shortcodes.php:773
+msgid "Walk-In price"
+msgstr "Prezzo senza appuntamento"
+
+#: public/d2g-connect-shortcodes.php:787
+msgid "Email advice price & currency"
+msgstr "Prezzo e valuta della consulenza via e-mail"
+
+#: public/d2g-connect-shortcodes.php:791
+msgid "Written consult price"
+msgstr "Prezzo del consulto scritto"
+
+#: public/d2g-connect-shortcodes.php:805
+msgid "Standard video consultation price & currency"
+msgstr "Prezzo e valuta standard del videoconsulto"
+
+#: public/d2g-connect-shortcodes.php:828
+msgid "I offer a free intake call"
+msgstr "Offro un colloquio iniziale gratuito"
+
+#: public/d2g-connect-shortcodes.php:838
+msgid "Holiday settings"
+msgstr "Impostazioni delle ferie"
+
+#: public/d2g-connect-shortcodes.php:842
+msgid "Enter your next holiday here to block e-mail consults and to show a notice on your detail page during your absence."
+msgstr "Inserisca qui le Sue prossime ferie per bloccare i consulti via e-mail e mostrare un avviso sulla Sua pagina durante la Sua assenza."
+
+#: public/d2g-connect-shortcodes.php:851
+msgid "Add vacation period"
+msgstr "Aggiungi periodo di ferie"
+
+#: public/d2g-connect-shortcodes.php:854
+msgid "Start date"
+msgstr "Data di inizio"
+
+#: public/d2g-connect-shortcodes.php:858
+msgid "End date"
+msgstr "Data di fine"
+
+#: public/d2g-connect-shortcodes.php:868
+msgid "No vacation periods added yet."
+msgstr "Nessun periodo di ferie ancora aggiunto."
+
+#: public/d2g-connect-shortcodes.php:873
+msgid "Save vacation periods"
+msgstr "Salva i periodi di ferie"
+
+#: public/d2g-connect-shortcodes.php:883
+#: public/d2g-connect-shortcodes.php:1181
+#: public/d2g-connect-shortcodes.php:1210
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: public/d2g-connect-shortcodes.php:954
+msgid "Simple Availability Settings"
+msgstr "Impostazioni semplici delle disponibilità"
+
+#: public/d2g-connect-shortcodes.php:958
+#: public/d2g-connect-shortcodes.php:2955
+msgid "Timezone"
+msgstr "Fuso orario"
+
+#: public/d2g-connect-shortcodes.php:1004
+#: public/d2g-connect-shortcodes.php:1193
+msgid "Updates are processed overnight and active the next day."
+msgstr "Gli aggiornamenti vengono elaborati durante la notte e sono attivi il giorno successivo."
+
+#: public/d2g-connect-shortcodes.php:1006
+#: public/d2g-connect-shortcodes.php:1196
+msgid "Update availabilities"
+msgstr "Aggiorna le disponibilità"
+
+#: public/d2g-connect-shortcodes.php:1008
+#: public/d2g-connect-shortcodes.php:1198
+msgid "Loading..."
+msgstr "Caricamento..."
+
+#: public/d2g-connect-shortcodes.php:1147
+msgid "e.g. 40 or 40.50"
+msgstr "ad es. 40 o 40.50"
+
+#: public/d2g-connect-shortcodes.php:1178
+msgid "Weekly interval:"
+msgstr "Intervallo settimanale:"
+
+#: public/d2g-connect-shortcodes.php:1232
+msgid "We are checking your data, this might take a while"
+msgstr "Stiamo verificando i Suoi dati, potrebbe volerci un po’ di tempo"
+
+#: public/d2g-connect-shortcodes.php:1431
+msgid "load more"
+msgstr "carica altri"
+
+#: public/d2g-connect-shortcodes.php:1644
+msgid "Find your dermatologist"
+msgstr "Trovi il Suo dermatologo"
+
+#: public/d2g-connect-shortcodes.php:1644
+msgid "Find your doctor"
+msgstr "Trovi il Suo medico"
+
+#: public/d2g-connect-shortcodes.php:1651
+msgid "all specialties"
+msgstr "tutte le specializzazioni"
+
+#: public/d2g-connect-shortcodes.php:1664
+msgid "all countries"
+msgstr "tutti i paesi"
+
+#: public/d2g-connect-shortcodes.php:1677
+msgid "all languages"
+msgstr "tutte le lingue"
+
+#: public/d2g-connect-shortcodes.php:1690
+msgid "all consult types"
+msgstr "tutti i tipi di consulto"
+
+#: public/d2g-connect-shortcodes.php:1692
+msgid "email consult"
+msgstr "consulto via e-mail"
+
+#: public/d2g-connect-shortcodes.php:1695
+msgid "video consult"
+msgstr "videoconsulto"
+
+#: public/d2g-connect-shortcodes.php:1698
+msgid "walkin video consult"
+msgstr "videoconsulto senza appuntamento"
+
+#: public/d2g-connect-shortcodes.php:1705
+#: public/template-functions.php:1856
+msgid "Doctor name"
+msgstr "Nome del medico"
+
+#: public/d2g-connect-shortcodes.php:1720
+msgid "Reset search"
+msgstr "Reimposta la ricerca"
+
+#: public/d2g-connect-shortcodes.php:1727
+msgid "Found doctors:"
+msgstr "Medici trovati:"
+
+#: public/d2g-connect-shortcodes.php:1758
+msgid "We are sorry, but we could not find any doctors for your search criteria, please refine your search."
+msgstr "Ci dispiace, ma non abbiamo trovato medici per i Suoi criteri di ricerca. Modifichi la ricerca."
+
+#: public/d2g-connect-shortcodes.php:1813
+#: public/d2g-connect-shortcodes.php:1851
+#: public/d2g-connect-shortcodes.php:1890
+#: public/d2g-connect-shortcodes.php:1929
+msgid "You must pass a doctor profile ID"
+msgstr "Deve indicare un ID di profilo medico"
+
+#: public/d2g-connect-shortcodes.php:1817
+msgid "view doctor"
+msgstr "vedi medico"
+
+#: public/d2g-connect-shortcodes.php:1952
+msgid "You are logged in"
+msgstr "Ha effettuato l’accesso"
+
+#: public/d2g-connect-shortcodes.php:1961
+msgid "You either have entered a wrong username or password, please try again or click on lost password to reset your password."
+msgstr "Il nome utente o la password non sono corretti. Riprovi oppure clicchi su password dimenticata per reimpostarla."
+
+#: public/d2g-connect-shortcodes.php:1963
+msgid "You have logged out from this website."
+msgstr "È uscito da questo sito web."
+
+#: public/d2g-connect-shortcodes.php:1981
+#: public/d2g-connect-shortcodes.php:2088
+#: public/d2g-connect-shortcodes.php:2156
+msgid "Security check failed. Please reload the page and try again."
+msgstr "Controllo di sicurezza non riuscito. Ricarichi la pagina e riprovi."
+
+#: public/d2g-connect-shortcodes.php:1997
+#: public/templates/email-advice/standard-derma-email-adv-form.php:51
+msgid "Enter your email address"
+msgstr "Inserisca il Suo indirizzo e-mail"
+
+#: public/d2g-connect-shortcodes.php:2002
+msgid "Enter your password"
+msgstr "Inserisca la Sua password"
+
+#: public/d2g-connect-shortcodes.php:2030
+msgid "Remember Me"
+msgstr "Ricordami"
+
+#: public/d2g-connect-shortcodes.php:2038
+msgid "Lost password?"
+msgstr "Password dimenticata?"
+
+#: public/d2g-connect-shortcodes.php:2041
+msgid "Register as patient"
+msgstr "Registrati come paziente"
+
+#: public/d2g-connect-shortcodes.php:2065
+#: public/d2g-connect-shortcodes.php:2140
+msgid "You are already logged in."
+msgstr "Ha già effettuato l’accesso."
+
+#: public/d2g-connect-shortcodes.php:2075
+msgid "Invalid username or email address"
+msgstr "Nome utente o indirizzo e-mail non valido"
+
+#: public/d2g-connect-shortcodes.php:2122
+msgid "Get New Password"
+msgstr "Richiedi una nuova password"
+
+#: public/d2g-connect-shortcodes.php:2145
+msgid "Invalid password reset request. Please check your email for the correct link."
+msgstr "Richiesta di reimpostazione della password non valida. Controlli nella Sua e-mail il link corretto."
+
+#: public/d2g-connect-shortcodes.php:2163
+msgid "Please enter your new password twice."
+msgstr "Inserisca due volte la nuova password."
+
+#: public/d2g-connect-shortcodes.php:2168
+msgid "Passwords do not match. Please try again."
+msgstr "Le password non corrispondono. Riprovi."
+
+#: public/d2g-connect-shortcodes.php:2179
+msgid "Invalid password reset link. Please request a new one."
+msgstr "Link per reimpostare la password non valido. Ne richieda uno nuovo."
+
+#: public/d2g-connect-shortcodes.php:2193
+msgid "Your password has been reset successfully. Click on the following link to login"
+msgstr "La Sua password è stata reimpostata con successo. Clicchi sul seguente link per accedere"
+
+#: public/d2g-connect-shortcodes.php:2222
+msgid "New Password"
+msgstr "Nuova password"
+
+#: public/d2g-connect-shortcodes.php:2236
+msgid "Confirm New Password"
+msgstr "Conferma la nuova password"
+
+#: public/d2g-connect-shortcodes.php:2247
+msgid "Reset Password"
+msgstr "Reimposta password"
+
+#: public/d2g-connect-shortcodes.php:2262
+msgid "You are already registered and logged in."
+msgstr "È già registrato e ha effettuato l’accesso."
+
+#: public/d2g-connect-shortcodes.php:2274
+msgid "Security check failed. Please refresh the page."
+msgstr "Controllo di sicurezza non riuscito. Aggiorni la pagina."
+
+#: public/d2g-connect-shortcodes.php:2302
+#: public/d2g-connect-shortcodes.php:2859
+msgid "All fields are required."
+msgstr "Tutti i campi sono obbligatori."
+
+#: public/d2g-connect-shortcodes.php:2306
+#: public/d2g-connect-shortcodes.php:2861
+msgid "Please provide a valid email address."
+msgstr "Indichi un indirizzo e-mail valido."
+
+#: public/d2g-connect-shortcodes.php:2310
+#: public/d2g-connect-shortcodes.php:2868
+msgid "Passwords do not match."
+msgstr "Le password non corrispondono."
+
+#: public/d2g-connect-shortcodes.php:2318
+msgid "The username or email is already registered."
+msgstr "Il nome utente o l’e-mail è già registrato."
+
+#: public/d2g-connect-shortcodes.php:2418
+msgid "Email"
+msgstr "E-mail"
+
+#: public/d2g-connect-shortcodes.php:2428
+#: public/d2g-connect-shortcodes.php:2939
+#: public/template-functions.php:1126
+#: public/templates/email-advice/generic-medofenic-email-form.php:121
+#: public/templates/email-advice/generic-short-email-form.php:93
+#: public/templates/email-advice/standard-derma-email-adv-form.php:58
+msgid "Date of Birth: month/year  "
+msgstr "Data di nascita: mese/anno  "
+
+#: public/d2g-connect-shortcodes.php:2429
+#: public/d2g-connect-shortcodes.php:2941
+#: public/template-functions.php:1127
+#: public/templates/email-advice/generic-medofenic-email-form.php:122
+#: public/templates/email-advice/generic-short-email-form.php:94
+#: public/templates/email-advice/standard-derma-email-adv-form.php:59
+msgid "Select your date of birth"
+msgstr "Selezioni la Sua data di nascita"
+
+#: public/d2g-connect-shortcodes.php:2433
+#: public/d2g-connect-shortcodes.php:2945
+#: public/template-functions.php:1130
+#: public/template-functions.php:1380
+#: public/templates/email-advice/generic-medofenic-email-form.php:128
+#: public/templates/email-advice/generic-short-email-form.php:100
+#: public/templates/email-advice/standard-derma-email-adv-form.php:64
+msgid "Gender"
+msgstr "Sesso"
+
+#: public/d2g-connect-shortcodes.php:2435
+#: public/d2g-connect-shortcodes.php:2947
+#: public/template-functions.php:1132
+#: public/template-functions.php:1382
+#: public/templates/email-advice/generic-medofenic-email-form.php:130
+#: public/templates/email-advice/generic-short-email-form.php:102
+#: public/templates/email-advice/standard-derma-email-adv-form.php:66
+msgid "make a choice"
+msgstr "effettui una scelta"
+
+#: public/d2g-connect-shortcodes.php:2436
+#: public/d2g-connect-shortcodes.php:2948
+#: public/template-functions.php:1133
+#: public/template-functions.php:1383
+#: public/templates/email-advice/generic-medofenic-email-form.php:131
+#: public/templates/email-advice/generic-short-email-form.php:103
+#: public/templates/email-advice/standard-derma-email-adv-form.php:67
+msgid "male"
+msgstr "maschile"
+
+#: public/d2g-connect-shortcodes.php:2437
+#: public/d2g-connect-shortcodes.php:2949
+#: public/template-functions.php:1134
+#: public/template-functions.php:1384
+#: public/templates/email-advice/generic-medofenic-email-form.php:132
+#: public/templates/email-advice/generic-short-email-form.php:104
+#: public/templates/email-advice/standard-derma-email-adv-form.php:68
+msgid "female"
+msgstr "femminile"
+
+#: public/d2g-connect-shortcodes.php:2438
+#: public/d2g-connect-shortcodes.php:2950
+#: public/template-functions.php:1135
+#: public/template-functions.php:1385
+#: public/templates/email-advice/generic-medofenic-email-form.php:133
+#: public/templates/email-advice/generic-short-email-form.php:105
+#: public/templates/email-advice/standard-derma-email-adv-form.php:69
+msgid "other"
+msgstr "altro"
+
+#: public/d2g-connect-shortcodes.php:2444
+msgid "Timezone (Your browser detects time zones automatically, but you can set a different one here if needed.)"
+msgstr "Fuso orario (il browser rileva automaticamente il fuso orario, ma se necessario può impostarne un altro qui.)"
+
+#: public/d2g-connect-shortcodes.php:2447
+msgid "Make a selection"
+msgstr "Effettui una selezione"
+
+#: public/d2g-connect-shortcodes.php:2464
+#: public/d2g-connect-shortcodes.php:2977
+msgid "Password"
+msgstr "Password"
+
+#: public/d2g-connect-shortcodes.php:2478
+#: public/d2g-connect-shortcodes.php:2989
+msgid "Confirm Password"
+msgstr "Conferma la password"
+
+#: public/d2g-connect-shortcodes.php:2504
+msgid "Register"
+msgstr "Registrati"
+
+#: public/d2g-connect-shortcodes.php:2515
+msgid "Your passwords do not match. "
+msgstr "Le password non corrispondono. "
+
+#: public/d2g-connect-shortcodes.php:2516
+msgid "You have entered an invalid e-mail. "
+msgstr "Ha inserito un indirizzo e-mail non valido. "
+
+#: public/d2g-connect-shortcodes.php:2517
+msgid "You must accept the privacy rules. "
+msgstr "Deve accettare le norme sulla privacy. "
+
+#: public/d2g-connect-shortcodes.php:2518
+msgid "You must accept the terms and conditions. "
+msgstr "Deve accettare i termini e condizioni. "
+
+#: public/d2g-connect-shortcodes.php:2519
+msgid "You must accept the disclaimer. "
+msgstr "Deve accettare l’esclusione di responsabilità. "
+
+#: public/d2g-connect-shortcodes.php:2560
+msgid "Your registration was successful! You are now logged in."
+msgstr "La registrazione è riuscita! Ora ha effettuato l’accesso."
+
+#: public/d2g-connect-shortcodes.php:2567
+msgid "Please confirm your e-mail address. We have sent you an e-mail with a confirmation link. Until then your appointments and medical records are not shown."
+msgstr "Confermi il Suo indirizzo e-mail. Le abbiamo inviato un’e-mail con un link di conferma. Fino ad allora i Suoi appuntamenti e le Sue cartelle cliniche non vengono mostrati."
+
+#: public/d2g-connect-shortcodes.php:2589
+#: public/d2g-connect-shortcodes.php:3008
+msgid "For your security, we recommend that you enable two-factor authentication (2FA) for your account."
+msgstr "Per la Sua sicurezza Le consigliamo di attivare l’autenticazione a due fattori (2FA) per il Suo account."
+
+#: public/d2g-connect-shortcodes.php:2590
+#: public/d2g-connect-shortcodes.php:3009
+msgid "configure 2FA"
+msgstr "configura la 2FA"
+
+#: public/d2g-connect-shortcodes.php:2682
+msgid "You haven't booked any consultations yet. When you do, the details will appear in this section."
+msgstr "Non ha ancora prenotato alcun consulto. Quando lo farà, i dettagli compariranno in questa sezione."
+
+#: public/d2g-connect-shortcodes.php:2689
+#: public/d2g-connect-shortcodes.php:2722
+#: public/d2g-connect-shortcodes.php:2772
+#: public/d2g-connect-shortcodes.php:2796
+msgid "Something went wrong while retrieving your appointments. Please try again later, or refresh the page."
+msgstr "Qualcosa è andato storto nel recupero dei Suoi appuntamenti. Riprovi più tardi o aggiorni la pagina."
+
+#: public/d2g-connect-shortcodes.php:2697
+#: public/d2g-connect-shortcodes.php:2780
+msgid "You don\\’t have any upcoming consultations. Book a new appointment when you're ready."
+msgstr "Non ha consulti in programma. Prenoti un nuovo appuntamento quando lo desidera."
+
+#: public/d2g-connect-shortcodes.php:2763
+msgid "This link is no longer valid. Please use the link in your booking confirmation e-mail, or log in to see your appointments."
+msgstr "Questo link non è più valido. Usi il link nell’e-mail di conferma della prenotazione oppure acceda per vedere i Suoi appuntamenti."
+
+#: public/d2g-connect-shortcodes.php:2765
+msgid "Something went wrong, as it seems you do not have a valid client, therefore we can not show you your appointment. Please contact the website administrator."
+msgstr "Qualcosa è andato storto: a quanto pare non dispone di un cliente valido, quindi non possiamo mostrarLe l’appuntamento. Contatti l’amministratore del sito web."
+
+#: public/d2g-connect-shortcodes.php:2866
+msgid "Please fill in both password fields."
+msgstr "Compili entrambi i campi della password."
+
+#: public/d2g-connect-shortcodes.php:2911
+msgid "Update was successful."
+msgstr "Aggiornamento riuscito."
+
+#: public/d2g-connect-shortcodes.php:2929
+msgid "Email (can not be changed)"
+msgstr "E-mail (non modificabile)"
+
+#: public/d2g-connect-shortcodes.php:2970
+msgid "Only fill in the password fields, if you want to change your password."
+msgstr "Compili i campi della password solo se desidera cambiarla."
+
+#: public/d2g-connect-shortcodes.php:3000
+msgid "save"
+msgstr "salva"
+
+#: public/d2g-connect-shortcodes.php:3024
+#: public/d2g-connect-shortcodes.php:3049
+msgid "No liked doctors yet."
+msgstr "Ancora nessun medico preferito."
+
+#: public/d2g-connect-shortcodes.php:3084
+msgid "You are not connected to any doctor yet. You will be able to access the communication portal once you have booked a consultation or requested an email advice."
+msgstr "Non è ancora collegato ad alcun medico. Potrà accedere al portale di comunicazione dopo aver prenotato un consulto o richiesto una consulenza via e-mail."
+
+#: public/d2g-connect-shortcodes.php:3089
+msgid "Your doctor's"
+msgstr "I Suoi medici"
+
+#: public/d2g-connect-shortcodes.php:3141
+msgid "No doctors found. Your previously connected doctors are no longer available."
+msgstr "Nessun medico trovato. I medici a cui era collegato non sono più disponibili."
+
+#: public/template-functions.php:83
+msgid "Short generic"
+msgstr "Generico breve"
+
+#: public/template-functions.php:84
+msgid "Long generic"
+msgstr "Generico lungo"
+
+#: public/template-functions.php:85
+msgid "Dermatology"
+msgstr "Dermatologia"
+
+#: public/template-functions.php:87
+msgid "No intake"
+msgstr "Nessun questionario iniziale"
+
+#: public/template-functions.php:161
+msgid "Currently on vacation"
+msgstr "Attualmente in ferie"
+
+#: public/template-functions.php:162
+msgid "E-mail advice is paused during the vacation of this doctor."
+msgstr "La consulenza via e-mail è sospesa durante le ferie di questo medico."
+
+#. translators: 1: first day of the vacation, 2: last day of the vacation
+#: public/template-functions.php:164
+#, php-format
+msgid "This doctor is away from %1$s until %2$s. E-mail advice is not available during this period."
+msgstr "Questo medico è assente dal %1$s al %2$s. In questo periodo la consulenza via e-mail non è disponibile."
+
+#. translators: %s: first day after the vacation
+#: public/template-functions.php:166
+#, php-format
+msgid "Available again from %s."
+msgstr "Di nuovo disponibile dal %s."
+
+#: public/template-functions.php:369
+msgid "Medical registration number"
+msgstr "Numero di iscrizione all’ordine dei medici"
+
+#: public/template-functions.php:379
+msgid "Email dermatology advice"
+msgstr "Consulenza dermatologica via e-mail"
+
+#: public/template-functions.php:389
+msgid "Walk-in video consultation"
+msgstr "Videoconsulto senza appuntamento"
+
+#: public/template-functions.php:402
+msgid "Video consultation"
+msgstr "Videoconsulto"
+
+#: public/template-functions.php:641
+msgid "Reg. Nr."
+msgstr "N. iscr."
+
+#: public/template-functions.php:647
+msgid "Reg. country"
+msgstr "Paese di iscr."
+
+#: public/template-functions.php:664
+msgid " - "
+msgstr " - "
+
+#: public/template-functions.php:673
+#: public/templates/single-content/content-single-d2g_doctor-v3.php:100
+msgid "Consultation offers"
+msgstr "Consulti offerti"
+
+#: public/template-functions.php:693
+msgid "Video consult on appointment"
+msgstr "Videoconsulto su appuntamento"
+
+#: public/template-functions.php:698
+msgid "first availability: "
+msgstr "prima disponibilità: "
+
+#: public/template-functions.php:705
+#: public/template-functions.php:734
+#: public/template-functions.php:763
+msgid "n/a"
+msgstr "n/d"
+
+#: public/template-functions.php:728
+msgid "available at any time"
+msgstr "disponibile in qualsiasi momento"
+
+#: public/template-functions.php:753
+msgid "Walkin video consult"
+msgstr "Videoconsulto senza appuntamento"
+
+#: public/template-functions.php:757
+msgid "now available"
+msgstr "ora disponibile"
+
+#: public/template-functions.php:797
+msgid "Short info"
+msgstr "Informazioni brevi"
+
+#: public/template-functions.php:798
+#: public/templates/single-content/content-single-d2g_doctor.php:85
+msgid "About"
+msgstr "Informazioni"
+
+#: public/template-functions.php:800
+#: public/template-functions.php:835
+msgid "Location(s)"
+msgstr "Sede/i"
+
+#: public/template-functions.php:803
+msgid "Experience"
+msgstr "Esperienza"
+
+#: public/template-functions.php:806
+#: public/template-functions.php:924
+msgid "Education"
+msgstr "Formazione"
+
+#: public/template-functions.php:809
+#: public/template-functions.php:959
+msgid "Publications"
+msgstr "Pubblicazioni"
+
+#: public/template-functions.php:812
+msgid "Walk in now"
+msgstr "Entri ora"
+
+#: public/template-functions.php:867
+msgid "How to get there"
+msgstr "Come arrivare"
+
+#: public/template-functions.php:889
+msgid "Working experience"
+msgstr "Esperienza lavorativa"
+
+#: public/template-functions.php:895
+msgid "Expertise"
+msgstr "Competenza"
+
+#: public/template-functions.php:898
+msgid "Position"
+msgstr "Posizione"
+
+#: public/template-functions.php:901
+msgid "Organisation / Hospital"
+msgstr "Organizzazione / ospedale"
+
+#: public/template-functions.php:930
+msgid "Study area"
+msgstr "Area di studio"
+
+#: public/template-functions.php:933
+msgid "Degree"
+msgstr "Titolo di studio"
+
+#: public/template-functions.php:936
+msgid "Institution"
+msgstr "Istituto"
+
+#: public/template-functions.php:965
+msgid "journal / website"
+msgstr "rivista / sito web"
+
+#: public/template-functions.php:982
+msgid "read online"
+msgstr "leggi online"
+
+#: public/template-functions.php:1033
+msgid "Booking calendar"
+msgstr "Calendario delle prenotazioni"
+
+#: public/template-functions.php:1036
+msgid "Booking instructions"
+msgstr "Istruzioni per la prenotazione"
+
+#: public/template-functions.php:1039
+msgid "In the calendar, select a day that has available appointments. The available days are marked with a button showing the number of free slots (for example, \"3 slots\")."
+msgstr "Nel calendario selezioni un giorno con appuntamenti disponibili. I giorni disponibili sono contrassegnati da un pulsante con il numero di orari liberi (ad esempio “3 orari”)."
+
+#: public/template-functions.php:1042
+msgid "Click the button for your preferred day to choose a time."
+msgstr "Clicchi sul pulsante del giorno desiderato per scegliere un orario."
+
+#: public/template-functions.php:1045
+msgid "After selecting your time, fill in the booking form with your details and submit it to complete your reservation."
+msgstr "Dopo aver scelto l’orario, compili il modulo di prenotazione con i Suoi dati e lo invii per completare la prenotazione."
+
+#: public/template-functions.php:1048
+msgid "You will then receive an email with further instructions."
+msgstr "Riceverà poi un’e-mail con ulteriori istruzioni."
+
+#: public/template-functions.php:1062
+msgid "Booking details"
+msgstr "Dettagli della prenotazione"
+
+#: public/template-functions.php:1070
+msgid "Costs"
+msgstr "Costi"
+
+#: public/template-functions.php:1072
+msgid "consultation"
+msgstr "consulto"
+
+#: public/template-functions.php:1076
+msgid "Start"
+msgstr "Inizio"
+
+#: public/template-functions.php:1080
+msgid "End"
+msgstr "Fine"
+
+#: public/template-functions.php:1084
+msgid "Location"
+msgstr "Luogo"
+
+#: public/template-functions.php:1088
+msgid "Your info"
+msgstr "I Suoi dati"
+
+#: public/template-functions.php:1099
+msgid "Your account data is not complete yet. Please fill in all required fields."
+msgstr "I dati del Suo account non sono ancora completi. Compili tutti i campi obbligatori."
+
+#: public/template-functions.php:1110
+msgid "First name  "
+msgstr "Nome  "
+
+#: public/template-functions.php:1114
+msgid "Last name  "
+msgstr "Cognome  "
+
+#: public/template-functions.php:1118
+msgid "E-mail  "
+msgstr "E-mail  "
+
+#: public/template-functions.php:1122
+msgid "Tel  "
+msgstr "Tel.  "
+
+#: public/template-functions.php:1123
+msgid "Tel"
+msgstr "Tel."
+
+#: public/template-functions.php:1131
+#: public/templates/email-advice/standard-derma-email-adv-form.php:65
+msgid "Select your gender"
+msgstr "Selezioni il Suo sesso"
+
+#: public/template-functions.php:1158
+#: public/template-functions.php:1419
+#: public/templates/email-advice/generic-medofenic-email-form.php:145
+#: public/templates/email-advice/generic-short-email-form.php:117
+#: public/templates/email-advice/standard-derma-email-adv-form.php:188
+msgid "Your consultation"
+msgstr "Il Suo consulto"
+
+#: public/template-functions.php:1162
+msgid "You will receive a confirmation email with further details."
+msgstr "Riceverà un’e-mail di conferma con ulteriori dettagli."
+
+#: public/template-functions.php:1171
+msgid "* These are mandatory fields"
+msgstr "* Questi campi sono obbligatori"
+
+#: public/template-functions.php:1191
+msgid "submit"
+msgstr "invia"
+
+#: public/template-functions.php:1213
+msgid "I accept the:"
+msgstr "Accetto:"
+
+#: public/template-functions.php:1214
+msgid "terms & conditions"
+msgstr "i termini e condizioni"
+
+#: public/template-functions.php:1215
+msgid "privacy rules"
+msgstr "le norme sulla privacy"
+
+#: public/template-functions.php:1217
+msgid "disclaimer"
+msgstr "l’esclusione di responsabilità"
+
+#: public/template-functions.php:1278
+msgid "back to overview"
+msgstr "torna all’elenco"
+
+#: public/template-functions.php:1344
+msgid "This doctor is currently available for an immediate walk-in consultation. Complete the form and click “Pay and Continue” to proceed."
+msgstr "Questo medico è attualmente disponibile per un consulto immediato senza appuntamento. Compili il modulo e clicchi su “Paga e continua” per procedere."
+
+#: public/template-functions.php:1354
+#: public/template-functions.php:1844
+msgid "Patient name"
+msgstr "Nome del paziente"
+
+#: public/template-functions.php:1360
+#: public/template-functions.php:1850
+msgid "Patient email"
+msgstr "E-mail del paziente"
+
+#: public/template-functions.php:1366
+msgid "Patient phone"
+msgstr "Telefono del paziente"
+
+#: public/template-functions.php:1374
+msgid "Date of Birth: day/month/year  "
+msgstr "Data di nascita: giorno/mese/anno  "
+
+#: public/template-functions.php:1410
+msgid "Reason for consult"
+msgstr "Motivo del consulto"
+
+#: public/template-functions.php:1426
+msgid "After your payment is confirmed, you’ll be placed in the waiting room. If others are ahead of you, a short wait may apply."
+msgstr "Dopo la conferma del pagamento entrerà nella sala d’attesa. Se ci sono altre persone prima di Lei, potrebbe esserci una breve attesa."
+
+#: public/template-functions.php:1433
+#: public/template-functions.php:1537
+msgid "Walk-in consult"
+msgstr "Consulto senza appuntamento"
+
+#: public/template-functions.php:1448
+msgid "pay and continue"
+msgstr "paga e continua"
+
+#: public/template-functions.php:1450
+#: public/templates/email-advice/generic-medofenic-email-form.php:185
+#: public/templates/email-advice/generic-short-email-form.php:157
+#: public/templates/email-advice/standard-derma-email-adv-form.php:228
+msgid "* required fields."
+msgstr "* campi obbligatori."
+
+#: public/template-functions.php:1553
+msgid "Request e-mail advice from:"
+msgstr "Richieda una consulenza via e-mail a:"
+
+#: public/template-functions.php:1561
+msgid "Make an appointment for a video call with:"
+msgstr "Prenoti una videochiamata con:"
+
+#: public/template-functions.php:1572
+msgid "You are lucky the doctor is now available for a walk-in consultation:"
+msgstr "È fortunato, il medico è ora disponibile per un consulto senza appuntamento:"
+
+#: public/template-functions.php:1606
+msgid "Walk-in Consult"
+msgstr "Consulto senza appuntamento"
+
+#: public/template-functions.php:1635
+msgid "Physical Consult"
+msgstr "Visita in studio"
+
+#: public/template-functions.php:1649
+msgid "Video Consult"
+msgstr "Videoconsulto"
+
+#: public/template-functions.php:1688
+#: public/templates/single-content/content-single-d2g_doctor-v3.php:101
+msgid "More info about the consultation types"
+msgstr "Maggiori informazioni sui tipi di consulto"
+
+#: public/template-functions.php:1694
+msgid "To start your chosen consult, you first need to log in or register an account."
+msgstr "Per iniziare il consulto scelto deve prima accedere o registrare un account."
+
+#: public/template-functions.php:1696
+msgid "login"
+msgstr "accedi"
+
+#: public/template-functions.php:1697
+msgid "register"
+msgstr "registrati"
+
+#: public/template-functions.php:1755
+msgid "View terms & conditions."
+msgstr "Visualizza i termini e condizioni."
+
+#: public/template-functions.php:1756
+msgid "go to consultation"
+msgstr "vai al consulto"
+
+#: public/template-functions.php:1757
+msgid "contact doctor"
+msgstr "contatta il medico"
+
+#: public/template-functions.php:1760
+msgid "cancel appointment"
+msgstr "annulla appuntamento"
+
+#: public/template-functions.php:1766
+msgid ""
+"Cancellations are generally permitted up to 24 hours before the scheduled appointment. Please review our cancellation and refund policy on the Terms and Conditions page.\n"
+"\t\tIf the cancellation option is no longer available, you may still contact the doctor using the Contact Doctor button."
+msgstr "Gli annullamenti sono generalmente consentiti fino a 24 ore prima dell’appuntamento previsto. Consulti la nostra politica di annullamento e rimborso nella pagina Termini e condizioni. Se l’opzione di annullamento non è più disponibile, può comunque contattare il medico con il pulsante Contatta il medico."
+
+#: public/template-functions.php:1768
+#: public/template-functions.php:1779
+msgid "cancellation deactivated"
+msgstr "annullamento disattivato"
+
+#: public/template-functions.php:1772
+msgid "Your appointment has been paid."
+msgstr "Il Suo appuntamento è stato pagato."
+
+#: public/template-functions.php:1777
+msgid ""
+"Your appointment has already been paid for; therefore, the cancellation option has been deactivated. Please refer to our Terms and Conditions page for details.\n"
+"\t\tIf cancellation is deactivated, you can still contact the doctor using the Contact Doctor button to request a cancellation and refund."
+msgstr "Il Suo appuntamento è già stato pagato, pertanto l’opzione di annullamento è stata disattivata. Per i dettagli consulti la pagina Termini e condizioni. Se l’annullamento è disattivato, può comunque contattare il medico con il pulsante Contatta il medico per richiedere l’annullamento e il rimborso."
+
+#: public/template-functions.php:1783
+msgid "Payment may be made in advance or upon arrival at your appointment. Please note that appointments paid upfront cannot be cancelled."
+msgstr "Il pagamento può essere effettuato in anticipo o all’arrivo all’appuntamento. Gli appuntamenti pagati in anticipo non possono essere annullati."
+
+#: public/template-functions.php:1783
+msgid "A payment is required for this appointment."
+msgstr "Per questo appuntamento è richiesto un pagamento."
+
+#: public/template-functions.php:1793
+msgid "Physical consultation"
+msgstr "Visita in studio"
+
+#: public/template-functions.php:1807
+msgid "Online consultation"
+msgstr "Consulto online"
+
+#: public/template-functions.php:1835
+msgid "Contact:"
+msgstr "Contatto:"
+
+#: public/template-functions.php:1836
+msgid ""
+"Please use this form only for appointment-related requests (for example, if your appointment has already been paid for but you wish to cancel or reschedule it).\n"
+"\t\tKindly note that medical questions or requests for medical advice cannot be submitted through this form."
+msgstr "Usi questo modulo solo per richieste relative all’appuntamento (ad esempio se l’appuntamento è già stato pagato ma desidera annullarlo o spostarlo). Domande mediche o richieste di consulenza medica non possono essere inviate tramite questo modulo."
+
+#: public/template-functions.php:1862
+msgid "Doctor email"
+msgstr "E-mail del medico"
+
+#: public/template-functions.php:1868
+msgid "Appointment date and time"
+msgstr "Data e ora dell’appuntamento"
+
+#: public/template-functions.php:1874
+msgid "Appointment link for doctor"
+msgstr "Link all’appuntamento per il medico"
+
+#: public/template-functions.php:1882
+msgid "Message"
+msgstr "Messaggio"
+
+#: public/template-functions.php:1888
+msgid "send"
+msgstr "invia"
+
+#: public/template-functions.php:1903
+msgid "Consultation types"
+msgstr "Tipi di consulto"
+
+#: public/template-functions.php:1906
+msgid "Walk-in Consultation"
+msgstr "Consulto senza appuntamento"
+
+#: public/template-functions.php:1907
+msgid "A walk-in consultation allows you to have a real-time video consultation with the doctor without a prior appointment. You will enter a virtual waiting room, and the dermatologist will attend to you as soon as possible."
+msgstr "Un consulto senza appuntamento Le permette di avere un videoconsulto in tempo reale con il medico senza prenotazione. Entrerà in una sala d’attesa virtuale e il dermatologo si occuperà di Lei il prima possibile."
+
+#: public/template-functions.php:1907
+msgid "A walk-in consultation allows you to have a real-time video consultation with the doctor without a prior appointment. You will enter a virtual waiting room, and the doctor will attend to you as soon as possible."
+msgstr "Un consulto senza appuntamento Le permette di avere un videoconsulto in tempo reale con il medico senza prenotazione. Entrerà in una sala d’attesa virtuale e il medico si occuperà di Lei il prima possibile."
+
+#: public/template-functions.php:1911
+msgid "Email advice allows you to receive a professional assessment from a certified dermatologist via email within two working days. Based on your input or AI assessment, the doctor will provide their evaluation and recommendations in writing. Email advice is limited to written guidance. If your situation requires further treatment steps to be arranged, the doctor will recommend a video or walk-in consultation instead."
+msgstr "Con la consulenza via e-mail riceve per e-mail una valutazione professionale da un dermatologo certificato entro due giorni lavorativi. In base alle Sue indicazioni o alla valutazione dell’IA, il medico fornirà per iscritto la propria valutazione e le proprie raccomandazioni. La consulenza via e-mail si limita a indicazioni scritte. Se la Sua situazione richiede ulteriori passi terapeutici, il medico Le consiglierà invece un videoconsulto o un consulto senza appuntamento."
+
+#: public/template-functions.php:1911
+msgid "Email advice allows you to receive a professional assessment from a doctor via email within two working days. Based on your input or AI assessment, the doctor will provide their evaluation and recommendations in writing. Email advice is limited to written guidance. If your situation requires further treatment steps to be arranged, the doctor will recommend a video or walk-in consultation instead."
+msgstr "Con la consulenza via e-mail riceve per e-mail una valutazione professionale da un medico entro due giorni lavorativi. In base alle Sue indicazioni o alla valutazione dell’IA, il medico fornirà per iscritto la propria valutazione e le proprie raccomandazioni. La consulenza via e-mail si limita a indicazioni scritte. Se la Sua situazione richiede ulteriori passi terapeutici, il medico Le consiglierà invece un videoconsulto o un consulto senza appuntamento."
+
+#: public/template-functions.php:1914
+msgid "Physical Consultation"
+msgstr "Visita in studio"
+
+#: public/template-functions.php:1915
+msgid "A physical consultation involves an in-person visit to the doctor's clinic or designated location. You will have the opportunity to discuss your skin concerns face-to-face and receive a thorough examination and treatment plan."
+msgstr "Una visita in studio prevede un incontro di persona presso lo studio del medico o un luogo indicato. Potrà parlare dei Suoi problemi della pelle di persona e ricevere un esame accurato e un piano di trattamento."
+
+#: public/template-functions.php:1918
+msgid "Video Consultation"
+msgstr "Videoconsulto"
+
+#: public/template-functions.php:1919
+msgid "A video consultation allows you to have a remote appointment with the doctor via a secure video platform, from the comfort of your own home. Because the consultation takes place in real time, the doctor can discuss your skin concern in more detail and arrange any further treatment steps directly during the appointment."
+msgstr "Un videoconsulto Le permette di avere un appuntamento a distanza con il medico tramite una piattaforma video sicura, comodamente da casa Sua. Poiché il consulto avviene in tempo reale, il medico può discutere il Suo problema della pelle in modo più approfondito e organizzare eventuali ulteriori passi terapeutici direttamente durante l’appuntamento."
+
+#: public/template-functions.php:1924
+msgid "We are very sorry!"
+msgstr "Ci dispiace molto!"
+
+#: public/template-functions.php:1925
+msgid "This consultation type is currently not available for this doctor."
+msgstr "Questo tipo di consulto non è attualmente disponibile per questo medico."
+
+#: public/template-functions.php:1972
+msgid "Please confirm your e-mail address:"
+msgstr "Confermi il Suo indirizzo e-mail:"
+
+#: public/template-functions.php:2097
+msgid "reCAPTCHA verification failed. Please try again."
+msgstr "Verifica reCAPTCHA non riuscita. Riprovi."
+
+#: public/template-functions.php:2271
+msgid "Invalid security token."
+msgstr "Token di sicurezza non valido."
+
+#: public/template-functions.php:2452
+msgid "Your password must be at least 12 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character."
+msgstr "La password deve contenere almeno 12 caratteri, di cui almeno una lettera maiuscola, una lettera minuscola, un numero e un carattere speciale."
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:9
+#: public/templates/email-advice/generic-medofenic-email-form.php:24
+#: public/templates/email-advice/generic-short-email-form.php:26
+#: public/templates/email-advice/standard-derma-email-adv-form.php:84
+msgid "About your complaint"
+msgstr "Il Suo disturbo"
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:13
+#: public/templates/email-advice/generic-medofenic-email-form.php:28
+#: public/templates/email-advice/generic-short-email-form.php:30
+msgid "Describe the complaint"
+msgstr "Descriva il disturbo"
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:15
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:89
+#: public/templates/email-advice/generic-medofenic-email-form.php:30
+#: public/templates/email-advice/generic-short-email-form.php:32
+#: public/templates/email-advice/standard-derma-email-adv-form.php:161
+msgid "For example: itchy red spots or bumps..."
+msgstr "Ad esempio: macchie rosse o rigonfiamenti che prudono..."
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:20
+#: public/templates/email-advice/generic-medofenic-email-form.php:35
+#: public/templates/email-advice/generic-short-email-form.php:37
+msgid "Image uploads (optional), allowed files types: JPG, PNG, GIF "
+msgstr "Caricamento di immagini (facoltativo), tipi di file consentiti: JPG, PNG, GIF "
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:26
+#: public/templates/email-advice/generic-medofenic-email-form.php:41
+#: public/templates/email-advice/generic-short-email-form.php:43
+msgid "Overview photo"
+msgstr "Foto d’insieme"
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:27
+#: public/templates/email-advice/generic-medofenic-email-form.php:42
+#: public/templates/email-advice/generic-short-email-form.php:44
+msgid "Close-up photo"
+msgstr "Foto ravvicinata"
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:28
+#: public/templates/email-advice/generic-medofenic-email-form.php:43
+#: public/templates/email-advice/generic-short-email-form.php:45
+msgid "Extra photo"
+msgstr "Foto aggiuntiva"
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:48
+#: public/templates/email-advice/generic-medofenic-email-form.php:63
+msgid "PDF file uploads, max 1.5mb / per file (optional)"
+msgstr "Caricamento di file PDF, max 1,5 MB per file (facoltativo)"
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:52
+#: public/templates/email-advice/generic-medofenic-email-form.php:67
+msgid "Upload file 1"
+msgstr "Carica file 1"
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:52
+#: public/templates/email-advice/generic-medofenic-email-form.php:71
+msgid "Upload file 2"
+msgstr "Carica file 2"
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:52
+#: public/templates/email-advice/generic-medofenic-email-form.php:75
+msgid "Upload file 3"
+msgstr "Carica file 3"
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:64
+#: public/templates/email-advice/generic-medofenic-email-form.php:82
+msgid "Known medical conditions and current treatments"
+msgstr "Patologie note e trattamenti in corso"
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:68
+#: public/templates/email-advice/generic-medofenic-email-form.php:86
+msgid "Please mention any important known medical conditions and current treatments."
+msgstr "Indichi eventuali patologie note importanti e trattamenti in corso."
+
+#: public/templates/bookingform-extensions/generic-long-form-extension.php:70
+#: public/templates/email-advice/generic-medofenic-email-form.php:88
+msgid "For example: diabetes, high blood pressure, thyroid disorders, anticoagulant treatment, or any other important ongoing treatments."
+msgstr "Ad esempio: diabete, pressione alta, disturbi della tiroide, terapia anticoagulante o altri trattamenti importanti in corso."
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:14
+msgid "About your complaint (optional)"
+msgstr "Il Suo disturbo (facoltativo)"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:17
+#: public/templates/email-advice/standard-derma-email-adv-form.php:87
+msgid "Edit your information"
+msgstr "Modifichi i Suoi dati"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:17
+#: public/templates/email-advice/standard-derma-email-adv-form.php:88
+msgid "Pre-filled from your AI check."
+msgstr "Precompilato dal Suo controllo IA."
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:19
+msgid "Click here to provide / update your complaint information"
+msgstr "Clicchi qui per fornire / aggiornare le informazioni sul Suo disturbo"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:26
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:28
+#: public/templates/email-advice/standard-derma-email-adv-form.php:97
+#: public/templates/email-advice/standard-derma-email-adv-form.php:99
+msgid "Photo of the skin condition (above)"
+msgstr "Foto del problema della pelle (dall’alto)"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:28
+#: public/templates/email-advice/standard-derma-email-adv-form.php:99
+msgid "Photo of the condition (above)"
+msgstr "Foto del disturbo (dall’alto)"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:31
+msgid "Choose image 1"
+msgstr "Scelga immagine 1"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:37
+#: public/templates/email-advice/standard-derma-email-adv-form.php:108
+msgid "Upload / make more photos"
+msgstr "Carica / scatta altre foto"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:43
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:45
+#: public/templates/email-advice/standard-derma-email-adv-form.php:114
+#: public/templates/email-advice/standard-derma-email-adv-form.php:116
+msgid "Photo of the skin condition (side)"
+msgstr "Foto del problema della pelle (di lato)"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:45
+#: public/templates/email-advice/standard-derma-email-adv-form.php:116
+msgid "Photo of the condition (side)"
+msgstr "Foto del disturbo (di lato)"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:48
+msgid "Choose image 2"
+msgstr "Scelga immagine 2"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:53
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:55
+#: public/templates/email-advice/standard-derma-email-adv-form.php:124
+#: public/templates/email-advice/standard-derma-email-adv-form.php:126
+msgid "Photo of the skin condition (extra)"
+msgstr "Foto del problema della pelle (aggiuntiva)"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:55
+#: public/templates/email-advice/standard-derma-email-adv-form.php:126
+msgid "Photo of the condition (extra)"
+msgstr "Foto del disturbo (aggiuntiva)"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:58
+msgid "Choose image 3"
+msgstr "Scelga immagine 3"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:71
+msgid "When did you first notice your skin problem?"
+msgstr "Quando ha notato per la prima volta il problema della pelle?"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:71
+msgid "When did you first notice your complaint?"
+msgstr "Quando ha notato per la prima volta il disturbo?"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:73
+#: public/templates/email-advice/standard-derma-email-adv-form.php:144
+msgid "since...days,weeks,months, years"
+msgstr "da... giorni, settimane, mesi, anni"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:77
+#: public/templates/email-advice/standard-derma-email-adv-form.php:148
+msgid "Location(s) on the body"
+msgstr "Zona/e del corpo"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:77
+#: public/templates/email-advice/standard-derma-email-adv-form.php:148
+msgid "Location(s) of your complaint"
+msgstr "Zona/e del disturbo"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:79
+#: public/templates/email-advice/standard-derma-email-adv-form.php:150
+msgid "For example: left forearm"
+msgstr "Ad esempio: avambraccio sinistro"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:87
+#: public/templates/email-advice/standard-derma-email-adv-form.php:159
+msgid "Describe your skin problem (color, size, growing, bleeding, itching, occasional or continuous) "
+msgstr "Descriva il problema della pelle (colore, dimensioni, crescita, sanguinamento, prurito, occasionale o continuo) "
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:87
+msgid "Describe your complaint (how it looks like, what you feel, level of pain, occasional or continuous) "
+msgstr "Descriva il disturbo (come si presenta, cosa sente, livello di dolore, occasionale o continuo) "
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:94
+#: public/templates/email-advice/standard-derma-email-adv-form.php:168
+msgid "Treatment history (what medications did you use for your skin problem and what was the result)"
+msgstr "Trattamenti precedenti (quali farmaci ha usato per il problema della pelle e con quale risultato)"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:94
+#: public/templates/email-advice/standard-derma-email-adv-form.php:168
+msgid "Treatment history (what medications did you use for your complaint and what was the result)"
+msgstr "Trattamenti precedenti (quali farmaci ha usato per il disturbo e con quale risultato)"
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:96
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:104
+#: public/templates/email-advice/standard-derma-email-adv-form.php:170
+#: public/templates/email-advice/standard-derma-email-adv-form.php:177
+msgid "If applicable..."
+msgstr "Se applicabile..."
+
+#: public/templates/bookingform-extensions/standard-derma-form-extension.php:102
+#: public/templates/email-advice/standard-derma-email-adv-form.php:175
+msgid "Medical history (other relevant medical conditions and medications)"
+msgstr "Anamnesi (altre patologie e farmaci rilevanti)"
+
+#: public/templates/email-advice/generic-medofenic-email-form.php:12
+#: public/templates/email-advice/generic-short-email-form.php:14
+msgid ""
+"E-mail consultations are intended for non-urgent situations and may be used for medical guidance, interpretation of medical tests or documents, \n"
+"        and obtaining a medical opinion. For medical emergencies, please contact emergency services or seek direct medical care."
+msgstr "I consulti via e-mail sono destinati a situazioni non urgenti e possono essere usati per indicazioni mediche, per l’interpretazione di esami o documenti medici e per ottenere un parere medico. In caso di emergenza medica contatti i servizi di emergenza o si rivolga direttamente a un medico."
+
+#. translators: %s: doctor name
+#: public/templates/email-advice/generic-medofenic-email-form.php:153
+#: public/templates/email-advice/generic-short-email-form.php:125
+#: public/templates/email-advice/standard-derma-email-adv-form.php:196
+#, php-format
+msgid "You will receive %s’s written assessment within 2 working days by email."
+msgstr "Riceverà per e-mail la valutazione scritta di %s entro 2 giorni lavorativi."
+
+#: public/templates/email-advice/generic-medofenic-email-form.php:180
+#: public/templates/email-advice/generic-short-email-form.php:152
+#: public/templates/email-advice/standard-derma-email-adv-form.php:223
+msgid "continue and pay"
+msgstr "continua e paga"
+
+#: public/templates/email-advice/standard-derma-email-adv-form.php:20
+msgid "Short Questionnaire – for simple or minor skin issues"
+msgstr "Questionario breve – per problemi della pelle semplici o lievi"
+
+#: public/templates/email-advice/standard-derma-email-adv-form.php:26
+msgid "Extended Questionnaire – for complex or multiple skin concerns"
+msgstr "Questionario esteso – per problemi della pelle complessi o multipli"
+
+#: public/templates/email-advice/standard-derma-email-adv-form.php:39
+msgid "Enter your first name"
+msgstr "Inserisca il Suo nome"
+
+#: public/templates/email-advice/standard-derma-email-adv-form.php:45
+msgid "Enter your last name"
+msgstr "Inserisca il Suo cognome"
+
+#: public/templates/email-advice/standard-derma-email-adv-form.php:142
+msgid "When did you first notice your skin problem"
+msgstr "Quando ha notato per la prima volta il problema della pelle"
+
+#: public/templates/email-advice/standard-derma-email-adv-form.php:142
+msgid "When did you first notice your complaint"
+msgstr "Quando ha notato per la prima volta il disturbo"
+
+#: public/templates/email-advice/standard-derma-email-adv-form.php:159
+msgid "Describe your complaint (how it looks like, what you feel, level of pain,  occasional or continuous) "
+msgstr "Descriva il disturbo (come si presenta, cosa sente, livello di dolore, occasionale o continuo) "
+
+#: public/templates/overview-content/content-doctor-grid.php:35
+msgid "start a consult"
+msgstr "inizia un consulto"
+
+#: public/templates/single-content/content-single-d2g_doctor-v3.php:82
+msgid "About this doctor"
+msgstr "Informazioni su questo medico"

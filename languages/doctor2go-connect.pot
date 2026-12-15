@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-15T20:09:09+00:00\n"
+"POT-Creation-Date: 2026-12-15T20:20:50+00:00\n"
 "Project-Id-Version: Doctor2Go Connect 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doctor2go-connect\n"
 "X-Domain: doctor2go-connect\n"
@@ -74,7 +74,7 @@ msgstr ""
 #: admin/partials/metaboxes.php:368
 #: admin/partials/metaboxes.php:394
 #: admin/partials/metaboxes.php:418
-#: public/class-d2g-connect-public.php:352
+#: public/class-d2g-connect-public.php:355
 #: public/d2g-connect-shortcodes.php:491
 #: public/d2g-connect-shortcodes.php:518
 #: public/d2g-connect-shortcodes.php:585
@@ -89,7 +89,7 @@ msgstr ""
 #: admin/partials/metaboxes.php:371
 #: admin/partials/metaboxes.php:397
 #: admin/partials/metaboxes.php:421
-#: public/class-d2g-connect-public.php:353
+#: public/class-d2g-connect-public.php:356
 #: public/d2g-connect-shortcodes.php:494
 #: public/d2g-connect-shortcodes.php:521
 #: public/d2g-connect-shortcodes.php:588
@@ -101,7 +101,7 @@ msgstr ""
 #: admin/partials/metaboxes.php:376
 #: admin/partials/metaboxes.php:402
 #: admin/partials/metaboxes.php:426
-#: public/class-d2g-connect-public.php:354
+#: public/class-d2g-connect-public.php:357
 #: public/d2g-connect-shortcodes.php:467
 #: public/d2g-connect-shortcodes.php:500
 #: public/d2g-connect-shortcodes.php:527
@@ -112,7 +112,7 @@ msgstr ""
 #: admin/partials/metaboxes.php:379
 #: admin/partials/metaboxes.php:405
 #: admin/partials/metaboxes.php:429
-#: public/class-d2g-connect-public.php:355
+#: public/class-d2g-connect-public.php:358
 #: public/d2g-connect-shortcodes.php:470
 #: public/d2g-connect-shortcodes.php:504
 #: public/d2g-connect-shortcodes.php:531
@@ -123,7 +123,7 @@ msgstr ""
 #: admin/partials/metaboxes.php:382
 #: admin/partials/metaboxes.php:408
 #: admin/partials/metaboxes.php:432
-#: public/class-d2g-connect-public.php:356
+#: public/class-d2g-connect-public.php:359
 #: public/d2g-connect-shortcodes.php:473
 #: public/d2g-connect-shortcodes.php:508
 #: public/d2g-connect-shortcodes.php:535
@@ -132,7 +132,7 @@ msgstr ""
 
 #: admin/class-d2g-connect-admin.php:133
 #: admin/partials/metaboxes.php:287
-#: public/class-d2g-connect-public.php:357
+#: public/class-d2g-connect-public.php:360
 #: public/d2g-connect-shortcodes.php:561
 msgid "expertise"
 msgstr ""
@@ -140,14 +140,14 @@ msgstr ""
 #: admin/class-d2g-connect-admin.php:134
 #: admin/partials/metaboxes.php:290
 #: admin/partials/metaboxes.php:316
-#: public/class-d2g-connect-public.php:358
+#: public/class-d2g-connect-public.php:361
 #: public/d2g-connect-shortcodes.php:564
 #: public/d2g-connect-shortcodes.php:598
 msgid "position"
 msgstr ""
 
 #: admin/class-d2g-connect-admin.php:135
-#: public/class-d2g-connect-public.php:359
+#: public/class-d2g-connect-public.php:362
 msgid "organisation / company"
 msgstr ""
 
@@ -156,7 +156,7 @@ msgstr ""
 #: admin/partials/metaboxes.php:455
 #: admin/partials/metaboxes.php:480
 #: admin/partials/metaboxes.php:503
-#: public/class-d2g-connect-public.php:360
+#: public/class-d2g-connect-public.php:363
 #: public/d2g-connect-shortcodes.php:625
 #: public/d2g-connect-shortcodes.php:652
 #: public/d2g-connect-shortcodes.php:681
@@ -169,7 +169,7 @@ msgstr ""
 #: admin/partials/metaboxes.php:458
 #: admin/partials/metaboxes.php:483
 #: admin/partials/metaboxes.php:506
-#: public/class-d2g-connect-public.php:361
+#: public/class-d2g-connect-public.php:364
 #: public/d2g-connect-shortcodes.php:655
 #: public/d2g-connect-shortcodes.php:685
 #: public/d2g-connect-shortcodes.php:713
@@ -180,7 +180,7 @@ msgstr ""
 #: admin/partials/metaboxes.php:461
 #: admin/partials/metaboxes.php:486
 #: admin/partials/metaboxes.php:509
-#: public/class-d2g-connect-public.php:362
+#: public/class-d2g-connect-public.php:365
 #: public/d2g-connect-shortcodes.php:658
 #: public/d2g-connect-shortcodes.php:689
 #: public/d2g-connect-shortcodes.php:717
@@ -191,7 +191,7 @@ msgstr ""
 #: admin/partials/metaboxes.php:464
 #: admin/partials/metaboxes.php:489
 #: admin/partials/metaboxes.php:512
-#: public/class-d2g-connect-public.php:363
+#: public/class-d2g-connect-public.php:366
 #: public/d2g-connect-shortcodes.php:661
 #: public/d2g-connect-shortcodes.php:693
 #: public/d2g-connect-shortcodes.php:721
@@ -203,7 +203,7 @@ msgstr ""
 #: admin/partials/metaboxes.php:467
 #: admin/partials/metaboxes.php:492
 #: admin/partials/metaboxes.php:515
-#: public/class-d2g-connect-public.php:364
+#: public/class-d2g-connect-public.php:367
 #: public/d2g-connect-shortcodes.php:664
 #: public/d2g-connect-shortcodes.php:697
 #: public/d2g-connect-shortcodes.php:725
@@ -212,7 +212,7 @@ msgstr ""
 
 #: admin/class-d2g-connect-admin.php:141
 #: admin/partials/metaboxes.php:495
-#: public/class-d2g-connect-public.php:365
+#: public/class-d2g-connect-public.php:368
 #: public/d2g-connect-shortcodes.php:701
 msgid "publication date"
 msgstr ""
@@ -1136,8 +1136,8 @@ msgid "Delete this lead?"
 msgstr ""
 
 #: admin/class-d2g-doc-user-profile.php:556
-#: public/class-d2g-connect-public.php:1145
-#: public/class-d2g-connect-public.php:1390
+#: public/class-d2g-connect-public.php:1148
+#: public/class-d2g-connect-public.php:1393
 msgid "You are not allowed to edit this profile."
 msgstr ""
 
@@ -2197,6 +2197,7 @@ msgstr ""
 
 #: includes/class-d2g-connect-lead-form.php:199
 #: includes/class-d2g-connect-lead-form.php:390
+#: public/class-d2g-connect-public.php:344
 msgid "Something went wrong. Please try again."
 msgstr ""
 
@@ -2453,7 +2454,7 @@ msgid "Add"
 msgstr ""
 
 #: public/class-d2g-connect-public.php:213
-#: public/class-d2g-connect-public.php:1171
+#: public/class-d2g-connect-public.php:1174
 msgid "Please enter a valid video consultation price and currency first."
 msgstr ""
 
@@ -2532,6 +2533,7 @@ msgstr ""
 
 #. translators: %s: file name
 #: public/class-d2g-connect-public.php:264
+#: public/class-d2g-connect-public.php:346
 #, php-format
 msgid "%s is larger than 1.5 MB."
 msgstr ""
@@ -2553,8 +2555,8 @@ msgid "Please verify that you are not a robot."
 msgstr ""
 
 #: public/class-d2g-connect-public.php:336
-#: public/class-d2g-connect-public.php:779
-#: public/class-d2g-connect-public.php:786
+#: public/class-d2g-connect-public.php:782
+#: public/class-d2g-connect-public.php:789
 msgid "Cancellation request for appointment."
 msgstr ""
 
@@ -2578,11 +2580,11 @@ msgstr ""
 msgid "You have entered an invalid e-mail."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:344
+#: public/class-d2g-connect-public.php:347
 msgid "An error occurred while processing the files."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:345
+#: public/class-d2g-connect-public.php:348
 #: public/d2g-connect-shortcodes.php:2003
 #: public/d2g-connect-shortcodes.php:2226
 #: public/d2g-connect-shortcodes.php:2240
@@ -2593,125 +2595,125 @@ msgstr ""
 msgid "Show password"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:346
+#: public/class-d2g-connect-public.php:349
 msgid "Hide password"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:347
+#: public/class-d2g-connect-public.php:350
 msgid "The image is too big (max 10MB), please upload a smaller image."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:370
+#: public/class-d2g-connect-public.php:373
 msgid "Your password is too short!"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:371
+#: public/class-d2g-connect-public.php:374
 msgid "Your password is weak!"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:372
+#: public/class-d2g-connect-public.php:375
 msgid "Your password is good!"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:373
+#: public/class-d2g-connect-public.php:376
 msgid "Your password is strong!"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:552
+#: public/class-d2g-connect-public.php:555
 msgid "We are very sorry but we could not find any doctors for your search query. Please try using less filters to find a suitable doctor."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:705
+#: public/class-d2g-connect-public.php:708
 msgid "Someone has requested a password reset."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:706
+#: public/class-d2g-connect-public.php:709
 msgid "Website name: "
 msgstr ""
 
-#: public/class-d2g-connect-public.php:707
+#: public/class-d2g-connect-public.php:710
 msgid "User name: "
 msgstr ""
 
-#: public/class-d2g-connect-public.php:708
+#: public/class-d2g-connect-public.php:711
 msgid "If this was not intended, simply ignore this e-mail. Nothing will happen. "
 msgstr ""
 
-#: public/class-d2g-connect-public.php:709
+#: public/class-d2g-connect-public.php:712
 msgid "To reset your password, visit the following address: "
 msgstr ""
 
-#: public/class-d2g-connect-public.php:734
+#: public/class-d2g-connect-public.php:737
 msgid "Security check failed."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:770
+#: public/class-d2g-connect-public.php:773
 #: public/class-d2g-profile-data.php:191
 #: public/template-functions.php:1757
 msgid " at "
 msgstr ""
 
-#: public/class-d2g-connect-public.php:790
+#: public/class-d2g-connect-public.php:793
 msgid "use IBAN from where the payment was done"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:791
+#: public/class-d2g-connect-public.php:794
 msgid "use BIC from where the payment was done"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:863
-#: public/class-d2g-connect-public.php:892
+#: public/class-d2g-connect-public.php:866
+#: public/class-d2g-connect-public.php:895
 msgid "Login failed"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:866
+#: public/class-d2g-connect-public.php:869
 msgid "A wrong login hash has been sent"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:869
+#: public/class-d2g-connect-public.php:872
 msgid "The link is not valid anymore"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1124
-#: public/class-d2g-connect-public.php:1385
+#: public/class-d2g-connect-public.php:1127
+#: public/class-d2g-connect-public.php:1388
 msgid "Booking rules are managed in doctor2go.online."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1245
+#: public/class-d2g-connect-public.php:1248
 msgid "Remote request failed."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1258
-#: public/class-d2g-connect-public.php:1278
-#: public/class-d2g-connect-public.php:1365
+#: public/class-d2g-connect-public.php:1261
+#: public/class-d2g-connect-public.php:1281
+#: public/class-d2g-connect-public.php:1368
 msgid "API returned an unexpected status code."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1270
+#: public/class-d2g-connect-public.php:1273
 msgid "Booking rules updated successfully."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1294
+#: public/class-d2g-connect-public.php:1297
 msgid "Invalid vacation periods."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1308
+#: public/class-d2g-connect-public.php:1311
 msgid "Every vacation period needs a valid start and end date, the end date cannot be before the start date."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1333
+#: public/class-d2g-connect-public.php:1336
 msgid "Doctor token not found."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1372
+#: public/class-d2g-connect-public.php:1375
 msgid "The online practice software could not save the vacation periods."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1407
+#: public/class-d2g-connect-public.php:1410
 msgid "The vacation periods were saved, but could not be sent to the online practice software."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1416
+#: public/class-d2g-connect-public.php:1419
 msgid "Your vacation periods have been saved."
 msgstr ""
 

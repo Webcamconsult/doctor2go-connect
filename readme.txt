@@ -199,6 +199,8 @@ Please use the support forum of this plugin on WordPress.org.
 * Changed: only doctors and patients are kept out of wp-admin, other user roles are no longer affected.
 * Fixed: booking and e-mail advice work without reCAPTCHA keys on new websites, and the keys can be left empty.
 * Fixed: registration, confirmation and cancellation e-mails are always sent as HTML.
+* Fixed: the submit button of the booking form works again after a missing field or an error.
+* New: translations in Italian, French and Portuguese.
 * Fixed: the password reset link for user names with special characters.
 * Updated: Select2 4.2.0, Moment Timezone 0.6.6 and FullCalendar 6.1.22. Removed unused files and code.
 * Translations completed: Romanian, German, Spanish and Dutch.
