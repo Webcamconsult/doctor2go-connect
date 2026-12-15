@@ -126,8 +126,7 @@ class D2GC_Email_Verification {
 		$content = '<p>' . esc_html( sprintf( /* translators: %s: name */ __( 'Hello %s,', 'doctor2go-connect' ), '' !== $name ? $name : $user->display_name ) ) . '</p>'
 			. '<p>' . esc_html__( 'Please confirm your e-mail address with the link below. After that you can see your appointments and medical records in your account.', 'doctor2go-connect' ) . '</p>'
 			. '<p><a href="' . esc_url( $link ) . '">' . esc_html__( 'Confirm my e-mail address', 'doctor2go-connect' ) . '</a></p>'
-			/* translators: %d: number of days */
-			. '<p>' . esc_html( sprintf( __( 'The link works once and for %d days.', 'doctor2go-connect' ), self::KEY_DAYS ) ) . '</p>';
+			. '<p>' . esc_html( sprintf( /* translators: %d: number of days */ __( 'The link works once and for %d days.', 'doctor2go-connect' ), self::KEY_DAYS ) ) . '</p>';
 
 		$sender  = d2gc_mail_sender();
 		$headers = 'From: ' . $sender['name'] . ' <' . $sender['email'] . '>' . "\r\n";

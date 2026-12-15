@@ -191,6 +191,16 @@ Please use the support forum of this plugin on WordPress.org.
 * Changed: the browser stores the timezone of the visitor itself, without a request to the website.
 * Changed: the texts for patients speak of a doctor. Websites with dermatologists only keep the old texts with the filter `d2gc_dermatology_texts`.
 * Changed: prefixes for the cron jobs and the debug setting, existing websites switch by themselves.
+* Security: the booking form only updates the account of the logged-in patient.
+* Security: the doctor profile form only saves the fields of the profile. Themes with extra fields add them with the filter `d2gc_doctor_profile_fields`.
+* Security: uploaded photos and PDF files of the e-mail advice are checked as strictly as those of a booking.
+* Security: the booking calendar only loads for published doctors.
+* Changed: the names of the post types, user roles, user fields and filters have the prefix d2gc_.
+* Changed: only doctors and patients are kept out of wp-admin, other user roles are no longer affected.
+* Fixed: booking and e-mail advice work without reCAPTCHA keys on new websites, and the keys can be left empty.
+* Fixed: registration, confirmation and cancellation e-mails are always sent as HTML.
+* Fixed: the password reset link for user names with special characters.
+* Updated: Select2 4.2.0, Moment Timezone 0.6.6 and FullCalendar 6.1.22. Removed unused files and code.
 * Translations completed: Romanian, German, Spanish and Dutch.
 
 = 1.0.3 =
