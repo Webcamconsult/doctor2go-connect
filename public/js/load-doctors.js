@@ -146,15 +146,12 @@ jQuery(document).ready(function($){
             '_wpnonce'   				: d2gcFilterData._wpnonce,  // Inline nonce
         };
 
-        console.log('Filter data:', data);
-
 
         if ( d2gcFilterData.standalone_checker == 'false' ) {
             //
             // since 2.8 ajaxurl is always defined in the admin header and points to admin-ajax.php
             jQuery.post(ajax_url, data, function(response) {
                 $('#doctor_filter_wrapper').css('opacity', '1');
-                //console.log('res:' + response);
                 if(response == 0){
                     response = d2gcFilterData.str_no_doctors_found;
                 }
@@ -171,7 +168,6 @@ jQuery(document).ready(function($){
         
         
         jQuery.post(ajax_url, data, function(response) {
-            console.log(response);
             $('#doc_count').html(response);
             $('#doctor_filters').css('opacity', '1');
             var totalDoctors = parseInt(response, 10) || 0;

@@ -459,7 +459,7 @@ jQuery(document).ready(function ($) {
             },
             error: function (xhr, textStatus, errorThrown) {
                 setDoctorFormBusy(false);
-                console.log(errorThrown);
+                console.error(errorThrown);
             }
         });
 
@@ -487,10 +487,9 @@ jQuery(document).ready(function ($) {
             processData: false,
             contentType: false,
             success: function (response) {
-                console.log(response);
             },
             error: function (xhr, textStatus, errorThrown) {
-                console.log(errorThrown);
+                console.error(errorThrown);
             },
             complete: function () {
                 setDoctorFormBusy(false);
@@ -553,7 +552,7 @@ jQuery(document).ready(function ($) {
             },
             error: function (xhr, textStatus, errorThrown) {
                 setDoctorFormBusy(false);
-                console.log(errorThrown);
+                console.error(errorThrown);
             }
         });
     });
@@ -607,7 +606,7 @@ jQuery(document).ready(function ($) {
                 },
                 error: function (xhr, textStatus, errorThrown) {
                     setDoctorFormBusy(false);
-                    console.log(errorThrown);
+                    console.error(errorThrown);
                 }
             });
         } else {
@@ -906,7 +905,6 @@ jQuery(document).ready(function ($) {
                         $('#walkin_error').text(res.data.message).removeClass('simple_hide');
                     }
 
-                    console.log(res);
                 },
                 error: function (xhr, status, err) {
                     $("#inloop").removeClass('loading');
@@ -917,7 +915,7 @@ jQuery(document).ready(function ($) {
                     if (r && r.data && r.data.message) {
                         $('#walkin_error').text(r.data.message).removeClass('simple_hide');
                     }
-                    console.log(err);
+                    console.error(err);
                 }
             });
         });
@@ -1090,7 +1088,6 @@ jQuery(document).ready(function ($) {
                                 $('#written_con_error').addClass('simple_hide');
                             },
                             success: function (response) {
-                                console.log(response);
                                 if (response && response.data && response.data.redirect_url) {
                                     window.location.href = response.data.redirect_url;
                                     // Leave the button disabled: we're navigating away.
@@ -1104,7 +1101,7 @@ jQuery(document).ready(function ($) {
                                 showWrittenConError($btn, serverMessage);
                             },
                             error: function (xhr, textStatus, errorThrown) {
-                                console.log(errorThrown);
+                                console.error(errorThrown);
                                 showWrittenConError($btn);
                             },
                             complete: function () {

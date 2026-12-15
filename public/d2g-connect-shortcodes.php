@@ -99,7 +99,6 @@ class D2gConnect_Shortcodes {
 		}
         
 
-        //nice_dump($simple_booking_rules);
 
 		// specialties
 		$specialties   = get_the_terms( $pubProfileID, d2gc_name( 'specialty' ) );
@@ -2674,7 +2673,6 @@ class D2gConnect_Shortcodes {
 				)
 			);
 		}
-        //nice_dump($tokensAssArray);
 		$structuredAppointments = array();
 
 		ob_start();
@@ -3056,17 +3054,6 @@ class D2gConnect_Shortcodes {
 		return ob_get_clean();
 	}
 
-
-	public function show_wcc_clinet_info() {
-
-		ob_start();
-
-		// Restore original post data
-		wp_reset_postdata();
-		return ob_get_clean();
-	}
-
-
 	public function d2gc_patient_portal() {
 		// data from doctor2go.online only for a confirmed e-mail address
 		if ( is_user_logged_in() && ! D2GC_Email_Verification::is_verified( get_current_user_id() ) ) {
@@ -3214,50 +3201,6 @@ class D2gConnect_Shortcodes {
 
 		return wp_remote_retrieve_body( $response );
 	}
-
-	/**
-	 * @param array $tokens
-	 * @return mixed
-	 * API call to get appointments from client
-	 */
-	private function get_wcc_client_info( $tokens = array() ) {
-
-		if ( empty( $tokens ) || empty( $tokens[0] ) ) {
-			return false;
-		}
-
-		$unixTime = time();
-		$superKey = get_option( 'd2gc_wcc_token' );
-		$myHash   = hash( 'sha256', $unixTime . '_' . $tokens[0] . '_' . $superKey );
-
-		$payload = array(
-			'time'   => (string) $unixTime,
-			'token'  => $tokens[0],
-			'hash'   => $myHash,
-			'type'   => 'client',
-			'tokens' => $tokens,
-		);
-
-		$response = wp_remote_request(
-			get_option( 'd2gc_api_url_short' ) . 'doclisting/client',
-			array(
-				'method'  => 'POST',
-				'headers' => array(
-					'Content-Type' => 'application/json',
-				),
-				'body'    => wp_json_encode( $payload ),
-				'timeout' => 20,
-			)
-		);
-
-		if ( is_wp_error( $response ) ) {
-			return false;
-		}
-
-		return wp_remote_retrieve_body( $response );
-	}
-
-
 
 	/**
 	 * @param $wcc_user_id

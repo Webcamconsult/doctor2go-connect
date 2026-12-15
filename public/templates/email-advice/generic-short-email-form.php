@@ -2,10 +2,8 @@
 // Short generic e-mail advice (written_con_type 'short'): the Medofenic form (generic-medofenic-email-form.php)
 // with only the complaint description and images.
 global $d2gc_profile_data, $d2gc_advice_type;
-//nice_dump($d2gc_profile_data);
 $d2gc_site_key = get_option('d2gc_recaptcha_site_key');
 $d2gc_doctor_name = $d2gc_profile_data->doctor->post_title;
-//echo $d2gc_doctor_name;
 if (is_user_logged_in()) {
     $d2gc_user = wp_get_current_user();
     $d2gc_user_meta = get_user_meta($d2gc_user->ID);

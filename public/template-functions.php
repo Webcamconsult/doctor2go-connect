@@ -1321,7 +1321,6 @@ function d2gc_show_walkin_form( $context = '' ) {
         $user_email = $currUser->data->user_email;
 		$currUserID = $currUser->ID;
 		$userMeta   = get_user_meta( $currUserID );
-		// nice_dump($currUser);
 	} else {
 		$detail_link    = get_the_permalink();
 		$d2gAdmin       = new D2GC_Doctor_Profile();
@@ -1334,7 +1333,6 @@ function d2gc_show_walkin_form( $context = '' ) {
 		);
 	}
 
-	// nice_dump($d2gc_profile_data);
 	?>
     <form id="walkin_form" class="<?php echo ( 'tab' === $context ) ? '' : 'simple_hide'; ?>" method="post" action="" enctype="multipart/form-data">
         <?php wp_nonce_field( 'd2gc_walkin', 'd2gc_walkin_nonce', false ); ?>

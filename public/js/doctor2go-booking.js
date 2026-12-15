@@ -43,7 +43,7 @@
             var raw = localStorage.getItem('d2g_booking_confirmation');
             return raw ? JSON.parse(raw) : null;
         } catch(e){
-            console.log(e);
+            console.error(e);
             return null;
         }
     }
@@ -339,8 +339,6 @@
                         load_data_nonce : d2gcBookingVars.load_data_nonce
                     },
                     success: function(response){
-                        console.log(response);
-
                         if( d2gcBookingVars.only_cal === false ){
                             if( response.data.walkin_check === true ){
                                 $('.walk_in_button').removeClass('simple_hide');
@@ -394,7 +392,7 @@
                         }
                     },
                     error: function(){
-                        failureCallback(console.log('there was an error'));
+                        failureCallback(new Error('The availability could not be loaded.'));
                     }
                 });
             },
@@ -408,8 +406,6 @@
                 var payment_price = info.event._def.extendedProps.payment_price;
                 var payment_currency = info.event._def.extendedProps.payment_currency;
                 var payment_vat = info.event._def.extendedProps.payment_vat;
-
-                console.log(info.event._def.extendedProps);
 
                 var part1 = info.event.startStr.split('T');
                 var stDateParts = part1[0].split('-');
@@ -641,8 +637,6 @@
                     };
 
                     $.post(ajax_url, data, function (response) {
-                        console.log(response);
-
                         if (response !== 'error') {
                             d2gStoreBookingConfirmation(response);
                             d2gRenderBookingConfirmation();
@@ -665,7 +659,7 @@
                         $('body').scrollTo('#booking_form_wrapper', { duration: 'slow', offset: -260 });
                     });
                 }).catch(function(err){
-                    console.log(err);
+                    console.error(err);
                     $('#loader_booking').hide();
                     $('#booking_form').removeClass('loading');
                     $('#error').html('<p>' + d2gcBookingVars.i18n.error_general + '</p>').removeClass('simple_hide');

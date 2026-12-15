@@ -192,22 +192,6 @@ class D2gConnect_Admin {
 	}
 
 	/**
-	 * register the widget
-	 */
-	public function register_widget() {
-		// register_widget('D2gConnect_Widget');
-		// this is for the connect version
-	}
-
-	public function get_widgets() {
-		// this is for the connect version
-	}
-
-	public function set_client_id() {
-		// this is for the connect version
-	}
-
-	/**
 	 * Register the custom posttype for the public-facing side of the site.
 	 *
 	 * @since    1.0.0
@@ -807,20 +791,6 @@ class D2gConnect_Admin {
 	public function d2gc_sanitize_number_or_empty( $value ) {
 		$value = trim( (string) $value );
 		return '' === $value ? '' : (string) absint( $value );
-	}
-
-	public function d2gc_sanitize_token( $value ) {
-		$value = trim( wp_unslash( $value ) ); // remove slashes + spaces
-		if ( '' === $value ) {
-			add_settings_error(
-				'd2gc_wcc_token',
-				'empty_token',
-				__( 'API token cannot be empty.', 'doctor2go-connect' ),
-				'error'
-			);
-			return '';
-		}
-		return sanitize_textarea_field( $value ); // preserves all characters safely
 	}
 
 	public function d2gc_validate_secret( $value ) {

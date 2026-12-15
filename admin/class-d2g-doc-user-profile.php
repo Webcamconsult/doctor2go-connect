@@ -219,7 +219,6 @@ class D2GC_Doctor_Profile {
 				'post_type'    => d2gc_name( 'doctor' ),
 				'post_author'  => $user_id,
 			);
-			// my_dump($post);
 			$doc_id = (int) wp_insert_post( $post );
 
 			if ( count( $doc_data_meta ) > 0 ) {

@@ -474,22 +474,6 @@ class D2GC_Leads {
 		return (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE LOWER(email) = %s', self::table(), $email ) );
 	}
 
-	/**
-	 * Newest leads for the settings page. The e-mail address is shortened.
-	 *
-	 * @param int $limit
-	 * @return array
-	 */
-	public static function get_recent( $limit = 50 ) {
-		self::maybe_install();
-		global $wpdb;
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT lead_id, email, source_type, intent, status, attempts, next_attempt, last_error, wcc_lead_id, created_at FROM %i ORDER BY id DESC LIMIT %d', self::table(), $limit ), ARRAY_A );
-		foreach ( $rows as &$row ) {
-			$parts        = explode( '@', $row['email'] );
-			$row['email'] = substr( $parts[0], 0, 2 ) . '…@' . ( $parts[1] ?? '' );
-		}
-		return $rows;
-	}
 }
 
 /**

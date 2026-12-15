@@ -322,8 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         try {
-            const response = await send_simple_rules();
-            console.log("Simple rules saved:", response);
+            await send_simple_rules();
             jQuery("#simple_book_msg").html(i18n.success_msg);
         } catch (error) {
             console.error("Failed to save simple rules:", error);
@@ -430,8 +429,6 @@ async function send_simple_rules() {
     };
 
 
-    console.log("Sending simple rules:", data);
-    
 
 
     return await new Promise((resolve, reject) => {
@@ -786,8 +783,6 @@ jQuery(document).ready(function($){
         };
 
 
-        console.log("Sending adv rules:", data);
-
         // loader: same as the simple form
         $btn.prop('disabled', true);
         $btn.find('.spinner-border').removeClass('d-none');
@@ -800,7 +795,6 @@ jQuery(document).ready(function($){
 
 
         jQuery.post(dsr.ajax.url, data, function (response) {
-            console.log(response);
             if (response && response.success) {
                 showMsg('success', i18n.success_msg || 'Saved.');
             } else {
