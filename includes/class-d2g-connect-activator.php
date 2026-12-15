@@ -67,7 +67,8 @@ class D2gConnect_Activator {
 			self::create_page( $title, $content, false );
 		}
 
-		flush_rewrite_rules();
+		// WordPress builds the URL rules again on the next page view; here the post types are not registered yet
+		delete_option( 'rewrite_rules' );
 
 		add_role(
 			d2gc_name( 'doctor_role' ),
