@@ -306,9 +306,9 @@ class D2gConnect_Public {
 
 				/* page state */
 				'page' => array(
-					'edit_id'   => isset( $_GET['edit'] ) ? absint( wp_unslash( $_GET['edit'] ) ) : 0, // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-					'open'      => isset( $_GET['open'] ) ? sanitize_key( wp_unslash( $_GET['open'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-					'scroll_to' => isset( $_GET['scroll_to'] ) ? sanitize_key( wp_unslash( $_GET['scroll_to'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+					'edit_id'   => absint( d2gc_url_param( 'edit' ) ),
+					'open'      => sanitize_key( d2gc_url_param( 'open' ) ),
+					'scroll_to' => sanitize_key( d2gc_url_param( 'scroll_to' ) ),
 				),
 
 				/* mail sender */
@@ -955,9 +955,12 @@ class D2gConnect_Public {
 
 	// redirects are defined for when wp-login.php is triggered
 	public function d2gc_login_redirect( $redirect_to, $requested_redirect_to, $user ) {
-	
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- WordPress has handled the login, this only reads where to go next
+		$is_login_popup = isset( $_REQUEST['interim-login'] ) || isset( $_REQUEST['wp-auth-check'] );
+		$url_redirect   = isset( $_GET['redirect_to'] ) ? esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ) : '';
+		// phpcs:enable
 
-		if ( isset( $_REQUEST['interim-login'] ) || isset( $_REQUEST['wp-auth-check'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- core WP read-only auth-check flags.
+		if ( $is_login_popup ) {
 			return $redirect_to;
 		}
 
@@ -973,10 +976,7 @@ class D2gConnect_Public {
 				exit;
 			}
 
-			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$redirect_to = isset( $_GET['redirect_to'] )
-				? wp_validate_redirect( esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ), home_url() ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- redirect target after the login
-				: home_url();
+			$redirect_to = '' !== $url_redirect ? wp_validate_redirect( $url_redirect, home_url() ) : home_url();
 
 			$redirect_url = add_query_arg(
 				'login',
@@ -991,9 +991,7 @@ class D2gConnect_Public {
 
 			$pageData = $d2gAdmin::d2gc_page_url( $currLang, 'login', true );
 
-			$redirect_to = isset( $_GET['redirect_to'] )// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- redirect target after the login
-				? wp_validate_redirect( esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ), '' )// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- redirect target after the login
-				: '';
+			$redirect_to = '' !== $url_redirect ? wp_validate_redirect( $url_redirect, '' ) : '';
 
 			// Valid custom redirect (not login page itself)
 			if ( ! empty( $redirect_to ) && $redirect_to !== $pageData['url'] ) {
@@ -1025,14 +1023,12 @@ class D2gConnect_Public {
 
 	// ajax function for handeling liked posts
 	function d2gc_handle_like() {
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_key( wp_unslash( $_POST['nonce'] ) ) : '';
 
 		if ( ! $nonce || ! wp_verify_nonce( $nonce, 'like_nonce' ) ) {
 			wp_send_json_error( array( 'message' => 'Invalid nonce' ) );
 			wp_die();
 		}
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated
 		$post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
 		if ( ! $post_id || ! get_post( $post_id ) ) {
 			wp_send_json_error( array( 'message' => 'Invalid post ID' ) );

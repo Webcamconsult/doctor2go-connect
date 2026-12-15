@@ -143,9 +143,10 @@ class D2gConnect_Cron {
      * AJAX (settings page): sync a batch of max. 3 doctors right away (not via WP-Cron), same as the worker does.
      */
     public function ajax_run() {
+        check_ajax_referer( 'd2gc_availability_sync', 'nonce' );
         self::check_admin_request();
 
-        $ids    = isset( $_POST['doctors'] ) ? array_slice( array_map( 'absint', (array) wp_unslash( $_POST['doctors'] ) ), 0, 3 ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in check_admin_request()
+        $ids    = isset( $_POST['doctors'] ) ? array_slice( array_map( 'absint', (array) wp_unslash( $_POST['doctors'] ) ), 0, 3 ) : array();
         $worker = new D2gConnect_Worker();
         $failed = array();
 

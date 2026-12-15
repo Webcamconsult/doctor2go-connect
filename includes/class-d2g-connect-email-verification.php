@@ -157,10 +157,8 @@ class D2GC_Email_Verification {
 
 	/** Messages after the link or the "send again" button (email_verified, verification_sent in the URL). */
 	public static function messages_html() {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- display only
-		$verified = isset( $_GET['email_verified'] ) ? sanitize_key( wp_unslash( $_GET['email_verified'] ) ) : '';
-		$sent     = isset( $_GET['verification_sent'] ) ? sanitize_key( wp_unslash( $_GET['verification_sent'] ) ) : '';
-		// phpcs:enable
+		$verified = d2gc_url_param( 'email_verified' );
+		$sent     = d2gc_url_param( 'verification_sent' );
 		$html = '';
 		if ( '1' === $verified ) {
 			$html .= '<div class="alert alert-success mb-5" role="alert">' . esc_html__( 'Thank you, your e-mail address is confirmed.', 'doctor2go-connect' ) . '</div>';

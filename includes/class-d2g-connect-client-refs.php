@@ -416,14 +416,7 @@ class D2GC_Client_Refs {
 	 */
 	public static function find_from_request() {
 		if ( false === self::$request_row ) {
-			// phpcs:disable WordPress.Security.NonceVerification -- the reference itself is the access check
-			$ref = '';
-			if ( isset( $_POST[ self::REQUEST_KEY ] ) && is_string( $_POST[ self::REQUEST_KEY ] ) ) {
-				$ref = sanitize_text_field( wp_unslash( $_POST[ self::REQUEST_KEY ] ) );
-			} elseif ( isset( $_GET[ self::URL_KEY ] ) && is_string( $_GET[ self::URL_KEY ] ) ) {
-				$ref = sanitize_text_field( wp_unslash( $_GET[ self::URL_KEY ] ) );
-			}
-			// phpcs:enable
+			$ref               = self::request_ref();
 			self::$request_row = '' !== $ref ? self::find( $ref ) : null;
 		}
 		return self::$request_row;
@@ -431,8 +424,13 @@ class D2GC_Client_Refs {
 
 	/** True when the request carries a reference, valid or not. */
 	public static function request_has_ref() {
-		// phpcs:ignore WordPress.Security.NonceVerification -- read-only check
-		return ! empty( $_POST[ self::REQUEST_KEY ] ) || ! empty( $_GET[ self::URL_KEY ] );
+		return '' !== self::request_ref();
+	}
+
+	/** The reference in this request, '' when there is none. It is only looked up: an unknown one gives nothing. */
+	private static function request_ref() {
+		$ref = d2gc_get_post_text( self::REQUEST_KEY );
+		return '' !== $ref ? $ref : d2gc_url_param( self::URL_KEY );
 	}
 
 	/* ---------------------------------------------------------------------------------------------------------

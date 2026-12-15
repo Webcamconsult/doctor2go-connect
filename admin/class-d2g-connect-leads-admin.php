@@ -67,8 +67,8 @@ class D2GC_Leads_Admin {
 		D2GC_Leads::maybe_install();
 		global $wpdb;
 		$table  = D2GC_Leads::table();
-		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- search filter only
-		$paged  = max( 1, isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$search = d2gc_url_param( 's' );
+		$paged  = max( 1, absint( d2gc_url_param( 'paged' ) ) );
 		$like   = '%' . $wpdb->esc_like( $search ) . '%';
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- own table
 		$total  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE ( %s = '' OR email LIKE %s )", $table, $search, $like ) );
@@ -81,8 +81,8 @@ class D2GC_Leads_Admin {
 			'pending' => __( 'Waiting for retry', 'doctor2go-connect' ),
 			'failed'  => __( 'Failed', 'doctor2go-connect' ),
 		);
-		$done    = isset( $_GET['done'] ) ? sanitize_key( wp_unslash( $_GET['done'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$count   = isset( $_GET['count'] ) ? absint( $_GET['count'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$done    = sanitize_key( d2gc_url_param( 'done' ) );
+		$count   = absint( d2gc_url_param( 'count' ) );
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html__( 'Leads', 'doctor2go-connect' ); ?></h1>

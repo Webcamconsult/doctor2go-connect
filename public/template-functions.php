@@ -40,8 +40,7 @@ add_filter( 'single_template', 'd2gc_redirect_single_template' );
  * @since v1.0.0
  */
 function d2gc_load_single_d2g_doctor_hooks() {
-    // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-	if ( d2gc_get_detail_page_view() != 'single-v2' && ! isset( $_GET['view'] ) ) {
+	if ( d2gc_get_detail_page_view() != 'single-v2' && '' === d2gc_url_param( 'view' ) ) {
 		add_action( 'd2gc_single_sidebar', 'd2gc_cb_d2g_single_sidebar', 10, 1 );
 	}
 	add_action( 'd2gc_doctor_locations', 'd2gc_show_doctor_locations_by_id', 10, 1 );
@@ -264,8 +263,7 @@ function d2gc_get_footer() {
  * @return void
  */
 function d2gc_single_d2g_doctor_content() {
-    // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-	$view = isset( $_GET['view'] ) ? sanitize_text_field( wp_unslash( $_GET['view'] ) ) : '';
+	$view = d2gc_url_param( 'view' );
 	// the sidebar layout (content-single-d2g_doctor.php, single-v1) is no longer used
 	if ( d2gc_get_detail_page_view() == 'single-v2' || $view == 'v2' ) {
 		include d2gc_locate_template( 'single-content/content-single-d2g_doctor-v2.php' );
@@ -593,7 +591,8 @@ function d2gc_cb_d2g_like_button( $post_id ) {
  * @return string
  */
 function d2gc_get_use_ai_info() {
-	return isset( $_GET['use_ai_info'] ) ? sanitize_text_field( wp_unslash( $_GET['use_ai_info'] ) ) : '0'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only
+	$use_ai_info = d2gc_url_param( 'use_ai_info' );
+	return '' !== $use_ai_info ? $use_ai_info : '0';
 }
 
 function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
@@ -1250,8 +1249,7 @@ function d2gc_newsletter_enabled() {
  * @return bool true when the visitor was signed up
  */
 function d2gc_newsletter_subscribe( $email, $first_name = '', $last_name = '' ) {
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the calling form handler verified the request
-	if ( empty( $_POST['newsletter'] ) || ! d2gc_newsletter_enabled() || ! is_email( $email ) ) {
+	if ( empty( d2gc_get_post_text( 'newsletter' ) ) || ! d2gc_newsletter_enabled() || ! is_email( $email ) ) {
 		return false;
 	}
 
@@ -2071,21 +2069,17 @@ if ( get_option( 'd2gc_recaptcha_site_key' ) ) {
 		'wp_authenticate_user',
 		function ( $user ) {
 
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 			$request_method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
 
-			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- only a marker which form was used, the login itself is verified by WordPress
-			$is_plugin_login_form = isset( $_POST['d2gc_login_form'] );
+			$is_plugin_login_form = '' !== d2gc_get_post_text( 'd2gc_login_form' );
 
 			// Only run for POST requests from the plugin's login form
 			if ( $request_method === 'POST' && $is_plugin_login_form && ! is_wp_error( $user ) ) {
 
 				$recaptcha_secret_key = get_option( 'd2gc_recaptcha_secret_key' );
 
-				// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-				$recaptcha_response = isset( $_POST['g-recaptcha-response'] ) ? sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) ) : '';
+				$recaptcha_response = d2gc_get_post_text( 'g-recaptcha-response' );
 
-				// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 				$remote_ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 
 				// Verify reCAPTCHA response with Google
@@ -2282,8 +2276,7 @@ function d2gc_load_availability_data() {
 		wp_send_json_error( array( 'message' => __( 'Invalid security token.', 'doctor2go-connect' ) ), 403 );
 	}
 
-	// Get doctor ID safely, suppress nonce warning
-	$doc_id = isset( $_POST['doc_id'] ) ? absint( wp_unslash( $_POST['doc_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$doc_id = isset( $_POST['doc_id'] ) ? absint( wp_unslash( $_POST['doc_id'] ) ) : 0;
 
 	if ( ! $doc_id ) {
 		wp_send_json_error( array( 'message' => 'Invalid doctor ID' ) );
@@ -2391,17 +2384,28 @@ function d2gc_format_price( $price ) {
 }
 
 /**
+ * A value from the URL, e.g. a filter or a page number. Only for showing and filtering: a request that changes
+ * something checks its own nonce (or signature) and does not use this function.
+ *
+ * @param string $key
+ * @return string sanitized, '' when it is not in the URL
+ */
+function d2gc_url_param( $key ) {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only for showing and filtering, nothing is changed
+	return isset( $_GET[ $key ] ) ? sanitize_text_field( wp_unslash( $_GET[ $key ] ) ) : '';
+}
+
+/**
  * Sanitize and return a scalar POST value.
  *
- * IMPORTANT: Call this only after the request nonce has already been verified.
+ * IMPORTANT: Call this only after the calling form handler has verified the request.
  *
  * @param string $key POST field name.
  * @return string
  */
 function d2gc_get_post_text( $key ) {
-    return isset( $_POST[ $key ] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce is verified in the calling AJAX handler before this helper is used.
-        ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- See note above.
-        : '';
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- the calling form handler has verified the request
+	return isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : '';
 }
 
 

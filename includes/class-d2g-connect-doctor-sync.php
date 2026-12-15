@@ -231,9 +231,10 @@ class D2GC_Doctor_Sync {
 	 * AJAX (settings page): align the translations of the given doctors (a batch of max. 10), the post status is not changed.
 	 */
 	public static function ajax_align() {
+		check_ajax_referer( 'd2gc_translations', 'nonce' );
 		self::check_admin_request();
 
-		$sources = isset( $_POST['sources'] ) ? array_slice( array_map( 'absint', (array) wp_unslash( $_POST['sources'] ) ), 0, 10 ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in check_admin_request()
+		$sources = isset( $_POST['sources'] ) ? array_slice( array_map( 'absint', (array) wp_unslash( $_POST['sources'] ) ), 0, 10 ) : array();
 		$done    = 0;
 		foreach ( $sources as $source ) {
 			if ( d2gc_name( 'doctor' ) === get_post_type( $source ) && self::sync( $source, null, false ) ) {
@@ -266,8 +267,7 @@ class D2GC_Doctor_Sync {
 			return;
 		}
 		// the profile editor syncs itself (incl. status) once all its fields are saved
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- only reads which AJAX action is running, the handler verifies its nonce
-		if ( wp_doing_ajax() && isset( $_POST['action'] ) && 'd2gc_update_doc' === $_POST['action'] ) {
+		if ( doing_action( 'wp_ajax_d2gc_update_doc' ) ) {
 			return;
 		}
 

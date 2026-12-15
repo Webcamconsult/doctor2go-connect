@@ -665,7 +665,7 @@ class D2GC_Doctor_Profile {
 			wp_die( 'Invalid nonce' );
 		}
 
-		if ( ! self::d2gc_current_user_can_edit_doctor( $post_id ) || empty( $_FILES ) || ! is_array( $_FILES ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+		if ( ! self::d2gc_current_user_can_edit_doctor( $post_id ) || empty( $_FILES ) || ! is_array( $_FILES ) ) {
 			return;
 		}
 
@@ -681,7 +681,7 @@ class D2GC_Doctor_Profile {
 			require_once ABSPATH . 'wp-admin/includes/image.php';
 		}
 
-		foreach ( $_FILES as $field_name => $file_data ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+		foreach ( $_FILES as $field_name => $file_data ) {
 
 			if ( ! is_array( $file_data ) || ! isset( $file_data['name'], $file_data['type'], $file_data['tmp_name'], $file_data['error'], $file_data['size'] ) ) {
 				continue;

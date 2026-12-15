@@ -313,8 +313,7 @@ class D2GC_Booking_User {
 			return ( is_array( $tokens ) ) ? array_values( array_filter( $tokens ) ) : array();
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce is verified in the calling AJAX handler
-		$client_token = isset( $_POST['client_token'] ) ? sanitize_text_field( wp_unslash( $_POST['client_token'] ) ) : '';
+		$client_token = d2gc_get_post_text( 'client_token' );
 		return '' !== $client_token ? array( $client_token ) : array();
 	}
 

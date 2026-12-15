@@ -223,7 +223,7 @@ class D2gConnect {
 			'admin_enqueue_scripts',
 			function () {
 				// if possible try not to queue this all over the admin by adding your settings GET page val into next
-				$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin page conditional, no action performed
+				$page = d2gc_url_param( 'page' );
 				if ( empty( $page ) || 'd2g-connect-admin-display' !== $page ) {
 					return; }
 

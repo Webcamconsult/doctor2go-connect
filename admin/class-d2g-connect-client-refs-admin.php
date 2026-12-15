@@ -113,8 +113,8 @@ class D2GC_Client_Refs_Admin {
 		D2GC_Client_Refs::maybe_install();
 		global $wpdb;
 		$table  = D2GC_Client_Refs::table();
-		$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- search filter only
-		$paged  = max( 1, isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$search = d2gc_url_param( 's' );
+		$paged  = max( 1, absint( d2gc_url_param( 'paged' ) ) );
 		$like   = '%' . $wpdb->esc_like( strtolower( $search ) ) . '%';
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- own table
 		$total   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE ( %s = '' OR email LIKE %s )", $table, $search, $like ) );
@@ -124,8 +124,8 @@ class D2GC_Client_Refs_Admin {
 		// phpcs:enable
 		$types     = self::type_labels();
 		$booked_by = self::booked_by_labels();
-		$done      = isset( $_GET['done'] ) ? sanitize_key( wp_unslash( $_GET['done'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$count     = isset( $_GET['count'] ) ? absint( $_GET['count'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$done      = sanitize_key( d2gc_url_param( 'done' ) );
+		$count     = absint( d2gc_url_param( 'count' ) );
 		$now       = time();
 		?>
 		<div class="wrap">
@@ -241,14 +241,12 @@ class D2GC_Client_Refs_Admin {
 			D2GC_Client_Refs::LINKED_BY_LOGIN        => __( 'Login', 'doctor2go-connect' ),
 		);
 
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- filters only
-		$f_event = isset( $_GET['event'] ) ? sanitize_key( wp_unslash( $_GET['event'] ) ) : '';
-		$f_type  = isset( $_GET['type'] ) ? sanitize_key( wp_unslash( $_GET['type'] ) ) : '';
-		$f_month = isset( $_GET['month'] ) ? sanitize_text_field( wp_unslash( $_GET['month'] ) ) : '';
+		$f_event = sanitize_key( d2gc_url_param( 'event' ) );
+		$f_type  = sanitize_key( d2gc_url_param( 'type' ) );
+		$f_month = d2gc_url_param( 'month' );
 		$f_month = preg_match( '/^\d{4}-\d{2}$/', $f_month ) ? $f_month : '';
-		$paged   = max( 1, isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1 );
-		$f_book  = isset( $_GET['booking'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_GET['booking'] ) ) ) : '';
-		// phpcs:enable
+		$paged   = max( 1, absint( d2gc_url_param( 'paged' ) ) );
+		$f_book  = strtoupper( d2gc_url_param( 'booking' ) );
 		$f_event = isset( $events[ $f_event ] ) ? $f_event : '';
 		$f_type  = isset( $types[ $f_type ] ) ? $f_type : '';
 		$f_book  = preg_match( '/^B-[A-Z0-9]{6}$/', $f_book ) ? $f_book : '';

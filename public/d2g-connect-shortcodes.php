@@ -70,14 +70,14 @@ class D2gConnect_Shortcodes {
 
 		$currLang  = explode( '_', get_locale() )[0];
 		$currUser  = wp_get_current_user();
-		$permalink = esc_url( get_permalink() . '?edit=' . ( isset( $_GET['edit'] ) ? absint( $_GET['edit'] ) : 0 ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$permalink = esc_url( get_permalink() . '?edit=' . absint( d2gc_url_param( 'edit' ) ) );
 
 		if ( ! is_user_logged_in() ) {
 			return '<p class="d2g-notice">' . esc_html__( 'Please log in to edit your profile.', 'doctor2go-connect' ) . '</p>';
 		}
 
 		if ( current_user_can( 'edit_others_posts' ) ) {
-			$pubProfileID = isset( $_GET['edit'] ) ? absint( wp_unslash( $_GET['edit'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- load-only for logged in users, no form processing.
+			$pubProfileID = absint( d2gc_url_param( 'edit' ) );
 			$pubProfile   = get_post( $pubProfileID );
 		} else {
 			$pubProfiles  = $d2gAdmin::d2gc_get_pub_profile( $currUser->ID );
@@ -1320,11 +1320,11 @@ class D2gConnect_Shortcodes {
 			$args['meta_key'] = $a['meta_key'];
 		}
 
-		$specialty      = isset( $_GET['doctor-specialty'] ) ? sanitize_text_field( wp_unslash( $_GET['doctor-specialty'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- URL filtering params, view-only.
-		$doctorLanguage = isset( $_GET['doctor-language'] ) ? sanitize_text_field( wp_unslash( $_GET['doctor-language'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- URL filtering params, view-only.
-		$country        = isset( $_GET['country-origin'] ) ? sanitize_text_field( wp_unslash( $_GET['country-origin'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- URL filtering params, view-only.
-		$intake         = isset( $_GET['intake'] ) ? sanitize_text_field( wp_unslash( $_GET['intake'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- URL filtering params, view-only.
-		$consult_type 	= isset( $_GET['consult_type'] ) ? sanitize_text_field( wp_unslash( $_GET['consult_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- URL filtering params, view-only.
+		$specialty      = d2gc_url_param( 'doctor-specialty' );
+		$doctorLanguage = d2gc_url_param( 'doctor-language' );
+		$country        = d2gc_url_param( 'country-origin' );
+		$intake         = d2gc_url_param( 'intake' );
+		$consult_type 	= d2gc_url_param( 'consult_type' );
 
 		// prepare meta_query if you already have one
 		if ( empty( $args['meta_query'] ) ) {
@@ -1399,7 +1399,7 @@ class D2gConnect_Shortcodes {
 			);
 		}
 
-		$post_id = isset( $_GET['post_id'] ) ? absint( wp_unslash( $_GET['post_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Single post view by ID.
+		$post_id = absint( d2gc_url_param( 'post_id' ) );
 		if ( $post_id && $post_id != 0 ) {
 			$args = array(
 				'post_type' => d2gc_name( 'doctor' ),
@@ -1539,11 +1539,11 @@ class D2gConnect_Shortcodes {
 		);
 
 		// View-only GET filters (no state changes).
-		$doctor_specialty = isset( $_GET['doctor-specialty'] )? sanitize_text_field( wp_unslash( $_GET['doctor-specialty'] ) ): '';// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- View-only GET filter, affects query args only.
-		$doctor_language = isset( $_GET['doctor-language'] )? sanitize_text_field( wp_unslash( $_GET['doctor-language'] ) ): '';// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- View-only GET filter.
-		$country_origin = isset( $_GET['country-origin'] )? sanitize_text_field( wp_unslash( $_GET['country-origin'] ) ): '';// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- View-only GET filter.
-		$consult_type = isset( $_GET['consult_type'] )? sanitize_text_field( wp_unslash( $_GET['consult_type'] ) ): '';// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- View-only GET filter.
-		$post_id_filter = isset( $_GET['post_id'] )? absint( wp_unslash( $_GET['post_id'] ) ): 0;// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- View-only GET filter for single post.
+		$doctor_specialty = d2gc_url_param( 'doctor-specialty' );
+		$doctor_language = d2gc_url_param( 'doctor-language' );
+		$country_origin = d2gc_url_param( 'country-origin' );
+		$consult_type = d2gc_url_param( 'consult_type' );
+		$post_id_filter = absint( d2gc_url_param( 'post_id' ) );
 
 		// Prepare meta_query if needed.
 		if ( empty( $args['meta_query'] ) ) {
@@ -1610,7 +1610,7 @@ class D2gConnect_Shortcodes {
 			$args['tax_query']['relation'] = 'AND';
 		}
 
-		$post_id = isset( $_GET['post_id'] )? absint( wp_unslash( $_GET['post_id'] ) ): 0;// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- View-only GET filter for single post.
+		$post_id = absint( d2gc_url_param( 'post_id' ) );
 
 		if ( $post_id && 0 !== $post_id ) {
 			$args = array(
@@ -1632,11 +1632,11 @@ class D2gConnect_Shortcodes {
 		}
 
 		// Sanitized filter params for form defaults (view-only GET filters).
-		$doctor_specialty = isset( $_GET['doctor-specialty'] )? absint( wp_unslash( $_GET['doctor-specialty'] ) ): 0;// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- View-only GET filter.
-		$country_origin = isset( $_GET['country-origin'] )? absint( wp_unslash( $_GET['country-origin'] ) ): 0;// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- View-only GET filter.
-		$doctor_language = isset( $_GET['doctor-language'] )? absint( wp_unslash( $_GET['doctor-language'] ) ): 0;// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- View-only GET filter.
-		$post_id_filter = isset( $_GET['post_id'] )? absint( wp_unslash( $_GET['post_id'] ) ): 0;// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- View-only GET filter.
-		$consult_type_raw = isset( $_GET['consult_type'] )? sanitize_text_field( wp_unslash( $_GET['consult_type'] ) ): '';// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- View-only GET filter.
+		$doctor_specialty = absint( d2gc_url_param( 'doctor-specialty' ) );
+		$country_origin = absint( d2gc_url_param( 'country-origin' ) );
+		$doctor_language = absint( d2gc_url_param( 'doctor-language' ) );
+		$post_id_filter = absint( d2gc_url_param( 'post_id' ) );
+		$consult_type_raw = d2gc_url_param( 'consult_type' );
 
 		?>
 
@@ -2334,7 +2334,7 @@ class D2gConnect_Shortcodes {
 
 					if ( ! is_wp_error( $user_id ) ) {
 
-						$this->save_patient_meta( $user_id );
+						$this->save_patient_meta( $user_id, isset( $_POST['meta'] ) && is_array( $_POST['meta'] ) ? map_deep( wp_unslash( $_POST['meta'] ), 'sanitize_text_field' ) : array() );
 
 						// unverified until the link in the registration mail is clicked (see D2GC_Email_Verification)
 						$verify_link = D2GC_Email_Verification::start( $user_id );
@@ -2553,7 +2553,7 @@ class D2gConnect_Shortcodes {
 
 		?>
         <?php
-        $signup_status = isset( $_GET['signup'] ) ? sanitize_text_field( wp_unslash( $_GET['signup'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only
+        $signup_status = d2gc_url_param( 'signup' );
 
         if ( 'completed' === $signup_status ) :
             ?>
@@ -2748,10 +2748,8 @@ class D2gConnect_Shortcodes {
 			$client_token = $ref_row['token'];
 			$app_id       = (string) $ref_row['appointment_id'];
 		} else {
-			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only query params, the token is the access check
-			$client_token = isset( $_GET['client_token'] ) ? sanitize_text_field( wp_unslash( $_GET['client_token'] ) ) : '';
-			$app_id       = isset( $_GET['app'] ) ? sanitize_text_field( wp_unslash( $_GET['app'] ) ) : '';
-			// phpcs:enable
+			$client_token = d2gc_url_param( 'client_token' );
+			$app_id       = d2gc_url_param( 'app' );
 		}
 		$tokensSimpleArr[] = $client_token;
 		$timezone          = d2gc_get_user_timezone() ?: 'Europe/Amsterdam';
@@ -2812,11 +2810,10 @@ class D2gConnect_Shortcodes {
 	 * Saves the posted meta[...] fields of the registration and account settings forms, only the allowed ones: the
 	 * forms must not be able to set other user meta (WCC tokens, the e-mail verification, roles).
 	 *
-	 * @param int $user_id
+	 * @param int   $user_id
+	 * @param array $meta    the posted fields, sanitized; the calling form has checked its nonce
 	 */
-	private function save_patient_meta( $user_id ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce checked by the calling form
-		$meta = isset( $_POST['meta'] ) && is_array( $_POST['meta'] ) ? map_deep( wp_unslash( $_POST['meta'] ), 'sanitize_text_field' ) : array();
+	private function save_patient_meta( $user_id, $meta ) {
 		/**
 		 * User meta keys the patient forms (registration, account settings) may save.
 		 *
@@ -2877,7 +2874,7 @@ class D2gConnect_Shortcodes {
 		}
 
 		if ( empty( $errors ) ) {
-			$this->save_patient_meta( $user_id );
+			$this->save_patient_meta( $user_id, isset( $_POST['meta'] ) && is_array( $_POST['meta'] ) ? map_deep( wp_unslash( $_POST['meta'] ), 'sanitize_text_field' ) : array() );
 
 			if ( ! empty( $password ) ) {
 				wp_set_password( $password, $user_id );
