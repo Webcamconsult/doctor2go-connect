@@ -1,64 +1,59 @@
+// Like button (heart). Logged in: the like is saved in the account. Visitors: in the browser (localStorage).
 document.addEventListener('DOMContentLoaded', () => {
-    const likeButtons = document.querySelectorAll('.like-button');
+    const isLoggedIn = !!d2gcLikeButtonData.nonce;
 
-    likeButtons.forEach(button => {
-        button.addEventListener('click', function () {
-            const postId = this.dataset.postId;
+    const getStoredLikes = () => JSON.parse(localStorage.getItem('likedPosts')) || [];
 
-            // If the user is logged in, send the like via AJAX
-            if (d2gcLikeButtonData.nonce) {
-                fetch(d2gcLikeButtonData.ajax_url, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: new URLSearchParams({
-                        action: 'd2gc_handle_like',
-                        post_id: postId,
-                        nonce: d2gcLikeButtonData.nonce,
-                    }),
-                })
-                    .then(response => response.json())
-                    .then(data => {
-                        if (data.success) {
-                            // Toggle the "liked" class based on the response action
-                            if (data.data.action === 'liked') {
-                                button.classList.add('icon-heart-filled');
-                                button.classList.remove('icon-heart');
-                            } else {
-                                button.classList.add('icon-heart');
-                                button.classList.remove('icon-heart-filled');
-                            }
-                        } else {
-                            console.error(data.data.message);
-                        }
-                    })
-                    .catch(error => console.error('Error:', error));
-            } else {
-                // If the user is not logged in, use localStorage
-                let likedPosts = JSON.parse(localStorage.getItem('likedPosts')) || [];
+    const showLiked = (button, liked) => {
+        // icon font of the plugin, or the older icon classes in templates of a theme
+        const [full, empty] = /\bd2cif-heart/.test(button.className) ? ['d2cif-heart-full', 'd2cif-heart'] : ['icon-heart-filled', 'icon-heart'];
+        button.classList.toggle(full, liked);
+        button.classList.toggle(empty, !liked);
+    };
 
-                if (likedPosts.includes(postId)) {
-                    likedPosts = likedPosts.filter(id => id !== postId);
-                    button.classList.add('icon-heart-filled');
-                    button.classList.remove('icon-heart');
-                } else {
-                    likedPosts.push(postId);
-                    button.classList.add('icon-heart');
-                    button.classList.remove('icon-heart-filled');
-                }
+    const showStoredLikes = () => {
+        if (isLoggedIn) return;
+        const likedPosts = getStoredLikes();
+        document.querySelectorAll('.like-button').forEach(button => showLiked(button, likedPosts.includes(button.dataset.postId)));
+    };
 
-                localStorage.setItem('likedPosts', JSON.stringify(likedPosts));
-            }
-        });
-    });
+    // on the document, so it also works for doctors loaded later (filter, load more)
+    document.addEventListener('click', event => {
+        const button = event.target.closest('.like-button');
+        if (!button) return;
 
-    // Set initial state for localStorage likes
-    const likedPosts = JSON.parse(localStorage.getItem('likedPosts')) || [];
-    likeButtons.forEach(button => {
-        if (likedPosts.includes(button.dataset.postId)) {
-            button.classList.add('icon-heart-filled');
-            button.classList.remove('icon-heart');
+        const postId = button.dataset.postId;
+
+        if (!isLoggedIn) {
+            const likedPosts = getStoredLikes();
+            const liked = !likedPosts.includes(postId);
+            localStorage.setItem('likedPosts', JSON.stringify(liked ? [...likedPosts, postId] : likedPosts.filter(id => id !== postId)));
+            showLiked(button, liked);
+            return;
         }
+
+        fetch(d2gcLikeButtonData.ajax_url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams({
+                action: 'd2gc_handle_like',
+                post_id: postId,
+                nonce: d2gcLikeButtonData.nonce,
+            }),
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showLiked(button, data.data.action === 'liked');
+                } else {
+                    console.error(data.data.message);
+                }
+            })
+            .catch(error => console.error('Error:', error));
     });
+
+    showStoredLikes();
+    jQuery(document).on('ajaxComplete', showStoredLikes);
 });
