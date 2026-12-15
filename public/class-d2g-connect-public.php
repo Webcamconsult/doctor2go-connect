@@ -202,7 +202,7 @@ class D2gConnect_Public {
 	                    'vacation_update'               => esc_html__( 'Update', 'doctor2go-connect' ),
 	                    'vacation_add'                  => esc_html__( 'Add', 'doctor2go-connect' ),
 	                    'price_required'                => esc_html__( 'Please enter a valid video consultation price and currency first.', 'doctor2go-connect' ),
-	                    'success_msg'                   => esc_html__( 'Your bookking rules have been saved, it can take up to 24hours to become active.', 'doctor2go-connect' ),
+	                    'success_msg'                   => esc_html__( 'Your booking rules have been saved, it can take up to 24 hours to become active.', 'doctor2go-connect' ),
 	                ),
 	            )
 	        );
@@ -248,7 +248,7 @@ class D2gConnect_Public {
                 'reservation_payment_info' => esc_html__( 'Online consultation reservations are valid for 24 hours and require payment within this period. Otherwise, they will be canceled.', 'doctor2go-connect' ),
                 'reservation_link_text'    => esc_html__( 'Click here to manage your appointment.', 'doctor2go-connect' ),
                 'pay_now'                  => esc_html__( 'pay now', 'doctor2go-connect' ),
-                'error_general'            => esc_html__( 'There has been an error, please try an other slot or try later. In case of futher issues, please contact the support.', 'doctor2go-connect' ),
+                'error_general'            => esc_html__( 'There has been an error, please try another slot or try later. In case of further issues, please contact the support.', 'doctor2go-connect' ),
                 'more_slots_text'          => esc_html__( 'available', 'doctor2go-connect' ),
                 'legal_check'              => esc_html__( 'You must accept the privacy rules, disclaimer and the terms and conditions.', 'doctor2go-connect' ),
                 /* translators: %s: file name */
@@ -382,6 +382,11 @@ class D2gConnect_Public {
 			add_shortcode( 'd2gc_lost_password_form', array( $this->shortcode_loader, 'd2gc_lost_password_form' ) );
 			add_shortcode( 'd2gc_reset_password_form', array( $this->shortcode_loader, 'd2gc_reset_password_form' ) );
 			add_shortcode( 'd2gc_registration_form', array( $this->shortcode_loader, 'd2gc_registration_form' ) );
+		} else {
+			// the pages exist from activation on: show nothing instead of the shortcode itself
+			foreach ( array( 'd2gc_login_form', 'd2gc_lost_password_form', 'd2gc_reset_password_form', 'd2gc_registration_form' ) as $tag ) {
+				add_shortcode( $tag, '__return_empty_string' );
+			}
 		}
 		add_shortcode( 'd2gc_account_settings', array( $this->shortcode_loader, 'd2gc_account_settings' ) );
 		add_action( 'template_redirect', array( $this->shortcode_loader, 'd2gc_save_account_settings' ) );
@@ -667,14 +672,13 @@ class D2gConnect_Public {
 
 
 
-	// deprecated
+	// sender of all e-mails of the website, only with the setting for the custom password e-mail
 	public function d2gc_wp_mail_from( $original_email_address ) {
-		return (get_option('d2gc_sender_address') != '') ? get_option('d2gc_sender_address') : 'no-reply@dermatology2go.online'; // Replace with your desired email
+		return d2gc_mail_sender()['email'];
 	}
 
-	// deprecated
 	public function d2gc_wp_mail_from_name( $original_email_from ) {
-		return (get_option('d2gc_sender_name') != '') ? get_option('d2gc_sender_name') : 'Dermatology2Go'; // Replace with your desired sender name
+		return d2gc_mail_sender()['name'];
 	}
 
 
@@ -748,7 +752,7 @@ class D2gConnect_Public {
 		$site_name    = $this->d2gc_wp_mail_from_name( '' );
 
 		// appointment date in the patient's time zone, same format as in the patient dashboard
-		$timezone = ( is_user_logged_in() ? get_user_meta( $currUser->ID, 'p_timezone', true ) : '' ) ?: d2gc_get_user_timezone();
+		$timezone = ( is_user_logged_in() ? get_user_meta( $currUser->ID, 'p_timezone', true ) : '' ) ?: ( d2gc_get_user_timezone() ?: 'Europe/Amsterdam' );
 		$date     = new DateTime( $appointment->date );
 		$date->setTimezone( new DateTimeZone( $timezone ) );
 		$app_date = $date->format( 'd/m/Y' ) . ' ' . __( ' at ', 'doctor2go-connect' ) . ' ' . $date->format( 'H:i' ) . '  (' . $timezone . ')';

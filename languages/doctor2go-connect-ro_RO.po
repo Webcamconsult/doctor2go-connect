@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: Doctor2Go Connect\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doctor2go-"
 "connect\n"
-"POT-Creation-Date: 2026-12-15T15:41:45+00:00\n"
+"POT-Creation-Date: 2026-12-15T16:44:05+00:00\n"
 "PO-Revision-Date: 2026-12-15 17:00+0100\n"
 "Last-Translator: Thomas Wiese\n"
 "Language-Team: Romanian\n"
@@ -51,14 +51,14 @@ msgid "https://www.webcamconsult.com"
 msgstr "https://www.webcamconsult.com"
 
 #: admin/class-d2g-booking-patient.php:70
-#: public/d2g-connect-shortcodes.php:2287
+#: public/d2g-connect-shortcodes.php:2298
 msgid "CAPTCHA verification failed. Please try again."
 msgstr "Verificarea CAPTCHA a eșuat. Vă rugăm să încercați din nou."
 
 #: admin/class-d2g-booking-patient.php:416
 #: admin/class-d2g-booking-patient.php:450
 #: admin/class-d2g-booking-patient.php:461
-msgid "Your appointment cloud not be canceled. Please contact your doctor."
+msgid "Your appointment could not be canceled. Please contact your doctor."
 msgstr ""
 "Programarea dumneavoastră nu a putut fi anulată. Vă rugăm să contactați "
 "medicul dumneavoastră."
@@ -68,7 +68,7 @@ msgid "Your appointment has been canceled."
 msgstr "Programarea dumneavoastră a fost anulată."
 
 #: admin/class-d2g-booking-patient.php:476
-#: public/d2g-connect-shortcodes.php:2837
+#: public/d2g-connect-shortcodes.php:2852
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 "Verificarea de securitate a eșuat. Vă rugăm să reîmprospătați pagina și să "
@@ -85,8 +85,8 @@ msgstr "A apărut o eroare."
 #: admin/partials/metaboxes.php:305 admin/partials/metaboxes.php:329
 #: admin/partials/metaboxes.php:368 admin/partials/metaboxes.php:394
 #: admin/partials/metaboxes.php:418 public/class-d2g-connect-public.php:340
-#: public/d2g-connect-shortcodes.php:489 public/d2g-connect-shortcodes.php:516
-#: public/d2g-connect-shortcodes.php:583 public/d2g-connect-shortcodes.php:610
+#: public/d2g-connect-shortcodes.php:492 public/d2g-connect-shortcodes.php:519
+#: public/d2g-connect-shortcodes.php:586 public/d2g-connect-shortcodes.php:613
 msgid "start date"
 msgstr "data de începere"
 
@@ -94,44 +94,44 @@ msgstr "data de începere"
 #: admin/partials/metaboxes.php:308 admin/partials/metaboxes.php:332
 #: admin/partials/metaboxes.php:371 admin/partials/metaboxes.php:397
 #: admin/partials/metaboxes.php:421 public/class-d2g-connect-public.php:341
-#: public/d2g-connect-shortcodes.php:492 public/d2g-connect-shortcodes.php:519
-#: public/d2g-connect-shortcodes.php:586 public/d2g-connect-shortcodes.php:613
+#: public/d2g-connect-shortcodes.php:495 public/d2g-connect-shortcodes.php:522
+#: public/d2g-connect-shortcodes.php:589 public/d2g-connect-shortcodes.php:616
 msgid "end date"
 msgstr "data de sfârșit"
 
 #: admin/class-d2g-connect-admin.php:130 admin/partials/metaboxes.php:376
 #: admin/partials/metaboxes.php:402 admin/partials/metaboxes.php:426
 #: public/class-d2g-connect-public.php:342
-#: public/d2g-connect-shortcodes.php:465 public/d2g-connect-shortcodes.php:498
-#: public/d2g-connect-shortcodes.php:525
+#: public/d2g-connect-shortcodes.php:468 public/d2g-connect-shortcodes.php:501
+#: public/d2g-connect-shortcodes.php:528
 msgid "study area"
 msgstr "zonă de studiu"
 
 #: admin/class-d2g-connect-admin.php:131 admin/partials/metaboxes.php:379
 #: admin/partials/metaboxes.php:405 admin/partials/metaboxes.php:429
 #: public/class-d2g-connect-public.php:343
-#: public/d2g-connect-shortcodes.php:468 public/d2g-connect-shortcodes.php:502
-#: public/d2g-connect-shortcodes.php:529
+#: public/d2g-connect-shortcodes.php:471 public/d2g-connect-shortcodes.php:505
+#: public/d2g-connect-shortcodes.php:532
 msgid "degree"
 msgstr "grad"
 
 #: admin/class-d2g-connect-admin.php:132 admin/partials/metaboxes.php:382
 #: admin/partials/metaboxes.php:408 admin/partials/metaboxes.php:432
 #: public/class-d2g-connect-public.php:344
-#: public/d2g-connect-shortcodes.php:471 public/d2g-connect-shortcodes.php:506
-#: public/d2g-connect-shortcodes.php:533
+#: public/d2g-connect-shortcodes.php:474 public/d2g-connect-shortcodes.php:509
+#: public/d2g-connect-shortcodes.php:536
 msgid "institution"
 msgstr "instituție"
 
 #: admin/class-d2g-connect-admin.php:133 admin/partials/metaboxes.php:287
 #: public/class-d2g-connect-public.php:345
-#: public/d2g-connect-shortcodes.php:559
+#: public/d2g-connect-shortcodes.php:562
 msgid "expertise"
 msgstr "expertiză"
 
 #: admin/class-d2g-connect-admin.php:134 admin/partials/metaboxes.php:290
 #: admin/partials/metaboxes.php:316 public/class-d2g-connect-public.php:346
-#: public/d2g-connect-shortcodes.php:562 public/d2g-connect-shortcodes.php:596
+#: public/d2g-connect-shortcodes.php:565 public/d2g-connect-shortcodes.php:599
 msgid "position"
 msgstr "poziție"
 
@@ -143,47 +143,47 @@ msgstr "organizație / companie"
 #: admin/class-d2g-connect-admin.php:136 admin/partials/metaboxes.php:340
 #: admin/partials/metaboxes.php:455 admin/partials/metaboxes.php:480
 #: admin/partials/metaboxes.php:503 public/class-d2g-connect-public.php:348
-#: public/d2g-connect-shortcodes.php:623 public/d2g-connect-shortcodes.php:650
-#: public/d2g-connect-shortcodes.php:679 public/d2g-connect-shortcodes.php:707
-#: public/template-functions.php:956
+#: public/d2g-connect-shortcodes.php:626 public/d2g-connect-shortcodes.php:653
+#: public/d2g-connect-shortcodes.php:682 public/d2g-connect-shortcodes.php:710
+#: public/template-functions.php:954
 msgid "title"
 msgstr "titlu"
 
 #: admin/class-d2g-connect-admin.php:137 admin/partials/metaboxes.php:458
 #: admin/partials/metaboxes.php:483 admin/partials/metaboxes.php:506
 #: public/class-d2g-connect-public.php:349
-#: public/d2g-connect-shortcodes.php:653 public/d2g-connect-shortcodes.php:683
-#: public/d2g-connect-shortcodes.php:711
+#: public/d2g-connect-shortcodes.php:656 public/d2g-connect-shortcodes.php:686
+#: public/d2g-connect-shortcodes.php:714
 msgid "web link"
 msgstr "legătură web"
 
 #: admin/class-d2g-connect-admin.php:138 admin/partials/metaboxes.php:461
 #: admin/partials/metaboxes.php:486 admin/partials/metaboxes.php:509
 #: public/class-d2g-connect-public.php:350
-#: public/d2g-connect-shortcodes.php:656 public/d2g-connect-shortcodes.php:687
-#: public/d2g-connect-shortcodes.php:715
+#: public/d2g-connect-shortcodes.php:659 public/d2g-connect-shortcodes.php:690
+#: public/d2g-connect-shortcodes.php:718
 msgid "journal"
 msgstr "jurnal"
 
 #: admin/class-d2g-connect-admin.php:139 admin/partials/metaboxes.php:464
 #: admin/partials/metaboxes.php:489 admin/partials/metaboxes.php:512
 #: public/class-d2g-connect-public.php:351
-#: public/d2g-connect-shortcodes.php:659 public/d2g-connect-shortcodes.php:691
-#: public/d2g-connect-shortcodes.php:719 public/template-functions.php:962
+#: public/d2g-connect-shortcodes.php:662 public/d2g-connect-shortcodes.php:694
+#: public/d2g-connect-shortcodes.php:722 public/template-functions.php:960
 msgid "type of publication"
 msgstr "tip de publicație"
 
 #: admin/class-d2g-connect-admin.php:140 admin/partials/metaboxes.php:467
 #: admin/partials/metaboxes.php:492 admin/partials/metaboxes.php:515
 #: public/class-d2g-connect-public.php:352
-#: public/d2g-connect-shortcodes.php:662 public/d2g-connect-shortcodes.php:695
-#: public/d2g-connect-shortcodes.php:723
+#: public/d2g-connect-shortcodes.php:665 public/d2g-connect-shortcodes.php:698
+#: public/d2g-connect-shortcodes.php:726
 msgid "author"
 msgstr "autor"
 
 #: admin/class-d2g-connect-admin.php:141 admin/partials/metaboxes.php:495
 #: public/class-d2g-connect-public.php:353
-#: public/d2g-connect-shortcodes.php:699
+#: public/d2g-connect-shortcodes.php:702
 msgid "publication date"
 msgstr "data publicării"
 
@@ -285,7 +285,7 @@ msgstr "Țara de operare"
 #: admin/class-d2g-connect-admin.php:527
 #: admin/class-d2g-connect-client-refs-admin.php:160
 #: admin/class-d2g-connect-leads-admin.php:118
-#: public/d2g-connect-shortcodes.php:1730
+#: public/d2g-connect-shortcodes.php:1733
 msgid "Search"
 msgstr "Caută"
 
@@ -313,9 +313,9 @@ msgstr "Părinte:"
 #: admin/class-d2g-connect-admin.php:447 admin/class-d2g-connect-admin.php:461
 #: admin/class-d2g-connect-admin.php:475 admin/class-d2g-connect-admin.php:489
 #: admin/class-d2g-connect-admin.php:503 admin/class-d2g-connect-admin.php:517
-#: admin/class-d2g-connect-admin.php:531 public/d2g-connect-shortcodes.php:880
-#: public/d2g-connect-shortcodes.php:1178
-#: public/d2g-connect-shortcodes.php:1207
+#: admin/class-d2g-connect-admin.php:531 public/d2g-connect-shortcodes.php:883
+#: public/d2g-connect-shortcodes.php:1181
+#: public/d2g-connect-shortcodes.php:1210
 msgid "Edit"
 msgstr "Editează"
 
@@ -369,7 +369,7 @@ msgctxt "taxonomy singular name"
 msgid "Language"
 msgstr "Limbă"
 
-#: admin/class-d2g-connect-admin.php:479 public/d2g-connect-shortcodes.php:303
+#: admin/class-d2g-connect-admin.php:479 public/d2g-connect-shortcodes.php:306
 msgid "Languages"
 msgstr "Limbi"
 
@@ -441,8 +441,8 @@ msgstr "ID utilizator WP"
 msgid "Image"
 msgstr "Imagine"
 
-#: admin/class-d2g-connect-admin.php:560 admin/class-d2g-connect-admin.php:672
-#: admin/class-d2g-connect-admin.php:703 admin/class-d2g-connect-admin.php:993
+#: admin/class-d2g-connect-admin.php:560 admin/class-d2g-connect-admin.php:676
+#: admin/class-d2g-connect-admin.php:707 admin/class-d2g-connect-admin.php:992
 #: admin/partials/d2g-connect-admin-display.php:515
 #: admin/partials/metaboxes.php:20
 #: includes/class-d2g-connect-doctor-sync.php:168
@@ -453,33 +453,33 @@ msgstr "Titlu"
 msgid "Fist name"
 msgstr "Prenume"
 
-#: admin/class-d2g-connect-admin.php:562 admin/class-d2g-connect-admin.php:992
+#: admin/class-d2g-connect-admin.php:562 admin/class-d2g-connect-admin.php:991
 #: admin/partials/metaboxes.php:19
 #: includes/class-d2g-connect-doctor-sync.php:167
-#: public/d2g-connect-shortcodes.php:2399
-#: public/d2g-connect-shortcodes.php:2897 public/template-functions.php:1109
+#: public/d2g-connect-shortcodes.php:2414
+#: public/d2g-connect-shortcodes.php:2925 public/template-functions.php:1107
 #: public/templates/email-advice/generic-medofenic-email-form.php:109
 #: public/templates/email-advice/generic-short-email-form.php:81
 #: public/templates/email-advice/standard-derma-email-adv-form.php:46
 msgid "Last name"
 msgstr "Nume de familie"
 
-#: admin/class-d2g-connect-admin.php:563 admin/class-d2g-connect-admin.php:704
-#: admin/class-d2g-connect-admin.php:999
+#: admin/class-d2g-connect-admin.php:563 admin/class-d2g-connect-admin.php:708
+#: admin/class-d2g-connect-admin.php:998
 #: admin/class-d2g-connect-client-refs-admin.php:178
 #: admin/class-d2g-connect-leads-admin.php:135
 #: admin/partials/d2g-connect-admin-display.php:70
 #: admin/partials/metaboxes.php:26
 #: includes/class-d2g-connect-doctor-sync.php:175
-#: public/d2g-connect-shortcodes.php:2114 public/template-functions.php:1113
+#: public/d2g-connect-shortcodes.php:2117 public/template-functions.php:1111
 #: public/templates/email-advice/generic-medofenic-email-form.php:115
 #: public/templates/email-advice/generic-short-email-form.php:87
 #: public/templates/email-advice/standard-derma-email-adv-form.php:52
 msgid "E-mail"
 msgstr "E-mail"
 
-#: admin/class-d2g-connect-admin.php:564 public/d2g-connect-shortcodes.php:264
-#: public/template-functions.php:1391 public/template-functions.php:1393
+#: admin/class-d2g-connect-admin.php:564 public/d2g-connect-shortcodes.php:267
+#: public/template-functions.php:1389 public/template-functions.php:1391
 msgid "Country"
 msgstr "Țară"
 
@@ -507,7 +507,7 @@ msgstr "ID utilizator D2G"
 msgid "D2G user key"
 msgstr "Cheie utilizator D2G"
 
-#: admin/class-d2g-connect-admin.php:571 admin/class-d2g-connect-admin.php:675
+#: admin/class-d2g-connect-admin.php:571 admin/class-d2g-connect-admin.php:679
 msgid "Author"
 msgstr "Autor"
 
@@ -515,122 +515,127 @@ msgstr "Autor"
 msgid "Action"
 msgstr "Acțiune"
 
-#: admin/class-d2g-connect-admin.php:671
+#: admin/class-d2g-connect-admin.php:626
+#: admin/class-d2g-doc-user-profile.php:633
+msgid "edit"
+msgstr "editează"
+
+#: admin/class-d2g-connect-admin.php:675
 msgid "Page ID"
 msgstr "ID pagină"
 
-#: admin/class-d2g-connect-admin.php:673
+#: admin/class-d2g-connect-admin.php:677
 msgid "Access"
 msgstr "Accesare"
 
-#: admin/class-d2g-connect-admin.php:674
+#: admin/class-d2g-connect-admin.php:678
 msgid "Identifier"
 msgstr "Identificator"
 
-#: admin/class-d2g-connect-admin.php:817
+#: admin/class-d2g-connect-admin.php:821
 msgid "API token cannot be empty."
 msgstr "Tokenul API nu poate fi gol."
 
-#: admin/class-d2g-connect-admin.php:829
+#: admin/class-d2g-connect-admin.php:833
 msgid "This field cannot be empty."
 msgstr "Acest câmp nu poate fi gol."
 
-#: admin/class-d2g-connect-admin.php:878 admin/class-d2g-connect-admin.php:946
+#: admin/class-d2g-connect-admin.php:882 admin/class-d2g-connect-admin.php:950
 msgid "Prices"
 msgstr "Prețuri"
 
-#: admin/class-d2g-connect-admin.php:879 admin/class-d2g-connect-admin.php:947
-#: public/d2g-connect-shortcodes.php:423
+#: admin/class-d2g-connect-admin.php:883 admin/class-d2g-connect-admin.php:951
+#: public/d2g-connect-shortcodes.php:426
 msgid "Questionnaires"
 msgstr "Chestionare"
 
-#: admin/class-d2g-connect-admin.php:883 admin/class-d2g-connect-admin.php:948
+#: admin/class-d2g-connect-admin.php:887 admin/class-d2g-connect-admin.php:952
 msgid "Availability & holiday"
 msgstr "Disponibilitate și concediu"
 
-#: admin/class-d2g-connect-admin.php:884 admin/class-d2g-connect-admin.php:945
+#: admin/class-d2g-connect-admin.php:888 admin/class-d2g-connect-admin.php:949
 msgid "Filters"
 msgstr "Filtre"
 
-#: admin/class-d2g-connect-admin.php:942 public/d2g-connect-shortcodes.php:217
+#: admin/class-d2g-connect-admin.php:946 public/d2g-connect-shortcodes.php:220
 #: public/templates/email-advice/generic-medofenic-email-form.php:98
 #: public/templates/email-advice/generic-short-email-form.php:70
 #: public/templates/email-advice/standard-derma-email-adv-form.php:35
 msgid "Personal information"
 msgstr "Informații personale"
 
-#: admin/class-d2g-connect-admin.php:943
+#: admin/class-d2g-connect-admin.php:947
 msgid "Bio"
 msgstr "Biografie"
 
-#: admin/class-d2g-connect-admin.php:944
+#: admin/class-d2g-connect-admin.php:948
 msgid "Education & experience"
 msgstr "Educație și experiență"
 
-#: admin/class-d2g-connect-admin.php:991 admin/partials/metaboxes.php:18
+#: admin/class-d2g-connect-admin.php:990 admin/partials/metaboxes.php:18
 #: includes/class-d2g-connect-doctor-sync.php:166
-#: public/d2g-connect-shortcodes.php:2394
-#: public/d2g-connect-shortcodes.php:2892 public/template-functions.php:1105
+#: public/d2g-connect-shortcodes.php:2409
+#: public/d2g-connect-shortcodes.php:2920 public/template-functions.php:1103
 #: public/templates/email-advice/generic-medofenic-email-form.php:103
 #: public/templates/email-advice/generic-short-email-form.php:75
 #: public/templates/email-advice/standard-derma-email-adv-form.php:40
 msgid "First name"
 msgstr "Prenume"
 
-#: admin/class-d2g-connect-admin.php:994 admin/partials/metaboxes.php:21
+#: admin/class-d2g-connect-admin.php:993 admin/partials/metaboxes.php:21
 #: includes/class-d2g-connect-doctor-sync.php:170
-#: public/d2g-connect-shortcodes.php:245 public/d2g-connect-shortcodes.php:247
-#: public/template-functions.php:853
+#: public/d2g-connect-shortcodes.php:248 public/d2g-connect-shortcodes.php:250
+#: public/template-functions.php:851
 msgid "Address"
 msgstr "Adresă"
 
-#: admin/class-d2g-connect-admin.php:995 admin/partials/metaboxes.php:22
+#: admin/class-d2g-connect-admin.php:994 admin/partials/metaboxes.php:22
 #: includes/class-d2g-connect-doctor-sync.php:171
-#: public/d2g-connect-shortcodes.php:252
+#: public/d2g-connect-shortcodes.php:255
 msgid "Zip code"
 msgstr "Cod poștal"
 
-#: admin/class-d2g-connect-admin.php:996 admin/partials/metaboxes.php:23
+#: admin/class-d2g-connect-admin.php:995 admin/partials/metaboxes.php:23
 msgid "city"
 msgstr "oraș"
 
-#: admin/class-d2g-connect-admin.php:997 admin/partials/metaboxes.php:24
+#: admin/class-d2g-connect-admin.php:996 admin/partials/metaboxes.php:24
 #: includes/class-d2g-connect-doctor-sync.php:173
-#: public/d2g-connect-shortcodes.php:2409
-#: public/d2g-connect-shortcodes.php:2907
+#: public/d2g-connect-shortcodes.php:2424
+#: public/d2g-connect-shortcodes.php:2935
 msgid "Phone"
 msgstr "Telefon"
 
-#: admin/class-d2g-connect-admin.php:998 admin/partials/metaboxes.php:25
+#: admin/class-d2g-connect-admin.php:997 admin/partials/metaboxes.php:25
 #: includes/class-d2g-connect-doctor-sync.php:174
 msgid "Mobile"
 msgstr "Mobil"
 
-#: admin/class-d2g-connect-admin.php:1000 admin/partials/metaboxes.php:27
+#: admin/class-d2g-connect-admin.php:999 admin/partials/metaboxes.php:27
 #: includes/class-d2g-connect-doctor-sync.php:169
-#: public/d2g-connect-shortcodes.php:220 public/d2g-connect-shortcodes.php:222
+#: public/d2g-connect-shortcodes.php:223 public/d2g-connect-shortcodes.php:225
 msgid "Organisation"
 msgstr "Organizație"
 
-#: admin/class-d2g-connect-admin.php:1001 admin/partials/metaboxes.php:28
+#: admin/class-d2g-connect-admin.php:1000 admin/partials/metaboxes.php:28
 #: includes/class-d2g-connect-doctor-sync.php:176
-#: public/d2g-connect-shortcodes.php:390
+#: public/d2g-connect-shortcodes.php:393
 msgid "Registration number"
 msgstr "Număr de înregistrare"
 
-#: admin/class-d2g-connect-admin.php:1002 admin/partials/metaboxes.php:29
+#: admin/class-d2g-connect-admin.php:1001 admin/partials/metaboxes.php:29
 #: includes/class-d2g-connect-doctor-sync.php:177
-#: public/d2g-connect-shortcodes.php:395 public/d2g-connect-shortcodes.php:397
+#: public/d2g-connect-shortcodes.php:398 public/d2g-connect-shortcodes.php:400
 msgid "Country of registration"
 msgstr "Țara de înregistrare"
 
-#: admin/class-d2g-connect-admin.php:1003 admin/partials/metaboxes.php:30
+#: admin/class-d2g-connect-admin.php:1002 admin/partials/metaboxes.php:30
 #: includes/class-d2g-connect-doctor-sync.php:178
-#: public/d2g-connect-shortcodes.php:400
+#: public/d2g-connect-shortcodes.php:403
 msgid "Registration link"
 msgstr "Link de înregistrare"
 
-#: admin/class-d2g-connect-admin.php:1004
+#: admin/class-d2g-connect-admin.php:1003
 msgid "Average price"
 msgstr "Preț mediu"
 
@@ -646,7 +651,7 @@ msgid "Event Log"
 msgstr "Jurnal de evenimente"
 
 #: admin/class-d2g-connect-client-refs-admin.php:46
-#: public/template-functions.php:1160 public/template-functions.php:1529
+#: public/template-functions.php:1158 public/template-functions.php:1527
 msgid "Video consult"
 msgstr "Consultare video"
 
@@ -696,7 +701,7 @@ msgstr "Șters la cerere"
 
 #: admin/class-d2g-connect-client-refs-admin.php:86
 #: admin/class-d2g-connect-leads-admin.php:38
-#: includes/class-d2g-connect-cron.php:121
+#: includes/class-d2g-connect-cron.php:127
 #: includes/class-d2g-connect-doctor-sync.php:195
 msgid "You are not allowed to do this."
 msgstr "Nu aveți permisiunea să faceți acest lucru."
@@ -793,8 +798,8 @@ msgstr "Rezervat de"
 #: admin/class-d2g-connect-client-refs-admin.php:345
 #: admin/class-d2g-connect-client-refs-admin.php:414
 #: admin/partials/d2g-connect-admin-display.php:580
-#: includes/class-d2g-connect-activator.php:83
-#: includes/class-d2g-connect-privacy.php:92 public/template-functions.php:1060
+#: includes/class-d2g-connect-activator.php:74
+#: includes/class-d2g-connect-privacy.php:92 public/template-functions.php:1058
 msgid "Doctor"
 msgstr "Doctor"
 
@@ -854,8 +859,8 @@ msgstr "Înregistrare confirmată"
 
 #: admin/class-d2g-connect-client-refs-admin.php:241
 #: admin/class-d2g-connect-client-refs-admin.php:405
-#: public/d2g-connect-shortcodes.php:2033
-#: public/d2g-connect-shortcodes.php:2186
+#: public/d2g-connect-shortcodes.php:2036
+#: public/d2g-connect-shortcodes.php:2191
 msgid "Login"
 msgstr "Autentificare"
 
@@ -926,8 +931,8 @@ msgstr "Afișează tot"
 
 #: admin/class-d2g-connect-client-refs-admin.php:340
 #: admin/class-d2g-connect-leads-admin.php:134
-#: includes/class-d2g-connect-privacy.php:120 public/template-functions.php:886
-#: public/template-functions.php:921
+#: includes/class-d2g-connect-privacy.php:120 public/template-functions.php:884
+#: public/template-functions.php:919
 msgid "Date"
 msgstr "Dată"
 
@@ -1101,14 +1106,10 @@ msgid "Delete this lead?"
 msgstr "Ștergeți acest lead?"
 
 #: admin/class-d2g-doc-user-profile.php:552
-#: public/class-d2g-connect-public.php:1129
-#: public/class-d2g-connect-public.php:1374
+#: public/class-d2g-connect-public.php:1134
+#: public/class-d2g-connect-public.php:1379
 msgid "You are not allowed to edit this profile."
 msgstr "Nu aveți permisiunea de a edita acest profil."
-
-#: admin/class-d2g-doc-user-profile.php:633
-msgid "edit"
-msgstr "editează"
 
 #: admin/partials/d2g-connect-admin-display.php:66
 msgid "Connection"
@@ -2196,13 +2197,13 @@ msgstr ""
 msgid "Open doctor2go.online dashboard"
 msgstr "Deschideți panoul doctor2go.online"
 
-#: admin/partials/metaboxes.php:77 public/template-functions.php:1341
+#: admin/partials/metaboxes.php:77 public/template-functions.php:1339
 msgid "Walk-in consultation"
 msgstr "Consultație fără programare"
 
-#: admin/partials/metaboxes.php:78 public/template-functions.php:718
-#: public/template-functions.php:1521 public/template-functions.php:1620
-#: public/template-functions.php:1910
+#: admin/partials/metaboxes.php:78 public/template-functions.php:716
+#: public/template-functions.php:1519 public/template-functions.php:1618
+#: public/template-functions.php:1908
 #: public/templates/email-advice/generic-medofenic-email-form.php:162
 #: public/templates/email-advice/generic-short-email-form.php:134
 #: public/templates/email-advice/standard-derma-email-adv-form.php:205
@@ -2222,12 +2223,12 @@ msgstr ""
 "trimise automat către acest site."
 
 #: admin/partials/metaboxes.php:91 admin/partials/metaboxes.php:106
-#: admin/partials/metaboxes.php:119 public/d2g-connect-shortcodes.php:1144
+#: admin/partials/metaboxes.php:119 public/d2g-connect-shortcodes.php:1147
 msgid "Price"
 msgstr "Preț"
 
 #: admin/partials/metaboxes.php:92 admin/partials/metaboxes.php:107
-#: admin/partials/metaboxes.php:120 public/d2g-connect-shortcodes.php:1150
+#: admin/partials/metaboxes.php:120 public/d2g-connect-shortcodes.php:1153
 msgid "Currency"
 msgstr "Monedă"
 
@@ -2239,7 +2240,7 @@ msgstr ""
 "Se setează în editorul de profil împreună cu regulile de rezervare "
 "(disponibilitățile); se poate seta un preț diferit pentru fiecare regulă."
 
-#: admin/partials/metaboxes.php:138 public/d2g-connect-shortcodes.php:425
+#: admin/partials/metaboxes.php:138 public/d2g-connect-shortcodes.php:428
 msgid "E-mail consult questionnaire"
 msgstr "Chestionar pentru consult prin e-mail"
 
@@ -2249,7 +2250,7 @@ msgstr ""
 "Formularul pe care îl completează pacienții când solicită consultanță prin e-"
 "mail."
 
-#: admin/partials/metaboxes.php:147 public/d2g-connect-shortcodes.php:436
+#: admin/partials/metaboxes.php:147 public/d2g-connect-shortcodes.php:439
 msgid "Intake for video consultations"
 msgstr "Anamneză pentru consultațiile video"
 
@@ -2291,7 +2292,7 @@ msgstr ""
 
 #: admin/partials/metaboxes.php:239
 #: includes/class-d2g-connect-doctor-sync.php:183
-#: public/d2g-connect-shortcodes.php:864
+#: public/d2g-connect-shortcodes.php:867
 msgid "Vacation periods"
 msgstr "Perioade de concediu"
 
@@ -2312,23 +2313,23 @@ msgid "upcoming"
 msgstr "urmează"
 
 #: admin/partials/metaboxes.php:293 admin/partials/metaboxes.php:319
-#: admin/partials/metaboxes.php:343 public/d2g-connect-shortcodes.php:565
-#: public/d2g-connect-shortcodes.php:600 public/d2g-connect-shortcodes.php:627
+#: admin/partials/metaboxes.php:343 public/d2g-connect-shortcodes.php:568
+#: public/d2g-connect-shortcodes.php:603 public/d2g-connect-shortcodes.php:630
 msgid "company"
 msgstr "companie"
 
 #: admin/partials/metaboxes.php:313 admin/partials/metaboxes.php:337
-#: public/d2g-connect-shortcodes.php:592 public/d2g-connect-shortcodes.php:619
+#: public/d2g-connect-shortcodes.php:595 public/d2g-connect-shortcodes.php:622
 msgid "exptertise"
 msgstr "expertiză"
 
 #: admin/partials/metaboxes.php:470 admin/partials/metaboxes.php:518
-#: public/d2g-connect-shortcodes.php:665 public/d2g-connect-shortcodes.php:727
-#: public/template-functions.php:965
+#: public/d2g-connect-shortcodes.php:668 public/d2g-connect-shortcodes.php:730
+#: public/template-functions.php:963
 msgid "publication Date"
 msgstr "Data publicării"
 
-#: admin/partials/metaboxes.php:523 public/d2g-connect-shortcodes.php:733
+#: admin/partials/metaboxes.php:523 public/d2g-connect-shortcodes.php:736
 msgid "add an extra publication"
 msgstr "adăugați o publicație suplimentară"
 
@@ -2341,7 +2342,7 @@ msgstr ""
 "pagină! Altfel, linkurile din frontend ar putea fi întrerupte!"
 
 #: admin/partials/metaboxes.php:559 admin/partials/metaboxes.php:587
-#: public/d2g-connect-shortcodes.php:2930
+#: public/d2g-connect-shortcodes.php:2958
 msgid "make a selection"
 msgstr "face o selecție"
 
@@ -2365,12 +2366,12 @@ msgstr "Confirmare pentru un lead (formular pentru link prin e-mail)"
 msgid "Define which email this template is for."
 msgstr "Definiți pentru ce email este acest șablon."
 
-#: includes/class-d2g-connect-activator.php:98
+#: includes/class-d2g-connect-activator.php:89
 msgid "Patient"
 msgstr "Pacient"
 
 #: includes/class-d2g-connect-doctor-sync.php:172
-#: public/d2g-connect-shortcodes.php:255
+#: public/d2g-connect-shortcodes.php:258
 msgid "City"
 msgstr "Oraș"
 
@@ -2383,7 +2384,7 @@ msgid "E-mail advice price"
 msgstr "Preț consultanță prin e-mail"
 
 #: includes/class-d2g-connect-doctor-sync.php:181
-#: public/d2g-connect-shortcodes.php:807
+#: public/d2g-connect-shortcodes.php:810
 msgid "Video consultation price"
 msgstr "Preț consultație video"
 
@@ -2410,7 +2411,7 @@ msgstr ""
 "vă puteți vedea programările și dosarele medicale în contul dumneavoastră."
 
 #: includes/class-d2g-connect-email-verification.php:128
-#: public/template-functions.php:1972
+#: public/template-functions.php:1970
 msgid "Confirm my e-mail address"
 msgstr "Confirmă adresa mea de e-mail"
 
@@ -2419,11 +2420,11 @@ msgstr "Confirmă adresa mea de e-mail"
 msgid "The link works once and for %d days."
 msgstr "Linkul poate fi folosit o singură dată. Valabilitate în zile: %d."
 
-#: includes/class-d2g-connect-email-verification.php:133
+#: includes/class-d2g-connect-email-verification.php:134
 msgid "Please confirm your e-mail address"
 msgstr "Vă rugăm să confirmați adresa de e-mail"
 
-#: includes/class-d2g-connect-email-verification.php:142
+#: includes/class-d2g-connect-email-verification.php:143
 msgid ""
 "Please confirm your e-mail address first. We have sent you an e-mail with a "
 "confirmation link. After that you will see your appointments and medical "
@@ -2433,15 +2434,15 @@ msgstr ""
 "un link de confirmare. După aceea veți vedea aici programările și dosarele "
 "dumneavoastră medicale."
 
-#: includes/class-d2g-connect-email-verification.php:149
+#: includes/class-d2g-connect-email-verification.php:150
 msgid "Send the confirmation e-mail again"
 msgstr "Trimite din nou e-mailul de confirmare"
 
-#: includes/class-d2g-connect-email-verification.php:164
+#: includes/class-d2g-connect-email-verification.php:165
 msgid "Thank you, your e-mail address is confirmed."
 msgstr "Vă mulțumim, adresa dumneavoastră de e-mail este confirmată."
 
-#: includes/class-d2g-connect-email-verification.php:166
+#: includes/class-d2g-connect-email-verification.php:167
 msgid ""
 "This confirmation link is no longer valid. Please log in and request a new "
 "one."
@@ -2449,11 +2450,11 @@ msgstr ""
 "Acest link de confirmare nu mai este valabil. Vă rugăm să vă autentificați "
 "și să solicitați unul nou."
 
-#: includes/class-d2g-connect-email-verification.php:169
+#: includes/class-d2g-connect-email-verification.php:170
 msgid "We have sent you a new confirmation e-mail."
 msgstr "V-am trimis un nou e-mail de confirmare."
 
-#: includes/class-d2g-connect-email-verification.php:171
+#: includes/class-d2g-connect-email-verification.php:172
 msgid "The confirmation e-mail could not be sent. Please try again later."
 msgstr ""
 "E-mailul de confirmare nu a putut fi trimis. Vă rugăm să încercați din nou "
@@ -2546,7 +2547,7 @@ msgid "Sending…"
 msgstr "Se trimite…"
 
 #: includes/class-d2g-connect-lead-form.php:216
-#: public/template-functions.php:1932
+#: public/template-functions.php:1930
 msgid "Close"
 msgstr "Închide"
 
@@ -2563,7 +2564,7 @@ msgid "Privacy statement"
 msgstr "Declarația de confidențialitate"
 
 #: includes/class-d2g-connect-lead-form.php:296
-#: public/template-functions.php:1219
+#: public/template-functions.php:1217
 msgid "I want to sign up for the newsletter"
 msgstr "Vreau să mă abonez la newsletter"
 
@@ -2649,7 +2650,7 @@ msgid "The patient account could not be deleted."
 msgstr "Contul de pacient nu a putut fi șters."
 
 #: public/class-d2g-connect-public.php:167
-#: public/d2g-connect-shortcodes.php:993
+#: public/d2g-connect-shortcodes.php:996
 msgid "Unavailable"
 msgstr "Indisponibil"
 
@@ -2687,37 +2688,37 @@ msgid "Update Rule"
 msgstr "Actualizează regula"
 
 #: public/class-d2g-connect-public.php:176
-#: public/d2g-connect-shortcodes.php:938
+#: public/d2g-connect-shortcodes.php:941
 msgid "Sunday"
 msgstr "Duminică"
 
 #: public/class-d2g-connect-public.php:177
-#: public/d2g-connect-shortcodes.php:932
+#: public/d2g-connect-shortcodes.php:935
 msgid "Monday"
 msgstr "Luni"
 
 #: public/class-d2g-connect-public.php:178
-#: public/d2g-connect-shortcodes.php:933
+#: public/d2g-connect-shortcodes.php:936
 msgid "Tuesday"
 msgstr "Marți"
 
 #: public/class-d2g-connect-public.php:179
-#: public/d2g-connect-shortcodes.php:934
+#: public/d2g-connect-shortcodes.php:937
 msgid "Wednesday"
 msgstr "Miercuri"
 
 #: public/class-d2g-connect-public.php:180
-#: public/d2g-connect-shortcodes.php:935
+#: public/d2g-connect-shortcodes.php:938
 msgid "Thursday"
 msgstr "Joi"
 
 #: public/class-d2g-connect-public.php:181
-#: public/d2g-connect-shortcodes.php:936
+#: public/d2g-connect-shortcodes.php:939
 msgid "Friday"
 msgstr "Vineri"
 
 #: public/class-d2g-connect-public.php:182
-#: public/d2g-connect-shortcodes.php:937
+#: public/d2g-connect-shortcodes.php:940
 msgid "Saturday"
 msgstr "Sâmbătă"
 
@@ -2742,12 +2743,12 @@ msgid "Last"
 msgstr "Ultima"
 
 #: public/class-d2g-connect-public.php:188
-#: public/d2g-connect-shortcodes.php:1176
+#: public/d2g-connect-shortcodes.php:1179
 msgid "between"
 msgstr "între"
 
 #: public/class-d2g-connect-public.php:189
-#: public/d2g-connect-shortcodes.php:1176
+#: public/d2g-connect-shortcodes.php:1179
 msgid "and"
 msgstr "și"
 
@@ -2800,12 +2801,12 @@ msgid "The end date cannot be before the start date."
 msgstr "Data de sfârșit nu poate fi înaintea datei de început."
 
 #: public/class-d2g-connect-public.php:203
-#: public/d2g-connect-shortcodes.php:860
+#: public/d2g-connect-shortcodes.php:863
 msgid "Add"
 msgstr "Adaugă"
 
 #: public/class-d2g-connect-public.php:204
-#: public/class-d2g-connect-public.php:1155
+#: public/class-d2g-connect-public.php:1160
 msgid "Please enter a valid video consultation price and currency first."
 msgstr ""
 "Vă rugăm să introduceți mai întâi un preț și o monedă valide pentru "
@@ -2813,7 +2814,7 @@ msgstr ""
 
 #: public/class-d2g-connect-public.php:205
 msgid ""
-"Your bookking rules have been saved, it can take up to 24hours to become "
+"Your booking rules have been saved, it can take up to 24 hours to become "
 "active."
 msgstr ""
 "Regulile dumneavoastră de rezervare au fost salvate, poate dura până la 24 "
@@ -2844,7 +2845,7 @@ msgid "Your appointment"
 msgstr "Programarea dumneavoastră"
 
 #: public/class-d2g-connect-public.php:244
-#: public/d2g-connect-shortcodes.php:2499
+#: public/d2g-connect-shortcodes.php:2514
 msgid "Please fill in all marked fields. "
 msgstr "Vă rugăm să completați toate câmpurile marcate."
 
@@ -2872,14 +2873,14 @@ msgstr ""
 msgid "Click here to manage your appointment."
 msgstr "Faceți clic aici pentru a vă gestiona programarea."
 
-#: public/class-d2g-connect-public.php:250 public/template-functions.php:1784
+#: public/class-d2g-connect-public.php:250 public/template-functions.php:1782
 msgid "pay now"
 msgstr "Plătește acum"
 
 #: public/class-d2g-connect-public.php:251
 msgid ""
-"There has been an error, please try an other slot or try later. In case of "
-"futher issues, please contact the support."
+"There has been an error, please try another slot or try later. In case of "
+"further issues, please contact the support."
 msgstr ""
 "A apărut o eroare, vă rugăm să încercați o altă zi/oră sau să încercați mai "
 "târziu. În cazul unor probleme suplimentare, vă rugăm să contactați "
@@ -2926,8 +2927,8 @@ msgid "Please verify that you are not a robot."
 msgstr "Vă rugăm să confirmați că nu sunteți un robot."
 
 #: public/class-d2g-connect-public.php:327
-#: public/class-d2g-connect-public.php:762
-#: public/class-d2g-connect-public.php:769
+#: public/class-d2g-connect-public.php:767
+#: public/class-d2g-connect-public.php:774
 msgid "Cancellation request for appointment."
 msgstr "Cerere de anulare a programării."
 
@@ -2973,7 +2974,7 @@ msgstr "Parola ta este bună!"
 msgid "Your password is strong!"
 msgstr "Parola ta este puternică!"
 
-#: public/class-d2g-connect-public.php:534
+#: public/class-d2g-connect-public.php:540
 msgid ""
 "We are very sorry but we could not find any doctors for your search query. "
 "Please try using less filters to find a suitable doctor."
@@ -2982,83 +2983,83 @@ msgstr ""
 "dumneavoastră. Vă rugăm să încercați să folosiți mai puține filtre pentru a "
 "găsi un medic potrivit."
 
-#: public/class-d2g-connect-public.php:688
+#: public/class-d2g-connect-public.php:693
 msgid "Someone has requested a password reset."
 msgstr "Cineva a solicitat o resetare a parolei."
 
-#: public/class-d2g-connect-public.php:689
+#: public/class-d2g-connect-public.php:694
 msgid "Website name: "
 msgstr "Nume site:"
 
-#: public/class-d2g-connect-public.php:690
+#: public/class-d2g-connect-public.php:695
 msgid "User name: "
 msgstr "Nume de utilizator:"
 
-#: public/class-d2g-connect-public.php:691
+#: public/class-d2g-connect-public.php:696
 msgid ""
 "If this was not intended, simply ignore this e-mail. Nothing will happen. "
 msgstr ""
 "Dacă acest lucru nu a fost intenționat, pur și simplu ignorați acest e-mail. "
 "Nu se va întâmpla nimic."
 
-#: public/class-d2g-connect-public.php:692
+#: public/class-d2g-connect-public.php:697
 msgid "To reset your password, visit the following address: "
 msgstr "Pentru a vă reseta parola, vizitați următoarea adresă:"
 
-#: public/class-d2g-connect-public.php:717
+#: public/class-d2g-connect-public.php:722
 msgid "Security check failed."
 msgstr "Verificarea de securitate a eșuat."
 
-#: public/class-d2g-connect-public.php:753
-#: public/class-d2g-profile-data.php:194 public/template-functions.php:1757
+#: public/class-d2g-connect-public.php:758
+#: public/class-d2g-profile-data.php:193 public/template-functions.php:1755
 msgid " at "
 msgstr "la"
 
-#: public/class-d2g-connect-public.php:773
+#: public/class-d2g-connect-public.php:778
 msgid "use IBAN from where the payment was done"
 msgstr "utilizați IBAN-ul de unde a fost efectuată plata"
 
-#: public/class-d2g-connect-public.php:774
+#: public/class-d2g-connect-public.php:779
 msgid "use BIC from where the payment was done"
 msgstr "utilizați BIC de unde s-a efectuat plata"
 
-#: public/class-d2g-connect-public.php:843
-#: public/class-d2g-connect-public.php:872
+#: public/class-d2g-connect-public.php:848
+#: public/class-d2g-connect-public.php:877
 msgid "Login failed"
 msgstr "Autentificare eșuată"
 
-#: public/class-d2g-connect-public.php:846
+#: public/class-d2g-connect-public.php:851
 msgid "A wrong login hash has been sent"
 msgstr "O parolă de autentificare greșită a fost trimisă"
 
-#: public/class-d2g-connect-public.php:849
+#: public/class-d2g-connect-public.php:854
 msgid "The link is not valid anymore"
 msgstr "Linkul nu mai este valabil"
 
-#: public/class-d2g-connect-public.php:1108
-#: public/class-d2g-connect-public.php:1369
+#: public/class-d2g-connect-public.php:1113
+#: public/class-d2g-connect-public.php:1374
 msgid "Booking rules are managed in doctor2go.online."
 msgstr "Regulile de rezervare sunt gestionate în doctor2go.online."
 
-#: public/class-d2g-connect-public.php:1229
+#: public/class-d2g-connect-public.php:1234
 msgid "Remote request failed."
 msgstr "Cererea către server a eșuat."
 
-#: public/class-d2g-connect-public.php:1242
-#: public/class-d2g-connect-public.php:1262
-#: public/class-d2g-connect-public.php:1349
+#: public/class-d2g-connect-public.php:1247
+#: public/class-d2g-connect-public.php:1267
+#: public/class-d2g-connect-public.php:1354
 msgid "API returned an unexpected status code."
 msgstr "API-ul a returnat un cod de stare neașteptat."
 
-#: public/class-d2g-connect-public.php:1254
+#: public/class-d2g-connect-public.php:1259
 msgid "Booking rules updated successfully."
 msgstr "Regulile de rezervare au fost actualizate cu succes."
 
-#: public/class-d2g-connect-public.php:1278
+#: public/class-d2g-connect-public.php:1283
 msgid "Invalid vacation periods."
 msgstr "Perioade de concediu invalide."
 
-#: public/class-d2g-connect-public.php:1292
+#: public/class-d2g-connect-public.php:1297
 msgid ""
 "Every vacation period needs a valid start and end date, the end date cannot "
 "be before the start date."
@@ -3066,15 +3067,15 @@ msgstr ""
 "Fiecare perioadă de concediu are nevoie de o dată de început și de sfârșit "
 "valide; data de sfârșit nu poate fi înaintea celei de început."
 
-#: public/class-d2g-connect-public.php:1317
+#: public/class-d2g-connect-public.php:1322
 msgid "Doctor token not found."
 msgstr "Tokenul medicului nu a fost găsit."
 
-#: public/class-d2g-connect-public.php:1356
+#: public/class-d2g-connect-public.php:1361
 msgid "The online practice software could not save the vacation periods."
 msgstr "Software-ul de cabinet online nu a putut salva perioadele de concediu."
 
-#: public/class-d2g-connect-public.php:1391
+#: public/class-d2g-connect-public.php:1396
 msgid ""
 "The vacation periods were saved, but could not be sent to the online "
 "practice software."
@@ -3082,124 +3083,124 @@ msgstr ""
 "Perioadele de concediu au fost salvate, dar nu au putut fi trimise către "
 "software-ul de cabinet online."
 
-#: public/class-d2g-connect-public.php:1400
+#: public/class-d2g-connect-public.php:1405
 msgid "Your vacation periods have been saved."
 msgstr "Perioadele dumneavoastră de concediu au fost salvate."
 
-#: public/class-d2g-profile-data.php:194
+#: public/class-d2g-profile-data.php:193
 msgid "First availability"
 msgstr "Prima disponibilitate"
 
-#: public/d2g-connect-shortcodes.php:73
+#: public/d2g-connect-shortcodes.php:76
 msgid "Please log in to edit your profile."
 msgstr "Vă rugăm să vă autentificați pentru a vă edita profilul."
 
-#: public/d2g-connect-shortcodes.php:86
+#: public/d2g-connect-shortcodes.php:89
 msgid "No doctor profile found that you are allowed to edit."
 msgstr ""
 "Nu a fost găsit niciun profil de medic pe care aveți permisiunea să-l "
 "editați."
 
-#: public/d2g-connect-shortcodes.php:160 public/d2g-connect-shortcodes.php:1235
+#: public/d2g-connect-shortcodes.php:163 public/d2g-connect-shortcodes.php:1238
 msgid "save as draft"
 msgstr "salvează ca ciornă"
 
-#: public/d2g-connect-shortcodes.php:163 public/d2g-connect-shortcodes.php:1238
+#: public/d2g-connect-shortcodes.php:166 public/d2g-connect-shortcodes.php:1241
 msgid "publish profile"
 msgstr "publică profilul"
 
-#: public/d2g-connect-shortcodes.php:167 public/d2g-connect-shortcodes.php:1242
+#: public/d2g-connect-shortcodes.php:170 public/d2g-connect-shortcodes.php:1245
 msgid "save profile"
 msgstr "salvează profilul"
 
-#: public/d2g-connect-shortcodes.php:170 public/d2g-connect-shortcodes.php:1245
+#: public/d2g-connect-shortcodes.php:173 public/d2g-connect-shortcodes.php:1248
 msgid "unpublish profile"
 msgstr "retrage profilul"
 
-#: public/d2g-connect-shortcodes.php:174 public/d2g-connect-shortcodes.php:1249
+#: public/d2g-connect-shortcodes.php:177 public/d2g-connect-shortcodes.php:1252
 msgid "preview profile"
 msgstr "previzualizează profilul"
 
-#: public/d2g-connect-shortcodes.php:183
+#: public/d2g-connect-shortcodes.php:186
 msgid "Basic personal information"
 msgstr "Informații personale de bază"
 
-#: public/d2g-connect-shortcodes.php:188
+#: public/d2g-connect-shortcodes.php:191
 msgid "Education & working experience"
 msgstr "Educație și experiență profesională"
 
-#: public/d2g-connect-shortcodes.php:194
+#: public/d2g-connect-shortcodes.php:197
 msgid "Booking rules (availabilities & prices)"
 msgstr "Reguli de rezervare (disponibilități și prețuri)"
 
-#: public/d2g-connect-shortcodes.php:202
+#: public/d2g-connect-shortcodes.php:205
 msgid "Back to the dashboard"
 msgstr "Înapoi la panou"
 
-#: public/d2g-connect-shortcodes.php:225 public/d2g-connect-shortcodes.php:227
+#: public/d2g-connect-shortcodes.php:228 public/d2g-connect-shortcodes.php:230
 msgid "First name *"
 msgstr "Prenume *"
 
-#: public/d2g-connect-shortcodes.php:230 public/d2g-connect-shortcodes.php:232
+#: public/d2g-connect-shortcodes.php:233 public/d2g-connect-shortcodes.php:235
 msgid "Last name *"
 msgstr "Nume *"
 
-#: public/d2g-connect-shortcodes.php:235 public/d2g-connect-shortcodes.php:237
+#: public/d2g-connect-shortcodes.php:238 public/d2g-connect-shortcodes.php:240
 msgid "Title *"
 msgstr "Titlu *"
 
-#: public/d2g-connect-shortcodes.php:240 public/d2g-connect-shortcodes.php:242
+#: public/d2g-connect-shortcodes.php:243 public/d2g-connect-shortcodes.php:245
 msgid "Display name"
 msgstr "Nume afișat"
 
-#: public/d2g-connect-shortcodes.php:250
+#: public/d2g-connect-shortcodes.php:253
 msgid "Zip"
 msgstr "Cod poștal"
 
-#: public/d2g-connect-shortcodes.php:257
+#: public/d2g-connect-shortcodes.php:260
 msgid "City *"
 msgstr "Oraș *"
 
-#: public/d2g-connect-shortcodes.php:260
+#: public/d2g-connect-shortcodes.php:263
 msgid "Country *"
 msgstr "Țară *"
 
-#: public/d2g-connect-shortcodes.php:284
+#: public/d2g-connect-shortcodes.php:287
 msgid ""
 "Practice phone number (optional but recommended for use with a reception)"
 msgstr ""
 "Număr de telefon al cabinetului (opțional, dar recomandat dacă aveți "
 "recepție)"
 
-#: public/d2g-connect-shortcodes.php:286
+#: public/d2g-connect-shortcodes.php:289
 msgid "Tel "
 msgstr "Tel "
 
-#: public/d2g-connect-shortcodes.php:289
+#: public/d2g-connect-shortcodes.php:292
 msgid "Mobile phone number  (optional)"
 msgstr "Număr de telefon mobil (opțional)"
 
-#: public/d2g-connect-shortcodes.php:291
+#: public/d2g-connect-shortcodes.php:294
 msgid "Mobile "
 msgstr "Mobil "
 
-#: public/d2g-connect-shortcodes.php:294 public/d2g-connect-shortcodes.php:296
+#: public/d2g-connect-shortcodes.php:297 public/d2g-connect-shortcodes.php:299
 msgid "E-mail *"
 msgstr "E-mail *"
 
-#: public/d2g-connect-shortcodes.php:327
-msgid "I offer subtitles (this is standard function with in webcamconsult)"
+#: public/d2g-connect-shortcodes.php:330
+msgid "I offer subtitles (this is a standard function within webcamconsult)"
 msgstr "Ofer subtitrări (aceasta este o funcție standard în webcamconsult)"
 
-#: public/d2g-connect-shortcodes.php:336
+#: public/d2g-connect-shortcodes.php:339
 msgid "Fields of study"
 msgstr "Domenii de specialitate"
 
-#: public/d2g-connect-shortcodes.php:364
+#: public/d2g-connect-shortcodes.php:367
 msgid "Profile image"
 msgstr "Imagine de profil"
 
-#: public/d2g-connect-shortcodes.php:370
+#: public/d2g-connect-shortcodes.php:373
 msgid ""
 "To upload your image you first need to choose one and than save your "
 "profile. The image will be displayed after the pagereload."
@@ -3207,25 +3208,25 @@ msgstr ""
 "Pentru a încărca imaginea, alegeți-o mai întâi și apoi salvați profilul. "
 "Imaginea va fi afișată după reîncărcarea paginii."
 
-#: public/d2g-connect-shortcodes.php:374
+#: public/d2g-connect-shortcodes.php:377
 msgid "Before you can upload a new image, please first delete the old one."
 msgstr ""
 "Înainte de a încărca o imagine nouă, vă rugăm să o ștergeți mai întâi pe cea "
 "veche."
 
-#: public/d2g-connect-shortcodes.php:386
+#: public/d2g-connect-shortcodes.php:389
 msgid "Registration information"
 msgstr "Informații de înregistrare"
 
-#: public/d2g-connect-shortcodes.php:392
+#: public/d2g-connect-shortcodes.php:395
 msgid "Registration number "
 msgstr "Număr de înregistrare "
 
-#: public/d2g-connect-shortcodes.php:408
+#: public/d2g-connect-shortcodes.php:411
 msgid "About yourself"
 msgstr "Despre dumneavoastră"
 
-#: public/d2g-connect-shortcodes.php:412
+#: public/d2g-connect-shortcodes.php:415
 msgid ""
 "Please provide a brief biography highlighting your background and strengths "
 "for visitors."
@@ -3233,43 +3234,43 @@ msgstr ""
 "Vă rugăm să oferiți o scurtă biografie care să evidențieze pentru vizitatori "
 "pregătirea și punctele dumneavoastră forte."
 
-#: public/d2g-connect-shortcodes.php:457
+#: public/d2g-connect-shortcodes.php:460
 msgid "education"
 msgstr "educație"
 
-#: public/d2g-connect-shortcodes.php:462 public/d2g-connect-shortcodes.php:556
+#: public/d2g-connect-shortcodes.php:465 public/d2g-connect-shortcodes.php:559
 msgid "start & end date"
 msgstr "data de început și de sfârșit"
 
-#: public/d2g-connect-shortcodes.php:539
+#: public/d2g-connect-shortcodes.php:542
 msgid "add an extra education"
 msgstr "adăugați o educație suplimentară"
 
-#: public/d2g-connect-shortcodes.php:551
+#: public/d2g-connect-shortcodes.php:554
 msgid "working experience"
 msgstr "experiență profesională"
 
-#: public/d2g-connect-shortcodes.php:635
+#: public/d2g-connect-shortcodes.php:638
 msgid "add an extra working experience"
 msgstr "adăugați o experiență profesională suplimentară"
 
-#: public/d2g-connect-shortcodes.php:645
+#: public/d2g-connect-shortcodes.php:648
 msgid "publications"
 msgstr "publicații"
 
-#: public/d2g-connect-shortcodes.php:745
+#: public/d2g-connect-shortcodes.php:748
 msgid "Code for booking calendar"
 msgstr "Cod pentru calendarul de rezervări"
 
-#: public/d2g-connect-shortcodes.php:748
+#: public/d2g-connect-shortcodes.php:751
 msgid "Shortcode or iframe for booking calendar"
 msgstr "Shortcode sau iframe pentru calendarul de rezervări"
 
-#: public/d2g-connect-shortcodes.php:758
+#: public/d2g-connect-shortcodes.php:761
 msgid "Payment & extra consult settings"
 msgstr "Setări de plată și consultații suplimentare"
 
-#: public/d2g-connect-shortcodes.php:762
+#: public/d2g-connect-shortcodes.php:765
 msgid ""
 "Tariffs for the booking calendar are configured in your Webcamconsult / "
 "Doctor2Go dashboard, as outlined in the Getting Started guide. However, "
@@ -3281,35 +3282,35 @@ msgstr ""
 "Totuși, prețurile pentru consultanța prin e-mail și consultațiile fără "
 "programare trebuie setate separat aici, deoarece sunt consultații speciale."
 
-#: public/d2g-connect-shortcodes.php:767
+#: public/d2g-connect-shortcodes.php:770
 msgid "Walk-in price & currency"
 msgstr "Preț și monedă consultație fără programare"
 
-#: public/d2g-connect-shortcodes.php:771
+#: public/d2g-connect-shortcodes.php:774
 msgid "Walk-In price"
 msgstr "Preț consultație fără programare"
 
-#: public/d2g-connect-shortcodes.php:785
+#: public/d2g-connect-shortcodes.php:788
 msgid "Email advice price & currency"
 msgstr "Preț și monedă consultanță prin e-mail"
 
-#: public/d2g-connect-shortcodes.php:789
+#: public/d2g-connect-shortcodes.php:792
 msgid "Written consult price"
 msgstr "Preț consultație scrisă"
 
-#: public/d2g-connect-shortcodes.php:803
+#: public/d2g-connect-shortcodes.php:806
 msgid "Standard video consultation price & currency"
 msgstr "Preț standard și monedă pentru consultația video"
 
-#: public/d2g-connect-shortcodes.php:826
+#: public/d2g-connect-shortcodes.php:829
 msgid "I offer a free intake call"
 msgstr "Ofer o convorbire inițială gratuită"
 
-#: public/d2g-connect-shortcodes.php:836
+#: public/d2g-connect-shortcodes.php:839
 msgid "Holiday settings"
 msgstr "Setări concediu"
 
-#: public/d2g-connect-shortcodes.php:840
+#: public/d2g-connect-shortcodes.php:843
 msgid ""
 "Enter your next holiday here to block e-mail consults and to show a notice "
 "on your detail page during your absence."
@@ -3318,115 +3319,115 @@ msgstr ""
 "și pentru a afișa un anunț pe pagina dumneavoastră de detaliu pe durata "
 "absenței."
 
-#: public/d2g-connect-shortcodes.php:849
+#: public/d2g-connect-shortcodes.php:852
 msgid "Add vacation period"
 msgstr "Adăugați o perioadă de concediu"
 
-#: public/d2g-connect-shortcodes.php:852
+#: public/d2g-connect-shortcodes.php:855
 msgid "Start date"
 msgstr "Data de început"
 
-#: public/d2g-connect-shortcodes.php:856
+#: public/d2g-connect-shortcodes.php:859
 msgid "End date"
 msgstr "Data de sfârșit"
 
-#: public/d2g-connect-shortcodes.php:866
+#: public/d2g-connect-shortcodes.php:869
 msgid "No vacation periods added yet."
 msgstr "Nu a fost adăugată încă nicio perioadă de concediu."
 
-#: public/d2g-connect-shortcodes.php:871
+#: public/d2g-connect-shortcodes.php:874
 msgid "Save vacation periods"
 msgstr "Salvați perioadele de concediu"
 
-#: public/d2g-connect-shortcodes.php:881 public/d2g-connect-shortcodes.php:1179
-#: public/d2g-connect-shortcodes.php:1208
+#: public/d2g-connect-shortcodes.php:884 public/d2g-connect-shortcodes.php:1182
+#: public/d2g-connect-shortcodes.php:1211
 msgid "Remove"
 msgstr "Eliminați"
 
-#: public/d2g-connect-shortcodes.php:952
+#: public/d2g-connect-shortcodes.php:955
 msgid "Simple Availability Settings"
 msgstr "Setări simple de disponibilitate"
 
-#: public/d2g-connect-shortcodes.php:956 public/d2g-connect-shortcodes.php:2928
+#: public/d2g-connect-shortcodes.php:959 public/d2g-connect-shortcodes.php:2956
 msgid "Timezone"
 msgstr "Fus orar"
 
-#: public/d2g-connect-shortcodes.php:1002
-#: public/d2g-connect-shortcodes.php:1191
+#: public/d2g-connect-shortcodes.php:1005
+#: public/d2g-connect-shortcodes.php:1194
 msgid "Updates are processed overnight and active the next day."
 msgstr "Actualizările sunt procesate peste noapte și devin active a doua zi."
 
-#: public/d2g-connect-shortcodes.php:1004
-#: public/d2g-connect-shortcodes.php:1194
+#: public/d2g-connect-shortcodes.php:1007
+#: public/d2g-connect-shortcodes.php:1197
 msgid "Update availabilities"
 msgstr "Actualizați disponibilitățile"
 
-#: public/d2g-connect-shortcodes.php:1006
-#: public/d2g-connect-shortcodes.php:1196
+#: public/d2g-connect-shortcodes.php:1009
+#: public/d2g-connect-shortcodes.php:1199
 msgid "Loading..."
 msgstr "Se încarcă..."
 
-#: public/d2g-connect-shortcodes.php:1145
+#: public/d2g-connect-shortcodes.php:1148
 msgid "e.g. 40 or 40.50"
 msgstr "de ex. 40 sau 40.50"
 
-#: public/d2g-connect-shortcodes.php:1176
+#: public/d2g-connect-shortcodes.php:1179
 msgid "Weekly interval:"
 msgstr "Interval săptămânal:"
 
-#: public/d2g-connect-shortcodes.php:1230
+#: public/d2g-connect-shortcodes.php:1233
 msgid "We are checking your data, this might take a while"
 msgstr "Vă verificăm datele, acest lucru poate dura puțin"
 
-#: public/d2g-connect-shortcodes.php:1429
+#: public/d2g-connect-shortcodes.php:1432
 msgid "load more"
 msgstr "încarcă mai mult"
 
-#: public/d2g-connect-shortcodes.php:1642
+#: public/d2g-connect-shortcodes.php:1645
 msgid "Find your dermatologist"
 msgstr "Găsiți-vă dermatologul"
 
-#: public/d2g-connect-shortcodes.php:1649
+#: public/d2g-connect-shortcodes.php:1652
 msgid "all specialties"
 msgstr "toate specialitățile"
 
-#: public/d2g-connect-shortcodes.php:1662
+#: public/d2g-connect-shortcodes.php:1665
 msgid "all countries"
 msgstr "toate țările"
 
-#: public/d2g-connect-shortcodes.php:1675
+#: public/d2g-connect-shortcodes.php:1678
 msgid "all languages"
 msgstr "toate limbile"
 
-#: public/d2g-connect-shortcodes.php:1688
+#: public/d2g-connect-shortcodes.php:1691
 msgid "all consult types"
 msgstr "toate tipurile de consultații"
 
-#: public/d2g-connect-shortcodes.php:1690
+#: public/d2g-connect-shortcodes.php:1693
 msgid "email consult"
 msgstr "consultanță prin e-mail"
 
-#: public/d2g-connect-shortcodes.php:1693
+#: public/d2g-connect-shortcodes.php:1696
 msgid "video consult"
 msgstr "consultație video"
 
-#: public/d2g-connect-shortcodes.php:1696
+#: public/d2g-connect-shortcodes.php:1699
 msgid "walkin video consult"
 msgstr "consultație video fără programare"
 
-#: public/d2g-connect-shortcodes.php:1703 public/template-functions.php:1856
+#: public/d2g-connect-shortcodes.php:1706 public/template-functions.php:1854
 msgid "Doctor name"
 msgstr "Nume doctor"
 
-#: public/d2g-connect-shortcodes.php:1718
+#: public/d2g-connect-shortcodes.php:1721
 msgid "Reset search"
 msgstr "Resetați căutarea"
 
-#: public/d2g-connect-shortcodes.php:1725
+#: public/d2g-connect-shortcodes.php:1728
 msgid "Found doctors:"
 msgstr "Medici găsiți:"
 
-#: public/d2g-connect-shortcodes.php:1756
+#: public/d2g-connect-shortcodes.php:1759
 msgid ""
 "We are sorry, but we could not find any doctors for your search criteria, "
 "please refine your search."
@@ -3434,22 +3435,22 @@ msgstr ""
 "Ne pare rău, dar nu am găsit niciun medic pentru criteriile dumneavoastră de "
 "căutare, vă rugăm să rafinați căutarea."
 
-#: public/d2g-connect-shortcodes.php:1811
-#: public/d2g-connect-shortcodes.php:1849
-#: public/d2g-connect-shortcodes.php:1888
-#: public/d2g-connect-shortcodes.php:1927
+#: public/d2g-connect-shortcodes.php:1814
+#: public/d2g-connect-shortcodes.php:1852
+#: public/d2g-connect-shortcodes.php:1891
+#: public/d2g-connect-shortcodes.php:1930
 msgid "You must pass a doctor profile ID"
 msgstr "Trebuie să transmiteți un ID de profil de medic"
 
-#: public/d2g-connect-shortcodes.php:1815
+#: public/d2g-connect-shortcodes.php:1818
 msgid "view doctor"
 msgstr "vezi medicul"
 
-#: public/d2g-connect-shortcodes.php:1950
+#: public/d2g-connect-shortcodes.php:1953
 msgid "You are logged in"
 msgstr "Sunteți autentificat"
 
-#: public/d2g-connect-shortcodes.php:1959
+#: public/d2g-connect-shortcodes.php:1962
 msgid ""
 "You either have entered a wrong username or password, please try again or "
 "click on lost password to reset your password."
@@ -3458,53 +3459,53 @@ msgstr ""
 "încercați din nou sau să faceți clic pe „Ați uitat parola?” pentru a o "
 "reseta."
 
-#: public/d2g-connect-shortcodes.php:1961
+#: public/d2g-connect-shortcodes.php:1964
 msgid "You have logged out from this website."
 msgstr "V-ați deconectat de pe acest site."
 
-#: public/d2g-connect-shortcodes.php:1979
-#: public/d2g-connect-shortcodes.php:2086
-#: public/d2g-connect-shortcodes.php:2154
+#: public/d2g-connect-shortcodes.php:1982
+#: public/d2g-connect-shortcodes.php:2089
+#: public/d2g-connect-shortcodes.php:2157
 msgid "Security check failed. Please reload the page and try again."
 msgstr ""
 "Verificarea de securitate a eșuat. Vă rugăm să reîncărcați pagina și să "
 "încercați din nou."
 
-#: public/d2g-connect-shortcodes.php:1995
+#: public/d2g-connect-shortcodes.php:1998
 #: public/templates/email-advice/standard-derma-email-adv-form.php:53
 msgid "Enter your email address"
 msgstr "Introduceți adresa de e-mail"
 
-#: public/d2g-connect-shortcodes.php:2000
+#: public/d2g-connect-shortcodes.php:2003
 msgid "Enter your password"
 msgstr "Introduceți parola"
 
-#: public/d2g-connect-shortcodes.php:2028
+#: public/d2g-connect-shortcodes.php:2031
 msgid "Remember Me"
 msgstr "Ține-mă minte"
 
-#: public/d2g-connect-shortcodes.php:2036
+#: public/d2g-connect-shortcodes.php:2039
 msgid "Lost password?"
 msgstr "Ați uitat parola?"
 
-#: public/d2g-connect-shortcodes.php:2039
+#: public/d2g-connect-shortcodes.php:2042
 msgid "Register as patient"
 msgstr "Înregistrare ca pacient"
 
-#: public/d2g-connect-shortcodes.php:2063
-#: public/d2g-connect-shortcodes.php:2138
+#: public/d2g-connect-shortcodes.php:2066
+#: public/d2g-connect-shortcodes.php:2141
 msgid "You are already logged in."
 msgstr "Sunteți deja autentificat."
 
-#: public/d2g-connect-shortcodes.php:2073
+#: public/d2g-connect-shortcodes.php:2076
 msgid "Invalid username or email address"
 msgstr "Nume de utilizator sau adresă de e-mail invalidă"
 
-#: public/d2g-connect-shortcodes.php:2120
+#: public/d2g-connect-shortcodes.php:2123
 msgid "Get New Password"
 msgstr "Obțineți o parolă nouă"
 
-#: public/d2g-connect-shortcodes.php:2143
+#: public/d2g-connect-shortcodes.php:2146
 msgid ""
 "Invalid password reset request. Please check your email for the correct link."
 msgstr ""
@@ -3519,11 +3520,11 @@ msgstr "Vă rugăm să introduceți parola nouă de două ori."
 msgid "Passwords do not match. Please try again."
 msgstr "Parolele nu se potrivesc. Vă rugăm să încercați din nou."
 
-#: public/d2g-connect-shortcodes.php:2175
+#: public/d2g-connect-shortcodes.php:2180
 msgid "Invalid password reset link. Please request a new one."
 msgstr "Link de resetare a parolei invalid. Vă rugăm să solicitați unul nou."
 
-#: public/d2g-connect-shortcodes.php:2189
+#: public/d2g-connect-shortcodes.php:2194
 msgid ""
 "Your password has been reset successfully. Click on the following link to "
 "login"
@@ -3531,107 +3532,107 @@ msgstr ""
 "Parola a fost resetată cu succes. Faceți clic pe linkul următor pentru a vă "
 "autentifica"
 
-#: public/d2g-connect-shortcodes.php:2214
+#: public/d2g-connect-shortcodes.php:2223
 msgid "New Password"
 msgstr "Parolă nouă"
 
-#: public/d2g-connect-shortcodes.php:2226
+#: public/d2g-connect-shortcodes.php:2237
 msgid "Confirm New Password"
 msgstr "Confirmați parola nouă"
 
-#: public/d2g-connect-shortcodes.php:2237
+#: public/d2g-connect-shortcodes.php:2248
 msgid "Reset Password"
 msgstr "Resetează parola"
 
-#: public/d2g-connect-shortcodes.php:2264
+#: public/d2g-connect-shortcodes.php:2275
 msgid "Security check failed. Please refresh the page."
 msgstr "Verificarea de securitate a eșuat. Vă rugăm să reîmprospătați pagina."
 
-#: public/d2g-connect-shortcodes.php:2292
-#: public/d2g-connect-shortcodes.php:2845
+#: public/d2g-connect-shortcodes.php:2303
+#: public/d2g-connect-shortcodes.php:2860
 msgid "All fields are required."
 msgstr "Toate câmpurile sunt obligatorii."
 
-#: public/d2g-connect-shortcodes.php:2296
-#: public/d2g-connect-shortcodes.php:2847
+#: public/d2g-connect-shortcodes.php:2307
+#: public/d2g-connect-shortcodes.php:2862
 msgid "Please provide a valid email address."
 msgstr "Vă rugăm să introduceți o adresă de e-mail validă."
 
-#: public/d2g-connect-shortcodes.php:2300
-#: public/d2g-connect-shortcodes.php:2854
+#: public/d2g-connect-shortcodes.php:2311
+#: public/d2g-connect-shortcodes.php:2869
 msgid "Passwords do not match."
 msgstr "Parolele nu se potrivesc."
 
-#: public/d2g-connect-shortcodes.php:2304
+#: public/d2g-connect-shortcodes.php:2319
 msgid "The username or email is already registered."
 msgstr "Numele de utilizator sau adresa de e-mail este deja înregistrată."
 
-#: public/d2g-connect-shortcodes.php:2404
+#: public/d2g-connect-shortcodes.php:2419
 msgid "Email"
 msgstr "E-mail"
 
-#: public/d2g-connect-shortcodes.php:2414
-#: public/d2g-connect-shortcodes.php:2912 public/template-functions.php:1120
+#: public/d2g-connect-shortcodes.php:2429
+#: public/d2g-connect-shortcodes.php:2940 public/template-functions.php:1118
 #: public/templates/email-advice/generic-medofenic-email-form.php:123
 #: public/templates/email-advice/generic-short-email-form.php:95
 #: public/templates/email-advice/standard-derma-email-adv-form.php:60
 msgid "Date of Birth: month/year  "
 msgstr "Data nașterii: luna/anul  "
 
-#: public/d2g-connect-shortcodes.php:2415
-#: public/d2g-connect-shortcodes.php:2914 public/template-functions.php:1121
+#: public/d2g-connect-shortcodes.php:2430
+#: public/d2g-connect-shortcodes.php:2942 public/template-functions.php:1119
 #: public/templates/email-advice/generic-medofenic-email-form.php:124
 #: public/templates/email-advice/generic-short-email-form.php:96
 #: public/templates/email-advice/standard-derma-email-adv-form.php:61
 msgid "Select your date of birth"
 msgstr "Selectați data nașterii"
 
-#: public/d2g-connect-shortcodes.php:2419
-#: public/d2g-connect-shortcodes.php:2918 public/template-functions.php:1124
-#: public/template-functions.php:1380
+#: public/d2g-connect-shortcodes.php:2434
+#: public/d2g-connect-shortcodes.php:2946 public/template-functions.php:1122
+#: public/template-functions.php:1378
 #: public/templates/email-advice/generic-medofenic-email-form.php:130
 #: public/templates/email-advice/generic-short-email-form.php:102
 #: public/templates/email-advice/standard-derma-email-adv-form.php:66
 msgid "Gender"
 msgstr "Gen"
 
-#: public/d2g-connect-shortcodes.php:2421
-#: public/d2g-connect-shortcodes.php:2920 public/template-functions.php:1126
-#: public/template-functions.php:1382
+#: public/d2g-connect-shortcodes.php:2436
+#: public/d2g-connect-shortcodes.php:2948 public/template-functions.php:1124
+#: public/template-functions.php:1380
 #: public/templates/email-advice/generic-medofenic-email-form.php:132
 #: public/templates/email-advice/generic-short-email-form.php:104
 #: public/templates/email-advice/standard-derma-email-adv-form.php:68
 msgid "make a choice"
 msgstr "fă o alegere"
 
-#: public/d2g-connect-shortcodes.php:2422
-#: public/d2g-connect-shortcodes.php:2921 public/template-functions.php:1127
-#: public/template-functions.php:1383
+#: public/d2g-connect-shortcodes.php:2437
+#: public/d2g-connect-shortcodes.php:2949 public/template-functions.php:1125
+#: public/template-functions.php:1381
 #: public/templates/email-advice/generic-medofenic-email-form.php:133
 #: public/templates/email-advice/generic-short-email-form.php:105
 #: public/templates/email-advice/standard-derma-email-adv-form.php:69
 msgid "male"
 msgstr "masculin"
 
-#: public/d2g-connect-shortcodes.php:2423
-#: public/d2g-connect-shortcodes.php:2922 public/template-functions.php:1128
-#: public/template-functions.php:1384
+#: public/d2g-connect-shortcodes.php:2438
+#: public/d2g-connect-shortcodes.php:2950 public/template-functions.php:1126
+#: public/template-functions.php:1382
 #: public/templates/email-advice/generic-medofenic-email-form.php:134
 #: public/templates/email-advice/generic-short-email-form.php:106
 #: public/templates/email-advice/standard-derma-email-adv-form.php:70
 msgid "female"
 msgstr "femeie"
 
-#: public/d2g-connect-shortcodes.php:2424
-#: public/d2g-connect-shortcodes.php:2923 public/template-functions.php:1129
-#: public/template-functions.php:1385
+#: public/d2g-connect-shortcodes.php:2439
+#: public/d2g-connect-shortcodes.php:2951 public/template-functions.php:1127
+#: public/template-functions.php:1383
 #: public/templates/email-advice/generic-medofenic-email-form.php:135
 #: public/templates/email-advice/generic-short-email-form.php:107
 #: public/templates/email-advice/standard-derma-email-adv-form.php:71
 msgid "other"
 msgstr "altele"
 
-#: public/d2g-connect-shortcodes.php:2430
+#: public/d2g-connect-shortcodes.php:2445
 msgid ""
 "Timezone (Your browser detects time zones automatically, but you can set a "
 "different one here if needed.)"
@@ -3639,62 +3640,49 @@ msgstr ""
 "Fus orar (browserul detectează automat fusul orar, dar îl puteți seta aici "
 "pe altul dacă este necesar.)"
 
-#: public/d2g-connect-shortcodes.php:2433
+#: public/d2g-connect-shortcodes.php:2448
 msgid "Make a selection"
 msgstr "Faceți o selecție"
 
-#: public/d2g-connect-shortcodes.php:2446
-msgid ""
-"Your password must be at least 12 characters long and contain at least one "
-"uppercase letter, one lowercase letter, one number, and one special "
-"character."
-msgstr ""
-"Parola trebuie să aibă cel puțin 12 caractere și să conțină cel puțin o "
-"literă mare, o literă mică, o cifră și un caracter special."
-
-#: public/d2g-connect-shortcodes.php:2450
-#: public/d2g-connect-shortcodes.php:2946
+#: public/d2g-connect-shortcodes.php:2465
+#: public/d2g-connect-shortcodes.php:2978
 msgid "Password"
 msgstr "Parolă"
 
-#: public/d2g-connect-shortcodes.php:2464
-#: public/d2g-connect-shortcodes.php:2958
+#: public/d2g-connect-shortcodes.php:2479
+#: public/d2g-connect-shortcodes.php:2990
 msgid "Confirm Password"
 msgstr "Confirmați parola"
 
-#: public/d2g-connect-shortcodes.php:2490
+#: public/d2g-connect-shortcodes.php:2505
 msgid "Register"
 msgstr "Înregistrare"
 
-#: public/d2g-connect-shortcodes.php:2500
-msgid "Your password is too short. "
-msgstr "Parola este prea scurtă. "
-
-#: public/d2g-connect-shortcodes.php:2501
+#: public/d2g-connect-shortcodes.php:2516
 msgid "Your passwords do not match. "
 msgstr "Parolele nu se potrivesc. "
 
-#: public/d2g-connect-shortcodes.php:2502
+#: public/d2g-connect-shortcodes.php:2517
 msgid "You have entered an invalid e-mail. "
 msgstr "Ați introdus o adresă de e-mail invalidă. "
 
-#: public/d2g-connect-shortcodes.php:2503
+#: public/d2g-connect-shortcodes.php:2518
 msgid "You must accept the privacy rules. "
 msgstr "Trebuie să acceptați regulile de confidențialitate. "
 
-#: public/d2g-connect-shortcodes.php:2504
+#: public/d2g-connect-shortcodes.php:2519
 msgid "You must accept the terms and conditions. "
 msgstr "Trebuie să acceptați termenii și condițiile. "
 
-#: public/d2g-connect-shortcodes.php:2505
+#: public/d2g-connect-shortcodes.php:2520
 msgid "You must accept the disclaimer. "
 msgstr "Trebuie să acceptați declinarea răspunderii. "
 
-#: public/d2g-connect-shortcodes.php:2546
+#: public/d2g-connect-shortcodes.php:2561
 msgid "Your registration was successful! You are now logged in."
 msgstr "Înregistrarea a reușit! Acum sunteți autentificat."
 
-#: public/d2g-connect-shortcodes.php:2553
+#: public/d2g-connect-shortcodes.php:2568
 msgid ""
 "Please confirm your e-mail address. We have sent you an e-mail with a "
 "confirmation link. Until then your appointments and medical records are not "
@@ -3704,8 +3692,8 @@ msgstr ""
 "confirmare. Până atunci, programările și dosarele dumneavoastră medicale nu "
 "sunt afișate."
 
-#: public/d2g-connect-shortcodes.php:2575
-#: public/d2g-connect-shortcodes.php:2977
+#: public/d2g-connect-shortcodes.php:2590
+#: public/d2g-connect-shortcodes.php:3009
 msgid ""
 "For your security, we recommend that you enable two-factor authentication "
 "(2FA) for your account."
@@ -3713,12 +3701,12 @@ msgstr ""
 "Pentru siguranța dumneavoastră, vă recomandăm să activați autentificarea în "
 "doi pași (2FA) pentru contul dumneavoastră."
 
-#: public/d2g-connect-shortcodes.php:2576
-#: public/d2g-connect-shortcodes.php:2978
+#: public/d2g-connect-shortcodes.php:2591
+#: public/d2g-connect-shortcodes.php:3010
 msgid "configure 2FA"
 msgstr "configurați 2FA"
 
-#: public/d2g-connect-shortcodes.php:2669
+#: public/d2g-connect-shortcodes.php:2684
 msgid ""
 "You haven't booked any consultations yet. When you do, the details will "
 "appear in this section."
@@ -3726,10 +3714,10 @@ msgstr ""
 "Nu ați rezervat încă nicio consultație. Când o veți face, detaliile vor "
 "apărea în această secțiune."
 
-#: public/d2g-connect-shortcodes.php:2676
-#: public/d2g-connect-shortcodes.php:2709
-#: public/d2g-connect-shortcodes.php:2761
-#: public/d2g-connect-shortcodes.php:2785
+#: public/d2g-connect-shortcodes.php:2691
+#: public/d2g-connect-shortcodes.php:2724
+#: public/d2g-connect-shortcodes.php:2776
+#: public/d2g-connect-shortcodes.php:2800
 msgid ""
 "Something went wrong while retrieving your appointments. Please try again "
 "later, or refresh the page."
@@ -3737,8 +3725,8 @@ msgstr ""
 "A apărut o eroare la preluarea programărilor. Vă rugăm să încercați din nou "
 "mai târziu sau să reîmprospătați pagina."
 
-#: public/d2g-connect-shortcodes.php:2684
-#: public/d2g-connect-shortcodes.php:2769
+#: public/d2g-connect-shortcodes.php:2699
+#: public/d2g-connect-shortcodes.php:2784
 msgid ""
 "You don\\’t have any upcoming consultations. Book a new appointment when "
 "you're ready."
@@ -3746,7 +3734,7 @@ msgstr ""
 "Nu aveți nicio consultație programată. Rezervați o programare nouă când "
 "sunteți pregătit."
 
-#: public/d2g-connect-shortcodes.php:2752
+#: public/d2g-connect-shortcodes.php:2767
 msgid ""
 "This link is no longer valid. Please use the link in your booking "
 "confirmation e-mail, or log in to see your appointments."
@@ -3755,42 +3743,42 @@ msgstr ""
 "confirmare a rezervării sau să vă autentificați pentru a vă vedea "
 "programările."
 
-#: public/d2g-connect-shortcodes.php:2754
+#: public/d2g-connect-shortcodes.php:2769
 msgid ""
-"Something went wrong, as it seems you do nbot have a valid client, therefor "
+"Something went wrong, as it seems you do not have a valid client, therefore "
 "we can not show you your appointment. Please contact the website "
 "administrator."
 msgstr ""
 "A apărut o eroare: se pare că nu aveți un client valid, de aceea nu vă putem "
 "afișa programarea. Vă rugăm să contactați administratorul site-ului."
 
-#: public/d2g-connect-shortcodes.php:2852
+#: public/d2g-connect-shortcodes.php:2867
 msgid "Please fill in both password fields."
 msgstr "Vă rugăm să completați ambele câmpuri pentru parolă."
 
-#: public/d2g-connect-shortcodes.php:2884
+#: public/d2g-connect-shortcodes.php:2912
 msgid "Update was successful."
 msgstr "Actualizarea a reușit."
 
-#: public/d2g-connect-shortcodes.php:2902
+#: public/d2g-connect-shortcodes.php:2930
 msgid "Email (can not be changed)"
 msgstr "E-mail (nu poate fi modificat)"
 
-#: public/d2g-connect-shortcodes.php:2943
+#: public/d2g-connect-shortcodes.php:2971
 msgid "Only fill in the password fields, if you want to change your password."
 msgstr ""
 "Completați câmpurile pentru parolă doar dacă doriți să vă schimbați parola."
 
-#: public/d2g-connect-shortcodes.php:2969
+#: public/d2g-connect-shortcodes.php:3001
 msgid "save"
 msgstr "salvează"
 
-#: public/d2g-connect-shortcodes.php:2993
-#: public/d2g-connect-shortcodes.php:3018
+#: public/d2g-connect-shortcodes.php:3025
+#: public/d2g-connect-shortcodes.php:3050
 msgid "No liked doctors yet."
 msgstr "Încă nu aveți medici favoriți."
 
-#: public/d2g-connect-shortcodes.php:3064
+#: public/d2g-connect-shortcodes.php:3096
 msgid ""
 "You are not connected to any doctor yet. You will be able to access the "
 "communication portal once you have booked a consultation or requested an "
@@ -3800,44 +3788,44 @@ msgstr ""
 "comunicare după ce ați rezervat o consultație sau ați solicitat consultanță "
 "prin e-mail."
 
-#: public/d2g-connect-shortcodes.php:3069
+#: public/d2g-connect-shortcodes.php:3101
 msgid "Your doctor's"
 msgstr "Medicii dumneavoastră"
 
-#: public/d2g-connect-shortcodes.php:3121
+#: public/d2g-connect-shortcodes.php:3153
 msgid ""
 "No doctors found. Your previously connected doctors are no longer available."
 msgstr ""
 "Nu au fost găsiți medici. Medicii cu care erați conectat anterior nu mai "
 "sunt disponibili."
 
-#: public/template-functions.php:86
+#: public/template-functions.php:84
 msgid "Short generic"
 msgstr "Scurt (generic)"
 
-#: public/template-functions.php:87
+#: public/template-functions.php:85
 msgid "Long generic"
 msgstr "Lung (generic)"
 
-#: public/template-functions.php:88
+#: public/template-functions.php:86
 msgid "Dermatology"
 msgstr "Dermatologie"
 
-#: public/template-functions.php:90
+#: public/template-functions.php:88
 msgid "No intake"
 msgstr "Fără anamneză"
 
-#: public/template-functions.php:164
+#: public/template-functions.php:162
 msgid "Currently on vacation"
 msgstr "În concediu în prezent"
 
-#: public/template-functions.php:165
+#: public/template-functions.php:163
 msgid "E-mail advice is paused during the vacation of this doctor."
 msgstr ""
 "Consultanța prin e-mail este suspendată pe durata concediului acestui medic."
 
 #. translators: 1: first day of the vacation, 2: last day of the vacation
-#: public/template-functions.php:167
+#: public/template-functions.php:165
 #, php-format
 msgid ""
 "This doctor is away from %1$s until %2$s. E-mail advice is not available "
@@ -3847,147 +3835,147 @@ msgstr ""
 "este disponibilă în această perioadă."
 
 #. translators: %s: first day after the vacation
-#: public/template-functions.php:169
+#: public/template-functions.php:167
 #, php-format
 msgid "Available again from %s."
 msgstr "Disponibil din nou de la %s."
 
-#: public/template-functions.php:373
+#: public/template-functions.php:371
 msgid "Medical registration number"
 msgstr "Număr de înregistrare medicală"
 
-#: public/template-functions.php:383
+#: public/template-functions.php:381
 msgid "Email dermatology advice"
 msgstr "Consultanță dermatologică prin e-mail"
 
-#: public/template-functions.php:393
+#: public/template-functions.php:391
 msgid "Walk-in video consultation"
 msgstr "Consultație video fără programare"
 
-#: public/template-functions.php:406
+#: public/template-functions.php:404
 msgid "Video consultation"
 msgstr "Consultație video"
 
-#: public/template-functions.php:635
+#: public/template-functions.php:633
 msgid "Reg. Nr."
 msgstr "Nr. înreg."
 
-#: public/template-functions.php:641
+#: public/template-functions.php:639
 msgid "Reg. country"
 msgstr "Țară de înreg."
 
-#: public/template-functions.php:658
+#: public/template-functions.php:656
 msgid " - "
 msgstr "-"
 
-#: public/template-functions.php:667
+#: public/template-functions.php:665
 #: public/templates/single-content/content-single-d2g_doctor-v3.php:95
 msgid "Consultation offers"
 msgstr "Oferte de consultanță"
 
-#: public/template-functions.php:687
+#: public/template-functions.php:685
 msgid "Video consult on appointment"
 msgstr "Consultare video la programare"
 
-#: public/template-functions.php:692
+#: public/template-functions.php:690
 msgid "first availability: "
 msgstr "prima disponibilitate:"
 
-#: public/template-functions.php:699 public/template-functions.php:728
-#: public/template-functions.php:757
+#: public/template-functions.php:697 public/template-functions.php:726
+#: public/template-functions.php:755
 msgid "n/a"
 msgstr "n/a"
 
-#: public/template-functions.php:722
+#: public/template-functions.php:720
 msgid "available at any time"
 msgstr "disponibil la orice oră"
 
-#: public/template-functions.php:747
+#: public/template-functions.php:745
 msgid "Walkin video consult"
 msgstr "Consultare video fără programare"
 
-#: public/template-functions.php:751
+#: public/template-functions.php:749
 msgid "now available"
 msgstr "disponibil acum"
 
-#: public/template-functions.php:791
+#: public/template-functions.php:789
 msgid "Short info"
 msgstr "Informații scurte"
 
-#: public/template-functions.php:792
+#: public/template-functions.php:790
 #: public/templates/single-content/content-single-d2g_doctor.php:85
 msgid "About"
 msgstr "Despre"
 
-#: public/template-functions.php:794 public/template-functions.php:829
+#: public/template-functions.php:792 public/template-functions.php:827
 msgid "Location(s)"
 msgstr "Locație(i)"
 
-#: public/template-functions.php:797
+#: public/template-functions.php:795
 msgid "Experience"
 msgstr "Experiență"
 
-#: public/template-functions.php:800 public/template-functions.php:918
+#: public/template-functions.php:798 public/template-functions.php:916
 msgid "Education"
 msgstr "Educație"
 
-#: public/template-functions.php:803 public/template-functions.php:953
+#: public/template-functions.php:801 public/template-functions.php:951
 msgid "Publications"
 msgstr "Publicații"
 
-#: public/template-functions.php:806
+#: public/template-functions.php:804
 msgid "Walk in now"
 msgstr "Intră acum"
 
-#: public/template-functions.php:861
+#: public/template-functions.php:859
 msgid "How to get there"
 msgstr "Cum să ajungi acolo"
 
-#: public/template-functions.php:883
+#: public/template-functions.php:881
 msgid "Working experience"
 msgstr "Experiență de muncă"
 
-#: public/template-functions.php:889
+#: public/template-functions.php:887
 msgid "Expertise"
 msgstr "Expertiză"
 
-#: public/template-functions.php:892
+#: public/template-functions.php:890
 msgid "Position"
 msgstr "Poziție"
 
-#: public/template-functions.php:895
+#: public/template-functions.php:893
 msgid "Organisation / Hospital"
 msgstr "Organizație / Spital"
 
-#: public/template-functions.php:924
+#: public/template-functions.php:922
 msgid "Study area"
 msgstr "Zona de studiu"
 
-#: public/template-functions.php:927
+#: public/template-functions.php:925
 msgid "Degree"
 msgstr "Grad"
 
-#: public/template-functions.php:930
+#: public/template-functions.php:928
 msgid "Institution"
 msgstr "Instituție"
 
-#: public/template-functions.php:959
+#: public/template-functions.php:957
 msgid "journal / website"
 msgstr "jurnal / site web"
 
-#: public/template-functions.php:976
+#: public/template-functions.php:974
 msgid "read online"
 msgstr "citește online"
 
-#: public/template-functions.php:1027
+#: public/template-functions.php:1025
 msgid "Booking calendar"
 msgstr "Calendar de rezervări"
 
-#: public/template-functions.php:1030
+#: public/template-functions.php:1028
 msgid "Booking instructions"
 msgstr "Instrucțiuni de rezervare"
 
-#: public/template-functions.php:1033
+#: public/template-functions.php:1031
 msgid ""
 "In the calendar, select a day that has available appointments. The available "
 "days are marked with a button showing the number of free slots (for example, "
@@ -3997,11 +3985,11 @@ msgstr ""
 "disponibile sunt marcate cu un buton care afișează numărul de locuri libere "
 "(de exemplu, „3 locuri”)."
 
-#: public/template-functions.php:1036
+#: public/template-functions.php:1034
 msgid "Click the button for your preferred day to choose a time."
 msgstr "Faceți clic pe butonul pentru ziua preferată pentru a alege o oră."
 
-#: public/template-functions.php:1039
+#: public/template-functions.php:1037
 msgid ""
 "After selecting your time, fill in the booking form with your details and "
 "submit it to complete your reservation."
@@ -4009,110 +3997,110 @@ msgstr ""
 "După ce selectați ora, completați formularul de rezervare cu detaliile dvs. "
 "și trimiteți-l pentru a finaliza rezervarea."
 
-#: public/template-functions.php:1042
-msgid "You will than receive an email with futher instructions."
+#: public/template-functions.php:1040
+msgid "You will then receive an email with further instructions."
 msgstr "Vă veți primi apoi un email cu instrucțiuni suplimentare."
 
-#: public/template-functions.php:1056
+#: public/template-functions.php:1054
 msgid "Booking details"
 msgstr "Detalii rezervare"
 
-#: public/template-functions.php:1064
+#: public/template-functions.php:1062
 msgid "Costs"
 msgstr "Costuri"
 
-#: public/template-functions.php:1066
+#: public/template-functions.php:1064
 msgid "consultation"
 msgstr "consultare"
 
-#: public/template-functions.php:1070
+#: public/template-functions.php:1068
 msgid "Start"
 msgstr "Pornire"
 
-#: public/template-functions.php:1074
+#: public/template-functions.php:1072
 msgid "End"
 msgstr "Sfârșit"
 
-#: public/template-functions.php:1078
+#: public/template-functions.php:1076
 msgid "Location"
 msgstr "Locație"
 
-#: public/template-functions.php:1082
+#: public/template-functions.php:1080
 msgid "Your info"
 msgstr "Informațiile dvs."
 
-#: public/template-functions.php:1093
+#: public/template-functions.php:1091
 msgid ""
 "Your account data is not complete yet. Please fill in all required fields."
 msgstr ""
 "Datele contului dumneavoastră nu sunt încă complete. Vă rugăm să completați "
 "toate câmpurile obligatorii."
 
-#: public/template-functions.php:1104
+#: public/template-functions.php:1102
 msgid "First name  "
 msgstr "Prenume  "
 
-#: public/template-functions.php:1108
+#: public/template-functions.php:1106
 msgid "Last name  "
 msgstr "Nume  "
 
-#: public/template-functions.php:1112
+#: public/template-functions.php:1110
 msgid "E-mail  "
 msgstr "E-mail  "
 
-#: public/template-functions.php:1116
+#: public/template-functions.php:1114
 msgid "Tel  "
 msgstr "Tel  "
 
-#: public/template-functions.php:1117
+#: public/template-functions.php:1115
 msgid "Tel"
 msgstr "Tel"
 
-#: public/template-functions.php:1125
+#: public/template-functions.php:1123
 #: public/templates/email-advice/standard-derma-email-adv-form.php:67
 msgid "Select your gender"
 msgstr "Selectați sexul"
 
-#: public/template-functions.php:1152 public/template-functions.php:1419
+#: public/template-functions.php:1150 public/template-functions.php:1417
 #: public/templates/email-advice/generic-medofenic-email-form.php:147
 #: public/templates/email-advice/generic-short-email-form.php:119
 #: public/templates/email-advice/standard-derma-email-adv-form.php:190
 msgid "Your consultation"
 msgstr "Consultația dumneavoastră"
 
-#: public/template-functions.php:1156
+#: public/template-functions.php:1154
 msgid "You will receive a confirmation email with further details."
 msgstr "Veți primi un e-mail de confirmare cu detalii suplimentare."
 
-#: public/template-functions.php:1165
+#: public/template-functions.php:1163
 msgid "* These are mandatory fields"
 msgstr "* Acestea sunt câmpuri obligatorii"
 
-#: public/template-functions.php:1186
+#: public/template-functions.php:1184
 msgid "submit"
 msgstr "trimite"
 
-#: public/template-functions.php:1208
+#: public/template-functions.php:1206
 msgid "I accept the:"
 msgstr "Accept:"
 
-#: public/template-functions.php:1209
+#: public/template-functions.php:1207
 msgid "terms & conditions"
 msgstr "termenii și condițiile"
 
-#: public/template-functions.php:1210
+#: public/template-functions.php:1208
 msgid "privacy rules"
 msgstr "regulile de confidențialitate"
 
-#: public/template-functions.php:1212
+#: public/template-functions.php:1210
 msgid "disclaimer"
 msgstr "declinarea răspunderii"
 
-#: public/template-functions.php:1276
+#: public/template-functions.php:1274
 msgid "back to overview"
 msgstr "înapoi la prezentare generală"
 
-#: public/template-functions.php:1344
+#: public/template-functions.php:1342
 msgid ""
 "This doctor is currently available for an immediate walk-in consultation. "
 "Complete the form and click “Pay and Continue” to proceed."
@@ -4121,27 +4109,27 @@ msgstr ""
 "programare. Completați formularul și faceți clic pe „Plătește și continuă” "
 "pentru a continua."
 
-#: public/template-functions.php:1354 public/template-functions.php:1844
+#: public/template-functions.php:1352 public/template-functions.php:1842
 msgid "Patient name"
 msgstr "Nume pacient"
 
-#: public/template-functions.php:1360 public/template-functions.php:1850
+#: public/template-functions.php:1358 public/template-functions.php:1848
 msgid "Patient email"
 msgstr "Email pacient"
 
-#: public/template-functions.php:1366
+#: public/template-functions.php:1364
 msgid "Patient phone"
 msgstr "Telefon pacient"
 
-#: public/template-functions.php:1374
+#: public/template-functions.php:1372
 msgid "Date of Birth: day/month/year  "
 msgstr "Data nașterii: zi/lună/an"
 
-#: public/template-functions.php:1410
+#: public/template-functions.php:1408
 msgid "Reason for consult"
 msgstr "Motiv pentru consult"
 
-#: public/template-functions.php:1426
+#: public/template-functions.php:1424
 msgid ""
 "After your payment is confirmed, you’ll be placed in the waiting room. If "
 "others are ahead of you, a short wait may apply."
@@ -4149,85 +4137,85 @@ msgstr ""
 "După confirmarea plății, veți intra în sala de așteptare. Dacă sunt alte "
 "persoane înaintea dumneavoastră, este posibil să așteptați puțin."
 
-#: public/template-functions.php:1433 public/template-functions.php:1537
+#: public/template-functions.php:1431 public/template-functions.php:1535
 msgid "Walk-in consult"
 msgstr "Consultație fără programare"
 
-#: public/template-functions.php:1448
+#: public/template-functions.php:1446
 msgid "pay and continue"
 msgstr "plătește și continuă"
 
-#: public/template-functions.php:1450
+#: public/template-functions.php:1448
 #: public/templates/email-advice/generic-medofenic-email-form.php:187
 #: public/templates/email-advice/generic-short-email-form.php:159
 #: public/templates/email-advice/standard-derma-email-adv-form.php:230
 msgid "* required fields."
 msgstr "* câmpuri obligatorii."
 
-#: public/template-functions.php:1553
+#: public/template-functions.php:1551
 msgid "Request e-mail advice from:"
 msgstr "Solicitați consultanță prin e-mail de la:"
 
-#: public/template-functions.php:1561
+#: public/template-functions.php:1559
 msgid "Make an appointment for a video call with:"
 msgstr "Programați un apel video cu:"
 
-#: public/template-functions.php:1572
+#: public/template-functions.php:1570
 msgid "You are lucky the doctor is now available for a walk-in consultation:"
 msgstr ""
 "Aveți noroc, medicul este disponibil acum pentru o consultație fără "
 "programare:"
 
-#: public/template-functions.php:1606
+#: public/template-functions.php:1604
 msgid "Walk-in Consult"
 msgstr "Consultație fără programare"
 
-#: public/template-functions.php:1635
+#: public/template-functions.php:1633
 msgid "Physical Consult"
 msgstr "Consulta Fizică"
 
-#: public/template-functions.php:1649
+#: public/template-functions.php:1647
 msgid "Video Consult"
 msgstr "Consultare Video"
 
-#: public/template-functions.php:1688
+#: public/template-functions.php:1686
 #: public/templates/single-content/content-single-d2g_doctor-v3.php:96
 msgid "More info about the consultation types"
 msgstr "Mai multe informații despre tipurile de consultații"
 
-#: public/template-functions.php:1694
+#: public/template-functions.php:1692
 msgid ""
-"To start your choosen consult, you first need to login or register an "
+"To start your chosen consult, you first need to log in or register an "
 "account."
 msgstr ""
 "Pentru a începe consultarea aleasă, trebuie mai întâi să vă autentificați "
 "sau să vă înregistrați un cont."
 
-#: public/template-functions.php:1696
+#: public/template-functions.php:1694
 msgid "login"
 msgstr "autentificare"
 
-#: public/template-functions.php:1697
+#: public/template-functions.php:1695
 msgid "register"
 msgstr "înregistrare"
 
-#: public/template-functions.php:1755
+#: public/template-functions.php:1753
 msgid "View terms & conditions."
 msgstr "Vizualizați termenii și condițiile."
 
-#: public/template-functions.php:1756
+#: public/template-functions.php:1754
 msgid "go to consultation"
 msgstr "mergi la consultație"
 
-#: public/template-functions.php:1757
+#: public/template-functions.php:1755
 msgid "contact doctor"
 msgstr "contactează medicul"
 
-#: public/template-functions.php:1760
+#: public/template-functions.php:1758
 msgid "cancel appointment"
 msgstr "anulează programarea"
 
-#: public/template-functions.php:1766
+#: public/template-functions.php:1764
 msgid ""
 "Cancellations are generally permitted up to 24 hours before the scheduled "
 "appointment. Please review our cancellation and refund policy on the Terms "
@@ -4241,15 +4229,15 @@ msgstr ""
 "Dacă opțiunea de anulare nu mai este disponibilă, puteți contacta medicul "
 "folosind butonul Contactează Medicul."
 
-#: public/template-functions.php:1768 public/template-functions.php:1779
+#: public/template-functions.php:1766 public/template-functions.php:1777
 msgid "cancellation deactivated"
 msgstr "anulare dezactivată"
 
-#: public/template-functions.php:1772
+#: public/template-functions.php:1770
 msgid "Your appointment has been paid."
 msgstr "Programarea dumneavoastră a fost plătită."
 
-#: public/template-functions.php:1777
+#: public/template-functions.php:1775
 msgid ""
 "Your appointment has already been paid for; therefore, the cancellation "
 "option has been deactivated. Please refer to our Terms and Conditions page "
@@ -4263,7 +4251,7 @@ msgstr ""
 "Dacă anularea este dezactivată, puteți contacta medicul folosind butonul "
 "Contactați Medicul pentru a solicita o anulare și o rambursare."
 
-#: public/template-functions.php:1783
+#: public/template-functions.php:1781
 msgid ""
 "Payment may be made in advance or upon arrival at your appointment. Please "
 "note that appointments paid upfront cannot be cancelled."
@@ -4271,23 +4259,23 @@ msgstr ""
 "Plata se poate efectua în avans sau la sosirea la programare. Vă rugăm să "
 "rețineți că programările plătite în avans nu pot fi anulate."
 
-#: public/template-functions.php:1783
+#: public/template-functions.php:1781
 msgid "A payment is required for this appointment."
 msgstr "Este necesară o plată pentru această programare."
 
-#: public/template-functions.php:1793
+#: public/template-functions.php:1791
 msgid "Physical consultation"
 msgstr "Consulta fizică"
 
-#: public/template-functions.php:1807
+#: public/template-functions.php:1805
 msgid "Online consultation"
 msgstr "Consulta online"
 
-#: public/template-functions.php:1835
+#: public/template-functions.php:1833
 msgid "Contact:"
 msgstr "Contact:"
 
-#: public/template-functions.php:1836
+#: public/template-functions.php:1834
 msgid ""
 "Please use this form only for appointment-related requests (for example, if "
 "your appointment has already been paid for but you wish to cancel or "
@@ -4301,35 +4289,35 @@ msgstr ""
 "Vă rugăm să rețineți că întrebările medicale sau solicitările de sfaturi "
 "medicale nu pot fi trimise prin acest formular."
 
-#: public/template-functions.php:1862
+#: public/template-functions.php:1860
 msgid "Doctor email"
 msgstr "Email doctor"
 
-#: public/template-functions.php:1868
+#: public/template-functions.php:1866
 msgid "Appointment date and time"
 msgstr "Data și ora programării"
 
-#: public/template-functions.php:1874
+#: public/template-functions.php:1872
 msgid "Appointment link for doctor"
 msgstr "Link pentru programare la medic"
 
-#: public/template-functions.php:1882
+#: public/template-functions.php:1880
 msgid "Message"
 msgstr "Mesaj"
 
-#: public/template-functions.php:1888
+#: public/template-functions.php:1886
 msgid "send"
 msgstr "trimite"
 
-#: public/template-functions.php:1903
+#: public/template-functions.php:1901
 msgid "Consultation types"
 msgstr "Tipuri de consultații"
 
-#: public/template-functions.php:1906
+#: public/template-functions.php:1904
 msgid "Walk-in Consultation"
 msgstr "Consultație fără programare"
 
-#: public/template-functions.php:1907
+#: public/template-functions.php:1905
 msgid ""
 "A walk-in consultation allows you to have a real-time video consultation "
 "with the doctor without a prior appointment. You will enter a virtual "
@@ -4339,7 +4327,7 @@ msgstr ""
 "timp real cu medicul, fără o programare prealabilă. Veți intra într-o sală "
 "de așteptare virtuală, iar dermatologul vă va prelua cât mai curând posibil."
 
-#: public/template-functions.php:1911
+#: public/template-functions.php:1909
 msgid ""
 "Email advice allows you to receive a professional assessment from a "
 "certified dermatologist via email within two working days. Based on your "
@@ -4356,11 +4344,11 @@ msgstr ""
 "suplimentari de tratament, medicul vă va recomanda în schimb o consultație "
 "video sau fără programare."
 
-#: public/template-functions.php:1914
+#: public/template-functions.php:1912
 msgid "Physical Consultation"
 msgstr "Consulta Fizică"
 
-#: public/template-functions.php:1915
+#: public/template-functions.php:1913
 msgid ""
 "A physical consultation involves an in-person visit to the doctor's clinic "
 "or designated location. You will have the opportunity to discuss your skin "
@@ -4371,11 +4359,11 @@ msgstr ""
 "dumneavoastră dermatologice față în față și de a primi un examen amănunțit "
 "și un plan de tratament."
 
-#: public/template-functions.php:1918
+#: public/template-functions.php:1916
 msgid "Video Consultation"
 msgstr "Consultare Video"
 
-#: public/template-functions.php:1919
+#: public/template-functions.php:1917
 msgid ""
 "A video consultation allows you to have a remote appointment with the doctor "
 "via a secure video platform, from the comfort of your own home. Because the "
@@ -4389,26 +4377,35 @@ msgstr ""
 "detaliu problema dumneavoastră de piele și poate organiza direct în timpul "
 "programării eventualii pași suplimentari de tratament."
 
-#: public/template-functions.php:1924
+#: public/template-functions.php:1922
 msgid "We are very sorry!"
 msgstr "Ne pare foarte rău!"
 
-#: public/template-functions.php:1925
+#: public/template-functions.php:1923
 msgid "This consultation type is currently not available for this doctor."
 msgstr ""
 "Acest tip de consultație nu este disponibil momentan pentru acest medic."
 
-#: public/template-functions.php:1972
+#: public/template-functions.php:1970
 msgid "Please confirm your e-mail address:"
 msgstr "Vă rugăm să confirmați adresa de e-mail:"
 
-#: public/template-functions.php:2072
+#: public/template-functions.php:2083
 msgid "reCAPTCHA verification failed. Please try again."
 msgstr "Verificarea reCAPTCHA a eșuat. Vă rugăm să încercați din nou."
 
-#: public/template-functions.php:2266
+#: public/template-functions.php:2257
 msgid "Invalid security token."
 msgstr "Token de securitate invalid."
+
+#: public/template-functions.php:2401
+msgid ""
+"Your password must be at least 12 characters long and contain at least one "
+"uppercase letter, one lowercase letter, one number, and one special "
+"character."
+msgstr ""
+"Parola trebuie să aibă cel puțin 12 caractere și să conțină cel puțin o "
+"literă mare, o literă mică, o cifră și un caracter special."
 
 #: public/templates/bookingform-extensions/generic-long-form-extension.php:9
 #: public/templates/email-advice/generic-medofenic-email-form.php:26

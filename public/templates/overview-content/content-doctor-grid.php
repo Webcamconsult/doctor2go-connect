@@ -8,7 +8,7 @@
     $d2gc_content            = get_the_content();
     $post_id            = get_the_ID();
 ?>
-<article data-dockey="<?php echo esc_attr(( $d2gc_profile_data->doctor_meta['user_key'][0] ?? '' )) ?>" data-postid="<?php echo esc_attr($post_id)?>" data-template='grid' class="d2g_doctor grid fs-6 <?php echo esc_html(d2gc_getArticleClass())?> <?php echo esc_html($d2gc_css_class)?> loading" id="doc_<?php echo esc_html($post_id)?>">
+<article data-dockey="<?php echo esc_attr(( $d2gc_profile_data->doctor_meta['user_key'][0] ?? '' )) ?>" data-postid="<?php echo esc_attr($post_id)?>" data-template='grid' class="d2g_doctor grid fs-6 <?php echo esc_attr(d2gc_getArticleClass())?> <?php echo esc_attr($d2gc_css_class)?> loading" id="doc_<?php echo esc_attr($post_id)?>">
     <div class="inner_wrapper card pt-5 my-5 position-relative">
         <div class="card-body p4">
             <figure class="member-profile position-absolute w-100 text-center">

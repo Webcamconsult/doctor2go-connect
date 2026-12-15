@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Fired during plugin activation
@@ -52,7 +55,7 @@ class D2gConnect_Activator {
 			'Login'                     => '[d2gc_login_form]',
 			'Patient registration'      => '[d2gc_registration_form]',
 			'Appointment confirmation'  => '[d2gc_appointment_confirmation]',
-			'Email advice confirmation' => 'Your email advice has been successfully submitted. Our dermatologists will get back to you within two working days.',
+			'Email advice confirmation' => 'Your email advice has been successfully submitted. Our doctors will get back to you within two working days.',
 			'Privacy policy'            => 'To be compliant with GDPR you will need to fill this page in.',
 			'Terms and conditions'      => 'Here comes the terms &  conditions from your company.',
 			'Disclaimer'                => 'Here comes the disclaimer from your company.',

@@ -88,8 +88,7 @@ class D2GC_Profile_Data {
 			return false;
 		}
 
-		// Unserialize safely
-		$meta_values = @unserialize( $meta_field[0] );
+		$meta_values = maybe_unserialize( $meta_field[0] );
 		if ( ! is_array( $meta_values ) || ! isset( $meta_values[0] ) || ! is_array( $meta_values[0] ) ) {
 			return false;
 		}

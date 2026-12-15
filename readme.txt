@@ -81,10 +81,11 @@ This plugin is the WordPress front end of the doctor2go.online online practice s
 Data is exchanged in the following situations:
 
 * Doctor profiles: when a doctor account is created or changed in doctor2go.online, doctor2go.online sends the doctor's name, e-mail address, organisation, locations and tariffs to your site, where the WordPress user and the public doctor profile are created or updated.
-* Doctor availability: when a doctor profile, doctor listing or booking calendar is shown, the plugin requests the doctor's available time slots. Only the doctor's key is sent, no visitor data.
+* Doctor availability: every 15 minutes for each doctor connected to doctor2go.online, and when a doctor profile, doctor listing or booking calendar is shown, the plugin requests the doctor's available time slots. Only the doctor's key is sent, no visitor data.
 * Booking an appointment (video, physical or walk-in consultation): the patient's name, e-mail address, phone number, date of birth, salutation, country, language, time zone and reason for the consultation are sent, together with the chosen doctor, date, location and price. The patient is looked up by e-mail address in doctor2go.online and a patient record is created there if it does not exist yet.
 * E-mail advice (written consultation): the patient's details listed above, plus the health information entered in the form: description of the complaint, location on the body, when it was first noticed, medical and treatment history, an optional AI assessment and the uploaded photos.
 * Patient dashboard: when a logged-in patient opens the dashboard, the patient's appointments and portal links are requested. Registering an account on your site only creates a WordPress user and sends nothing to doctor2go.online.
+* Lead forms (optional): when a visitor leaves an e-mail address to receive a link by e-mail, the e-mail address, the link, the page or doctor it belongs to, the language, the wish for a reminder and the consent (with date and version of the text) are sent. doctor2go.online sends the e-mail.
 * Cancelling an appointment: the appointment ID is sent.
 * Doctors editing their availability in the front end: the booking rules are sent.
 * Patients are taken to doctor2go.online for payment, the video waiting room, intake questionnaires and the patient portal.
@@ -183,6 +184,10 @@ Please use the support forum of this plugin on WordPress.org.
 * Fixed: passwords with special characters work after registration, password reset and in the account settings.
 * Fixed: you stay logged in after changing your password in the account settings.
 * Fixed: the 2FA button works on every website, also when WordPress is not in the folder /wp.
+* Fixed: e-mails are also sent when no sender is set, with the site title and the admin e-mail address as sender.
+* Fixed: the pages for login, registration and password stay empty instead of showing the shortcode when these forms are switched off.
+* Fixed: the cancellation e-mail when the timezone of the patient is unknown.
+* Fixed: escaping of attributes, map address and structured data, and typos in several texts.
 * Changed: the browser stores the timezone of the visitor itself, without a request to the website.
 * Changed: prefixes for the cron jobs and the debug setting, existing websites switch by themselves.
 * Translations completed: Romanian, German, Spanish and Dutch.

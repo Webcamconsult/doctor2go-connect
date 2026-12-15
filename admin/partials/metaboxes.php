@@ -41,7 +41,7 @@ function d2gc_meta_box_personal_cb( $post ) {
 			<div class="col-sm-4">
 				<div>
 					<label for="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $name ); ?></label><br>
-					<input type="text" name="<?php echo esc_attr( $key ); ?>" id="<?php echo esc_attr( $key ); ?>" value="<?php echo ( isset( $values[ $key ][0] ) ? esc_html( $values[ $key ][0] ) : '' ); ?>"/>
+					<input type="text" name="<?php echo esc_attr( $key ); ?>" id="<?php echo esc_attr( $key ); ?>" value="<?php echo ( isset( $values[ $key ][0] ) ? esc_attr( $values[ $key ][0] ) : '' ); ?>"/>
 				</div>
 			</div>
 			<?php
@@ -295,28 +295,28 @@ function d2gc_meta_box_work_cb( $post ) {
 		</div>
 		<?php if ( isset( $doctor_meta['exps'] ) ) { ?>
 			<?php foreach ( $doctor_meta['exps'] as $exp ) { ?>
-				<div class="row exp_edu exp_<?php echo esc_html( $counter ); ?>">
+				<div class="row exp_edu exp_<?php echo esc_attr( $counter ); ?>">
 					<?php if ( $counter > 0 ) { ?>
 						<a class="remove_btn btn-add" href="#"><span class="icon-minus-circled"></span> </a>
 					<?php } ?>
 					<div class="col-sm-3">
 						<div class="row">
 							<div class="col-sm-6">
-								<input type="text" class="" id="d2g_exp_edu_date" value="<?php echo esc_attr( $exp['d2g_exp_edu_start_date'] ); ?>" tabindex="1" size="40" name="meta[exps][<?php echo esc_html( $counter ); ?>][d2g_exp_edu_start_date]" placeholder="<?php echo esc_attr__( 'start date', 'doctor2go-connect' ); ?>"/>
+								<input type="text" class="" id="d2g_exp_edu_date" value="<?php echo esc_attr( $exp['d2g_exp_edu_start_date'] ); ?>" tabindex="1" size="40" name="meta[exps][<?php echo esc_attr( $counter ); ?>][d2g_exp_edu_start_date]" placeholder="<?php echo esc_attr__( 'start date', 'doctor2go-connect' ); ?>"/>
 							</div>
 							<div class="col-sm-6">
-								<input type="text" class="" id="d2g_exp_edu_study" value="<?php echo esc_attr( $exp['d2g_exp_edu_end_date'] ); ?>" tabindex="1" size="40" name="meta[exps][<?php echo esc_html( $counter ); ?>][d2g_exp_edu_end_date]" placeholder="<?php echo esc_attr__( 'end date', 'doctor2go-connect' ); ?>"/>
+								<input type="text" class="" id="d2g_exp_edu_study" value="<?php echo esc_attr( $exp['d2g_exp_edu_end_date'] ); ?>" tabindex="1" size="40" name="meta[exps][<?php echo esc_attr( $counter ); ?>][d2g_exp_edu_end_date]" placeholder="<?php echo esc_attr__( 'end date', 'doctor2go-connect' ); ?>"/>
 							</div>
 						</div>
 					</div>
 					<div class="col-sm-3">
-						<input type="text" class="" id="d2g_exp_edu_expertise" value="<?php echo esc_attr( $exp['d2g_exp_edu_expertise'] ); ?>" tabindex="1" size="40" name="meta[exps][<?php echo esc_html( $counter ); ?>][d2g_exp_edu_expertise]" placeholder="<?php echo esc_attr__( 'exptertise', 'doctor2go-connect' ); ?>"/>
+						<input type="text" class="" id="d2g_exp_edu_expertise" value="<?php echo esc_attr( $exp['d2g_exp_edu_expertise'] ); ?>" tabindex="1" size="40" name="meta[exps][<?php echo esc_attr( $counter ); ?>][d2g_exp_edu_expertise]" placeholder="<?php echo esc_attr__( 'exptertise', 'doctor2go-connect' ); ?>"/>
 					</div>
 					<div class="col-sm-3">
-						<input type="text" class="" id="d2g_exp_edu_title" value="<?php echo esc_attr( $exp['d2g_exp_edu_title'] ); ?>" tabindex="1" size="40" name="meta[exps][<?php echo esc_html( $counter ); ?>][d2g_exp_edu_title]" placeholder="<?php echo esc_attr__( 'position', 'doctor2go-connect' ); ?>"/>
+						<input type="text" class="" id="d2g_exp_edu_title" value="<?php echo esc_attr( $exp['d2g_exp_edu_title'] ); ?>" tabindex="1" size="40" name="meta[exps][<?php echo esc_attr( $counter ); ?>][d2g_exp_edu_title]" placeholder="<?php echo esc_attr__( 'position', 'doctor2go-connect' ); ?>"/>
 					</div>
 					<div class="col-sm-3">
-						<input type="text" class="" id="d2g_exp_edu_org" value="<?php echo esc_attr( $exp['d2g_exp_edu_org'] ); ?>" tabindex="1" size="40" name="meta[exps][<?php echo esc_html( $counter ); ?>][d2g_exp_edu_org]" placeholder="<?php echo esc_attr__( 'company', 'doctor2go-connect' ); ?>"/>
+						<input type="text" class="" id="d2g_exp_edu_org" value="<?php echo esc_attr( $exp['d2g_exp_edu_org'] ); ?>" tabindex="1" size="40" name="meta[exps][<?php echo esc_attr( $counter ); ?>][d2g_exp_edu_org]" placeholder="<?php echo esc_attr__( 'company', 'doctor2go-connect' ); ?>"/>
 					</div>
 				</div>
 				<?php ++$counter; ?>
@@ -384,28 +384,28 @@ function d2gc_meta_box_education_cb( $post ) {
 		</div>
 		<?php if ( isset( $doctor_meta['edus'] ) ) { ?>
 			<?php foreach ( $doctor_meta['edus'] as $edu ) { ?>
-				<div class="row exp_edu edu_<?php echo esc_html( $counter ); ?>">
+				<div class="row exp_edu edu_<?php echo esc_attr( $counter ); ?>">
 					<?php if ( $counter > 0 ) { ?>
 						<a class="remove_btn btn-add" href="#"><span class="icon-minus-circled"></span> </a>
 					<?php } ?>
 					<div class="col-sm-3">
 						<div class="row">
 							<div class="col-sm-6">
-								<input type="text" class="" id="d2g_exp_edu_date" value="<?php echo esc_attr( $edu['d2g_exp_edu_start_date'] ); ?>" tabindex="1" size="40" name="meta[edus][<?php echo esc_html( $counter ); ?>][d2g_exp_edu_start_date]" placeholder="<?php echo esc_attr__( 'start date', 'doctor2go-connect' ); ?>"/>
+								<input type="text" class="" id="d2g_exp_edu_date" value="<?php echo esc_attr( $edu['d2g_exp_edu_start_date'] ); ?>" tabindex="1" size="40" name="meta[edus][<?php echo esc_attr( $counter ); ?>][d2g_exp_edu_start_date]" placeholder="<?php echo esc_attr__( 'start date', 'doctor2go-connect' ); ?>"/>
 							</div>
 							<div class="col-sm-6">
-								<input type="text" class="" id="d2g_exp_edu_study" value="<?php echo esc_attr( $edu['d2g_exp_edu_end_date'] ); ?>" tabindex="1" size="40" name="meta[edus][<?php echo esc_html( $counter ); ?>][d2g_exp_edu_end_date]" placeholder="<?php echo esc_attr__( 'end date', 'doctor2go-connect' ); ?>"/>		
+								<input type="text" class="" id="d2g_exp_edu_study" value="<?php echo esc_attr( $edu['d2g_exp_edu_end_date'] ); ?>" tabindex="1" size="40" name="meta[edus][<?php echo esc_attr( $counter ); ?>][d2g_exp_edu_end_date]" placeholder="<?php echo esc_attr__( 'end date', 'doctor2go-connect' ); ?>"/>		
 							</div>
 						</div>
 					</div>
 					<div class="col-sm-3">
-						<input type="text" class="" id="d2g_exp_edu_study" value="<?php echo esc_attr( $edu['d2g_exp_edu_study'] ); ?>" tabindex="1" size="40" name="meta[edus][<?php echo esc_html( $counter ); ?>][d2g_exp_edu_study]" placeholder="<?php echo esc_attr__( 'study area', 'doctor2go-connect' ); ?>"/>
+						<input type="text" class="" id="d2g_exp_edu_study" value="<?php echo esc_attr( $edu['d2g_exp_edu_study'] ); ?>" tabindex="1" size="40" name="meta[edus][<?php echo esc_attr( $counter ); ?>][d2g_exp_edu_study]" placeholder="<?php echo esc_attr__( 'study area', 'doctor2go-connect' ); ?>"/>
 					</div>
 					<div class="col-sm-3">
-						<input type="text" class="" id="d2g_exp_edu_title" value="<?php echo esc_attr( $edu['d2g_exp_edu_title'] ); ?>" tabindex="1" size="40" name="meta[edus][<?php echo esc_html( $counter ); ?>][d2g_exp_edu_title]" placeholder="<?php echo esc_attr__( 'degree', 'doctor2go-connect' ); ?>"/>
+						<input type="text" class="" id="d2g_exp_edu_title" value="<?php echo esc_attr( $edu['d2g_exp_edu_title'] ); ?>" tabindex="1" size="40" name="meta[edus][<?php echo esc_attr( $counter ); ?>][d2g_exp_edu_title]" placeholder="<?php echo esc_attr__( 'degree', 'doctor2go-connect' ); ?>"/>
 					</div>
 					<div class="col-sm-3">
-						<input type="text" class="" id="d2g_exp_edu_org" value="<?php echo esc_attr( $edu['d2g_exp_edu_org'] ); ?>" tabindex="1" size="40" name="meta[edus][<?php echo esc_html( $counter ); ?>][d2g_exp_edu_org]" placeholder="<?php echo esc_attr__( 'institution', 'doctor2go-connect' ); ?>"/>
+						<input type="text" class="" id="d2g_exp_edu_org" value="<?php echo esc_attr( $edu['d2g_exp_edu_org'] ); ?>" tabindex="1" size="40" name="meta[edus][<?php echo esc_attr( $counter ); ?>][d2g_exp_edu_org]" placeholder="<?php echo esc_attr__( 'institution', 'doctor2go-connect' ); ?>"/>
 					</div>
 				</div>
 				<?php ++$counter; ?>
@@ -472,27 +472,27 @@ function d2gc_meta_box_publications_cb( $post ) {
 		</div>
 		<?php if ( isset( $doctor_meta['pubs'] ) ) { ?>
 			<?php foreach ( $doctor_meta['pubs'] as $exp ) { ?>
-				<div class="row exp_edu exp_<?php echo esc_html( $counter ); ?>">
+				<div class="row exp_edu exp_<?php echo esc_attr( $counter ); ?>">
 					<?php if ( $counter > 0 ) { ?>
 						<a class="remove_btn btn-add" href="#"><span class="icon-minus-circled"></span> </a>
 					<?php } ?>
 					<div class="col-sm-2">
-						<input type="text" class="" id="d2g_pub_title" value="<?php echo esc_attr( $exp['d2g_pub_title'] ); ?>" tabindex="1" size="40" name="meta[pubs][<?php echo esc_html( $counter ); ?>][d2g_pub_title]" placeholder="<?php echo esc_attr__( 'title', 'doctor2go-connect' ); ?>"/>
+						<input type="text" class="" id="d2g_pub_title" value="<?php echo esc_attr( $exp['d2g_pub_title'] ); ?>" tabindex="1" size="40" name="meta[pubs][<?php echo esc_attr( $counter ); ?>][d2g_pub_title]" placeholder="<?php echo esc_attr__( 'title', 'doctor2go-connect' ); ?>"/>
 					</div>
 					<div class="col-sm-2">
-						<input type="text" class="" id="d2g_pub_link" value="<?php echo esc_attr( $exp['d2g_pub_link'] ); ?>" tabindex="1" size="40" name="meta[pubs][<?php echo esc_html( $counter ); ?>][d2g_pub_link]" placeholder="<?php echo esc_attr__( 'web link', 'doctor2go-connect' ); ?>"/>
+						<input type="text" class="" id="d2g_pub_link" value="<?php echo esc_attr( $exp['d2g_pub_link'] ); ?>" tabindex="1" size="40" name="meta[pubs][<?php echo esc_attr( $counter ); ?>][d2g_pub_link]" placeholder="<?php echo esc_attr__( 'web link', 'doctor2go-connect' ); ?>"/>
 					</div>
 					<div class="col-sm-2">
-						<input type="text" class="" id="d2g_pub_journal" value="<?php echo esc_attr( $exp['d2g_pub_journal'] ); ?>" tabindex="1" size="40" name="meta[pubs][<?php echo esc_html( $counter ); ?>][d2g_pub_journal]" placeholder="<?php echo esc_attr__( 'journal', 'doctor2go-connect' ); ?>"/>
+						<input type="text" class="" id="d2g_pub_journal" value="<?php echo esc_attr( $exp['d2g_pub_journal'] ); ?>" tabindex="1" size="40" name="meta[pubs][<?php echo esc_attr( $counter ); ?>][d2g_pub_journal]" placeholder="<?php echo esc_attr__( 'journal', 'doctor2go-connect' ); ?>"/>
 					</div>
 					<div class="col-sm-2">
-						<input type="text" class="" id="d2g_pub_type" value="<?php echo esc_attr( $exp['d2g_pub_type'] ); ?>" tabindex="1" size="40" name="meta[pubs][<?php echo esc_html( $counter ); ?>][d2g_pub_type]" placeholder="<?php echo esc_attr__( 'type of publication', 'doctor2go-connect' ); ?>"/>
+						<input type="text" class="" id="d2g_pub_type" value="<?php echo esc_attr( $exp['d2g_pub_type'] ); ?>" tabindex="1" size="40" name="meta[pubs][<?php echo esc_attr( $counter ); ?>][d2g_pub_type]" placeholder="<?php echo esc_attr__( 'type of publication', 'doctor2go-connect' ); ?>"/>
 					</div>
 					<div class="col-sm-2">
-						<input type="text" class="" id="d2g_pub_author" value="<?php echo esc_attr( $exp['d2g_pub_author'] ); ?>" tabindex="1" size="40" name="meta[pubs][<?php echo esc_html( $counter ); ?>][d2g_pub_author]" placeholder="<?php echo esc_attr__( 'author', 'doctor2go-connect' ); ?>"/>
+						<input type="text" class="" id="d2g_pub_author" value="<?php echo esc_attr( $exp['d2g_pub_author'] ); ?>" tabindex="1" size="40" name="meta[pubs][<?php echo esc_attr( $counter ); ?>][d2g_pub_author]" placeholder="<?php echo esc_attr__( 'author', 'doctor2go-connect' ); ?>"/>
 					</div>
 					<div class="col-sm-2">
-						<input type="text" class="" id="d2g_pub_date" value="<?php echo esc_attr( $exp['d2g_pub_date'] ); ?>" tabindex="1" size="40" name="meta[pubs][<?php echo esc_html( $counter ); ?>][d2g_pub_date]" placeholder="<?php echo esc_attr__( 'publication date', 'doctor2go-connect' ); ?>"/>
+						<input type="text" class="" id="d2g_pub_date" value="<?php echo esc_attr( $exp['d2g_pub_date'] ); ?>" tabindex="1" size="40" name="meta[pubs][<?php echo esc_attr( $counter ); ?>][d2g_pub_date]" placeholder="<?php echo esc_attr__( 'publication date', 'doctor2go-connect' ); ?>"/>
 					</div>
 				</div>
 				<?php ++$counter; ?>

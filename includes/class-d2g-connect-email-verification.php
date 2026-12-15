@@ -129,7 +129,8 @@ class D2GC_Email_Verification {
 			/* translators: %d: number of days */
 			. '<p>' . esc_html( sprintf( __( 'The link works once and for %d days.', 'doctor2go-connect' ), self::KEY_DAYS ) ) . '</p>';
 
-		$headers = 'From: ' . get_option( 'd2gc_sender_name' ) . ' <' . get_option( 'd2gc_sender_address' ) . '>' . "\r\n";
+		$sender  = d2gc_mail_sender();
+		$headers = 'From: ' . $sender['name'] . ' <' . $sender['email'] . '>' . "\r\n";
 		return wp_mail( $user->user_email, __( 'Please confirm your e-mail address', 'doctor2go-connect' ), d2gc_html_email( $content ), $headers );
 	}
 

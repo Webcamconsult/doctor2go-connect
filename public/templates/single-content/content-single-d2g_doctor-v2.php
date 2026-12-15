@@ -113,7 +113,7 @@ if ( $d2gc_physician_schema ) :
         <?php
         echo wp_json_encode(
             array_merge( array( '@context' => 'https://schema.org' ), $d2gc_physician_schema ),
-            JSON_UNESCAPED_SLASHES
+            JSON_UNESCAPED_SLASHES | JSON_HEX_TAG
         );
         ?>
     </script>

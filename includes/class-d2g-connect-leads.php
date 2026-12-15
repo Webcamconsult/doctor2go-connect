@@ -244,7 +244,8 @@ class D2GC_Leads {
 
 		$url  = esc_url( (string) ( $payload[ self::link_key( $payload['source_type'] ?? '', $payload['intent'] ?? '' ) ] ?? '' ) );
 		$link = '' !== $url ? '<a href="' . $url . '">' . $url . '</a>' : '';
-		$site = (string) ( get_option( 'd2gc_sender_name' ) ?: get_bloginfo( 'name' ) );
+		$sender = d2gc_mail_sender();
+		$site   = $sender['name'];
 		$map  = array(
 			'%email%'     => esc_html( $payload['email'] ),
 			'%link%'      => $link,
@@ -255,7 +256,7 @@ class D2GC_Leads {
 		$content = d2gc_html_email( wpautop( strtr( $template->post_content, $map ) ), (string) ( $payload['language'] ?? '' ) );
 		$headers = array(
 			'Content-Type: text/html; charset=UTF-8',
-			'From: ' . $site . ' <' . get_option( 'd2gc_sender_address' ) . '>',
+			'From: ' . $site . ' <' . $sender['email'] . '>',
 		);
 
 		return (bool) wp_mail( $payload['email'], $title, $content, $headers );

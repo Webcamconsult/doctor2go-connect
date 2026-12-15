@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-15T15:41:45+00:00\n"
+"POT-Creation-Date: 2026-12-15T16:44:05+00:00\n"
 "Project-Id-Version: Doctor2Go Connect 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doctor2go-connect\n"
 "X-Domain: doctor2go-connect\n"
@@ -41,14 +41,14 @@ msgid "https://www.webcamconsult.com"
 msgstr ""
 
 #: admin/class-d2g-booking-patient.php:70
-#: public/d2g-connect-shortcodes.php:2287
+#: public/d2g-connect-shortcodes.php:2298
 msgid "CAPTCHA verification failed. Please try again."
 msgstr ""
 
 #: admin/class-d2g-booking-patient.php:416
 #: admin/class-d2g-booking-patient.php:450
 #: admin/class-d2g-booking-patient.php:461
-msgid "Your appointment cloud not be canceled. Please contact your doctor."
+msgid "Your appointment could not be canceled. Please contact your doctor."
 msgstr ""
 
 #: admin/class-d2g-booking-patient.php:459
@@ -56,7 +56,7 @@ msgid "Your appointment has been canceled."
 msgstr ""
 
 #: admin/class-d2g-booking-patient.php:476
-#: public/d2g-connect-shortcodes.php:2837
+#: public/d2g-connect-shortcodes.php:2852
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 
@@ -75,10 +75,10 @@ msgstr ""
 #: admin/partials/metaboxes.php:394
 #: admin/partials/metaboxes.php:418
 #: public/class-d2g-connect-public.php:340
-#: public/d2g-connect-shortcodes.php:489
-#: public/d2g-connect-shortcodes.php:516
-#: public/d2g-connect-shortcodes.php:583
-#: public/d2g-connect-shortcodes.php:610
+#: public/d2g-connect-shortcodes.php:492
+#: public/d2g-connect-shortcodes.php:519
+#: public/d2g-connect-shortcodes.php:586
+#: public/d2g-connect-shortcodes.php:613
 msgid "start date"
 msgstr ""
 
@@ -90,10 +90,10 @@ msgstr ""
 #: admin/partials/metaboxes.php:397
 #: admin/partials/metaboxes.php:421
 #: public/class-d2g-connect-public.php:341
-#: public/d2g-connect-shortcodes.php:492
-#: public/d2g-connect-shortcodes.php:519
-#: public/d2g-connect-shortcodes.php:586
-#: public/d2g-connect-shortcodes.php:613
+#: public/d2g-connect-shortcodes.php:495
+#: public/d2g-connect-shortcodes.php:522
+#: public/d2g-connect-shortcodes.php:589
+#: public/d2g-connect-shortcodes.php:616
 msgid "end date"
 msgstr ""
 
@@ -102,9 +102,9 @@ msgstr ""
 #: admin/partials/metaboxes.php:402
 #: admin/partials/metaboxes.php:426
 #: public/class-d2g-connect-public.php:342
-#: public/d2g-connect-shortcodes.php:465
-#: public/d2g-connect-shortcodes.php:498
-#: public/d2g-connect-shortcodes.php:525
+#: public/d2g-connect-shortcodes.php:468
+#: public/d2g-connect-shortcodes.php:501
+#: public/d2g-connect-shortcodes.php:528
 msgid "study area"
 msgstr ""
 
@@ -113,9 +113,9 @@ msgstr ""
 #: admin/partials/metaboxes.php:405
 #: admin/partials/metaboxes.php:429
 #: public/class-d2g-connect-public.php:343
-#: public/d2g-connect-shortcodes.php:468
-#: public/d2g-connect-shortcodes.php:502
-#: public/d2g-connect-shortcodes.php:529
+#: public/d2g-connect-shortcodes.php:471
+#: public/d2g-connect-shortcodes.php:505
+#: public/d2g-connect-shortcodes.php:532
 msgid "degree"
 msgstr ""
 
@@ -124,16 +124,16 @@ msgstr ""
 #: admin/partials/metaboxes.php:408
 #: admin/partials/metaboxes.php:432
 #: public/class-d2g-connect-public.php:344
-#: public/d2g-connect-shortcodes.php:471
-#: public/d2g-connect-shortcodes.php:506
-#: public/d2g-connect-shortcodes.php:533
+#: public/d2g-connect-shortcodes.php:474
+#: public/d2g-connect-shortcodes.php:509
+#: public/d2g-connect-shortcodes.php:536
 msgid "institution"
 msgstr ""
 
 #: admin/class-d2g-connect-admin.php:133
 #: admin/partials/metaboxes.php:287
 #: public/class-d2g-connect-public.php:345
-#: public/d2g-connect-shortcodes.php:559
+#: public/d2g-connect-shortcodes.php:562
 msgid "expertise"
 msgstr ""
 
@@ -141,8 +141,8 @@ msgstr ""
 #: admin/partials/metaboxes.php:290
 #: admin/partials/metaboxes.php:316
 #: public/class-d2g-connect-public.php:346
-#: public/d2g-connect-shortcodes.php:562
-#: public/d2g-connect-shortcodes.php:596
+#: public/d2g-connect-shortcodes.php:565
+#: public/d2g-connect-shortcodes.php:599
 msgid "position"
 msgstr ""
 
@@ -157,11 +157,11 @@ msgstr ""
 #: admin/partials/metaboxes.php:480
 #: admin/partials/metaboxes.php:503
 #: public/class-d2g-connect-public.php:348
-#: public/d2g-connect-shortcodes.php:623
-#: public/d2g-connect-shortcodes.php:650
-#: public/d2g-connect-shortcodes.php:679
-#: public/d2g-connect-shortcodes.php:707
-#: public/template-functions.php:956
+#: public/d2g-connect-shortcodes.php:626
+#: public/d2g-connect-shortcodes.php:653
+#: public/d2g-connect-shortcodes.php:682
+#: public/d2g-connect-shortcodes.php:710
+#: public/template-functions.php:954
 msgid "title"
 msgstr ""
 
@@ -170,9 +170,9 @@ msgstr ""
 #: admin/partials/metaboxes.php:483
 #: admin/partials/metaboxes.php:506
 #: public/class-d2g-connect-public.php:349
-#: public/d2g-connect-shortcodes.php:653
-#: public/d2g-connect-shortcodes.php:683
-#: public/d2g-connect-shortcodes.php:711
+#: public/d2g-connect-shortcodes.php:656
+#: public/d2g-connect-shortcodes.php:686
+#: public/d2g-connect-shortcodes.php:714
 msgid "web link"
 msgstr ""
 
@@ -181,9 +181,9 @@ msgstr ""
 #: admin/partials/metaboxes.php:486
 #: admin/partials/metaboxes.php:509
 #: public/class-d2g-connect-public.php:350
-#: public/d2g-connect-shortcodes.php:656
-#: public/d2g-connect-shortcodes.php:687
-#: public/d2g-connect-shortcodes.php:715
+#: public/d2g-connect-shortcodes.php:659
+#: public/d2g-connect-shortcodes.php:690
+#: public/d2g-connect-shortcodes.php:718
 msgid "journal"
 msgstr ""
 
@@ -192,10 +192,10 @@ msgstr ""
 #: admin/partials/metaboxes.php:489
 #: admin/partials/metaboxes.php:512
 #: public/class-d2g-connect-public.php:351
-#: public/d2g-connect-shortcodes.php:659
-#: public/d2g-connect-shortcodes.php:691
-#: public/d2g-connect-shortcodes.php:719
-#: public/template-functions.php:962
+#: public/d2g-connect-shortcodes.php:662
+#: public/d2g-connect-shortcodes.php:694
+#: public/d2g-connect-shortcodes.php:722
+#: public/template-functions.php:960
 msgid "type of publication"
 msgstr ""
 
@@ -204,16 +204,16 @@ msgstr ""
 #: admin/partials/metaboxes.php:492
 #: admin/partials/metaboxes.php:515
 #: public/class-d2g-connect-public.php:352
-#: public/d2g-connect-shortcodes.php:662
-#: public/d2g-connect-shortcodes.php:695
-#: public/d2g-connect-shortcodes.php:723
+#: public/d2g-connect-shortcodes.php:665
+#: public/d2g-connect-shortcodes.php:698
+#: public/d2g-connect-shortcodes.php:726
 msgid "author"
 msgstr ""
 
 #: admin/class-d2g-connect-admin.php:141
 #: admin/partials/metaboxes.php:495
 #: public/class-d2g-connect-public.php:353
-#: public/d2g-connect-shortcodes.php:699
+#: public/d2g-connect-shortcodes.php:702
 msgid "publication date"
 msgstr ""
 
@@ -312,7 +312,7 @@ msgstr ""
 #: admin/class-d2g-connect-admin.php:527
 #: admin/class-d2g-connect-client-refs-admin.php:160
 #: admin/class-d2g-connect-leads-admin.php:118
-#: public/d2g-connect-shortcodes.php:1730
+#: public/d2g-connect-shortcodes.php:1733
 msgid "Search"
 msgstr ""
 
@@ -353,9 +353,9 @@ msgstr ""
 #: admin/class-d2g-connect-admin.php:503
 #: admin/class-d2g-connect-admin.php:517
 #: admin/class-d2g-connect-admin.php:531
-#: public/d2g-connect-shortcodes.php:880
-#: public/d2g-connect-shortcodes.php:1178
-#: public/d2g-connect-shortcodes.php:1207
+#: public/d2g-connect-shortcodes.php:883
+#: public/d2g-connect-shortcodes.php:1181
+#: public/d2g-connect-shortcodes.php:1210
 msgid "Edit"
 msgstr ""
 
@@ -419,7 +419,7 @@ msgid "Language"
 msgstr ""
 
 #: admin/class-d2g-connect-admin.php:479
-#: public/d2g-connect-shortcodes.php:303
+#: public/d2g-connect-shortcodes.php:306
 msgid "Languages"
 msgstr ""
 
@@ -492,9 +492,9 @@ msgid "Image"
 msgstr ""
 
 #: admin/class-d2g-connect-admin.php:560
-#: admin/class-d2g-connect-admin.php:672
-#: admin/class-d2g-connect-admin.php:703
-#: admin/class-d2g-connect-admin.php:993
+#: admin/class-d2g-connect-admin.php:676
+#: admin/class-d2g-connect-admin.php:707
+#: admin/class-d2g-connect-admin.php:992
 #: admin/partials/d2g-connect-admin-display.php:515
 #: admin/partials/metaboxes.php:20
 #: includes/class-d2g-connect-doctor-sync.php:168
@@ -506,12 +506,12 @@ msgid "Fist name"
 msgstr ""
 
 #: admin/class-d2g-connect-admin.php:562
-#: admin/class-d2g-connect-admin.php:992
+#: admin/class-d2g-connect-admin.php:991
 #: admin/partials/metaboxes.php:19
 #: includes/class-d2g-connect-doctor-sync.php:167
-#: public/d2g-connect-shortcodes.php:2399
-#: public/d2g-connect-shortcodes.php:2897
-#: public/template-functions.php:1109
+#: public/d2g-connect-shortcodes.php:2414
+#: public/d2g-connect-shortcodes.php:2925
+#: public/template-functions.php:1107
 #: public/templates/email-advice/generic-medofenic-email-form.php:109
 #: public/templates/email-advice/generic-short-email-form.php:81
 #: public/templates/email-advice/standard-derma-email-adv-form.php:46
@@ -519,15 +519,15 @@ msgid "Last name"
 msgstr ""
 
 #: admin/class-d2g-connect-admin.php:563
-#: admin/class-d2g-connect-admin.php:704
-#: admin/class-d2g-connect-admin.php:999
+#: admin/class-d2g-connect-admin.php:708
+#: admin/class-d2g-connect-admin.php:998
 #: admin/class-d2g-connect-client-refs-admin.php:178
 #: admin/class-d2g-connect-leads-admin.php:135
 #: admin/partials/d2g-connect-admin-display.php:70
 #: admin/partials/metaboxes.php:26
 #: includes/class-d2g-connect-doctor-sync.php:175
-#: public/d2g-connect-shortcodes.php:2114
-#: public/template-functions.php:1113
+#: public/d2g-connect-shortcodes.php:2117
+#: public/template-functions.php:1111
 #: public/templates/email-advice/generic-medofenic-email-form.php:115
 #: public/templates/email-advice/generic-short-email-form.php:87
 #: public/templates/email-advice/standard-derma-email-adv-form.php:52
@@ -535,9 +535,9 @@ msgid "E-mail"
 msgstr ""
 
 #: admin/class-d2g-connect-admin.php:564
-#: public/d2g-connect-shortcodes.php:264
+#: public/d2g-connect-shortcodes.php:267
+#: public/template-functions.php:1389
 #: public/template-functions.php:1391
-#: public/template-functions.php:1393
 msgid "Country"
 msgstr ""
 
@@ -566,7 +566,7 @@ msgid "D2G user key"
 msgstr ""
 
 #: admin/class-d2g-connect-admin.php:571
-#: admin/class-d2g-connect-admin.php:675
+#: admin/class-d2g-connect-admin.php:679
 msgid "Author"
 msgstr ""
 
@@ -574,141 +574,146 @@ msgstr ""
 msgid "Action"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:671
+#: admin/class-d2g-connect-admin.php:626
+#: admin/class-d2g-doc-user-profile.php:633
+msgid "edit"
+msgstr ""
+
+#: admin/class-d2g-connect-admin.php:675
 msgid "Page ID"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:673
+#: admin/class-d2g-connect-admin.php:677
 msgid "Access"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:674
+#: admin/class-d2g-connect-admin.php:678
 msgid "Identifier"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:817
+#: admin/class-d2g-connect-admin.php:821
 msgid "API token cannot be empty."
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:829
+#: admin/class-d2g-connect-admin.php:833
 msgid "This field cannot be empty."
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:878
-#: admin/class-d2g-connect-admin.php:946
+#: admin/class-d2g-connect-admin.php:882
+#: admin/class-d2g-connect-admin.php:950
 msgid "Prices"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:879
-#: admin/class-d2g-connect-admin.php:947
-#: public/d2g-connect-shortcodes.php:423
+#: admin/class-d2g-connect-admin.php:883
+#: admin/class-d2g-connect-admin.php:951
+#: public/d2g-connect-shortcodes.php:426
 msgid "Questionnaires"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:883
-#: admin/class-d2g-connect-admin.php:948
+#: admin/class-d2g-connect-admin.php:887
+#: admin/class-d2g-connect-admin.php:952
 msgid "Availability & holiday"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:884
-#: admin/class-d2g-connect-admin.php:945
+#: admin/class-d2g-connect-admin.php:888
+#: admin/class-d2g-connect-admin.php:949
 msgid "Filters"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:942
-#: public/d2g-connect-shortcodes.php:217
+#: admin/class-d2g-connect-admin.php:946
+#: public/d2g-connect-shortcodes.php:220
 #: public/templates/email-advice/generic-medofenic-email-form.php:98
 #: public/templates/email-advice/generic-short-email-form.php:70
 #: public/templates/email-advice/standard-derma-email-adv-form.php:35
 msgid "Personal information"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:943
+#: admin/class-d2g-connect-admin.php:947
 msgid "Bio"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:944
+#: admin/class-d2g-connect-admin.php:948
 msgid "Education & experience"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:991
+#: admin/class-d2g-connect-admin.php:990
 #: admin/partials/metaboxes.php:18
 #: includes/class-d2g-connect-doctor-sync.php:166
-#: public/d2g-connect-shortcodes.php:2394
-#: public/d2g-connect-shortcodes.php:2892
-#: public/template-functions.php:1105
+#: public/d2g-connect-shortcodes.php:2409
+#: public/d2g-connect-shortcodes.php:2920
+#: public/template-functions.php:1103
 #: public/templates/email-advice/generic-medofenic-email-form.php:103
 #: public/templates/email-advice/generic-short-email-form.php:75
 #: public/templates/email-advice/standard-derma-email-adv-form.php:40
 msgid "First name"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:994
+#: admin/class-d2g-connect-admin.php:993
 #: admin/partials/metaboxes.php:21
 #: includes/class-d2g-connect-doctor-sync.php:170
-#: public/d2g-connect-shortcodes.php:245
-#: public/d2g-connect-shortcodes.php:247
-#: public/template-functions.php:853
+#: public/d2g-connect-shortcodes.php:248
+#: public/d2g-connect-shortcodes.php:250
+#: public/template-functions.php:851
 msgid "Address"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:995
+#: admin/class-d2g-connect-admin.php:994
 #: admin/partials/metaboxes.php:22
 #: includes/class-d2g-connect-doctor-sync.php:171
-#: public/d2g-connect-shortcodes.php:252
+#: public/d2g-connect-shortcodes.php:255
 msgid "Zip code"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:996
+#: admin/class-d2g-connect-admin.php:995
 #: admin/partials/metaboxes.php:23
 msgid "city"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:997
+#: admin/class-d2g-connect-admin.php:996
 #: admin/partials/metaboxes.php:24
 #: includes/class-d2g-connect-doctor-sync.php:173
-#: public/d2g-connect-shortcodes.php:2409
-#: public/d2g-connect-shortcodes.php:2907
+#: public/d2g-connect-shortcodes.php:2424
+#: public/d2g-connect-shortcodes.php:2935
 msgid "Phone"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:998
+#: admin/class-d2g-connect-admin.php:997
 #: admin/partials/metaboxes.php:25
 #: includes/class-d2g-connect-doctor-sync.php:174
 msgid "Mobile"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:1000
+#: admin/class-d2g-connect-admin.php:999
 #: admin/partials/metaboxes.php:27
 #: includes/class-d2g-connect-doctor-sync.php:169
-#: public/d2g-connect-shortcodes.php:220
-#: public/d2g-connect-shortcodes.php:222
+#: public/d2g-connect-shortcodes.php:223
+#: public/d2g-connect-shortcodes.php:225
 msgid "Organisation"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:1001
+#: admin/class-d2g-connect-admin.php:1000
 #: admin/partials/metaboxes.php:28
 #: includes/class-d2g-connect-doctor-sync.php:176
-#: public/d2g-connect-shortcodes.php:390
+#: public/d2g-connect-shortcodes.php:393
 msgid "Registration number"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:1002
+#: admin/class-d2g-connect-admin.php:1001
 #: admin/partials/metaboxes.php:29
 #: includes/class-d2g-connect-doctor-sync.php:177
-#: public/d2g-connect-shortcodes.php:395
-#: public/d2g-connect-shortcodes.php:397
+#: public/d2g-connect-shortcodes.php:398
+#: public/d2g-connect-shortcodes.php:400
 msgid "Country of registration"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:1003
+#: admin/class-d2g-connect-admin.php:1002
 #: admin/partials/metaboxes.php:30
 #: includes/class-d2g-connect-doctor-sync.php:178
-#: public/d2g-connect-shortcodes.php:400
+#: public/d2g-connect-shortcodes.php:403
 msgid "Registration link"
 msgstr ""
 
-#: admin/class-d2g-connect-admin.php:1004
+#: admin/class-d2g-connect-admin.php:1003
 msgid "Average price"
 msgstr ""
 
@@ -724,8 +729,8 @@ msgid "Event Log"
 msgstr ""
 
 #: admin/class-d2g-connect-client-refs-admin.php:46
-#: public/template-functions.php:1160
-#: public/template-functions.php:1529
+#: public/template-functions.php:1158
+#: public/template-functions.php:1527
 msgid "Video consult"
 msgstr ""
 
@@ -775,7 +780,7 @@ msgstr ""
 
 #: admin/class-d2g-connect-client-refs-admin.php:86
 #: admin/class-d2g-connect-leads-admin.php:38
-#: includes/class-d2g-connect-cron.php:121
+#: includes/class-d2g-connect-cron.php:127
 #: includes/class-d2g-connect-doctor-sync.php:195
 msgid "You are not allowed to do this."
 msgstr ""
@@ -857,9 +862,9 @@ msgstr ""
 #: admin/class-d2g-connect-client-refs-admin.php:345
 #: admin/class-d2g-connect-client-refs-admin.php:414
 #: admin/partials/d2g-connect-admin-display.php:580
-#: includes/class-d2g-connect-activator.php:83
+#: includes/class-d2g-connect-activator.php:74
 #: includes/class-d2g-connect-privacy.php:92
-#: public/template-functions.php:1060
+#: public/template-functions.php:1058
 msgid "Doctor"
 msgstr ""
 
@@ -912,8 +917,8 @@ msgstr ""
 
 #: admin/class-d2g-connect-client-refs-admin.php:241
 #: admin/class-d2g-connect-client-refs-admin.php:405
-#: public/d2g-connect-shortcodes.php:2033
-#: public/d2g-connect-shortcodes.php:2186
+#: public/d2g-connect-shortcodes.php:2036
+#: public/d2g-connect-shortcodes.php:2191
 msgid "Login"
 msgstr ""
 
@@ -980,8 +985,8 @@ msgstr ""
 #: admin/class-d2g-connect-client-refs-admin.php:340
 #: admin/class-d2g-connect-leads-admin.php:134
 #: includes/class-d2g-connect-privacy.php:120
-#: public/template-functions.php:886
-#: public/template-functions.php:921
+#: public/template-functions.php:884
+#: public/template-functions.php:919
 msgid "Date"
 msgstr ""
 
@@ -1134,13 +1139,9 @@ msgid "Delete this lead?"
 msgstr ""
 
 #: admin/class-d2g-doc-user-profile.php:552
-#: public/class-d2g-connect-public.php:1129
-#: public/class-d2g-connect-public.php:1374
+#: public/class-d2g-connect-public.php:1134
+#: public/class-d2g-connect-public.php:1379
 msgid "You are not allowed to edit this profile."
-msgstr ""
-
-#: admin/class-d2g-doc-user-profile.php:633
-msgid "edit"
 msgstr ""
 
 #: admin/partials/d2g-connect-admin-display.php:66
@@ -1904,15 +1905,15 @@ msgid "Open doctor2go.online dashboard"
 msgstr ""
 
 #: admin/partials/metaboxes.php:77
-#: public/template-functions.php:1341
+#: public/template-functions.php:1339
 msgid "Walk-in consultation"
 msgstr ""
 
 #: admin/partials/metaboxes.php:78
-#: public/template-functions.php:718
-#: public/template-functions.php:1521
-#: public/template-functions.php:1620
-#: public/template-functions.php:1910
+#: public/template-functions.php:716
+#: public/template-functions.php:1519
+#: public/template-functions.php:1618
+#: public/template-functions.php:1908
 #: public/templates/email-advice/generic-medofenic-email-form.php:162
 #: public/templates/email-advice/generic-short-email-form.php:134
 #: public/templates/email-advice/standard-derma-email-adv-form.php:205
@@ -1931,14 +1932,14 @@ msgstr ""
 #: admin/partials/metaboxes.php:91
 #: admin/partials/metaboxes.php:106
 #: admin/partials/metaboxes.php:119
-#: public/d2g-connect-shortcodes.php:1144
+#: public/d2g-connect-shortcodes.php:1147
 msgid "Price"
 msgstr ""
 
 #: admin/partials/metaboxes.php:92
 #: admin/partials/metaboxes.php:107
 #: admin/partials/metaboxes.php:120
-#: public/d2g-connect-shortcodes.php:1150
+#: public/d2g-connect-shortcodes.php:1153
 msgid "Currency"
 msgstr ""
 
@@ -1947,7 +1948,7 @@ msgid "Set in the profile editor together with the booking rules (availabilities
 msgstr ""
 
 #: admin/partials/metaboxes.php:138
-#: public/d2g-connect-shortcodes.php:425
+#: public/d2g-connect-shortcodes.php:428
 msgid "E-mail consult questionnaire"
 msgstr ""
 
@@ -1956,7 +1957,7 @@ msgid "The form patients fill in when they request e-mail advice."
 msgstr ""
 
 #: admin/partials/metaboxes.php:147
-#: public/d2g-connect-shortcodes.php:436
+#: public/d2g-connect-shortcodes.php:439
 msgid "Intake for video consultations"
 msgstr ""
 
@@ -1982,7 +1983,7 @@ msgstr ""
 
 #: admin/partials/metaboxes.php:239
 #: includes/class-d2g-connect-doctor-sync.php:183
-#: public/d2g-connect-shortcodes.php:864
+#: public/d2g-connect-shortcodes.php:867
 msgid "Vacation periods"
 msgstr ""
 
@@ -2005,29 +2006,29 @@ msgstr ""
 #: admin/partials/metaboxes.php:293
 #: admin/partials/metaboxes.php:319
 #: admin/partials/metaboxes.php:343
-#: public/d2g-connect-shortcodes.php:565
-#: public/d2g-connect-shortcodes.php:600
-#: public/d2g-connect-shortcodes.php:627
+#: public/d2g-connect-shortcodes.php:568
+#: public/d2g-connect-shortcodes.php:603
+#: public/d2g-connect-shortcodes.php:630
 msgid "company"
 msgstr ""
 
 #: admin/partials/metaboxes.php:313
 #: admin/partials/metaboxes.php:337
-#: public/d2g-connect-shortcodes.php:592
-#: public/d2g-connect-shortcodes.php:619
+#: public/d2g-connect-shortcodes.php:595
+#: public/d2g-connect-shortcodes.php:622
 msgid "exptertise"
 msgstr ""
 
 #: admin/partials/metaboxes.php:470
 #: admin/partials/metaboxes.php:518
-#: public/d2g-connect-shortcodes.php:665
-#: public/d2g-connect-shortcodes.php:727
-#: public/template-functions.php:965
+#: public/d2g-connect-shortcodes.php:668
+#: public/d2g-connect-shortcodes.php:730
+#: public/template-functions.php:963
 msgid "publication Date"
 msgstr ""
 
 #: admin/partials/metaboxes.php:523
-#: public/d2g-connect-shortcodes.php:733
+#: public/d2g-connect-shortcodes.php:736
 msgid "add an extra publication"
 msgstr ""
 
@@ -2037,7 +2038,7 @@ msgstr ""
 
 #: admin/partials/metaboxes.php:559
 #: admin/partials/metaboxes.php:587
-#: public/d2g-connect-shortcodes.php:2930
+#: public/d2g-connect-shortcodes.php:2958
 msgid "make a selection"
 msgstr ""
 
@@ -2061,12 +2062,12 @@ msgstr ""
 msgid "Define which email this template is for."
 msgstr ""
 
-#: includes/class-d2g-connect-activator.php:98
+#: includes/class-d2g-connect-activator.php:89
 msgid "Patient"
 msgstr ""
 
 #: includes/class-d2g-connect-doctor-sync.php:172
-#: public/d2g-connect-shortcodes.php:255
+#: public/d2g-connect-shortcodes.php:258
 msgid "City"
 msgstr ""
 
@@ -2079,7 +2080,7 @@ msgid "E-mail advice price"
 msgstr ""
 
 #: includes/class-d2g-connect-doctor-sync.php:181
-#: public/d2g-connect-shortcodes.php:807
+#: public/d2g-connect-shortcodes.php:810
 msgid "Video consultation price"
 msgstr ""
 
@@ -2102,7 +2103,7 @@ msgid "Please confirm your e-mail address with the link below. After that you ca
 msgstr ""
 
 #: includes/class-d2g-connect-email-verification.php:128
-#: public/template-functions.php:1972
+#: public/template-functions.php:1970
 msgid "Confirm my e-mail address"
 msgstr ""
 
@@ -2111,31 +2112,31 @@ msgstr ""
 msgid "The link works once and for %d days."
 msgstr ""
 
-#: includes/class-d2g-connect-email-verification.php:133
+#: includes/class-d2g-connect-email-verification.php:134
 msgid "Please confirm your e-mail address"
 msgstr ""
 
-#: includes/class-d2g-connect-email-verification.php:142
+#: includes/class-d2g-connect-email-verification.php:143
 msgid "Please confirm your e-mail address first. We have sent you an e-mail with a confirmation link. After that you will see your appointments and medical records here."
 msgstr ""
 
-#: includes/class-d2g-connect-email-verification.php:149
+#: includes/class-d2g-connect-email-verification.php:150
 msgid "Send the confirmation e-mail again"
 msgstr ""
 
-#: includes/class-d2g-connect-email-verification.php:164
+#: includes/class-d2g-connect-email-verification.php:165
 msgid "Thank you, your e-mail address is confirmed."
 msgstr ""
 
-#: includes/class-d2g-connect-email-verification.php:166
+#: includes/class-d2g-connect-email-verification.php:167
 msgid "This confirmation link is no longer valid. Please log in and request a new one."
 msgstr ""
 
-#: includes/class-d2g-connect-email-verification.php:169
+#: includes/class-d2g-connect-email-verification.php:170
 msgid "We have sent you a new confirmation e-mail."
 msgstr ""
 
-#: includes/class-d2g-connect-email-verification.php:171
+#: includes/class-d2g-connect-email-verification.php:172
 msgid "The confirmation e-mail could not be sent. Please try again later."
 msgstr ""
 
@@ -2206,7 +2207,7 @@ msgid "Sending…"
 msgstr ""
 
 #: includes/class-d2g-connect-lead-form.php:216
-#: public/template-functions.php:1932
+#: public/template-functions.php:1930
 msgid "Close"
 msgstr ""
 
@@ -2223,7 +2224,7 @@ msgid "Privacy statement"
 msgstr ""
 
 #: includes/class-d2g-connect-lead-form.php:296
-#: public/template-functions.php:1219
+#: public/template-functions.php:1217
 msgid "I want to sign up for the newsletter"
 msgstr ""
 
@@ -2299,7 +2300,7 @@ msgid "The patient account could not be deleted."
 msgstr ""
 
 #: public/class-d2g-connect-public.php:167
-#: public/d2g-connect-shortcodes.php:993
+#: public/d2g-connect-shortcodes.php:996
 msgid "Unavailable"
 msgstr ""
 
@@ -2336,37 +2337,37 @@ msgid "Update Rule"
 msgstr ""
 
 #: public/class-d2g-connect-public.php:176
-#: public/d2g-connect-shortcodes.php:938
+#: public/d2g-connect-shortcodes.php:941
 msgid "Sunday"
 msgstr ""
 
 #: public/class-d2g-connect-public.php:177
-#: public/d2g-connect-shortcodes.php:932
+#: public/d2g-connect-shortcodes.php:935
 msgid "Monday"
 msgstr ""
 
 #: public/class-d2g-connect-public.php:178
-#: public/d2g-connect-shortcodes.php:933
+#: public/d2g-connect-shortcodes.php:936
 msgid "Tuesday"
 msgstr ""
 
 #: public/class-d2g-connect-public.php:179
-#: public/d2g-connect-shortcodes.php:934
+#: public/d2g-connect-shortcodes.php:937
 msgid "Wednesday"
 msgstr ""
 
 #: public/class-d2g-connect-public.php:180
-#: public/d2g-connect-shortcodes.php:935
+#: public/d2g-connect-shortcodes.php:938
 msgid "Thursday"
 msgstr ""
 
 #: public/class-d2g-connect-public.php:181
-#: public/d2g-connect-shortcodes.php:936
+#: public/d2g-connect-shortcodes.php:939
 msgid "Friday"
 msgstr ""
 
 #: public/class-d2g-connect-public.php:182
-#: public/d2g-connect-shortcodes.php:937
+#: public/d2g-connect-shortcodes.php:940
 msgid "Saturday"
 msgstr ""
 
@@ -2391,12 +2392,12 @@ msgid "Last"
 msgstr ""
 
 #: public/class-d2g-connect-public.php:188
-#: public/d2g-connect-shortcodes.php:1176
+#: public/d2g-connect-shortcodes.php:1179
 msgid "between"
 msgstr ""
 
 #: public/class-d2g-connect-public.php:189
-#: public/d2g-connect-shortcodes.php:1176
+#: public/d2g-connect-shortcodes.php:1179
 msgid "and"
 msgstr ""
 
@@ -2449,17 +2450,17 @@ msgid "The end date cannot be before the start date."
 msgstr ""
 
 #: public/class-d2g-connect-public.php:203
-#: public/d2g-connect-shortcodes.php:860
+#: public/d2g-connect-shortcodes.php:863
 msgid "Add"
 msgstr ""
 
 #: public/class-d2g-connect-public.php:204
-#: public/class-d2g-connect-public.php:1155
+#: public/class-d2g-connect-public.php:1160
 msgid "Please enter a valid video consultation price and currency first."
 msgstr ""
 
 #: public/class-d2g-connect-public.php:205
-msgid "Your bookking rules have been saved, it can take up to 24hours to become active."
+msgid "Your booking rules have been saved, it can take up to 24 hours to become active."
 msgstr ""
 
 #: public/class-d2g-connect-public.php:238
@@ -2487,7 +2488,7 @@ msgid "Your appointment"
 msgstr ""
 
 #: public/class-d2g-connect-public.php:244
-#: public/d2g-connect-shortcodes.php:2499
+#: public/d2g-connect-shortcodes.php:2514
 msgid "Please fill in all marked fields. "
 msgstr ""
 
@@ -2512,12 +2513,12 @@ msgid "Click here to manage your appointment."
 msgstr ""
 
 #: public/class-d2g-connect-public.php:250
-#: public/template-functions.php:1784
+#: public/template-functions.php:1782
 msgid "pay now"
 msgstr ""
 
 #: public/class-d2g-connect-public.php:251
-msgid "There has been an error, please try an other slot or try later. In case of futher issues, please contact the support."
+msgid "There has been an error, please try another slot or try later. In case of further issues, please contact the support."
 msgstr ""
 
 #: public/class-d2g-connect-public.php:252
@@ -2554,8 +2555,8 @@ msgid "Please verify that you are not a robot."
 msgstr ""
 
 #: public/class-d2g-connect-public.php:327
-#: public/class-d2g-connect-public.php:762
-#: public/class-d2g-connect-public.php:769
+#: public/class-d2g-connect-public.php:767
+#: public/class-d2g-connect-public.php:774
 msgid "Cancellation request for appointment."
 msgstr ""
 
@@ -2599,498 +2600,498 @@ msgstr ""
 msgid "Your password is strong!"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:534
+#: public/class-d2g-connect-public.php:540
 msgid "We are very sorry but we could not find any doctors for your search query. Please try using less filters to find a suitable doctor."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:688
+#: public/class-d2g-connect-public.php:693
 msgid "Someone has requested a password reset."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:689
+#: public/class-d2g-connect-public.php:694
 msgid "Website name: "
 msgstr ""
 
-#: public/class-d2g-connect-public.php:690
+#: public/class-d2g-connect-public.php:695
 msgid "User name: "
 msgstr ""
 
-#: public/class-d2g-connect-public.php:691
+#: public/class-d2g-connect-public.php:696
 msgid "If this was not intended, simply ignore this e-mail. Nothing will happen. "
 msgstr ""
 
-#: public/class-d2g-connect-public.php:692
+#: public/class-d2g-connect-public.php:697
 msgid "To reset your password, visit the following address: "
 msgstr ""
 
-#: public/class-d2g-connect-public.php:717
+#: public/class-d2g-connect-public.php:722
 msgid "Security check failed."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:753
-#: public/class-d2g-profile-data.php:194
-#: public/template-functions.php:1757
+#: public/class-d2g-connect-public.php:758
+#: public/class-d2g-profile-data.php:193
+#: public/template-functions.php:1755
 msgid " at "
 msgstr ""
 
-#: public/class-d2g-connect-public.php:773
+#: public/class-d2g-connect-public.php:778
 msgid "use IBAN from where the payment was done"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:774
+#: public/class-d2g-connect-public.php:779
 msgid "use BIC from where the payment was done"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:843
-#: public/class-d2g-connect-public.php:872
+#: public/class-d2g-connect-public.php:848
+#: public/class-d2g-connect-public.php:877
 msgid "Login failed"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:846
+#: public/class-d2g-connect-public.php:851
 msgid "A wrong login hash has been sent"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:849
+#: public/class-d2g-connect-public.php:854
 msgid "The link is not valid anymore"
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1108
-#: public/class-d2g-connect-public.php:1369
+#: public/class-d2g-connect-public.php:1113
+#: public/class-d2g-connect-public.php:1374
 msgid "Booking rules are managed in doctor2go.online."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1229
+#: public/class-d2g-connect-public.php:1234
 msgid "Remote request failed."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1242
-#: public/class-d2g-connect-public.php:1262
-#: public/class-d2g-connect-public.php:1349
+#: public/class-d2g-connect-public.php:1247
+#: public/class-d2g-connect-public.php:1267
+#: public/class-d2g-connect-public.php:1354
 msgid "API returned an unexpected status code."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1254
+#: public/class-d2g-connect-public.php:1259
 msgid "Booking rules updated successfully."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1278
+#: public/class-d2g-connect-public.php:1283
 msgid "Invalid vacation periods."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1292
+#: public/class-d2g-connect-public.php:1297
 msgid "Every vacation period needs a valid start and end date, the end date cannot be before the start date."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1317
+#: public/class-d2g-connect-public.php:1322
 msgid "Doctor token not found."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1356
+#: public/class-d2g-connect-public.php:1361
 msgid "The online practice software could not save the vacation periods."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1391
+#: public/class-d2g-connect-public.php:1396
 msgid "The vacation periods were saved, but could not be sent to the online practice software."
 msgstr ""
 
-#: public/class-d2g-connect-public.php:1400
+#: public/class-d2g-connect-public.php:1405
 msgid "Your vacation periods have been saved."
 msgstr ""
 
-#: public/class-d2g-profile-data.php:194
+#: public/class-d2g-profile-data.php:193
 msgid "First availability"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:73
+#: public/d2g-connect-shortcodes.php:76
 msgid "Please log in to edit your profile."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:86
+#: public/d2g-connect-shortcodes.php:89
 msgid "No doctor profile found that you are allowed to edit."
-msgstr ""
-
-#: public/d2g-connect-shortcodes.php:160
-#: public/d2g-connect-shortcodes.php:1235
-msgid "save as draft"
 msgstr ""
 
 #: public/d2g-connect-shortcodes.php:163
 #: public/d2g-connect-shortcodes.php:1238
-msgid "publish profile"
+msgid "save as draft"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:167
-#: public/d2g-connect-shortcodes.php:1242
-msgid "save profile"
+#: public/d2g-connect-shortcodes.php:166
+#: public/d2g-connect-shortcodes.php:1241
+msgid "publish profile"
 msgstr ""
 
 #: public/d2g-connect-shortcodes.php:170
 #: public/d2g-connect-shortcodes.php:1245
+msgid "save profile"
+msgstr ""
+
+#: public/d2g-connect-shortcodes.php:173
+#: public/d2g-connect-shortcodes.php:1248
 msgid "unpublish profile"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:174
-#: public/d2g-connect-shortcodes.php:1249
+#: public/d2g-connect-shortcodes.php:177
+#: public/d2g-connect-shortcodes.php:1252
 msgid "preview profile"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:183
+#: public/d2g-connect-shortcodes.php:186
 msgid "Basic personal information"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:188
+#: public/d2g-connect-shortcodes.php:191
 msgid "Education & working experience"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:194
+#: public/d2g-connect-shortcodes.php:197
 msgid "Booking rules (availabilities & prices)"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:202
+#: public/d2g-connect-shortcodes.php:205
 msgid "Back to the dashboard"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:225
-#: public/d2g-connect-shortcodes.php:227
+#: public/d2g-connect-shortcodes.php:228
+#: public/d2g-connect-shortcodes.php:230
 msgid "First name *"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:230
-#: public/d2g-connect-shortcodes.php:232
+#: public/d2g-connect-shortcodes.php:233
+#: public/d2g-connect-shortcodes.php:235
 msgid "Last name *"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:235
-#: public/d2g-connect-shortcodes.php:237
+#: public/d2g-connect-shortcodes.php:238
+#: public/d2g-connect-shortcodes.php:240
 msgid "Title *"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:240
-#: public/d2g-connect-shortcodes.php:242
+#: public/d2g-connect-shortcodes.php:243
+#: public/d2g-connect-shortcodes.php:245
 msgid "Display name"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:250
+#: public/d2g-connect-shortcodes.php:253
 msgid "Zip"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:257
+#: public/d2g-connect-shortcodes.php:260
 msgid "City *"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:260
+#: public/d2g-connect-shortcodes.php:263
 msgid "Country *"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:284
+#: public/d2g-connect-shortcodes.php:287
 msgid "Practice phone number (optional but recommended for use with a reception)"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:286
+#: public/d2g-connect-shortcodes.php:289
 msgid "Tel "
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:289
+#: public/d2g-connect-shortcodes.php:292
 msgid "Mobile phone number  (optional)"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:291
+#: public/d2g-connect-shortcodes.php:294
 msgid "Mobile "
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:294
-#: public/d2g-connect-shortcodes.php:296
+#: public/d2g-connect-shortcodes.php:297
+#: public/d2g-connect-shortcodes.php:299
 msgid "E-mail *"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:327
-msgid "I offer subtitles (this is standard function with in webcamconsult)"
+#: public/d2g-connect-shortcodes.php:330
+msgid "I offer subtitles (this is a standard function within webcamconsult)"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:336
+#: public/d2g-connect-shortcodes.php:339
 msgid "Fields of study"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:364
+#: public/d2g-connect-shortcodes.php:367
 msgid "Profile image"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:370
+#: public/d2g-connect-shortcodes.php:373
 msgid "To upload your image you first need to choose one and than save your profile. The image will be displayed after the pagereload."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:374
+#: public/d2g-connect-shortcodes.php:377
 msgid "Before you can upload a new image, please first delete the old one."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:386
+#: public/d2g-connect-shortcodes.php:389
 msgid "Registration information"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:392
+#: public/d2g-connect-shortcodes.php:395
 msgid "Registration number "
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:408
+#: public/d2g-connect-shortcodes.php:411
 msgid "About yourself"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:412
+#: public/d2g-connect-shortcodes.php:415
 msgid "Please provide a brief biography highlighting your background and strengths for visitors."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:457
+#: public/d2g-connect-shortcodes.php:460
 msgid "education"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:462
-#: public/d2g-connect-shortcodes.php:556
+#: public/d2g-connect-shortcodes.php:465
+#: public/d2g-connect-shortcodes.php:559
 msgid "start & end date"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:539
+#: public/d2g-connect-shortcodes.php:542
 msgid "add an extra education"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:551
+#: public/d2g-connect-shortcodes.php:554
 msgid "working experience"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:635
+#: public/d2g-connect-shortcodes.php:638
 msgid "add an extra working experience"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:645
+#: public/d2g-connect-shortcodes.php:648
 msgid "publications"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:745
+#: public/d2g-connect-shortcodes.php:748
 msgid "Code for booking calendar"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:748
+#: public/d2g-connect-shortcodes.php:751
 msgid "Shortcode or iframe for booking calendar"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:758
+#: public/d2g-connect-shortcodes.php:761
 msgid "Payment & extra consult settings"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:762
+#: public/d2g-connect-shortcodes.php:765
 msgid "Tariffs for the booking calendar are configured in your Webcamconsult / Doctor2Go dashboard, as outlined in the Getting Started guide. However, prices for email and walk-in consultations must be set separately here, as they are special consults."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:767
+#: public/d2g-connect-shortcodes.php:770
 msgid "Walk-in price & currency"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:771
+#: public/d2g-connect-shortcodes.php:774
 msgid "Walk-In price"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:785
+#: public/d2g-connect-shortcodes.php:788
 msgid "Email advice price & currency"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:789
+#: public/d2g-connect-shortcodes.php:792
 msgid "Written consult price"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:803
+#: public/d2g-connect-shortcodes.php:806
 msgid "Standard video consultation price & currency"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:826
+#: public/d2g-connect-shortcodes.php:829
 msgid "I offer a free intake call"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:836
+#: public/d2g-connect-shortcodes.php:839
 msgid "Holiday settings"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:840
+#: public/d2g-connect-shortcodes.php:843
 msgid "Enter your next holiday here to block e-mail consults and to show a notice on your detail page during your absence."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:849
+#: public/d2g-connect-shortcodes.php:852
 msgid "Add vacation period"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:852
+#: public/d2g-connect-shortcodes.php:855
 msgid "Start date"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:856
+#: public/d2g-connect-shortcodes.php:859
 msgid "End date"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:866
+#: public/d2g-connect-shortcodes.php:869
 msgid "No vacation periods added yet."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:871
+#: public/d2g-connect-shortcodes.php:874
 msgid "Save vacation periods"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:881
-#: public/d2g-connect-shortcodes.php:1179
-#: public/d2g-connect-shortcodes.php:1208
+#: public/d2g-connect-shortcodes.php:884
+#: public/d2g-connect-shortcodes.php:1182
+#: public/d2g-connect-shortcodes.php:1211
 msgid "Remove"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:952
+#: public/d2g-connect-shortcodes.php:955
 msgid "Simple Availability Settings"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:956
-#: public/d2g-connect-shortcodes.php:2928
+#: public/d2g-connect-shortcodes.php:959
+#: public/d2g-connect-shortcodes.php:2956
 msgid "Timezone"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1002
-#: public/d2g-connect-shortcodes.php:1191
+#: public/d2g-connect-shortcodes.php:1005
+#: public/d2g-connect-shortcodes.php:1194
 msgid "Updates are processed overnight and active the next day."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1004
-#: public/d2g-connect-shortcodes.php:1194
+#: public/d2g-connect-shortcodes.php:1007
+#: public/d2g-connect-shortcodes.php:1197
 msgid "Update availabilities"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1006
-#: public/d2g-connect-shortcodes.php:1196
+#: public/d2g-connect-shortcodes.php:1009
+#: public/d2g-connect-shortcodes.php:1199
 msgid "Loading..."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1145
+#: public/d2g-connect-shortcodes.php:1148
 msgid "e.g. 40 or 40.50"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1176
+#: public/d2g-connect-shortcodes.php:1179
 msgid "Weekly interval:"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1230
+#: public/d2g-connect-shortcodes.php:1233
 msgid "We are checking your data, this might take a while"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1429
+#: public/d2g-connect-shortcodes.php:1432
 msgid "load more"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1642
+#: public/d2g-connect-shortcodes.php:1645
 msgid "Find your dermatologist"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1649
+#: public/d2g-connect-shortcodes.php:1652
 msgid "all specialties"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1662
+#: public/d2g-connect-shortcodes.php:1665
 msgid "all countries"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1675
+#: public/d2g-connect-shortcodes.php:1678
 msgid "all languages"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1688
+#: public/d2g-connect-shortcodes.php:1691
 msgid "all consult types"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1690
+#: public/d2g-connect-shortcodes.php:1693
 msgid "email consult"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1693
+#: public/d2g-connect-shortcodes.php:1696
 msgid "video consult"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1696
+#: public/d2g-connect-shortcodes.php:1699
 msgid "walkin video consult"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1703
-#: public/template-functions.php:1856
+#: public/d2g-connect-shortcodes.php:1706
+#: public/template-functions.php:1854
 msgid "Doctor name"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1718
+#: public/d2g-connect-shortcodes.php:1721
 msgid "Reset search"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1725
+#: public/d2g-connect-shortcodes.php:1728
 msgid "Found doctors:"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1756
+#: public/d2g-connect-shortcodes.php:1759
 msgid "We are sorry, but we could not find any doctors for your search criteria, please refine your search."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1811
-#: public/d2g-connect-shortcodes.php:1849
-#: public/d2g-connect-shortcodes.php:1888
-#: public/d2g-connect-shortcodes.php:1927
+#: public/d2g-connect-shortcodes.php:1814
+#: public/d2g-connect-shortcodes.php:1852
+#: public/d2g-connect-shortcodes.php:1891
+#: public/d2g-connect-shortcodes.php:1930
 msgid "You must pass a doctor profile ID"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1815
+#: public/d2g-connect-shortcodes.php:1818
 msgid "view doctor"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1950
+#: public/d2g-connect-shortcodes.php:1953
 msgid "You are logged in"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1959
+#: public/d2g-connect-shortcodes.php:1962
 msgid "You either have entered a wrong username or password, please try again or click on lost password to reset your password."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1961
+#: public/d2g-connect-shortcodes.php:1964
 msgid "You have logged out from this website."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1979
-#: public/d2g-connect-shortcodes.php:2086
-#: public/d2g-connect-shortcodes.php:2154
+#: public/d2g-connect-shortcodes.php:1982
+#: public/d2g-connect-shortcodes.php:2089
+#: public/d2g-connect-shortcodes.php:2157
 msgid "Security check failed. Please reload the page and try again."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:1995
+#: public/d2g-connect-shortcodes.php:1998
 #: public/templates/email-advice/standard-derma-email-adv-form.php:53
 msgid "Enter your email address"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2000
+#: public/d2g-connect-shortcodes.php:2003
 msgid "Enter your password"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2028
+#: public/d2g-connect-shortcodes.php:2031
 msgid "Remember Me"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2036
+#: public/d2g-connect-shortcodes.php:2039
 msgid "Lost password?"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2039
+#: public/d2g-connect-shortcodes.php:2042
 msgid "Register as patient"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2063
-#: public/d2g-connect-shortcodes.php:2138
+#: public/d2g-connect-shortcodes.php:2066
+#: public/d2g-connect-shortcodes.php:2141
 msgid "You are already logged in."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2073
+#: public/d2g-connect-shortcodes.php:2076
 msgid "Invalid username or email address"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2120
+#: public/d2g-connect-shortcodes.php:2123
 msgid "Get New Password"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2143
+#: public/d2g-connect-shortcodes.php:2146
 msgid "Invalid password reset request. Please check your email for the correct link."
 msgstr ""
 
@@ -3102,758 +3103,754 @@ msgstr ""
 msgid "Passwords do not match. Please try again."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2175
+#: public/d2g-connect-shortcodes.php:2180
 msgid "Invalid password reset link. Please request a new one."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2189
+#: public/d2g-connect-shortcodes.php:2194
 msgid "Your password has been reset successfully. Click on the following link to login"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2214
+#: public/d2g-connect-shortcodes.php:2223
 msgid "New Password"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2226
+#: public/d2g-connect-shortcodes.php:2237
 msgid "Confirm New Password"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2237
+#: public/d2g-connect-shortcodes.php:2248
 msgid "Reset Password"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2264
+#: public/d2g-connect-shortcodes.php:2275
 msgid "Security check failed. Please refresh the page."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2292
-#: public/d2g-connect-shortcodes.php:2845
+#: public/d2g-connect-shortcodes.php:2303
+#: public/d2g-connect-shortcodes.php:2860
 msgid "All fields are required."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2296
-#: public/d2g-connect-shortcodes.php:2847
+#: public/d2g-connect-shortcodes.php:2307
+#: public/d2g-connect-shortcodes.php:2862
 msgid "Please provide a valid email address."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2300
-#: public/d2g-connect-shortcodes.php:2854
+#: public/d2g-connect-shortcodes.php:2311
+#: public/d2g-connect-shortcodes.php:2869
 msgid "Passwords do not match."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2304
+#: public/d2g-connect-shortcodes.php:2319
 msgid "The username or email is already registered."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2404
+#: public/d2g-connect-shortcodes.php:2419
 msgid "Email"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2414
-#: public/d2g-connect-shortcodes.php:2912
-#: public/template-functions.php:1120
+#: public/d2g-connect-shortcodes.php:2429
+#: public/d2g-connect-shortcodes.php:2940
+#: public/template-functions.php:1118
 #: public/templates/email-advice/generic-medofenic-email-form.php:123
 #: public/templates/email-advice/generic-short-email-form.php:95
 #: public/templates/email-advice/standard-derma-email-adv-form.php:60
 msgid "Date of Birth: month/year  "
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2415
-#: public/d2g-connect-shortcodes.php:2914
-#: public/template-functions.php:1121
+#: public/d2g-connect-shortcodes.php:2430
+#: public/d2g-connect-shortcodes.php:2942
+#: public/template-functions.php:1119
 #: public/templates/email-advice/generic-medofenic-email-form.php:124
 #: public/templates/email-advice/generic-short-email-form.php:96
 #: public/templates/email-advice/standard-derma-email-adv-form.php:61
 msgid "Select your date of birth"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2419
-#: public/d2g-connect-shortcodes.php:2918
-#: public/template-functions.php:1124
-#: public/template-functions.php:1380
+#: public/d2g-connect-shortcodes.php:2434
+#: public/d2g-connect-shortcodes.php:2946
+#: public/template-functions.php:1122
+#: public/template-functions.php:1378
 #: public/templates/email-advice/generic-medofenic-email-form.php:130
 #: public/templates/email-advice/generic-short-email-form.php:102
 #: public/templates/email-advice/standard-derma-email-adv-form.php:66
 msgid "Gender"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2421
-#: public/d2g-connect-shortcodes.php:2920
-#: public/template-functions.php:1126
-#: public/template-functions.php:1382
+#: public/d2g-connect-shortcodes.php:2436
+#: public/d2g-connect-shortcodes.php:2948
+#: public/template-functions.php:1124
+#: public/template-functions.php:1380
 #: public/templates/email-advice/generic-medofenic-email-form.php:132
 #: public/templates/email-advice/generic-short-email-form.php:104
 #: public/templates/email-advice/standard-derma-email-adv-form.php:68
 msgid "make a choice"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2422
-#: public/d2g-connect-shortcodes.php:2921
-#: public/template-functions.php:1127
-#: public/template-functions.php:1383
+#: public/d2g-connect-shortcodes.php:2437
+#: public/d2g-connect-shortcodes.php:2949
+#: public/template-functions.php:1125
+#: public/template-functions.php:1381
 #: public/templates/email-advice/generic-medofenic-email-form.php:133
 #: public/templates/email-advice/generic-short-email-form.php:105
 #: public/templates/email-advice/standard-derma-email-adv-form.php:69
 msgid "male"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2423
-#: public/d2g-connect-shortcodes.php:2922
-#: public/template-functions.php:1128
-#: public/template-functions.php:1384
+#: public/d2g-connect-shortcodes.php:2438
+#: public/d2g-connect-shortcodes.php:2950
+#: public/template-functions.php:1126
+#: public/template-functions.php:1382
 #: public/templates/email-advice/generic-medofenic-email-form.php:134
 #: public/templates/email-advice/generic-short-email-form.php:106
 #: public/templates/email-advice/standard-derma-email-adv-form.php:70
 msgid "female"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2424
-#: public/d2g-connect-shortcodes.php:2923
-#: public/template-functions.php:1129
-#: public/template-functions.php:1385
+#: public/d2g-connect-shortcodes.php:2439
+#: public/d2g-connect-shortcodes.php:2951
+#: public/template-functions.php:1127
+#: public/template-functions.php:1383
 #: public/templates/email-advice/generic-medofenic-email-form.php:135
 #: public/templates/email-advice/generic-short-email-form.php:107
 #: public/templates/email-advice/standard-derma-email-adv-form.php:71
 msgid "other"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2430
+#: public/d2g-connect-shortcodes.php:2445
 msgid "Timezone (Your browser detects time zones automatically, but you can set a different one here if needed.)"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2433
+#: public/d2g-connect-shortcodes.php:2448
 msgid "Make a selection"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2446
-msgid "Your password must be at least 12 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character."
-msgstr ""
-
-#: public/d2g-connect-shortcodes.php:2450
-#: public/d2g-connect-shortcodes.php:2946
+#: public/d2g-connect-shortcodes.php:2465
+#: public/d2g-connect-shortcodes.php:2978
 msgid "Password"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2464
-#: public/d2g-connect-shortcodes.php:2958
+#: public/d2g-connect-shortcodes.php:2479
+#: public/d2g-connect-shortcodes.php:2990
 msgid "Confirm Password"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2490
+#: public/d2g-connect-shortcodes.php:2505
 msgid "Register"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2500
-msgid "Your password is too short. "
-msgstr ""
-
-#: public/d2g-connect-shortcodes.php:2501
+#: public/d2g-connect-shortcodes.php:2516
 msgid "Your passwords do not match. "
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2502
+#: public/d2g-connect-shortcodes.php:2517
 msgid "You have entered an invalid e-mail. "
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2503
+#: public/d2g-connect-shortcodes.php:2518
 msgid "You must accept the privacy rules. "
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2504
+#: public/d2g-connect-shortcodes.php:2519
 msgid "You must accept the terms and conditions. "
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2505
+#: public/d2g-connect-shortcodes.php:2520
 msgid "You must accept the disclaimer. "
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2546
+#: public/d2g-connect-shortcodes.php:2561
 msgid "Your registration was successful! You are now logged in."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2553
+#: public/d2g-connect-shortcodes.php:2568
 msgid "Please confirm your e-mail address. We have sent you an e-mail with a confirmation link. Until then your appointments and medical records are not shown."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2575
-#: public/d2g-connect-shortcodes.php:2977
+#: public/d2g-connect-shortcodes.php:2590
+#: public/d2g-connect-shortcodes.php:3009
 msgid "For your security, we recommend that you enable two-factor authentication (2FA) for your account."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2576
-#: public/d2g-connect-shortcodes.php:2978
+#: public/d2g-connect-shortcodes.php:2591
+#: public/d2g-connect-shortcodes.php:3010
 msgid "configure 2FA"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2669
+#: public/d2g-connect-shortcodes.php:2684
 msgid "You haven't booked any consultations yet. When you do, the details will appear in this section."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2676
-#: public/d2g-connect-shortcodes.php:2709
-#: public/d2g-connect-shortcodes.php:2761
-#: public/d2g-connect-shortcodes.php:2785
+#: public/d2g-connect-shortcodes.php:2691
+#: public/d2g-connect-shortcodes.php:2724
+#: public/d2g-connect-shortcodes.php:2776
+#: public/d2g-connect-shortcodes.php:2800
 msgid "Something went wrong while retrieving your appointments. Please try again later, or refresh the page."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2684
-#: public/d2g-connect-shortcodes.php:2769
+#: public/d2g-connect-shortcodes.php:2699
+#: public/d2g-connect-shortcodes.php:2784
 msgid "You don\\’t have any upcoming consultations. Book a new appointment when you're ready."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2752
+#: public/d2g-connect-shortcodes.php:2767
 msgid "This link is no longer valid. Please use the link in your booking confirmation e-mail, or log in to see your appointments."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2754
-msgid "Something went wrong, as it seems you do nbot have a valid client, therefor we can not show you your appointment. Please contact the website administrator."
+#: public/d2g-connect-shortcodes.php:2769
+msgid "Something went wrong, as it seems you do not have a valid client, therefore we can not show you your appointment. Please contact the website administrator."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2852
+#: public/d2g-connect-shortcodes.php:2867
 msgid "Please fill in both password fields."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2884
+#: public/d2g-connect-shortcodes.php:2912
 msgid "Update was successful."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2902
+#: public/d2g-connect-shortcodes.php:2930
 msgid "Email (can not be changed)"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2943
+#: public/d2g-connect-shortcodes.php:2971
 msgid "Only fill in the password fields, if you want to change your password."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2969
+#: public/d2g-connect-shortcodes.php:3001
 msgid "save"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:2993
-#: public/d2g-connect-shortcodes.php:3018
+#: public/d2g-connect-shortcodes.php:3025
+#: public/d2g-connect-shortcodes.php:3050
 msgid "No liked doctors yet."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:3064
+#: public/d2g-connect-shortcodes.php:3096
 msgid "You are not connected to any doctor yet. You will be able to access the communication portal once you have booked a consultation or requested an email advice."
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:3069
+#: public/d2g-connect-shortcodes.php:3101
 msgid "Your doctor's"
 msgstr ""
 
-#: public/d2g-connect-shortcodes.php:3121
+#: public/d2g-connect-shortcodes.php:3153
 msgid "No doctors found. Your previously connected doctors are no longer available."
 msgstr ""
 
-#: public/template-functions.php:86
+#: public/template-functions.php:84
 msgid "Short generic"
 msgstr ""
 
-#: public/template-functions.php:87
+#: public/template-functions.php:85
 msgid "Long generic"
 msgstr ""
 
-#: public/template-functions.php:88
+#: public/template-functions.php:86
 msgid "Dermatology"
 msgstr ""
 
-#: public/template-functions.php:90
+#: public/template-functions.php:88
 msgid "No intake"
 msgstr ""
 
-#: public/template-functions.php:164
+#: public/template-functions.php:162
 msgid "Currently on vacation"
 msgstr ""
 
-#: public/template-functions.php:165
+#: public/template-functions.php:163
 msgid "E-mail advice is paused during the vacation of this doctor."
 msgstr ""
 
 #. translators: 1: first day of the vacation, 2: last day of the vacation
-#: public/template-functions.php:167
+#: public/template-functions.php:165
 #, php-format
 msgid "This doctor is away from %1$s until %2$s. E-mail advice is not available during this period."
 msgstr ""
 
 #. translators: %s: first day after the vacation
-#: public/template-functions.php:169
+#: public/template-functions.php:167
 #, php-format
 msgid "Available again from %s."
 msgstr ""
 
-#: public/template-functions.php:373
+#: public/template-functions.php:371
 msgid "Medical registration number"
 msgstr ""
 
-#: public/template-functions.php:383
+#: public/template-functions.php:381
 msgid "Email dermatology advice"
 msgstr ""
 
-#: public/template-functions.php:393
+#: public/template-functions.php:391
 msgid "Walk-in video consultation"
 msgstr ""
 
-#: public/template-functions.php:406
+#: public/template-functions.php:404
 msgid "Video consultation"
 msgstr ""
 
-#: public/template-functions.php:635
+#: public/template-functions.php:633
 msgid "Reg. Nr."
 msgstr ""
 
-#: public/template-functions.php:641
+#: public/template-functions.php:639
 msgid "Reg. country"
 msgstr ""
 
-#: public/template-functions.php:658
+#: public/template-functions.php:656
 msgid " - "
 msgstr ""
 
-#: public/template-functions.php:667
+#: public/template-functions.php:665
 #: public/templates/single-content/content-single-d2g_doctor-v3.php:95
 msgid "Consultation offers"
 msgstr ""
 
-#: public/template-functions.php:687
+#: public/template-functions.php:685
 msgid "Video consult on appointment"
 msgstr ""
 
-#: public/template-functions.php:692
+#: public/template-functions.php:690
 msgid "first availability: "
 msgstr ""
 
-#: public/template-functions.php:699
-#: public/template-functions.php:728
-#: public/template-functions.php:757
+#: public/template-functions.php:697
+#: public/template-functions.php:726
+#: public/template-functions.php:755
 msgid "n/a"
 msgstr ""
 
-#: public/template-functions.php:722
+#: public/template-functions.php:720
 msgid "available at any time"
 msgstr ""
 
-#: public/template-functions.php:747
+#: public/template-functions.php:745
 msgid "Walkin video consult"
 msgstr ""
 
-#: public/template-functions.php:751
+#: public/template-functions.php:749
 msgid "now available"
 msgstr ""
 
-#: public/template-functions.php:791
+#: public/template-functions.php:789
 msgid "Short info"
 msgstr ""
 
-#: public/template-functions.php:792
+#: public/template-functions.php:790
 #: public/templates/single-content/content-single-d2g_doctor.php:85
 msgid "About"
 msgstr ""
 
-#: public/template-functions.php:794
-#: public/template-functions.php:829
+#: public/template-functions.php:792
+#: public/template-functions.php:827
 msgid "Location(s)"
 msgstr ""
 
-#: public/template-functions.php:797
+#: public/template-functions.php:795
 msgid "Experience"
 msgstr ""
 
-#: public/template-functions.php:800
-#: public/template-functions.php:918
+#: public/template-functions.php:798
+#: public/template-functions.php:916
 msgid "Education"
 msgstr ""
 
-#: public/template-functions.php:803
-#: public/template-functions.php:953
+#: public/template-functions.php:801
+#: public/template-functions.php:951
 msgid "Publications"
 msgstr ""
 
-#: public/template-functions.php:806
+#: public/template-functions.php:804
 msgid "Walk in now"
 msgstr ""
 
-#: public/template-functions.php:861
+#: public/template-functions.php:859
 msgid "How to get there"
 msgstr ""
 
-#: public/template-functions.php:883
+#: public/template-functions.php:881
 msgid "Working experience"
 msgstr ""
 
-#: public/template-functions.php:889
+#: public/template-functions.php:887
 msgid "Expertise"
 msgstr ""
 
-#: public/template-functions.php:892
+#: public/template-functions.php:890
 msgid "Position"
 msgstr ""
 
-#: public/template-functions.php:895
+#: public/template-functions.php:893
 msgid "Organisation / Hospital"
 msgstr ""
 
-#: public/template-functions.php:924
+#: public/template-functions.php:922
 msgid "Study area"
 msgstr ""
 
-#: public/template-functions.php:927
+#: public/template-functions.php:925
 msgid "Degree"
 msgstr ""
 
-#: public/template-functions.php:930
+#: public/template-functions.php:928
 msgid "Institution"
 msgstr ""
 
-#: public/template-functions.php:959
+#: public/template-functions.php:957
 msgid "journal / website"
 msgstr ""
 
-#: public/template-functions.php:976
+#: public/template-functions.php:974
 msgid "read online"
 msgstr ""
 
-#: public/template-functions.php:1027
+#: public/template-functions.php:1025
 msgid "Booking calendar"
 msgstr ""
 
-#: public/template-functions.php:1030
+#: public/template-functions.php:1028
 msgid "Booking instructions"
 msgstr ""
 
-#: public/template-functions.php:1033
+#: public/template-functions.php:1031
 msgid "In the calendar, select a day that has available appointments. The available days are marked with a button showing the number of free slots (for example, \"3 slots\")."
 msgstr ""
 
-#: public/template-functions.php:1036
+#: public/template-functions.php:1034
 msgid "Click the button for your preferred day to choose a time."
 msgstr ""
 
-#: public/template-functions.php:1039
+#: public/template-functions.php:1037
 msgid "After selecting your time, fill in the booking form with your details and submit it to complete your reservation."
 msgstr ""
 
-#: public/template-functions.php:1042
-msgid "You will than receive an email with futher instructions."
+#: public/template-functions.php:1040
+msgid "You will then receive an email with further instructions."
 msgstr ""
 
-#: public/template-functions.php:1056
+#: public/template-functions.php:1054
 msgid "Booking details"
 msgstr ""
 
-#: public/template-functions.php:1064
+#: public/template-functions.php:1062
 msgid "Costs"
 msgstr ""
 
-#: public/template-functions.php:1066
+#: public/template-functions.php:1064
 msgid "consultation"
 msgstr ""
 
-#: public/template-functions.php:1070
+#: public/template-functions.php:1068
 msgid "Start"
 msgstr ""
 
-#: public/template-functions.php:1074
+#: public/template-functions.php:1072
 msgid "End"
 msgstr ""
 
-#: public/template-functions.php:1078
+#: public/template-functions.php:1076
 msgid "Location"
 msgstr ""
 
-#: public/template-functions.php:1082
+#: public/template-functions.php:1080
 msgid "Your info"
 msgstr ""
 
-#: public/template-functions.php:1093
+#: public/template-functions.php:1091
 msgid "Your account data is not complete yet. Please fill in all required fields."
 msgstr ""
 
-#: public/template-functions.php:1104
+#: public/template-functions.php:1102
 msgid "First name  "
 msgstr ""
 
-#: public/template-functions.php:1108
+#: public/template-functions.php:1106
 msgid "Last name  "
 msgstr ""
 
-#: public/template-functions.php:1112
+#: public/template-functions.php:1110
 msgid "E-mail  "
 msgstr ""
 
-#: public/template-functions.php:1116
+#: public/template-functions.php:1114
 msgid "Tel  "
 msgstr ""
 
-#: public/template-functions.php:1117
+#: public/template-functions.php:1115
 msgid "Tel"
 msgstr ""
 
-#: public/template-functions.php:1125
+#: public/template-functions.php:1123
 #: public/templates/email-advice/standard-derma-email-adv-form.php:67
 msgid "Select your gender"
 msgstr ""
 
-#: public/template-functions.php:1152
-#: public/template-functions.php:1419
+#: public/template-functions.php:1150
+#: public/template-functions.php:1417
 #: public/templates/email-advice/generic-medofenic-email-form.php:147
 #: public/templates/email-advice/generic-short-email-form.php:119
 #: public/templates/email-advice/standard-derma-email-adv-form.php:190
 msgid "Your consultation"
 msgstr ""
 
-#: public/template-functions.php:1156
+#: public/template-functions.php:1154
 msgid "You will receive a confirmation email with further details."
 msgstr ""
 
-#: public/template-functions.php:1165
+#: public/template-functions.php:1163
 msgid "* These are mandatory fields"
 msgstr ""
 
-#: public/template-functions.php:1186
+#: public/template-functions.php:1184
 msgid "submit"
 msgstr ""
 
-#: public/template-functions.php:1208
+#: public/template-functions.php:1206
 msgid "I accept the:"
 msgstr ""
 
-#: public/template-functions.php:1209
+#: public/template-functions.php:1207
 msgid "terms & conditions"
 msgstr ""
 
-#: public/template-functions.php:1210
+#: public/template-functions.php:1208
 msgid "privacy rules"
 msgstr ""
 
-#: public/template-functions.php:1212
+#: public/template-functions.php:1210
 msgid "disclaimer"
 msgstr ""
 
-#: public/template-functions.php:1276
+#: public/template-functions.php:1274
 msgid "back to overview"
 msgstr ""
 
-#: public/template-functions.php:1344
+#: public/template-functions.php:1342
 msgid "This doctor is currently available for an immediate walk-in consultation. Complete the form and click “Pay and Continue” to proceed."
 msgstr ""
 
-#: public/template-functions.php:1354
-#: public/template-functions.php:1844
+#: public/template-functions.php:1352
+#: public/template-functions.php:1842
 msgid "Patient name"
 msgstr ""
 
-#: public/template-functions.php:1360
-#: public/template-functions.php:1850
+#: public/template-functions.php:1358
+#: public/template-functions.php:1848
 msgid "Patient email"
 msgstr ""
 
-#: public/template-functions.php:1366
+#: public/template-functions.php:1364
 msgid "Patient phone"
 msgstr ""
 
-#: public/template-functions.php:1374
+#: public/template-functions.php:1372
 msgid "Date of Birth: day/month/year  "
 msgstr ""
 
-#: public/template-functions.php:1410
+#: public/template-functions.php:1408
 msgid "Reason for consult"
 msgstr ""
 
-#: public/template-functions.php:1426
+#: public/template-functions.php:1424
 msgid "After your payment is confirmed, you’ll be placed in the waiting room. If others are ahead of you, a short wait may apply."
 msgstr ""
 
-#: public/template-functions.php:1433
-#: public/template-functions.php:1537
+#: public/template-functions.php:1431
+#: public/template-functions.php:1535
 msgid "Walk-in consult"
 msgstr ""
 
-#: public/template-functions.php:1448
+#: public/template-functions.php:1446
 msgid "pay and continue"
 msgstr ""
 
-#: public/template-functions.php:1450
+#: public/template-functions.php:1448
 #: public/templates/email-advice/generic-medofenic-email-form.php:187
 #: public/templates/email-advice/generic-short-email-form.php:159
 #: public/templates/email-advice/standard-derma-email-adv-form.php:230
 msgid "* required fields."
 msgstr ""
 
-#: public/template-functions.php:1553
+#: public/template-functions.php:1551
 msgid "Request e-mail advice from:"
 msgstr ""
 
-#: public/template-functions.php:1561
+#: public/template-functions.php:1559
 msgid "Make an appointment for a video call with:"
 msgstr ""
 
-#: public/template-functions.php:1572
+#: public/template-functions.php:1570
 msgid "You are lucky the doctor is now available for a walk-in consultation:"
 msgstr ""
 
-#: public/template-functions.php:1606
+#: public/template-functions.php:1604
 msgid "Walk-in Consult"
 msgstr ""
 
-#: public/template-functions.php:1635
+#: public/template-functions.php:1633
 msgid "Physical Consult"
 msgstr ""
 
-#: public/template-functions.php:1649
+#: public/template-functions.php:1647
 msgid "Video Consult"
 msgstr ""
 
-#: public/template-functions.php:1688
+#: public/template-functions.php:1686
 #: public/templates/single-content/content-single-d2g_doctor-v3.php:96
 msgid "More info about the consultation types"
 msgstr ""
 
-#: public/template-functions.php:1694
-msgid "To start your choosen consult, you first need to login or register an account."
+#: public/template-functions.php:1692
+msgid "To start your chosen consult, you first need to log in or register an account."
 msgstr ""
 
-#: public/template-functions.php:1696
+#: public/template-functions.php:1694
 msgid "login"
 msgstr ""
 
-#: public/template-functions.php:1697
+#: public/template-functions.php:1695
 msgid "register"
 msgstr ""
 
-#: public/template-functions.php:1755
+#: public/template-functions.php:1753
 msgid "View terms & conditions."
 msgstr ""
 
-#: public/template-functions.php:1756
+#: public/template-functions.php:1754
 msgid "go to consultation"
 msgstr ""
 
-#: public/template-functions.php:1757
+#: public/template-functions.php:1755
 msgid "contact doctor"
 msgstr ""
 
-#: public/template-functions.php:1760
+#: public/template-functions.php:1758
 msgid "cancel appointment"
 msgstr ""
 
-#: public/template-functions.php:1766
+#: public/template-functions.php:1764
 msgid ""
 "Cancellations are generally permitted up to 24 hours before the scheduled appointment. Please review our cancellation and refund policy on the Terms and Conditions page.\n"
 "\t\tIf the cancellation option is no longer available, you may still contact the doctor using the Contact Doctor button."
 msgstr ""
 
-#: public/template-functions.php:1768
-#: public/template-functions.php:1779
+#: public/template-functions.php:1766
+#: public/template-functions.php:1777
 msgid "cancellation deactivated"
 msgstr ""
 
-#: public/template-functions.php:1772
+#: public/template-functions.php:1770
 msgid "Your appointment has been paid."
 msgstr ""
 
-#: public/template-functions.php:1777
+#: public/template-functions.php:1775
 msgid ""
 "Your appointment has already been paid for; therefore, the cancellation option has been deactivated. Please refer to our Terms and Conditions page for details.\n"
 "\t\tIf cancellation is deactivated, you can still contact the doctor using the Contact Doctor button to request a cancellation and refund."
 msgstr ""
 
-#: public/template-functions.php:1783
+#: public/template-functions.php:1781
 msgid "Payment may be made in advance or upon arrival at your appointment. Please note that appointments paid upfront cannot be cancelled."
 msgstr ""
 
-#: public/template-functions.php:1783
+#: public/template-functions.php:1781
 msgid "A payment is required for this appointment."
 msgstr ""
 
-#: public/template-functions.php:1793
+#: public/template-functions.php:1791
 msgid "Physical consultation"
 msgstr ""
 
-#: public/template-functions.php:1807
+#: public/template-functions.php:1805
 msgid "Online consultation"
 msgstr ""
 
-#: public/template-functions.php:1835
+#: public/template-functions.php:1833
 msgid "Contact:"
 msgstr ""
 
-#: public/template-functions.php:1836
+#: public/template-functions.php:1834
 msgid ""
 "Please use this form only for appointment-related requests (for example, if your appointment has already been paid for but you wish to cancel or reschedule it).\n"
 "\t\tKindly note that medical questions or requests for medical advice cannot be submitted through this form."
 msgstr ""
 
-#: public/template-functions.php:1862
+#: public/template-functions.php:1860
 msgid "Doctor email"
 msgstr ""
 
-#: public/template-functions.php:1868
+#: public/template-functions.php:1866
 msgid "Appointment date and time"
 msgstr ""
 
-#: public/template-functions.php:1874
+#: public/template-functions.php:1872
 msgid "Appointment link for doctor"
 msgstr ""
 
-#: public/template-functions.php:1882
+#: public/template-functions.php:1880
 msgid "Message"
 msgstr ""
 
-#: public/template-functions.php:1888
+#: public/template-functions.php:1886
 msgid "send"
 msgstr ""
 
-#: public/template-functions.php:1903
+#: public/template-functions.php:1901
 msgid "Consultation types"
 msgstr ""
 
-#: public/template-functions.php:1906
+#: public/template-functions.php:1904
 msgid "Walk-in Consultation"
 msgstr ""
 
-#: public/template-functions.php:1907
+#: public/template-functions.php:1905
 msgid "A walk-in consultation allows you to have a real-time video consultation with the doctor without a prior appointment. You will enter a virtual waiting room, and the dermatologist will attend to you as soon as possible."
 msgstr ""
 
-#: public/template-functions.php:1911
+#: public/template-functions.php:1909
 msgid "Email advice allows you to receive a professional assessment from a certified dermatologist via email within two working days. Based on your input or AI assessment, the doctor will provide their evaluation and recommendations in writing. Email advice is limited to written guidance. If your situation requires further treatment steps to be arranged, the doctor will recommend a video or walk-in consultation instead."
 msgstr ""
 
-#: public/template-functions.php:1914
+#: public/template-functions.php:1912
 msgid "Physical Consultation"
 msgstr ""
 
-#: public/template-functions.php:1915
+#: public/template-functions.php:1913
 msgid "A physical consultation involves an in-person visit to the doctor's clinic or designated location. You will have the opportunity to discuss your skin concerns face-to-face and receive a thorough examination and treatment plan."
 msgstr ""
 
-#: public/template-functions.php:1918
+#: public/template-functions.php:1916
 msgid "Video Consultation"
 msgstr ""
 
-#: public/template-functions.php:1919
+#: public/template-functions.php:1917
 msgid "A video consultation allows you to have a remote appointment with the doctor via a secure video platform, from the comfort of your own home. Because the consultation takes place in real time, the doctor can discuss your skin concern in more detail and arrange any further treatment steps directly during the appointment."
 msgstr ""
 
-#: public/template-functions.php:1924
+#: public/template-functions.php:1922
 msgid "We are very sorry!"
 msgstr ""
 
-#: public/template-functions.php:1925
+#: public/template-functions.php:1923
 msgid "This consultation type is currently not available for this doctor."
 msgstr ""
 
-#: public/template-functions.php:1972
+#: public/template-functions.php:1970
 msgid "Please confirm your e-mail address:"
 msgstr ""
 
-#: public/template-functions.php:2072
+#: public/template-functions.php:2083
 msgid "reCAPTCHA verification failed. Please try again."
 msgstr ""
 
-#: public/template-functions.php:2266
+#: public/template-functions.php:2257
 msgid "Invalid security token."
+msgstr ""
+
+#: public/template-functions.php:2401
+msgid "Your password must be at least 12 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character."
 msgstr ""
 
 #: public/templates/bookingform-extensions/generic-long-form-extension.php:9

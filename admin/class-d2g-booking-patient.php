@@ -413,7 +413,7 @@ class D2GC_Booking_User {
 
 		$app_id      = isset( $_POST['app_id'] ) ? sanitize_text_field( wp_unslash( $_POST['app_id'] ) ) : '';
 		$appointment = self::d2gc_get_own_appointment( $app_id );
-		$not_allowed = __( 'Your appointment cloud not be canceled. Please contact your doctor.', 'doctor2go-connect' );
+		$not_allowed = __( 'Your appointment could not be canceled. Please contact your doctor.', 'doctor2go-connect' );
 
 		if ( ! $appointment ) {
 			echo esc_html( $not_allowed ); // HTTP 200 on purpose: the dashboard JS shows this text in the appointment row
@@ -447,7 +447,7 @@ class D2GC_Booking_User {
 			)
 		);
 		if ( is_wp_error( $response ) ) {
-			echo esc_html__( 'Your appointment cloud not be canceled. Please contact your doctor.', 'doctor2go-connect' );
+			echo esc_html__( 'Your appointment could not be canceled. Please contact your doctor.', 'doctor2go-connect' );
 			wp_die();
 		}
 
@@ -458,7 +458,7 @@ class D2GC_Booking_User {
 		if ( isset( $response->message ) && $response->message === 'Your appointment was destroyed.' ) {
 			$message = __( 'Your appointment has been canceled.', 'doctor2go-connect' );
 		} else {
-			$message = __( 'Your appointment cloud not be canceled. Please contact your doctor.', 'doctor2go-connect' );
+			$message = __( 'Your appointment could not be canceled. Please contact your doctor.', 'doctor2go-connect' );
 		}
 
 		echo esc_html( $message );
