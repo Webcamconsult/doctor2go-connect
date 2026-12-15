@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: Doctor2Go Connect\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doctor2go-"
 "connect\n"
-"POT-Creation-Date: 2026-12-15T16:44:05+00:00\n"
+"POT-Creation-Date: 2026-12-15T16:50:06+00:00\n"
 "PO-Revision-Date: 2026-12-15 17:00+0100\n"
 "Last-Translator: Thomas Wiese\n"
 "Language-Team: Dutch\n"
@@ -652,6 +652,7 @@ msgid "Video consult"
 msgstr "Videoconsult"
 
 #: admin/class-d2g-connect-client-refs-admin.php:47
+#: public/template-functions.php:381
 msgid "Email advice"
 msgstr "E-mailadvies"
 
@@ -3362,6 +3363,10 @@ msgstr "meer laden"
 msgid "Find your dermatologist"
 msgstr "Vind uw dermatoloog"
 
+#: public/d2g-connect-shortcodes.php:1645
+msgid "Find your doctor"
+msgstr "Vind uw arts"
+
 #: public/d2g-connect-shortcodes.php:1652
 msgid "all specialties"
 msgstr "alle specialismen"
@@ -4291,6 +4296,16 @@ msgstr ""
 "de arts. U komt in een virtuele wachtkamer en de dermatoloog helpt u zo snel "
 "mogelijk."
 
+#: public/template-functions.php:1905
+msgid ""
+"A walk-in consultation allows you to have a real-time video consultation "
+"with the doctor without a prior appointment. You will enter a virtual "
+"waiting room, and the doctor will attend to you as soon as possible."
+msgstr ""
+"Met een inloopconsult heeft u zonder afspraak een realtime videoconsult met "
+"de arts. U komt in een virtuele wachtkamer en de arts helpt u zo snel "
+"mogelijk."
+
 #: public/template-functions.php:1909
 msgid ""
 "Email advice allows you to receive a professional assessment from a "
@@ -4306,6 +4321,22 @@ msgstr ""
 "aanbevelingen. E-mailadvies is beperkt tot schriftelijk advies. Als uw "
 "situatie verdere behandelstappen vereist, raadt de arts in plaats daarvan "
 "een video- of inloopconsult aan."
+
+#: public/template-functions.php:1909
+msgid ""
+"Email advice allows you to receive a professional assessment from a doctor "
+"via email within two working days. Based on your input or AI assessment, the "
+"doctor will provide their evaluation and recommendations in writing. Email "
+"advice is limited to written guidance. If your situation requires further "
+"treatment steps to be arranged, the doctor will recommend a video or walk-in "
+"consultation instead."
+msgstr ""
+"Met e-mailadvies ontvangt u binnen twee werkdagen een professionele "
+"beoordeling van een arts per e-mail. Op basis van uw gegevens of de AI-"
+"beoordeling geeft de arts schriftelijk zijn beoordeling en aanbevelingen. E-"
+"mailadvies is beperkt tot schriftelijk advies. Als uw situatie verdere "
+"behandelstappen vereist, raadt de arts in plaats daarvan een video- of "
+"inloopconsult aan."
 
 #: public/template-functions.php:1912
 msgid "Physical Consultation"
@@ -4351,15 +4382,15 @@ msgstr "Dit type consult is momenteel niet beschikbaar bij deze arts."
 msgid "Please confirm your e-mail address:"
 msgstr "Bevestig uw e-mailadres:"
 
-#: public/template-functions.php:2083
+#: public/template-functions.php:2097
 msgid "reCAPTCHA verification failed. Please try again."
 msgstr "reCAPTCHA-verificatie is mislukt. Probeer het opnieuw."
 
-#: public/template-functions.php:2257
+#: public/template-functions.php:2271
 msgid "Invalid security token."
 msgstr "Ongeldig beveiligingstoken."
 
-#: public/template-functions.php:2401
+#: public/template-functions.php:2415
 msgid ""
 "Your password must be at least 12 characters long and contain at least one "
 "uppercase letter, one lowercase letter, one number, and one special "

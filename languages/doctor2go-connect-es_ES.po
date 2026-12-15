@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: Doctor2Go Connect\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doctor2go-"
 "connect\n"
-"POT-Creation-Date: 2026-12-15T16:44:05+00:00\n"
+"POT-Creation-Date: 2026-12-15T16:50:06+00:00\n"
 "PO-Revision-Date: 2026-12-15 17:00+0100\n"
 "Last-Translator: Thomas Wiese\n"
 "Language-Team: Spanish (Spain)\n"
@@ -652,6 +652,7 @@ msgid "Video consult"
 msgstr "Videoconsulta"
 
 #: admin/class-d2g-connect-client-refs-admin.php:47
+#: public/template-functions.php:381
 msgid "Email advice"
 msgstr "Consejo por correo electrónico"
 
@@ -3373,6 +3374,10 @@ msgstr "cargar más"
 msgid "Find your dermatologist"
 msgstr "Encuentra a tu dermatólogo"
 
+#: public/d2g-connect-shortcodes.php:1645
+msgid "Find your doctor"
+msgstr "Encuentre a su médico"
+
 #: public/d2g-connect-shortcodes.php:1652
 msgid "all specialties"
 msgstr "todas las especialidades"
@@ -4314,6 +4319,16 @@ msgstr ""
 "real con el médico sin cita. Entrará en una sala de espera virtual y el "
 "dermatólogo le atenderá lo antes posible."
 
+#: public/template-functions.php:1905
+msgid ""
+"A walk-in consultation allows you to have a real-time video consultation "
+"with the doctor without a prior appointment. You will enter a virtual "
+"waiting room, and the doctor will attend to you as soon as possible."
+msgstr ""
+"Una consulta sin cita previa le permite tener una videoconsulta en tiempo "
+"real con el médico sin cita. Entrará en una sala de espera virtual y el "
+"médico le atenderá lo antes posible."
+
 #: public/template-functions.php:1909
 msgid ""
 "Email advice allows you to receive a professional assessment from a "
@@ -4330,6 +4345,23 @@ msgstr ""
 "electrónico se limita a orientación escrita. Si su situación requiere "
 "organizar otros pasos de tratamiento, el médico le recomendará en su lugar "
 "una consulta por video o sin cita previa."
+
+#: public/template-functions.php:1909
+msgid ""
+"Email advice allows you to receive a professional assessment from a doctor "
+"via email within two working days. Based on your input or AI assessment, the "
+"doctor will provide their evaluation and recommendations in writing. Email "
+"advice is limited to written guidance. If your situation requires further "
+"treatment steps to be arranged, the doctor will recommend a video or walk-in "
+"consultation instead."
+msgstr ""
+"La consulta por correo electrónico le permite recibir en dos días hábiles "
+"una valoración profesional de un médico por correo electrónico. A partir de "
+"sus datos o de la evaluación de la IA, el médico le dará por escrito su "
+"valoración y recomendaciones. La consulta por correo electrónico se limita a "
+"orientación escrita. Si su situación requiere organizar otros pasos de "
+"tratamiento, el médico le recomendará en su lugar una consulta por video o "
+"sin cita previa."
 
 #: public/template-functions.php:1912
 msgid "Physical Consultation"
@@ -4376,15 +4408,15 @@ msgstr "Este tipo de consulta no está disponible actualmente para este médico.
 msgid "Please confirm your e-mail address:"
 msgstr "Confirme su correo electrónico:"
 
-#: public/template-functions.php:2083
+#: public/template-functions.php:2097
 msgid "reCAPTCHA verification failed. Please try again."
 msgstr "La verificación de reCAPTCHA falló. Por favor, inténtelo de nuevo."
 
-#: public/template-functions.php:2257
+#: public/template-functions.php:2271
 msgid "Invalid security token."
 msgstr "Token de seguridad no válido."
 
-#: public/template-functions.php:2401
+#: public/template-functions.php:2415
 msgid ""
 "Your password must be at least 12 characters long and contain at least one "
 "uppercase letter, one lowercase letter, one number, and one special "

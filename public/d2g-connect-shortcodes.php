@@ -1642,7 +1642,7 @@ class D2gConnect_Shortcodes {
 
 		<form method="GET" action="<?php echo esc_url( $pageDoc ); ?>">
 			<h3 class="opener special mb-4">
-				<?php echo esc_html__( 'Find your dermatologist', 'doctor2go-connect' ); ?>
+				<?php echo d2gc_dermatology_texts() ? esc_html__( 'Find your dermatologist', 'doctor2go-connect' ) : esc_html__( 'Find your doctor', 'doctor2go-connect' ); ?>
 				<span class="icon-angle-down"></span>
 			</h3>
 			<div class="doctor_filters_outer">

@@ -189,6 +189,7 @@ Please use the support forum of this plugin on WordPress.org.
 * Fixed: the cancellation e-mail when the timezone of the patient is unknown.
 * Fixed: escaping of attributes, map address and structured data, and typos in several texts.
 * Changed: the browser stores the timezone of the visitor itself, without a request to the website.
+* Changed: the texts for patients speak of a doctor. Websites with dermatologists only keep the old texts with the filter `d2gc_dermatology_texts`.
 * Changed: prefixes for the cron jobs and the debug setting, existing websites switch by themselves.
 * Translations completed: Romanian, German, Spanish and Dutch.
 

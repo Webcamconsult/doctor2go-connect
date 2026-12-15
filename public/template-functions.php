@@ -378,7 +378,7 @@ function d2gc_get_doctor_physician_schema( $profile_data ) {
 	if ( ! empty( $meta['written_con_price'][0] ) ) {
 		$offers[] = array(
 			'@type'         => 'Offer',
-			'name'          => __( 'Email dermatology advice', 'doctor2go-connect' ),
+			'name'          => d2gc_dermatology_texts() ? __( 'Email dermatology advice', 'doctor2go-connect' ) : __( 'Email advice', 'doctor2go-connect' ),
 			'price'         => $meta['written_con_price'][0],
 			'priceCurrency' => $meta['written_con_currency'][0] ?? 'EUR',
 			'availability'  => 'https://schema.org/InStock',
@@ -1902,11 +1902,11 @@ function d2gc_footer_html() {
 		<div class="consult_info_wrapper">
 			<div class="consult_info">
 				<h3><?php echo esc_html__( 'Walk-in Consultation', 'doctor2go-connect' ); ?></h3>
-				<p><?php echo esc_html__( 'A walk-in consultation allows you to have a real-time video consultation with the doctor without a prior appointment. You will enter a virtual waiting room, and the dermatologist will attend to you as soon as possible.', 'doctor2go-connect' ); ?></p>
+				<p><?php echo d2gc_dermatology_texts() ? esc_html__( 'A walk-in consultation allows you to have a real-time video consultation with the doctor without a prior appointment. You will enter a virtual waiting room, and the dermatologist will attend to you as soon as possible.', 'doctor2go-connect' ) : esc_html__( 'A walk-in consultation allows you to have a real-time video consultation with the doctor without a prior appointment. You will enter a virtual waiting room, and the doctor will attend to you as soon as possible.', 'doctor2go-connect' ); ?></p>
 			</div>
 			<div class="consult_info">
 				<h3><?php echo esc_html__( 'E-mail advice', 'doctor2go-connect' ); ?></h3>
-				<p><?php echo esc_html__( 'Email advice allows you to receive a professional assessment from a certified dermatologist via email within two working days. Based on your input or AI assessment, the doctor will provide their evaluation and recommendations in writing. Email advice is limited to written guidance. If your situation requires further treatment steps to be arranged, the doctor will recommend a video or walk-in consultation instead.', 'doctor2go-connect' ); ?></p>
+				<p><?php echo d2gc_dermatology_texts() ? esc_html__( 'Email advice allows you to receive a professional assessment from a certified dermatologist via email within two working days. Based on your input or AI assessment, the doctor will provide their evaluation and recommendations in writing. Email advice is limited to written guidance. If your situation requires further treatment steps to be arranged, the doctor will recommend a video or walk-in consultation instead.', 'doctor2go-connect' ) : esc_html__( 'Email advice allows you to receive a professional assessment from a doctor via email within two working days. Based on your input or AI assessment, the doctor will provide their evaluation and recommendations in writing. Email advice is limited to written guidance. If your situation requires further treatment steps to be arranged, the doctor will recommend a video or walk-in consultation instead.', 'doctor2go-connect' ); ?></p>
 			</div>
 			<div class="consult_info">
 				<h3><?php echo esc_html__( 'Physical Consultation', 'doctor2go-connect' ); ?></h3>
@@ -1983,6 +1983,20 @@ function d2gc_user_email( $type, $user_email, $user_name, $admin_email = '', $li
 	wp_mail( get_option( 'd2gc_recipient_address' ), $title, d2gc_html_email( $admin_content ), $headers );
 
 	return 'mail send';
+}
+
+/**
+ * Whether the texts for patients speak of a dermatologist instead of a doctor.
+ *
+ * @return bool
+ */
+function d2gc_dermatology_texts() {
+	/**
+	 * For websites with dermatologists only: add_filter( 'd2gc_dermatology_texts', '__return_true' );
+	 *
+	 * @param bool $dermatology default false
+	 */
+	return (bool) apply_filters( 'd2gc_dermatology_texts', false );
 }
 
 /**
