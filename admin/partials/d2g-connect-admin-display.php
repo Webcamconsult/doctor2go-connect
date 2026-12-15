@@ -589,7 +589,7 @@ if ( $d2gc_has_translations ) {
 												<td><?php echo esc_html( $d2gc_entry['result'] ?? '' ); ?></td>
 												<td><?php echo esc_html( $d2gc_entry['user_email'] ?? '' ); ?><br><code><?php echo esc_html( $d2gc_entry['wcc_user_id'] ?? '' ); ?></code></td>
 												<td>
-													<?php echo esc_html( ( $d2gc_entry['route'] ?? 'doctor-sync' ) . ' · ' . ( $d2gc_entry['method'] ?? '' ) . ' · ' . ( $d2gc_entry['content_type'] ?: '-' ) . ' · ' . ( $d2gc_entry['body_bytes'] ?? 0 ) . ' bytes · IP ' . ( $d2gc_entry['ip'] ?? '' ) ); ?><br>
+													<?php echo esc_html( ( $d2gc_entry['route'] ?? 'doctor-sync' ) . ' · ' . ( $d2gc_entry['method'] ?? '' ) . ' · ' . ( $d2gc_entry['content_type'] ?: '-' ) . ' · ' . ( $d2gc_entry['body_bytes'] ?? 0 ) . ' bytes · IP ' . ( $d2gc_entry['ip'] ?? '' ) . ' · signature: ' . ( $d2gc_entry['signature'] ?? 'old' ) ); ?><br>
 													<span class="description"><?php echo esc_html( $d2gc_entry['keys'] ?? '' ); ?></span>
 													<?php if ( isset( $d2gc_entry['payload'] ) ) { ?>
 														<details>

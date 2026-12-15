@@ -170,6 +170,7 @@ Please use the support forum of this plugin on WordPress.org.
 = 1.0.4 =
 * Security: the doctor role is never taken from a registration request, only an administrator can add doctors locally.
 * Security: the login link from doctor2go.online is refused when no organisation API token is set.
+* Security: new signatures for requests and login links from doctor2go.online, valid for exactly one request. Login links work once and for 60 seconds.
 * Security: booking rules and vacation periods are cleaned completely before they are saved and sent.
 * Security: names and comments are escaped in e-mails, links are escaped as URLs.
 * Admin CSS and JS are only loaded on the screens of the plugin.

@@ -159,6 +159,7 @@ class D2gConnect {
 		D2GC_Privacy::init();
 
 		// REST route doctor2go.online calls to create/update doctors (replaces endpoints/doctor.php)
+		require_once D2GC_PLUGIN_DIR . 'includes/class-d2g-connect-signature.php';
 		require_once D2GC_PLUGIN_DIR . 'includes/class-d2g-connect-rest.php';
 		D2GC_Rest::init();
 

@@ -2,18 +2,19 @@
 /**
  * REST routes that doctor2go.online (WCC) calls.
  *
- * POST /wp-json/d2gc/v1/doctor-sync
- * Creates or updates a doctor. Body (JSON): timestamp, user_key, hash = sha256( timestamp . '_' . user_key . '_' .
- * organisation API token ), and the doctor data (user_email, user_id, user_first_name, ...). It replaces the old
- * endpoints/doctor.php, the body is the same.
+ * Every request is signed with headers (see D2GC_Signature): X-D2GC-Timestamp, X-D2GC-User-Key, X-D2GC-Signature.
+ * The old handshake (timestamp, user_key and hash in the body or query string) works as long as D2GC_Signature
+ * accepts old signatures.
  *
- * GET /wp-json/d2gc/v1/doctor-status/{wcc_user_id}?timestamp=...&user_key=...&hash=...
- * The status of the doctor post and its translations. Same handshake, in the query string; user_key has to be the
- * one of that doctor.
+ * POST /wp-json/d2gc/v1/doctor-sync
+ * Creates or updates a doctor. Body (JSON): the doctor data (user_email, user_id, user_first_name, ...).
+ *
+ * GET /wp-json/d2gc/v1/doctor-status/{wcc_user_id}
+ * The status of the doctor post and its translations. The user key has to be the one of that doctor.
  *
  * POST /wp-json/d2gc/v1/doctor-status/{wcc_user_id}
- * Body (JSON): timestamp, user_key, hash and status "publish" or "draft". Takes the doctor online or offline in every
- * translation and answers with the new status (same as the GET).
+ * Body (JSON): status "publish" or "draft". Takes the doctor online or offline in every translation and answers with
+ * the new status (same as the GET).
  *
  * Response (JSON): { "message": "..." } on success, { "errors": [ "..." ] } on failure, with a matching HTTP status.
  *
@@ -46,6 +47,14 @@ class D2GC_Rest {
 	 * @return array
 	 */
 	public static function get_payload( $request ) {
+		// signed with headers: only the signed body counts, never the query string; the user key comes from the header
+		if ( D2GC_Signature::is_signed_request( $request ) ) {
+			$data             = json_decode( (string) $request->get_body(), true );
+			$data             = is_array( $data ) ? $data : array();
+			$data['user_key'] = (string) $request->get_header( 'x_d2gc_user_key' );
+			return $data;
+		}
+
 		$data = $request->get_json_params();
 		if ( ! is_array( $data ) || ! $data ) {
 			$data = json_decode( (string) $request->get_body(), true );
@@ -73,7 +82,7 @@ class D2GC_Rest {
 		if ( ! in_array( $route, array( 'doctor-sync', 'doctor-status' ), true ) ) {
 			return $response;
 		}
-		$wcc_user_id = 'doctor-status' === $route ? $request->get_param( 'wcc_user_id' ) : ( self::get_payload( $request )['user_id'] ?? '' );
+		$wcc_user_id = 'doctor-status' === $route ? ( $request->get_url_params()['wcc_user_id'] ?? '' ) : ( self::get_payload( $request )['user_id'] ?? '' );
 
 		$payload = self::get_payload( $request );
 		$data    = $response->get_data();
@@ -83,6 +92,7 @@ class D2GC_Rest {
 			'time'         => current_time( 'mysql' ),
 			'route'        => $route,
 			'method'       => $request->get_method(),
+			'signature'    => D2GC_Signature::is_signed_request( $request ) ? 'new' : 'old',
 			'ip'           => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
 			'content_type' => (string) $request->get_header( 'content_type' ),
 			'body_bytes'   => strlen( (string) $request->get_body() ),
@@ -226,13 +236,26 @@ class D2GC_Rest {
 		if ( '' === $super_key ) {
 			return new WP_Error( 'd2gc_not_configured', 'The organisation API token is not set on this website.', array( 'status' => 503 ) );
 		}
-		if ( empty( $data['timestamp'] ) || empty( $data['user_key'] ) || empty( $data['hash'] ) || ! is_string( $data['hash'] ) ) {
-			return new WP_Error( 'd2gc_missing_auth', 'timestamp, user_key and hash are required.', array( 'status' => 400 ) );
-		}
 
-		$expected = hash( 'sha256', $data['timestamp'] . '_' . $data['user_key'] . '_' . $super_key );
-		if ( ! hash_equals( $expected, $data['hash'] ) ) {
-			return new WP_Error( 'd2gc_invalid_hash', 'The hash is incorrect for this request.', array( 'status' => 403 ) );
+		if ( D2GC_Signature::is_signed_request( $request ) ) {
+			$timestamp = (string) $request->get_header( 'x_d2gc_timestamp' );
+			if ( ! ctype_digit( $timestamp ) || '' === $data['user_key'] ) {
+				return new WP_Error( 'd2gc_missing_auth', 'X-D2GC-Timestamp (Unix seconds), X-D2GC-User-Key and X-D2GC-Signature are required.', array( 'status' => 400 ) );
+			}
+			if ( ! D2GC_Signature::verify_request( $request, $super_key ) ) {
+				return new WP_Error( 'd2gc_invalid_signature', 'The signature is incorrect for this request.', array( 'status' => 403 ) );
+			}
+		} else {
+			if ( ! D2GC_Signature::accept_old() ) {
+				return new WP_Error( 'd2gc_missing_auth', 'X-D2GC-Timestamp, X-D2GC-User-Key and X-D2GC-Signature are required.', array( 'status' => 401 ) );
+			}
+			if ( empty( $data['timestamp'] ) || empty( $data['user_key'] ) || empty( $data['hash'] ) || ! is_string( $data['hash'] ) ) {
+				return new WP_Error( 'd2gc_missing_auth', 'timestamp, user_key and hash are required.', array( 'status' => 400 ) );
+			}
+			if ( ! hash_equals( D2GC_Signature::old_hash( $data['timestamp'], $data['user_key'], $super_key ), $data['hash'] ) ) {
+				return new WP_Error( 'd2gc_invalid_hash', 'The hash is incorrect for this request.', array( 'status' => 403 ) );
+			}
+			$timestamp = $data['timestamp'];
 		}
 
 		/**
@@ -243,7 +266,7 @@ class D2GC_Rest {
 		 */
 		$max_age = (int) apply_filters( 'd2gc_doctor_sync_max_age', 15 * MINUTE_IN_SECONDS );
 		if ( $max_age > 0 ) {
-			$time = self::parse_timestamp( $data['timestamp'] );
+			$time = self::parse_timestamp( $timestamp );
 			if ( null === $time ) {
 				return new WP_Error( 'd2gc_invalid_timestamp', 'The timestamp could not be read.', array( 'status' => 400 ) );
 			}
@@ -269,7 +292,7 @@ class D2GC_Rest {
 		}
 
 		$user_key = (string) self::get_payload( $request )['user_key'];
-		$docs     = D2GC_Doctor_Profile::d2gc_get_doctors_by_wcc_id( $request->get_param( 'wcc_user_id' ) );
+		$docs     = D2GC_Doctor_Profile::d2gc_get_doctors_by_wcc_id( ( $request->get_url_params()['wcc_user_id'] ?? '' ) );
 		foreach ( $docs as $doc ) {
 			if ( hash_equals( (string) get_post_meta( $doc->ID, 'user_key', true ), $user_key ) ) {
 				return true;
@@ -333,7 +356,7 @@ class D2GC_Rest {
 	 * @return WP_REST_Response
 	 */
 	public static function doctor_status( $request ) {
-		return self::get_status_response( (string) $request->get_param( 'wcc_user_id' ) );
+		return self::get_status_response( (string) ( $request->get_url_params()['wcc_user_id'] ?? '' ) );
 	}
 
 	/**
@@ -344,7 +367,7 @@ class D2GC_Rest {
 	 * @return WP_REST_Response
 	 */
 	public static function set_doctor_status( $request ) {
-		$wcc_user_id = (string) $request->get_param( 'wcc_user_id' );
+		$wcc_user_id = (string) ( $request->get_url_params()['wcc_user_id'] ?? '' );
 		$status      = self::get_payload( $request )['status'] ?? '';
 		$docs        = D2GC_Doctor_Profile::d2gc_get_doctors_by_wcc_id( $wcc_user_id );
 

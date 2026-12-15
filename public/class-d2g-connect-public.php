@@ -838,22 +838,15 @@ class D2gConnect_Public {
 		// phpcs:enable
 
 		if ( $user_key ) {
-			$super_key = (string) get_option( 'd2gc_wcc_token' );
-			$unix_time = time();
-
-			// without a token everybody could calculate the hash
-			if ( '' === $super_key ) {
+			$error = D2GC_Signature::check_login_link( $time, $user_key, $hash, (string) get_option( 'd2gc_wcc_token' ) );
+			if ( 'no_token' === $error ) {
 				wp_die( esc_html__( 'Login failed', 'doctor2go-connect' ), '', array( 'response' => 403 ) );
 			}
-
-			if ( ! $time || $unix_time - $time > 300000 ) {
-				wp_die( esc_html__( 'The link is not valid anymore', 'doctor2go-connect' ) );
+			if ( 'invalid' === $error ) {
+				wp_die( esc_html__( 'A wrong login hash has been sent', 'doctor2go-connect' ), '', array( 'response' => 403 ) );
 			}
-
-			$hash_checker = hash( 'sha256', $time . '_' . $user_key . '_' . $super_key );
-
-			if ( ! hash_equals( $hash_checker, $hash ) ) {
-				wp_die( esc_html__( 'A wrong login hash has been sent', 'doctor2go-connect' ) );
+			if ( $error ) {
+				wp_die( esc_html__( 'The link is not valid anymore', 'doctor2go-connect' ), '', array( 'response' => 403 ) );
 			}
 
 			$my_user = get_users(
