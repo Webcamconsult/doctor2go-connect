@@ -90,8 +90,8 @@ class D2gConnect_Admin {
 			return true;
 		}
 		$pages = array(
-			'd2g-connect-admin-display',
-			'd2g-connect-inline-widgets',
+			'd2gc-settings',
+			'd2gc-inline-widgets',
 			D2GC_Leads_Admin::PAGE,
 			D2GC_Client_Refs_Admin::PAGE,
 			D2GC_Client_Refs_Admin::LOG_PAGE,
@@ -173,18 +173,18 @@ class D2gConnect_Admin {
 			'Doctor2Go Connect',
 			'Doctor2Go Connect',
 			'manage_options',
-			'd2g-connect-admin-display',
+			'd2gc-settings',
 			function () {
 				require_once 'partials/d2g-connect-admin-display.php';
 			}
 		);
 
 		add_submenu_page(
-			'd2g-connect-admin-display',
+			'd2gc-settings',
 			'D2GC shortcodes info',
 			'Shortcodes info',
 			'manage_options',
-			'd2g-connect-inline-widgets',
+			'd2gc-inline-widgets',
 			function () {
 				require_once 'partials/d2g-connect-shortcode-help.php';
 			}
@@ -332,7 +332,7 @@ class D2gConnect_Admin {
 	/**
 	 * The doctor meta fields marked as required (*) in the front-end profile editor.
 	 *
-	 * @return string[] meta keys
+	 * @return string[] names of the form fields (also sent to doctor2go.online), see d2gc_field_name()
 	 */
 	public static function d2gc_get_required_fields() {
 		$fields = array(
@@ -524,8 +524,8 @@ class D2gConnect_Admin {
 	* here the custom image sizes are declared
 	*/
 	public function d2gc_d2g_image_sizes() {
-		add_image_size( 'd2g-doc-pic', 400, 500, true );
-		add_image_size( 'd2g-doc-pic-square', 300, 300, true );
+		add_image_size( d2gc_name( 'doc_pic' ), 400, 500, true );
+		add_image_size( d2gc_name( 'doc_pic_square' ), 300, 300, true );
 	}
 
 	/*
@@ -536,21 +536,21 @@ class D2gConnect_Admin {
 		$columns = array(
 			'cb'                        => $columns['cb'],
 			'id'                        => __( 'Profile ID', 'doctor2go-connect' ),
-			'd2g_user_id'               => __( 'WP user ID', 'doctor2go-connect' ),
+			d2gc_name( 'user_id' ) => __( 'WP user ID', 'doctor2go-connect' ),
 			'image'                     => __( 'Image', 'doctor2go-connect' ),
 			'title'                     => __( 'Title', 'doctor2go-connect' ),
-			'd2g_first_name'            => __( 'Fist name', 'doctor2go-connect' ),
-			'd2g_last_name'             => __( 'Last name', 'doctor2go-connect' ),
-			'd2g_main_email'            => __( 'E-mail', 'doctor2go-connect' ),
+			d2gc_name( 'first_name' ) => __( 'Fist name', 'doctor2go-connect' ),
+			d2gc_name( 'last_name' ) => __( 'Last name', 'doctor2go-connect' ),
+			d2gc_name( 'main_email' ) => __( 'E-mail', 'doctor2go-connect' ),
 			'taxonomy-' . d2gc_name( 'country_origin' ) => __( 'Country', 'doctor2go-connect' ),
 			'taxonomy-' . d2gc_name( 'language' ) => __( 'Language', 'doctor2go-connect' ),
 			'taxonomy-' . d2gc_name( 'specialty' ) => __( 'Specialisation', 'doctor2go-connect' ),
-			'organisation_subdomain'    => __( 'D2G domain', 'doctor2go-connect' ),
-			'organisation_key'          => __( 'D2G org. key', 'doctor2go-connect' ),
-			'wcc_user_id'               => __( 'D2G user ID', 'doctor2go-connect' ),
-			'user_key'                  => __( 'D2G user key', 'doctor2go-connect' ),
+			d2gc_name( 'organisation_subdomain' ) => __( 'D2G domain', 'doctor2go-connect' ),
+			d2gc_name( 'organisation_key' ) => __( 'D2G org. key', 'doctor2go-connect' ),
+			d2gc_name( 'wcc_user_id' ) => __( 'D2G user ID', 'doctor2go-connect' ),
+			d2gc_name( 'user_key' ) => __( 'D2G user key', 'doctor2go-connect' ),
 			'author'                    => __( 'Author', 'doctor2go-connect' ),
-			'd2g_edit_url'              => __( 'Action', 'doctor2go-connect' ),
+			d2gc_name( 'edit_url' ) => __( 'Action', 'doctor2go-connect' ),
 		);
 
 		return $columns;
@@ -568,39 +568,39 @@ class D2gConnect_Admin {
 			echo esc_html( $post_id );
 		}
 
-		if ( 'd2g_user_id' === $column ) {
-			echo esc_html( get_post_meta( $post_id, 'd2g_user_id', true ) );
+		if ( d2gc_name( 'user_id' ) === $column ) {
+			echo esc_html( get_post_meta( $post_id, d2gc_name( 'user_id' ), true ) );
 		}
 
 		if ( 'image' === $column ) {
 			echo get_the_post_thumbnail( $post_id, array( 80, 80 ) );
 		}
 
-		if ( 'd2g_first_name' === $column ) {
-			echo esc_html( get_post_meta( $post_id, 'd2g_first_name', true ) );
+		if ( d2gc_name( 'first_name' ) === $column ) {
+			echo esc_html( get_post_meta( $post_id, d2gc_name( 'first_name' ), true ) );
 		}
 
-		if ( 'd2g_last_name' === $column ) {
-			echo esc_html( get_post_meta( $post_id, 'd2g_last_name', true ) );
+		if ( d2gc_name( 'last_name' ) === $column ) {
+			echo esc_html( get_post_meta( $post_id, d2gc_name( 'last_name' ), true ) );
 		}
 
-		if ( 'd2g_main_email' === $column ) {
-			echo esc_html( get_post_meta( $post_id, 'd2g_main_email', true ) );
+		if ( d2gc_name( 'main_email' ) === $column ) {
+			echo esc_html( get_post_meta( $post_id, d2gc_name( 'main_email' ), true ) );
 		}
 
-		if ( 'organisation_key' === $column ) {
-			echo esc_html( get_post_meta( $post_id, 'organisation_key', true ) );
+		if ( d2gc_name( 'organisation_key' ) === $column ) {
+			echo esc_html( get_post_meta( $post_id, d2gc_name( 'organisation_key' ), true ) );
 		}
 
-		if ( 'wcc_user_id' === $column ) {
-			echo esc_html( get_post_meta( $post_id, 'wcc_user_id', true ) );
+		if ( d2gc_name( 'wcc_user_id' ) === $column ) {
+			echo esc_html( get_post_meta( $post_id, d2gc_name( 'wcc_user_id' ), true ) );
 		}
 
-		if ( 'user_key' === $column ) {
-			echo esc_html( get_post_meta( $post_id, 'user_key', true ) );
+		if ( d2gc_name( 'user_key' ) === $column ) {
+			echo esc_html( get_post_meta( $post_id, d2gc_name( 'user_key' ), true ) );
 		}
 
-		if ( 'd2g_edit_url' === $column ) {
+		if ( d2gc_name( 'edit_url' ) === $column ) {
 			// the profile editor in the language of this doctor
 			$url = D2GC_Doctor_Profile::d2gc_page_url( (string) D2GC_Translations::get_post_language( $post_id ) );
 			if ( $url ) {
@@ -608,8 +608,8 @@ class D2gConnect_Admin {
 			}
 		}
 
-		if ( 'organisation_subdomain' === $column ) {
-			echo esc_html( get_post_meta( $post_id, 'organisation_subdomain', true ) );
+		if ( d2gc_name( 'organisation_subdomain' ) === $column ) {
+			echo esc_html( get_post_meta( $post_id, d2gc_name( 'organisation_subdomain' ), true ) );
 		}
 	}
 
@@ -620,8 +620,8 @@ class D2gConnect_Admin {
 	* what admin columns doctors are sortable
 	*/
 	public function d2gc_doctor_sortable_columns( $columns ) {
-		$columns['d2g_first_name'] = 'd2g_first_name';
-		$columns['d2g_last_name']  = 'd2g_last_name';
+		$columns[ d2gc_name( 'first_name' ) ] = d2gc_name( 'first_name' );
+		$columns[ d2gc_name( 'last_name' ) ]  = d2gc_name( 'last_name' );
 		return $columns;
 	}
 
@@ -633,15 +633,15 @@ class D2gConnect_Admin {
 			return;
 		}
 
-		if ( 'price_per_month' === $query->get( 'orderby' ) ) {
-			$query->set( 'd2g_first_name', 'meta_value' );
-			$query->set( 'meta_key', 'd2g_first_name' );
+		if ( d2gc_name( 'first_name' ) === $query->get( 'orderby' ) ) {
+			$query->set( 'orderby', 'meta_value' );
+			$query->set( 'meta_key', d2gc_name( 'first_name' ) );
 
 		}
 
-		if ( 'd2g_last_name' === $query->get( 'orderby' ) ) {
-			$query->set( 'd2g_last_name', 'meta_value' );
-			$query->set( 'meta_key', 'd2g_last_name' );
+		if ( d2gc_name( 'last_name' ) === $query->get( 'orderby' ) ) {
+			$query->set( 'orderby', 'meta_value' );
+			$query->set( 'meta_key', d2gc_name( 'last_name' ) );
 
 		}
 	}
@@ -655,8 +655,8 @@ class D2gConnect_Admin {
 			'cb'                     => $columns['cb'],
 			'id'                     => __( 'Page ID', 'doctor2go-connect' ),
 			'title'                  => __( 'Title', 'doctor2go-connect' ),
-			'd2g_page_accessebility' => __( 'Access', 'doctor2go-connect' ),
-			'd2g_page_identifier'    => __( 'Identifier', 'doctor2go-connect' ),
+			d2gc_name( 'page_accessebility' ) => __( 'Access', 'doctor2go-connect' ),
+			d2gc_name( 'page_identifier' ) => __( 'Identifier', 'doctor2go-connect' ),
 			'author'                 => __( 'Author', 'doctor2go-connect' ),
 		);
 
@@ -670,11 +670,11 @@ class D2gConnect_Admin {
 		if ( 'id' === $column ) {
 			echo esc_html( $post_id );
 		}
-		if ( 'd2g_page_accessebility' === $column ) {
-			echo esc_html( get_post_meta( $post_id, 'd2g_page_accessebility', true ) );
+		if ( d2gc_name( 'page_accessebility' ) === $column ) {
+			echo esc_html( get_post_meta( $post_id, d2gc_name( 'page_accessebility' ), true ) );
 		}
-		if ( 'd2g_page_identifier' === $column ) {
-			echo esc_html( get_post_meta( $post_id, 'd2g_page_identifier', true ) );
+		if ( d2gc_name( 'page_identifier' ) === $column ) {
+			echo esc_html( get_post_meta( $post_id, d2gc_name( 'page_identifier' ), true ) );
 		}
 	}
 
@@ -686,7 +686,7 @@ class D2gConnect_Admin {
 		$columns = array(
 			'cb'                   => $columns['cb'],
 			'title'                => __( 'Title', 'doctor2go-connect' ),
-			'd2g_email_identifier' => __( 'E-mail', 'doctor2go-connect' ),
+			d2gc_name( 'email_identifier' ) => __( 'E-mail', 'doctor2go-connect' ),
 
 		);
 
@@ -698,17 +698,17 @@ class D2gConnect_Admin {
 	* admin columns pages values are retrived
 	*/
 	public function d2gc_email_column( $column, $post_id ) {
-		if ( 'd2g_email_identifier' === $column ) {
-			echo esc_html( get_post_meta( $post_id, 'd2g_email_identifier', true ) );
+		if ( d2gc_name( 'email_identifier' ) === $column ) {
+			echo esc_html( get_post_meta( $post_id, d2gc_name( 'email_identifier' ), true ) );
 		}
 	}
 
 
 	// extendes the user tabel
 	public function d2gc_modify_user_table( $column ) {
-		$column['wcc_user_id']      = 'D2G user id';
-		$column['user_key']         = 'D2G user key';
-		$column['organisation_key'] = 'D2G org. key';
+		$column[ d2gc_name( 'wcc_user_id' ) ]      = 'D2G user id';
+		$column[ d2gc_name( 'user_key' ) ]         = 'D2G user key';
+		$column[ d2gc_name( 'organisation_key' ) ] = 'D2G org. key';
 		return $column;
 	}
 
@@ -720,11 +720,11 @@ class D2gConnect_Admin {
 		$user_meta = get_user_meta( $user_id );
 
 		switch ( $column_name ) {
-			case 'wcc_user_id':
+			case d2gc_name( 'wcc_user_id' ):
 				return esc_html( $user_meta[ d2gc_name( 'wcc_user_id' ) ][0] ?? '' );
-			case 'user_key':
+			case d2gc_name( 'user_key' ):
 				return esc_html( $user_meta[ d2gc_name( 'user_key' ) ][0] ?? '' );
-			case 'organisation_key':
+			case d2gc_name( 'organisation_key' ):
 				return esc_html( $user_meta[ d2gc_name( 'organisation_key' ) ][0] ?? '' );
 			default:
 		}
@@ -850,16 +850,16 @@ class D2gConnect_Admin {
 	// function adds metaboxes with callback function where the html is defined
 	public function d2gc_meta_box_add() {
 		require_once 'partials/metaboxes.php';
-		add_meta_box( 'personal-info', 'Personal information', 'd2gc_meta_box_personal_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
+		add_meta_box( 'd2gc-personal-info', 'Personal information', 'd2gc_meta_box_personal_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
 		add_meta_box( 'd2gc-prices', __( 'Prices', 'doctor2go-connect' ), 'd2gc_meta_box_prices_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
 		add_meta_box( 'd2gc-questionnaires', __( 'Questionnaires', 'doctor2go-connect' ), 'd2gc_meta_box_questionnaires_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
-		add_meta_box( 'education', 'Education', 'd2gc_meta_box_education_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
-		add_meta_box( 'work', 'Work experience', 'd2gc_meta_box_work_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
-		add_meta_box( 'publication', 'Publications', 'd2gc_meta_box_publications_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
+		add_meta_box( 'd2gc-education', 'Education', 'd2gc_meta_box_education_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
+		add_meta_box( 'd2gc-work', 'Work experience', 'd2gc_meta_box_work_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
+		add_meta_box( 'd2gc-publication', 'Publications', 'd2gc_meta_box_publications_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
 		add_meta_box( 'd2gc-availability', __( 'Availability & holiday', 'doctor2go-connect' ), 'd2gc_meta_box_availability_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
 		add_meta_box( 'd2gc-filters', __( 'Filters', 'doctor2go-connect' ), 'd2gc_meta_box_filters_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
-		add_meta_box( 'page_type', 'Page type', 'd2gc_meta_box_page_type_cb', 'page', 'normal', 'high' );
-		add_meta_box( 'email_type', 'E-mail', 'd2gc_meta_box_email_type_cb', d2gc_name( 'emails' ), 'normal', 'high' );
+		add_meta_box( 'd2gc-page-type', 'Page type', 'd2gc_meta_box_page_type_cb', 'page', 'normal', 'high' );
+		add_meta_box( 'd2gc-email-type', 'E-mail', 'd2gc_meta_box_email_type_cb', d2gc_name( 'emails' ), 'normal', 'high' );
 	}
 
 	/**
@@ -867,7 +867,7 @@ class D2gConnect_Admin {
 	 *
 	 * @var string[]
 	 */
-	private $doctor_tab_boxes = array( 'personal-info', 'd2gc-prices', 'd2gc-questionnaires', 'education', 'work', 'publication', 'd2gc-availability', 'd2gc-filters', 'postexcerpt' );
+	private $doctor_tab_boxes = array( 'd2gc-personal-info', 'd2gc-prices', 'd2gc-questionnaires', 'd2gc-education', 'd2gc-work', 'd2gc-publication', 'd2gc-availability', 'd2gc-filters', 'postexcerpt' );
 
 	/**
 	 * The tab boxes are never "hidden" via Screen Options: WordPress saves every box that is invisible at that moment
@@ -954,7 +954,7 @@ class D2gConnect_Admin {
 				? sanitize_text_field( wp_unslash( $_POST['meta_box_nonce'] ) )
 				: '';
 
-			if ( ! wp_verify_nonce( $nonce, 'd2g_meta_box_nonce' ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			if ( ! wp_verify_nonce( $nonce, 'd2gc_meta_box_nonce' ) || ! current_user_can( 'edit_post', $post_id ) ) {
 				return;
 			}
 
@@ -984,7 +984,7 @@ class D2gConnect_Admin {
 					$value = 'reg_link' === $key
 						? esc_url_raw( wp_unslash( $_POST[ $key ] ) )
 						: d2gc_get_post_text( $key );
-					update_post_meta( $post_id, $key, $value );
+					update_post_meta( $post_id, d2gc_field_name( $key ), $value );
 				}
 			}
 
@@ -1013,7 +1013,7 @@ class D2gConnect_Admin {
 
 			foreach ( $postMetaArr as $meta_key => $meta_value ) {
 				if ( in_array( (string) $meta_key, $allowed_meta, true ) ) {
-					update_post_meta( $post_id, $meta_key, $meta_value );
+					update_post_meta( $post_id, d2gc_field_name( $meta_key ), $meta_value );
 				}
 			}
 		}

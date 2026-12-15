@@ -1,5 +1,11 @@
 <wpml-config>
     <custom-fields>
+        <custom-field action="translate">d2gc_first_name</custom-field>
+        <custom-field action="translate">d2gc_last_name</custom-field>
+        <custom-field action="translate">d2gc_emp_title</custom-field>
+        <custom-field action="translate">d2gc_address</custom-field>
+        <custom-field action="translate">d2gc_city</custom-field>
+        <custom-field action="translate">d2gc_organisation</custom-field>
         <custom-field action="translate">d2g_first_name</custom-field>
         <custom-field action="translate">d2g_last_name</custom-field>
         <custom-field action="translate">d2g_emp_title</custom-field>

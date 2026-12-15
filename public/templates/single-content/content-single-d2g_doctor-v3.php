@@ -23,7 +23,7 @@ global $d2gc_profile_data;
 //
 $d2gc_patient        = wp_get_current_user();
 $d2gc_patient_meta   = get_user_meta( $d2gc_patient->ID );
-$d2gc_location_check = $d2gc_profile_data->doctor_meta['locations_to_go'] ?? null;
+$d2gc_location_check = $d2gc_profile_data->doctor_meta[ d2gc_name( 'locations_to_go' ) ] ?? null;
 $post_ID		 = $d2gc_profile_data->doctor_profile_ID;
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hooks of the Bootscore theme, so the page gets the same width as the theme

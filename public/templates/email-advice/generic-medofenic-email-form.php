@@ -159,7 +159,7 @@ if (is_user_logged_in()) {
                     <p class="mb-3 border-top border-bottom py-3 d-flex h4 align-items-center justify-content-between">
                         <span class="me-3"><strong><?php echo esc_html__('E-mail advice', 'doctor2go-connect'); ?></strong></span>
                         <span class="price_wrapper">
-                            <strong><?php echo esc_html(( $d2gc_profile_data->doctor_meta['written_con_currency'][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' )); ?></strong>
+                            <strong><?php echo esc_html(( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_currency' ) ][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' )); ?></strong>
                         </span>
                     </p>
                     <?php if (get_option('d2gc_recaptcha_site_key')) { ?>

@@ -174,7 +174,7 @@ class D2GC_Leads {
 			'intent'      => $intent,
 			'lead_type'   => self::lead_type( $source_type, $intent ),
 			self::link_key( $source_type, $intent ) => esc_url_raw( (string) ( $args['ai_result_link'] ?? '' ) ),
-			'doctor_id'   => $doctor_post_id ? (string) get_post_meta( $doctor_post_id, 'wcc_user_id', true ) : '',
+			'doctor_id'   => $doctor_post_id ? (string) get_post_meta( $doctor_post_id, d2gc_name( 'wcc_user_id' ), true ) : '',
 			'language'    => '' !== $language ? $language : explode( '_', get_locale() )[0],
 			'reminder'    => ! empty( $args['reminder'] ),
 			'consent'     => array(
@@ -276,7 +276,7 @@ class D2GC_Leads {
 			'post_type'   => d2gc_name( 'emails' ),
 			'post_status' => 'publish',
 			'numberposts' => 1,
-			'meta_key'    => 'd2g_email_identifier',
+			'meta_key'    => d2gc_name( 'email_identifier' ),
 			'meta_value'  => $type,
 		);
 
@@ -432,7 +432,7 @@ class D2GC_Leads {
 	 */
 	public static function handshake( $doctor_post_id ) {
 		$handshake = null;
-		$doc_key   = $doctor_post_id ? (string) get_post_meta( $doctor_post_id, 'user_key', true ) : '';
+		$doc_key   = $doctor_post_id ? (string) get_post_meta( $doctor_post_id, d2gc_name( 'user_key' ), true ) : '';
 		if ( '' !== $doc_key ) {
 			$time      = (string) time();
 			$handshake = array(

@@ -324,9 +324,9 @@ jQuery(function ($) {
 	if (!$nav.length) return;
 
 	var map = {
-		personal:       ['#personal-info'],
+		personal:       ['#d2gc-personal-info'],
 		bio:            ['#postdivrich', '#postexcerpt'],
-		experience:     ['#education', '#work', '#publication'],
+		experience:     ['#d2gc-education', '#d2gc-work', '#d2gc-publication'],
 		filters:        ['#d2gc-filters'],
 		prices:         ['#d2gc-prices'],
 		questionnaires: ['#d2gc-questionnaires'],

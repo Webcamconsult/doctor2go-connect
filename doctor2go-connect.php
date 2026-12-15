@@ -45,6 +45,44 @@ function d2gc_name( $name ) {
 	return (string) apply_filters( 'd2gc_name', 'd2gc_' . $name, $name );
 }
 
+/**
+ * The names (without prefix) of everything the plugin stores as post meta: doctors, pages and e-mail templates.
+ *
+ * @return string[]
+ */
+function d2gc_post_fields() {
+	return array(
+		// doctor: link to WCC and the WordPress user
+		'user_id', 'wcc_user_id', 'user_key', 'organisation_key', 'organisation_subdomain', 'wcc_status', 'edit_url',
+		// doctor: name, address, contact, registration
+		'first_name', 'last_name', 'emp_title', 'organisation', 'main_email', 'address', 'zip', 'city', 'tel', 'mobile',
+		'reg_nr', 'reg_country', 'reg_link', 'sub_title', 'edus', 'exps', 'pubs',
+		// doctor: prices and consultation settings
+		'walk_in_price', 'walk_in_currency', 'written_con_price', 'written_con_currency', 'written_con_type',
+		'video_con_price', 'video_con_currency', 'avg_price', 'avg_price_currency', 'service_price', 'custom_service_price',
+		'intake_type', 'intake_call', 'cal_code', 'tariffs', 'vat_rules', 'locations_to_go',
+		// doctor: availability and absence
+		'simple_booking_rules', 'vacation_periods', 'walk_in', 'availability_check', 'first_availability', 'tariffs_text',
+		'last_synced', 'timecode',
+		// pages and e-mail templates
+		'page_identifier', 'page_accessebility', 'email_identifier',
+	);
+}
+
+/**
+ * The stored name of a field that comes from a form or a shortcode, with or without prefix:
+ * d2g_city, city and d2gc_city all give d2gc_city. Fields that are not from the plugin keep their name.
+ *
+ * @param string $field
+ * @return string
+ */
+function d2gc_field_name( $field ) {
+	$field = (string) $field;
+	// two fields with the same name after the prefix: the price text of the overview and the price list from WCC
+	$name = 'd2g_tariffs' === $field ? 'tariffs_text' : preg_replace( '/^d2gc?_/', '', $field );
+	return in_array( $name, d2gc_post_fields(), true ) ? d2gc_name( $name ) : $field;
+}
+
 
 
 
@@ -82,62 +120,6 @@ add_action(
 			load_textdomain( 'doctor2go-connect', $own, $locale );
 		}
 	}
-);
-
-/**
- * Settings from before the d2g_ → d2gc_ rename: copy each old d2g_* option to its d2gc_* name once,
- * only when the new one doesn't exist yet (settings saved under the new name win). Runs per site,
- * so also on every site of a multisite. The old options stay, so a rollback still works.
- */
-add_action(
-	'plugins_loaded',
-	function () {
-		$migrated = (int) get_option( 'd2gc_options_migrated' );
-		if ( $migrated >= 2 ) {
-			return;
-		}
-
-		// 2: the debug setting and the cron jobs got the d2gc_ prefix in 1.0.4 (missing jobs are scheduled again on init)
-		if ( null === get_option( 'd2gc_debug', null ) && null !== get_option( 'd2g_debug', null ) ) {
-			add_option( 'd2gc_debug', (int) get_option( 'd2g_debug' ) );
-		}
-		wp_unschedule_hook( 'd2g_sync_doctors' );
-		wp_unschedule_hook( 'd2g_sync_single_doctor' );
-		wp_unschedule_hook( 'd2gc_retry_leads' ); // used the old interval
-		update_option( 'd2gc_options_migrated', 2 );
-		if ( 1 === $migrated ) {
-			return;
-		}
-
-		global $wpdb;
-		$old = $wpdb->get_results( $wpdb->prepare( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'd2g_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-		foreach ( $old as $row ) {
-			$new = 'd2gc_' . substr( $row->option_name, 4 );
-			if ( null === get_option( $new, null ) ) {
-				add_option( $new, maybe_unserialize( $row->option_value ) );
-			}
-		}
-	}
-);
-
-/**
- * Old shortcode names: every [d2gc_*] shortcode also works as [d2g_*], so pages made
- * before the rename keep working.
- */
-add_action(
-	'init',
-	function () {
-		global $shortcode_tags;
-		foreach ( $shortcode_tags as $tag => $callback ) {
-			if ( 0 === strpos( $tag, 'd2gc_' ) ) {
-				$old = 'd2g_' . substr( $tag, 5 );
-				if ( ! shortcode_exists( $old ) ) {
-					add_shortcode( $old, $callback );
-				}
-			}
-		}
-	},
-	99
 );
 
 /**

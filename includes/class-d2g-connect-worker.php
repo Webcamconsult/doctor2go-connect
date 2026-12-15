@@ -19,7 +19,7 @@ class D2gConnect_Worker {
             return;
         }
 
-        $docKey = get_post_meta( $doctor_id, 'user_key', true );
+        $docKey = get_post_meta( $doctor_id, d2gc_name( 'user_key' ), true );
 
         if ( ! $docKey ) {
             return;
@@ -45,26 +45,26 @@ class D2gConnect_Worker {
         $walk_in_check   = ( $user_has_inloop && $user_is_active ) ? 1 : 0;
 
         $meta_updates = array(
-            'd2g_walk_in'        => $walk_in_check,
-            'd2g_last_synced'    => current_time( 'mysql' ),
-            'd2g_timecode'       => $timecode,
+            d2gc_name( 'walk_in' ) => $walk_in_check,
+            d2gc_name( 'last_synced' ) => current_time( 'mysql' ),
+            d2gc_name( 'timecode' ) => $timecode,
         );
 
         // no slots, or an error from WCC (then availabilities is an object with a message instead of a list)
         if ( empty( $availabilityDataObj->availabilities ) || ! is_array( $availabilityDataObj->availabilities ) ) {
-            $meta_updates['d2g_availability_check'] = 0;
-            $meta_updates['d2g_first_availability'] = 0;
-            $meta_updates['d2g_tariffs']            = 0;
+            $meta_updates[ d2gc_name( 'availability_check' ) ] = 0;
+            $meta_updates[ d2gc_name( 'first_availability' ) ] = 0;
+            $meta_updates[ d2gc_name( 'tariffs_text' ) ]            = 0;
         } else {
-            $meta_updates['d2g_availability_check'] = 1;
+            $meta_updates[ d2gc_name( 'availability_check' ) ] = 1;
 
             $first = $profile->d2gc_get_first_avialibility( $availabilityDataObj->availabilities, 'date' );
-            $meta_updates['d2g_first_availability'] = $first ? wp_strip_all_tags( $first ) : 0;
+            $meta_updates[ d2gc_name( 'first_availability' ) ] = $first ? wp_strip_all_tags( $first ) : 0;
 
             $tariffs   = $profile->d2gc_get_tariffs( $availabilityDataObj->availabilities );
             $tariffStr = d2gc_get_tariff_string( $tariffs );
 
-            $meta_updates['d2g_tariffs'] = $tariffs ? $tariffStr : 0;
+            $meta_updates[ d2gc_name( 'tariffs_text' ) ] = $tariffs ? $tariffStr : 0;
         }
 
         $doctor_ids = $this->get_doctor_translation_ids( $doctor_id );

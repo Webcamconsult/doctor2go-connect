@@ -96,17 +96,17 @@ function d2gc_get_questionnaire_types( $with_none = false ) {
  */
 function d2gc_get_doctor_intake_type( $doctor_meta ) {
 	$types  = d2gc_get_questionnaire_types( true );
-	$intake = $doctor_meta['intake_type'][0] ?? '';
+	$intake = $doctor_meta[ d2gc_name( 'intake_type' ) ][0] ?? '';
 	if ( isset( $types[ $intake ] ) ) {
 		return $intake;
 	}
-	$written = $doctor_meta['written_con_type'][0] ?? '';
+	$written = $doctor_meta[ d2gc_name( 'written_con_type' ) ][0] ?? '';
 	return ( isset( $types[ $written ] ) && 'none' !== $written ) ? $written : 'short';
 }
 
 /**
  * The vacation period of a doctor that is active on $date, or null.
- * The periods (meta d2g_vacation_periods) are saved on the doctor post that is edited in the front end,
+ * The periods (field vacation_periods) are saved on the doctor post that is edited in the front end,
  * the translations of the post (Polylang, WPML) are checked as well.
  *
  * @param int    $doctor_id
@@ -121,7 +121,7 @@ function d2gc_get_active_vacation( $doctor_id, $date = '' ) {
 	$date = $date ? $date : wp_date( 'Y-m-d' );
 
 	foreach ( D2GC_Translations::get_post_translation_ids( $doctor_id ) as $id ) {
-		$periods = get_post_meta( $id, 'd2g_vacation_periods', true );
+		$periods = get_post_meta( $id, d2gc_name( 'vacation_periods' ), true );
 		if ( ! is_array( $periods ) ) {
 			continue;
 		}
@@ -300,11 +300,11 @@ function d2gc_get_doctor_physician_schema( $profile_data ) {
 	}
 
 	$meta  = $profile_data->doctor_meta;
-	$title = trim( $meta['d2g_emp_title'][0] ?? '' );
+	$title = trim( $meta[ d2gc_name( 'emp_title' ) ][0] ?? '' );
 	if ( $title !== '' && substr( $title, -1 ) !== '.' ) {
 		$title .= '.';
 	}
-	$name = trim( $title . ' ' . ( $meta['d2g_first_name'][0] ?? '' ) . ' ' . ( $meta['d2g_last_name'][0] ?? '' ) );
+	$name = trim( $title . ' ' . ( $meta[ d2gc_name( 'first_name' ) ][0] ?? '' ) . ' ' . ( $meta[ d2gc_name( 'last_name' ) ][0] ?? '' ) );
 	if ( $name === '' ) {
 		$name = get_the_title( $profile_data->doctor );
 	}
@@ -335,68 +335,68 @@ function d2gc_get_doctor_physician_schema( $profile_data ) {
 
 	$address = array( '@type' => 'PostalAddress' );
 
-	if ( ! empty( $meta['d2g_address'][0] ) ) {
-		$address['streetAddress'] = $meta['d2g_address'][0];
+	if ( ! empty( $meta[ d2gc_name( 'address' ) ][0] ) ) {
+		$address['streetAddress'] = $meta[ d2gc_name( 'address' ) ][0];
 	}
 
-	if ( ! empty( $meta['d2g_zip'][0] ) ) {
-		$address['postalCode'] = $meta['d2g_zip'][0];
+	if ( ! empty( $meta[ d2gc_name( 'zip' ) ][0] ) ) {
+		$address['postalCode'] = $meta[ d2gc_name( 'zip' ) ][0];
 	}
 
-	if ( ! empty( $meta['d2g_city'][0] ) ) {
-		$address['addressLocality'] = $meta['d2g_city'][0];
+	if ( ! empty( $meta[ d2gc_name( 'city' ) ][0] ) ) {
+		$address['addressLocality'] = $meta[ d2gc_name( 'city' ) ][0];
 	}
 
 	if ( is_array( $profile_data->countries ) && ! empty( $profile_data->countries[0]->slug ) ) {
 		$address['addressCountry'] = strtoupper( $profile_data->countries[0]->slug );
-	} elseif ( ! empty( $meta['reg_country'][0] ) ) {
-		$address['addressCountry'] = $meta['reg_country'][0];
+	} elseif ( ! empty( $meta[ d2gc_name( 'reg_country' ) ][0] ) ) {
+		$address['addressCountry'] = $meta[ d2gc_name( 'reg_country' ) ][0];
 	}
 
 	if ( count( $address ) > 1 ) {
 		$schema['address'] = $address;
 	}
 
-	if ( ! empty( $meta['tel'][0] ) ) {
-		$schema['telephone'] = $meta['tel'][0];
-	} elseif ( ! empty( $meta['d2g_mobile'][0] ) ) {
-		$schema['telephone'] = $meta['d2g_mobile'][0];
+	if ( ! empty( $meta[ d2gc_name( 'tel' ) ][0] ) ) {
+		$schema['telephone'] = $meta[ d2gc_name( 'tel' ) ][0];
+	} elseif ( ! empty( $meta[ d2gc_name( 'mobile' ) ][0] ) ) {
+		$schema['telephone'] = $meta[ d2gc_name( 'mobile' ) ][0];
 	}
 
-	if ( ! empty( $meta['reg_nr'][0] ) ) {
+	if ( ! empty( $meta[ d2gc_name( 'reg_nr' ) ][0] ) ) {
 		$schema['identifier'] = array(
 			'@type' => 'PropertyValue',
 			'name'  => __( 'Medical registration number', 'doctor2go-connect' ),
-			'value' => $meta['reg_nr'][0],
+			'value' => $meta[ d2gc_name( 'reg_nr' ) ][0],
 		);
 	}
 
 	$offers = array();
 
-	if ( ! empty( $meta['written_con_price'][0] ) ) {
+	if ( ! empty( $meta[ d2gc_name( 'written_con_price' ) ][0] ) ) {
 		$offers[] = array(
 			'@type'         => 'Offer',
 			'name'          => d2gc_dermatology_texts() ? __( 'Email dermatology advice', 'doctor2go-connect' ) : __( 'Email advice', 'doctor2go-connect' ),
-			'price'         => $meta['written_con_price'][0],
-			'priceCurrency' => $meta['written_con_currency'][0] ?? 'EUR',
+			'price'         => $meta[ d2gc_name( 'written_con_price' ) ][0],
+			'priceCurrency' => $meta[ d2gc_name( 'written_con_currency' ) ][0] ?? 'EUR',
 			'availability'  => 'https://schema.org/InStock',
 		);
 	}
 
-	if ( ! empty( $meta['walk_in_price'][0] ) ) {
+	if ( ! empty( $meta[ d2gc_name( 'walk_in_price' ) ][0] ) ) {
 		$offers[] = array(
 			'@type'         => 'Offer',
 			'name'          => __( 'Walk-in video consultation', 'doctor2go-connect' ),
-			'price'         => $meta['walk_in_price'][0],
-			'priceCurrency' => $meta['walk_in_currency'][0] ?? 'EUR',
-			'availability'  => ! empty( $meta['d2g_walk_in'][0] ) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+			'price'         => $meta[ d2gc_name( 'walk_in_price' ) ][0],
+			'priceCurrency' => $meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? 'EUR',
+			'availability'  => ! empty( $meta[ d2gc_name( 'walk_in' ) ][0] ) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
 		);
 	}
 
 	// d2g_tariffs is a pre-formatted "CUR 12.34" display string (see d2gc_cb_d2g_info_box()),
-	// gated on d2g_availability_check since that's what turns scheduled video booking on.
-	if ( ! empty( $meta['d2g_availability_check'][0] ) && ! empty( $meta['d2g_tariffs'][0] )
-		&& preg_match( '/^([A-Z]{3})\s*([\d.,]+)$/', trim( $meta['d2g_tariffs'][0] ), $tariff_match ) ) {
+	// gated on availability_check since that's what turns scheduled video booking on.
+	if ( ! empty( $meta[ d2gc_name( 'availability_check' ) ][0] ) && ! empty( $meta[ d2gc_name( 'tariffs_text' ) ][0] )
+		&& preg_match( '/^([A-Z]{3})\s*([\d.,]+)$/', trim( $meta[ d2gc_name( 'tariffs_text' ) ][0] ), $tariff_match ) ) {
 		$offers[] = array(
 			'@type'         => 'Offer',
 			'name'          => __( 'Video consultation', 'doctor2go-connect' ),
@@ -465,7 +465,7 @@ function d2gc_locate_template( $template_name, $folder = 'templates', $debugMode
 	if ( $located ) {
 		$loadedFiles[ $template_name ] = $located;
 		if ( 0 !== strpos( $located, plugin_dir_path( __FILE__ ) ) ) {
-			d2gc_set_old_template_globals(); // override in a theme
+			do_action( 'd2gc_theme_template' ); // override in a theme
 		}
 		return $located;
 	} else {
@@ -539,7 +539,7 @@ function d2gc_body_class( $classes, $class ) {
 			'secure_patient_portal',
 		);
 		// pages without identifier (all non-plugin pages) and archives/search: no meta
-		$page_identifier = $currMeta['d2g_page_identifier'][0] ?? '';
+		$page_identifier = $currMeta[ d2gc_name( 'page_identifier' ) ][0] ?? '';
 		if ( in_array( $page_identifier, $dashboardPages, true ) ) {
 			$classes[] = 'dashboard_pages';
 		}
@@ -616,8 +616,8 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
             <li class="list-group-item <?php echo esc_attr( $liClass ); ?>">
                 <span class="icon d2cif-home "></span>&nbsp;
                 <span>
-                    <?php echo esc_html( ( $d2gc_profile_data->doctor_meta['d2g_zip'][0] ?? '' ) ); ?> <?php echo esc_html( ( $d2gc_profile_data->doctor_meta['d2g_city'][0] ?? '' ) ); ?> 
-                    <?php if ( ( $d2gc_profile_data->doctor_meta['d2g_zip'][0] ?? '' ) . ( $d2gc_profile_data->doctor_meta['d2g_city'][0] ?? '' ) != '' ) { ?>
+                    <?php echo esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'zip' ) ][0] ?? '' ) ); ?> <?php echo esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'city' ) ][0] ?? '' ) ); ?> 
+                    <?php if ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'zip' ) ][0] ?? '' ) . ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'city' ) ][0] ?? '' ) != '' ) { ?>
                         -
                     <?php } ?>
                     <?php if ( $d2gc_profile_data->countries !== false ) { ?>
@@ -635,24 +635,24 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                     <?php } ?>
                 </li>
             <?php } ?>
-            <?php if ( ( $d2gc_profile_data->doctor_meta['reg_nr'][0] ?? '' ) != '' ) { ?>
+            <?php if ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'reg_nr' ) ][0] ?? '' ) != '' ) { ?>
                 <li class="list-group-item <?php echo esc_attr( $liClass ); ?>">
                     <span class="icon d2cif-reg-no"></span>&nbsp;
-                    <?php echo esc_html__( 'Reg. Nr.', 'doctor2go-connect' ); ?> <?php echo esc_html( ( $d2gc_profile_data->doctor_meta['reg_nr'][0] ?? '' ) ); ?>
+                    <?php echo esc_html__( 'Reg. Nr.', 'doctor2go-connect' ); ?> <?php echo esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'reg_nr' ) ][0] ?? '' ) ); ?>
                 </li>
             <?php } ?>
-            <?php if ( ( $d2gc_profile_data->doctor_meta['reg_country'][0] ?? '' ) != '' && is_single() ) { ?>
+            <?php if ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'reg_country' ) ][0] ?? '' ) != '' && is_single() ) { ?>
                 <li class="list-group-item <?php echo esc_attr( $liClass ); ?>">
                     <span class="icon d2cif-landmark"></span>&nbsp;
-                    <?php echo esc_html__( 'Reg. country', 'doctor2go-connect' ); ?>: <?php echo esc_html( ( $d2gc_profile_data->doctor_meta['reg_country'][0] ?? '' ) ); ?>
+                    <?php echo esc_html__( 'Reg. country', 'doctor2go-connect' ); ?>: <?php echo esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'reg_country' ) ][0] ?? '' ) ); ?>
                 </li>
             <?php } ?>
         </ul>
     <?php } ?>   
 	<?php 
 	if($temp_file != 'detail' && ($part == 'bottom' || $part == '')){
-		if(( $d2gc_profile_data->doctor_meta['d2g_first_availability'][0] ?? '' ) != '' && ( $d2gc_profile_data->doctor_meta['d2g_first_availability'][0] ?? '' ) != 0){
-			$datetimeObj = DateTime::createFromFormat( 'Y-m-d\TH:i:s+', ( $d2gc_profile_data->doctor_meta['d2g_first_availability'][0] ?? '' ) );
+		if(( $d2gc_profile_data->doctor_meta[ d2gc_name( 'first_availability' ) ][0] ?? '' ) != '' && ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'first_availability' ) ][0] ?? '' ) != 0){
+			$datetimeObj = DateTime::createFromFormat( 'Y-m-d\TH:i:s+', ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'first_availability' ) ][0] ?? '' ) );
 			$timezone    = ( d2gc_get_user_timezone() != '' ) ? d2gc_get_user_timezone() : 'Europe/Amsterdam';
 
 			if ( ( $user_meta[ d2gc_name( 'p_timezone' ) ][0] ?? '' ) ) {
@@ -678,7 +678,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
 		<ul class="icon_list specs consult_list <?php echo ($temp_file != 'detail')?'list-group':''?>  <?php echo esc_attr( $rowClass ); ?>" id="icon_list_<?php echo esc_attr( $d2gc_profile_data->doctor_profile_ID ); ?>">
 			
 			<?php 
-			if( ( $d2gc_profile_data->doctor_meta['d2g_tariffs'][0] ?? '' ) != '' && ( $d2gc_profile_data->doctor_meta['d2g_tariffs'][0] ?? '' ) != 0 ){
+			if( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'tariffs_text' ) ][0] ?? '' ) != '' && ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'tariffs_text' ) ][0] ?? '' ) != 0 ){
 				$video = true;
 			} else {
 				$video = false;
@@ -702,14 +702,14 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                     <a class="video_con_trigger<?php echo ( $video !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $video ? esc_url(add_query_arg(['consult' => 'video', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                 <?php } ?>
                     <span class="badge text-bg-primary rounded-pill">
-                        <?php echo ( $video == true) ? wp_kses_post( ( $d2gc_profile_data->doctor_meta['d2g_tariffs'][0] ?? '' ) ):esc_html__('n/a', 'doctor2go-connect')?>
+                        <?php echo ( $video == true) ? wp_kses_post( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'tariffs_text' ) ][0] ?? '' ) ):esc_html__('n/a', 'doctor2go-connect')?>
                     </span>
                 <?php if($video == true){ ?>
                     </a>
                 <?php } ?>
 			</li>
 			<?php 
-			if( ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) != '' ){
+			if( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ) != '' ){
 				$email = true;
 			} else {
 				$email = false;
@@ -731,14 +731,14 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                     <a class="email_con_trigger<?php echo ( $email !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $email ? esc_url(add_query_arg(['consult' => 'email', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                 <?php } ?>
                     <span class="badge text-bg-primary rounded-pill">
-                        <?php echo ($email == true) ? esc_html( ( $d2gc_profile_data->doctor_meta['written_con_currency'][0] ?? '' ) ).' '. esc_html( ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) ):esc_html__('n/a', 'doctor2go-connect')?>
+                        <?php echo ($email == true) ? esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_currency' ) ][0] ?? '' ) ).' '. esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ) ):esc_html__('n/a', 'doctor2go-connect')?>
                     </span>
                 <?php if($email == true){ ?>
                     </a>
                 <?php } ?>
 			</li>
 			<?php 
-			if( ( $d2gc_profile_data->doctor_meta['d2g_walk_in'][0] ?? '' ) != '' && ( $d2gc_profile_data->doctor_meta['d2g_walk_in'][0] ?? '' ) != 0 && ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) != '' ){
+			if( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in' ) ][0] ?? '' ) != '' && ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in' ) ][0] ?? '' ) != 0 && ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) != '' ){
 				$walkin = true;
 			} else {
 				$walkin = false;
@@ -760,7 +760,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                     <a class="walkin_con_trigger<?php echo ( $walkin !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $walkin ? esc_url(add_query_arg(['consult' => 'walkin', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                 <?php } ?>
                         <span class="badge text-bg-primary rounded-pill">
-                            <?php echo ($walkin == true) ? esc_html( ( $d2gc_profile_data->doctor_meta['walk_in_currency'][0] ?? '' ) ).' '. esc_html( ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) ):esc_html__('n/a', 'doctor2go-connect')?>
+                            <?php echo ($walkin == true) ? esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? '' ) ).' '. esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) ):esc_html__('n/a', 'doctor2go-connect')?>
                         </span>
                 <?php if($walkin == true){ ?>
                     </a>
@@ -823,7 +823,7 @@ function d2gc_show_doctor_locations_by_id( $docID = '', $show_title = true ) {
 		global $d2gc_profile_data;
 		$locations = $d2gc_profile_data->locations;
 	} else {
-		$locations = get_post_meta( $docID, 'locations_to_go' )[0];
+		$locations = get_post_meta( $docID, d2gc_name( 'locations_to_go' ) )[0];
 	}
 
 	$checker = 0;
@@ -1432,7 +1432,7 @@ function d2gc_show_walkin_form( $context = '' ) {
                 <p class="mb-3 border-top border-bottom py-3 d-flex h4 align-items-center justify-content-between">
                     <span class="me-3"><strong><?php echo esc_html__( 'Walk-in consult', 'doctor2go-connect' ); ?></strong></span>
                     <span class="price_wrapper">
-                        <strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta['walk_in_currency'][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) ); ?></strong>                    
+                        <strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) ); ?></strong>                    
                     </span>
                 </p>
 
@@ -1464,7 +1464,7 @@ function d2gc_show_written_con_form() {
 		$doc_pic = $d2gc_profile_data->feat_pic_square;
 	}
 
-	$d2gc_advice_type = $d2gc_profile_data->doctor_meta['written_con_type'][0] ?? '';
+	$d2gc_advice_type = $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_type' ) ][0] ?? '';
 
 	$site_key = get_option( 'd2gc_recaptcha_site_key' );
 	if ( is_user_logged_in() ) {
@@ -1514,12 +1514,12 @@ function d2gc_show_consultancy_tabs($post = '', $stand_alone = false){
 	$post_ID		 = $d2gc_profile_data->doctor_profile_ID;
 	?>
 	<ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
-		<?php if ( ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) != '' ) {?>
+		<?php if ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ) != '' ) {?>
 			<li class="nav-item" role="presentation">
 				<button class="nav-link active" id="email-tab" data-bs-toggle="tab" data-bs-target="#email-tab-pane" type="button" role="tab" aria-controls="email-tab-pane" aria-selected="true">
                     <span class="icon d2cif-mail font-medium"></span>
                     <span class="not_mobile me-2"><?php echo esc_html__( 'E-mail advice', 'doctor2go-connect' ); ?></span>
-					<strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta['written_con_currency'][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) ); ?></strong>
+					<strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_currency' ) ][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ) ); ?></strong>
 				</button>
 			</li>
 		<?php } ?>
@@ -1527,22 +1527,22 @@ function d2gc_show_consultancy_tabs($post = '', $stand_alone = false){
 			<button class="nav-link" id="calendar-tab" data-bs-toggle="tab" data-bs-target="#calendar-tab-pane" type="button" role="tab" aria-controls="calendar-tab-pane" aria-selected="false">
                 <span class="icon d2cif-video font-medium"></span>
                 <span class="not_mobile me-2"><?php echo esc_html__( 'Video consult', 'doctor2go-connect' ); ?></span>
-				<strong class="fillup_<?php echo esc_attr( $post_ID ); ?>"><?php echo  wp_kses_post(( $d2gc_profile_data->doctor_meta['d2g_tariffs'][0] ?? '' )) ; ?></strong>
+				<strong class="fillup_<?php echo esc_attr( $post_ID ); ?>"><?php echo  wp_kses_post(( $d2gc_profile_data->doctor_meta[ d2gc_name( 'tariffs_text' ) ][0] ?? '' )) ; ?></strong>
 			</button>
 		</li>
-		<?php if ( ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) != '' ) { ?>
+		<?php if ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) != '' ) { ?>
 			<li class="nav-item  walk_in_button simple_hide" role="presentation">
 				<button class="nav-link" id="walkin-tab" data-bs-toggle="tab" data-bs-target="#walkin-tab-pane" type="button" role="tab" aria-controls="walkin-tab-pane" aria-selected="false">
                     <span class="icon d2cif-Video-waiting font-medium"></span>
                     <span class="not_mobile me-2"><?php echo esc_html__( 'Walk-in consult', 'doctor2go-connect' ); ?></span>
-					<strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta['walk_in_currency'][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) ); ?></strong>
+					<strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) ); ?></strong>
 				</button>
 			</li>
 		<?php } ?>
 	</ul>
 
 	<div class="tab-content mb-5" id="myTabContent">
-		<?php if ( ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) != '' ) {?>
+		<?php if ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ) != '' ) {?>
 			<div class="tab-pane fade show active" id="email-tab-pane" role="tabpanel" aria-labelledby="email-tab" tabindex="0">
 				<?php $vacation_notice = d2gc_get_vacation_notice_html( $post_ID ); ?>
 				<?php if ( $vacation_notice ) { ?>
@@ -1566,7 +1566,7 @@ function d2gc_show_consultancy_tabs($post = '', $stand_alone = false){
 				do_action( 'd2gc_booking_calendar' );
 			} ?>
 		</div>
-		<?php if ( ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) != '' ) {?>
+		<?php if ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) != '' ) {?>
 			<div class="tab-pane fade" id="walkin-tab-pane" role="tabpanel" aria-labelledby="walkin-tab" tabindex="0">
                 <div class="card alert alert-info mb-5" role="alert">
                     <h3 class="mb-0"><?php echo esc_html__( 'You are lucky the doctor is now available for a walk-in consultation:', 'doctor2go-connect' ); ?> <?php the_title(); ?></h3>
@@ -1590,8 +1590,8 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 	$location_check = array();
 	$holiday        = false;
 
-	if ( ( $d2gc_profile_data->doctor_meta['locations_to_go'][0] ?? '' ) ) {
-		$location_check = maybe_unserialize( ( $d2gc_profile_data->doctor_meta['locations_to_go'][0] ?? '' ) );
+	if ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'locations_to_go' ) ][0] ?? '' ) ) {
+		$location_check = maybe_unserialize( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'locations_to_go' ) ][0] ?? '' ) );
 	}
 
 	// e-mail advice is not offered during a vacation period (set in the "Extended absence settings" of the profile editor)
@@ -1604,13 +1604,13 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 		'walk_in'      => array(
 			'image'       => ( $size == 'small' ) ? 'walk-in-small.png' : 'walk-in.png',
 			'name'        => __( 'Walk-in Consult', 'doctor2go-connect' ),
-			'show'        => ( ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ) != '' ) ? true : false,
+			'show'        => ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) != '' ) ? true : false,
 			'li_class'    => 'simple_hide',
 			'a_class'     => ( $template == 'detail' ) ? 'd2g-modal-trigger variant' : 'variant',
 			'a_class_out' => 'd2g-modal-trigger',
 			'link'        => ( $template == 'detail' ) ? '#walkin_form' : $detail_link . '?open=walk_in_link',
-			'price'       => ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] ?? '' ),
-			'currency'    => ( $d2gc_profile_data->doctor_meta['walk_in_currency'][0] ?? '' ),
+			'price'       => ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ),
+			'currency'    => ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? '' ),
 			'link_login'  => $pageLogin['url'] . '?redirect_to=' . urlencode( $detail_link . '?open=walk_in_link' ),
 			'link_regis'  => $pageRegis['url'] . '?redirect_to=' . urlencode( $detail_link . '?open=walk_in_link' ),
 			'price_class' => '',
@@ -1618,13 +1618,13 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 		'written_con'  => array(
 			'image'       => ( $size == 'small' ) ? 'written-consult-small.png' : 'written-consult.png',
 			'name'        => __( 'E-mail advice', 'doctor2go-connect' ),
-			'show'        => ( ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ) != '' && $holiday == false ) ? true : false,
+			'show'        => ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ) != '' && $holiday == false ) ? true : false,
 			'li_class'    => '',
 			'a_class'     => ( $template == 'detail' ) ? 'd2g-modal-trigger' : '',
 			'a_class_out' => 'd2g-modal-trigger',
 			'link'        => ( $template == 'detail' ) ? '#written_consult' : $detail_link . '?open=written_con_link',
-			'price'       => ( $d2gc_profile_data->doctor_meta['written_con_price'][0] ?? '' ),
-			'currency'    => ( $d2gc_profile_data->doctor_meta['written_con_currency'][0] ?? '' ),
+			'price'       => ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ),
+			'currency'    => ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_currency' ) ][0] ?? '' ),
 			'link_login'  => $pageLogin['url'] . '?redirect_to=' . urlencode( $detail_link . '?open=written_con_link' ),
 			'link_regis'  => $pageRegis['url'] . '?redirect_to=' . urlencode( $detail_link . '?open=written_con_link' ),
 			'price_class' => '',
@@ -2280,7 +2280,7 @@ function d2gc_load_availability_data() {
 
 	$profileClass         = new D2GC_Profile_Data( $doc_id );
 	$doctor_meta          = get_post_meta( $doc_id );
-	$availabilityDataJson = $profileClass->d2gc_get_availability_data( ( $doctor_meta['user_key'][0] ?? '' ) );
+	$availabilityDataJson = $profileClass->d2gc_get_availability_data( ( $doctor_meta[ d2gc_name( 'user_key' ) ][0] ?? '' ) );
 	$availabilityDataObj  = json_decode( $availabilityDataJson );
 
 	$walk_in_check          = '';
@@ -2293,35 +2293,35 @@ function d2gc_load_availability_data() {
 	if ( isset( $availabilityDataObj->availabilities ) || $availabilityDataObj->user_has_inloop == true ) {
 		if ( ! isset( $availabilityDataObj->availabilities->message ) && count( $availabilityDataObj->availabilities ) > 0 ) {
             
-            update_post_meta( $doc_id, 'd2g_availability_check', 1 );
+            update_post_meta( $doc_id, d2gc_name( 'availability_check' ), 1 );
 			$docSlotsArray     		= $availabilityDataObj->availabilities;
 			$firstAvailibilityStr 	= $profileClass->d2gc_get_first_avialibility( $docSlotsArray );
 			$firstAvailibility 		= $profileClass->d2gc_get_first_avialibility( $docSlotsArray, 'date' );
-			update_post_meta( $doc_id, 'd2g_first_availability', $firstAvailibility );
+			update_post_meta( $doc_id, d2gc_name( 'first_availability' ), $firstAvailibility );
 			$tariffs           		= $profileClass->d2gc_get_tariffs( $docSlotsArray );
 			$tariffStr         		= d2gc_get_tariff_string( $tariffs );
-			update_post_meta( $doc_id, 'd2g_tariffs', $tariffStr );
+			update_post_meta( $doc_id, d2gc_name( 'tariffs_text' ), $tariffStr );
 		} else {
-            update_post_meta( $doc_id, 'd2g_tariffs', 0 );
-            update_post_meta( $doc_id, 'd2g_availability_check', 0 );
-            update_post_meta( $doc_id, 'd2g_first_availability', 0 );
+            update_post_meta( $doc_id, d2gc_name( 'tariffs_text' ), 0 );
+            update_post_meta( $doc_id, d2gc_name( 'availability_check' ), 0 );
+            update_post_meta( $doc_id, d2gc_name( 'first_availability' ), 0 );
         }
 		if ( isset( $availabilityDataObj->user_has_inloop ) && $availabilityDataObj->user_has_inloop == true && isset( $availabilityDataObj->user_is_active ) && $availabilityDataObj->user_is_active == true ) {
 			$walk_in_check     = true;
-			update_post_meta( $doc_id, 'd2g_walk_in', 1 );
+			update_post_meta( $doc_id, d2gc_name( 'walk_in' ), 1 );
 		} else {
-			update_post_meta( $doc_id, 'd2g_walk_in', 0 );
+			update_post_meta( $doc_id, d2gc_name( 'walk_in' ), 0 );
 			$walk_in_check     = false;
 		}
-		update_post_meta( $doc_id, 'd2g_last_synced', gmdate( 'Y-m-d H:i:s' ) );
-		update_post_meta( $doc_id, 'd2g_timecode', $timecode );
+		update_post_meta( $doc_id, d2gc_name( 'last_synced' ), gmdate( 'Y-m-d H:i:s' ) );
+		update_post_meta( $doc_id, d2gc_name( 'timecode' ), $timecode );
         
 	} else {
-		update_post_meta( $doc_id, 'd2g_availability_check', 0 );
-		update_post_meta( $doc_id, 'd2g_first_availability', 0 );
-		update_post_meta( $doc_id, 'd2g_walk_in', 0 ); 
-		update_post_meta( $doc_id, 'd2g_tariffs', 0 );
-		update_post_meta( $doc_id, 'd2g_last_synced', 0 );	
+		update_post_meta( $doc_id, d2gc_name( 'availability_check' ), 0 );
+		update_post_meta( $doc_id, d2gc_name( 'first_availability' ), 0 );
+		update_post_meta( $doc_id, d2gc_name( 'walk_in' ), 0 ); 
+		update_post_meta( $doc_id, d2gc_name( 'tariffs_text' ), 0 );
+		update_post_meta( $doc_id, d2gc_name( 'last_synced' ), 0 );	
 	}
 
 
@@ -2503,27 +2503,12 @@ function d2gc_allowed_form_html() {
 function d2gc_set_profile_data( $profile_data ) {
 	$GLOBALS['d2gc_profile_data'] = $profile_data;
 	if ( is_dir( get_stylesheet_directory() . '/d2g' ) || is_dir( get_template_directory() . '/d2g' ) ) {
-		d2gc_set_old_template_globals();
+		/**
+		 * The theme has own versions of the templates (<theme>/d2g/) and the template variables are set.
+		 */
+		do_action( 'd2gc_theme_template' );
 	}
 	return $profile_data;
-}
-
-/**
- * Template overrides in themes (<theme>/d2g/) that were made before version 1.0.4 read the template variables under
- * their old names. Only called for themes with such overrides, see d2gc_locate_template().
- */
-function d2gc_set_old_template_globals() {
-	$old_names = array(
-		'd2g_profile_data' => 'd2gc_profile_data',
-		'cssClass'         => 'd2gc_css_class',
-		'form_type'        => 'd2gc_form_type',
-		'type'             => 'd2gc_advice_type',
-	);
-	foreach ( $old_names as $old => $new ) {
-		if ( isset( $GLOBALS[ $new ] ) ) {
-			$GLOBALS[ $old ] = $GLOBALS[ $new ]; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- old names for template overrides in themes
-		}
-	}
 }
 
 /**
@@ -2532,25 +2517,5 @@ function d2gc_set_old_template_globals() {
  * @return bool
  */
 function d2gc_enable_profile_content() {
-	$enabled = apply_filters_deprecated( 'd2g_enable_profile_content', array( false ), '1.0.2', 'd2gc_enable_profile_content' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- old name, deprecated
-	return (bool) apply_filters( 'd2gc_enable_profile_content', $enabled );
+	return (bool) apply_filters( 'd2gc_enable_profile_content', false );
 }
-
-/**
- * The template hooks were called d2g_... before 1.0.2. Theme templates and template overrides that still
- * call the old names keep working: the old hook is passed on to the d2gc_ hook.
- */
-function d2gc_add_old_template_hooks() {
-	$hooks = array( 'info_box', 'like_button', 'consult_buttons', 'single_d2g_doctor_main_content', 'single_sidebar', 'doctor_locations', 'doctor_extended_info', 'booking_calendar', 'doctor_walkin_form', 'doctor_written_con_form', 'doctor_consultancy_tabs', 'back_to_overview' );
-	foreach ( $hooks as $hook ) {
-		add_action(
-			'd2g_' . $hook,
-			function ( ...$args ) use ( $hook ) {
-				do_action_ref_array( 'd2gc_' . $hook, $args );
-			},
-			10,
-			10
-		);
-	}
-}
-d2gc_add_old_template_hooks();

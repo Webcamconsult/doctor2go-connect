@@ -294,7 +294,7 @@ class D2GC_Rest {
 		$user_key = (string) self::get_payload( $request )['user_key'];
 		$docs     = D2GC_Doctor_Profile::d2gc_get_doctors_by_wcc_id( ( $request->get_url_params()['wcc_user_id'] ?? '' ) );
 		foreach ( $docs as $doc ) {
-			if ( hash_equals( (string) get_post_meta( $doc->ID, 'user_key', true ), $user_key ) ) {
+			if ( hash_equals( (string) get_post_meta( $doc->ID, d2gc_name( 'user_key' ), true ), $user_key ) ) {
 				return true;
 			}
 		}
@@ -385,7 +385,7 @@ class D2GC_Rest {
 			$wcc_status = 'publish' === $status ? 'active' : 'inactive';
 			// meta first: the status change of the first post is synced to the translations right away
 			foreach ( $docs as $doc ) {
-				update_post_meta( $doc->ID, 'wcc_status', $wcc_status );
+				update_post_meta( $doc->ID, d2gc_name( 'wcc_status' ), $wcc_status );
 			}
 			foreach ( $docs as $doc ) {
 				if ( get_post_status( $doc->ID ) !== $status ) {
@@ -436,7 +436,7 @@ class D2GC_Rest {
 				$missing_fields = array();
 				foreach ( D2gConnect_Admin::d2gc_get_required_fields() as $field ) {
 					// a price of 0 is valid, so only empty counts as missing
-					if ( '' === trim( (string) get_post_meta( $doc->ID, $field, true ) ) ) {
+					if ( '' === trim( (string) get_post_meta( $doc->ID, d2gc_field_name( $field ), true ) ) ) {
 						$missing_fields[] = $field;
 					}
 				}
@@ -448,7 +448,7 @@ class D2GC_Rest {
 					'post_id'            => $doc->ID,
 					'language'           => $language,
 					'post_status'        => $doc->post_status,
-					'wcc_status'         => (string) get_post_meta( $doc->ID, 'wcc_status', true ),
+					'wcc_status'         => (string) get_post_meta( $doc->ID, d2gc_name( 'wcc_status' ), true ),
 					'title'              => $doc->post_title,
 					// only published profiles have a public address
 					'url'                => 'publish' === $doc->post_status ? get_permalink( $doc ) : null,

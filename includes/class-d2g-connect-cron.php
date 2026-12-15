@@ -74,8 +74,8 @@ class D2gConnect_Cron {
         // d2g_last_synced is stored as site time (Y-m-d H:i:s); 0 = never
         $synced = array();
         foreach ( $ids as $id ) {
-            $last_synced = (string) get_post_meta( $id, 'd2g_last_synced', true );
-            if ( strlen( $last_synced ) > 1 && '' !== (string) get_post_meta( $id, 'user_key', true ) ) {
+            $last_synced = (string) get_post_meta( $id, d2gc_name( 'last_synced' ), true );
+            if ( strlen( $last_synced ) > 1 && '' !== (string) get_post_meta( $id, d2gc_name( 'user_key' ), true ) ) {
                 $synced[] = $last_synced;
             }
         }
@@ -104,7 +104,7 @@ class D2gConnect_Cron {
                 'lang'           => '', // all languages (Polylang)
                 'meta_query'     => array(
                     array(
-                        'key'     => 'user_key',
+                        'key'     => d2gc_name( 'user_key' ),
                         'value'   => '',
                         'compare' => '!=',
                     ),
@@ -163,7 +163,7 @@ class D2gConnect_Cron {
             $worker->sync_single_doctor( $id );
             wp_cache_delete( $id, 'post_meta' );
             // the worker sets d2g_timecode = time() once the doctor was synced
-            if ( (int) get_post_meta( $id, 'd2g_timecode', true ) < $start ) {
+            if ( (int) get_post_meta( $id, d2gc_name( 'timecode' ), true ) < $start ) {
                 $failed[] = get_the_title( $id ) . ' (#' . $id . ')';
             }
         }

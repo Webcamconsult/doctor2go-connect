@@ -46,41 +46,41 @@ label.small{
 .wrap .inner input[type="text"] {
 	width: 100%;
 }
-#personal-info *,
-#work *,
-#education *,
-#publication *{
+#d2gc-personal-info *,
+#d2gc-work *,
+#d2gc-education *,
+#d2gc-publication *{
 	box-sizing: border-box;
 }
-#personal-info label{
+#d2gc-personal-info label{
 	font-weight: 700;
 }
-#personal-info input[type="text"],
-#work input[type="text"],
-#education input[type="text"],
-#publication input[type="text"]{
+#d2gc-personal-info input[type="text"],
+#d2gc-work input[type="text"],
+#d2gc-education input[type="text"],
+#d2gc-publication input[type="text"]{
 	width: 100%;
 	margin-bottom: 10px;
 }
-#personal-info .col-sm-4 > div{
+#d2gc-personal-info .col-sm-4 > div{
 	width: 100%;
 }
-#personal-info .col-sm-4{
+#d2gc-personal-info .col-sm-4{
 	display: flex;
 	align-items: center;
 }
 
-#personal-info .row,
-#work .row,
-#education .row,
-#publication .row{
+#d2gc-personal-info .row,
+#d2gc-work .row,
+#d2gc-education .row,
+#d2gc-publication .row{
 	margin: 0 -2px;
 }
 
-#personal-info .row > div,
-#work .row > div,
-#education .row > div,
-#publication .row > div{
+#d2gc-personal-info .row > div,
+#d2gc-work .row > div,
+#d2gc-education .row > div,
+#d2gc-publication .row > div{
 	padding: 0 2px
 }
 .d2g-settings-wrap hr{
@@ -110,7 +110,7 @@ a.remove_btn.btn-add {
 	position: relative;
 	padding-right: 20px;
 }
-.toplevel_page_d2g-connect-admin-display .notice-warning{
+.toplevel_page_d2gc-settings .notice-warning{
 	display: none!important;
 }
 .section_wrapper.simple_hide {
@@ -140,7 +140,7 @@ h3.opener {
 input[type="date"] {
 	width: 100%;
 }
-#personal-info .row.holiday .col-sm-4{
+#d2gc-personal-info .row.holiday .col-sm-4{
 	display: initial!important;
 }
 /* ==========================================================================

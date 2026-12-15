@@ -93,7 +93,7 @@ class D2gConnect_Shortcodes {
 
 		$doctor_meta = get_post_meta( $pubProfileID );
 		// no rules yet (new profile): empty array, so the editor loops don't warn
-		$simple_booking_rules = maybe_unserialize( $doctor_meta['simple_booking_rules'][0] ?? '' );
+		$simple_booking_rules = maybe_unserialize( $doctor_meta[ d2gc_name( 'simple_booking_rules' ) ][0] ?? '' );
 		if ( ! is_array( $simple_booking_rules ) ) {
 			$simple_booking_rules = array();
 		}
@@ -135,16 +135,16 @@ class D2gConnect_Shortcodes {
 
 		// featured image
 		$img_ID        = get_post_thumbnail_id( $pubProfileID );
-		$feat_pic_full = wp_get_attachment_image_src( get_post_thumbnail_id( $pubProfileID ), 'd2g-doc-pic' )[0] ?? '';
+		$feat_pic_full = wp_get_attachment_image_src( get_post_thumbnail_id( $pubProfileID ), d2gc_name( 'doc_pic' ) )[0] ?? '';
 
-		if ( isset( $doctor_meta['edus'] ) ) {
-			$doctor_meta['edus'] = maybe_unserialize( $doctor_meta['edus'][0] );
+		if ( isset( $doctor_meta[ d2gc_name( 'edus' ) ] ) ) {
+			$doctor_meta[ d2gc_name( 'edus' ) ] = maybe_unserialize( $doctor_meta[ d2gc_name( 'edus' ) ][0] );
 		}
-		if ( isset( $doctor_meta['exps'] ) ) {
-			$doctor_meta['exps'] = maybe_unserialize( $doctor_meta['exps'][0] );
+		if ( isset( $doctor_meta[ d2gc_name( 'exps' ) ] ) ) {
+			$doctor_meta[ d2gc_name( 'exps' ) ] = maybe_unserialize( $doctor_meta[ d2gc_name( 'exps' ) ][0] );
 		}
-		if ( isset( $doctor_meta['pubs'] ) ) {
-			$doctor_meta['pubs'] = maybe_unserialize( $doctor_meta['pubs'][0] );
+		if ( isset( $doctor_meta[ d2gc_name( 'pubs' ) ] ) ) {
+			$doctor_meta[ d2gc_name( 'pubs' ) ] = maybe_unserialize( $doctor_meta[ d2gc_name( 'pubs' ) ][0] );
 		}
 
 		ob_start();
@@ -221,22 +221,22 @@ class D2gConnect_Shortcodes {
                                                     <label class="form-label small">
                                                         <?php echo esc_html__( 'Organisation', 'doctor2go-connect' ); ?>
                                                     </label>
-                                                    <input type="text" class="form-control" id="d2g_organisation" value="<?php echo esc_attr( ( $doctor_meta['d2g_organisation'][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_organisation]" placeholder="<?php echo esc_attr__( 'Organisation', 'doctor2go-connect' ); ?>"/>
+                                                    <input type="text" class="form-control" id="d2g_organisation" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'organisation' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_organisation]" placeholder="<?php echo esc_attr__( 'Organisation', 'doctor2go-connect' ); ?>"/>
 
                                                     <label class="form-label small mt-2">
                                                         <?php echo esc_html__( 'First name *', 'doctor2go-connect' ); ?>
                                                     </label>
-                                                    <input type="text" class="form-control required" id="d2g_first_name" value="<?php echo esc_attr( ( $doctor_meta['d2g_first_name'][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_first_name]" placeholder="<?php echo esc_attr__( 'First name *', 'doctor2go-connect' ); ?>"/>
+                                                    <input type="text" class="form-control required" id="d2g_first_name" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'first_name' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_first_name]" placeholder="<?php echo esc_attr__( 'First name *', 'doctor2go-connect' ); ?>"/>
 
                                                     <label class="form-label small mt-2">
                                                         <?php echo esc_html__( 'Last name *', 'doctor2go-connect' ); ?>
                                                     </label>
-                                                    <input type="text" class="form-control required" id="d2g_last_name" value="<?php echo esc_attr( ( $doctor_meta['d2g_last_name'][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_last_name]" placeholder="<?php echo esc_attr__( 'Last name *', 'doctor2go-connect' ); ?>"/>
+                                                    <input type="text" class="form-control required" id="d2g_last_name" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'last_name' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_last_name]" placeholder="<?php echo esc_attr__( 'Last name *', 'doctor2go-connect' ); ?>"/>
 
                                                     <label class="form-label small mt-2">
                                                         <?php echo esc_html__( 'Title *', 'doctor2go-connect' ); ?>
                                                     </label>
-                                                    <input type="text" class="form-control" id="d2g_emp_title" value="<?php echo esc_attr( ( $doctor_meta['d2g_emp_title'][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_emp_title]" placeholder="<?php echo esc_attr__( 'Title *', 'doctor2go-connect' ); ?>"/>
+                                                    <input type="text" class="form-control" id="d2g_emp_title" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'emp_title' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_emp_title]" placeholder="<?php echo esc_attr__( 'Title *', 'doctor2go-connect' ); ?>"/>
 
                                                     <label class="form-label small mt-2">
                                                         <?php echo esc_html__( 'Display name', 'doctor2go-connect' ); ?>
@@ -246,17 +246,17 @@ class D2gConnect_Shortcodes {
                                                     <label class="form-label small mt-2">
                                                         <?php echo esc_html__( 'Address', 'doctor2go-connect' ); ?>
                                                     </label>
-                                                    <input type="text" class="form-control" id="address" value="<?php echo esc_attr( ( $doctor_meta['d2g_address'][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_address]" placeholder="<?php echo esc_attr__( 'Address', 'doctor2go-connect' ); ?>"/>
+                                                    <input type="text" class="form-control" id="address" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'address' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_address]" placeholder="<?php echo esc_attr__( 'Address', 'doctor2go-connect' ); ?>"/>
 
                                                     <label class="form-label small mt-2">
                                                         <?php echo esc_html__( 'Zip', 'doctor2go-connect' ); ?>
                                                     </label>
-                                                    <input type="text" class="form-control" id="zip" value="<?php echo esc_attr( ( $doctor_meta['d2g_zip'][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_zip]" placeholder="<?php echo esc_attr__( 'Zip code', 'doctor2go-connect' ); ?>"/>
+                                                    <input type="text" class="form-control" id="zip" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'zip' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_zip]" placeholder="<?php echo esc_attr__( 'Zip code', 'doctor2go-connect' ); ?>"/>
 
                                                     <label class="form-label small mt-2">
                                                         <?php echo esc_html__( 'City', 'doctor2go-connect' ); ?>
                                                     </label>
-                                                    <input type="text" class="form-control" id="city" value="<?php echo esc_attr( ( $doctor_meta['d2g_city'][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_city]" placeholder="<?php echo esc_attr__( 'City *', 'doctor2go-connect' ); ?>"/>
+                                                    <input type="text" class="form-control" id="city" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'city' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_city]" placeholder="<?php echo esc_attr__( 'City *', 'doctor2go-connect' ); ?>"/>
 
                                                     <label class="form-label small mt-2">
                                                         <?php echo esc_html__( 'Country *', 'doctor2go-connect' ); ?>
@@ -285,17 +285,17 @@ class D2gConnect_Shortcodes {
                                                     <label class="form-label small mt-2">
                                                         <?php echo esc_html__( 'Practice phone number (optional but recommended for use with a reception)', 'doctor2go-connect' ); ?>
                                                     </label>
-                                                    <input type="text" class="form-control" id="tel" value="<?php echo esc_attr( ( $doctor_meta['tel'][0] ?? '' ) ); ?>" tabindex="1" name="meta[tel]" placeholder="<?php echo esc_attr__( 'Tel ', 'doctor2go-connect' ); ?>"/>
+                                                    <input type="text" class="form-control" id="tel" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'tel' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[tel]" placeholder="<?php echo esc_attr__( 'Tel ', 'doctor2go-connect' ); ?>"/>
 
                                                     <label class="form-label small mt-2">
                                                         <?php echo esc_html__( 'Mobile phone number  (optional)', 'doctor2go-connect' ); ?>
                                                     </label>
-                                                    <input type="text" class="form-control" id="mobile" value="<?php echo esc_attr( ( $doctor_meta['d2g_mobile'][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_mobile]" placeholder="<?php echo esc_attr__( 'Mobile ', 'doctor2go-connect' ); ?>"/>
+                                                    <input type="text" class="form-control" id="mobile" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'mobile' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_mobile]" placeholder="<?php echo esc_attr__( 'Mobile ', 'doctor2go-connect' ); ?>"/>
 
                                                     <label class="form-label small mt-2">
                                                         <?php echo esc_html__( 'E-mail *', 'doctor2go-connect' ); ?>
                                                     </label>
-                                                    <input type="text" class="form-control required" id="email" value="<?php echo esc_attr( ( $doctor_meta['d2g_main_email'][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_main_email]" placeholder="<?php echo esc_attr__( 'E-mail *', 'doctor2go-connect' ); ?>"/>
+                                                    <input type="text" class="form-control required" id="email" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'main_email' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_main_email]" placeholder="<?php echo esc_attr__( 'E-mail *', 'doctor2go-connect' ); ?>"/>
                                                 </div>
                                             </div>
 										</div>
@@ -391,17 +391,17 @@ class D2gConnect_Shortcodes {
                                                 <label class="form-label small">
                                                     <?php echo esc_html__( 'Registration number', 'doctor2go-connect' ); ?>
                                                 </label>
-                                                <input type="text" class="form-control" id="reg_nr" value="<?php echo esc_attr( ( $doctor_meta['reg_nr'][0] ?? '' ) ); ?>" tabindex="1" name="meta[reg_nr]" placeholder="<?php echo esc_attr__( 'Registration number ', 'doctor2go-connect' ); ?>"/>
+                                                <input type="text" class="form-control" id="reg_nr" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'reg_nr' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[reg_nr]" placeholder="<?php echo esc_attr__( 'Registration number ', 'doctor2go-connect' ); ?>"/>
 
                                                 <label class="form-label small mt-2">
                                                     <?php echo esc_html__( 'Country of registration', 'doctor2go-connect' ); ?>
                                                 </label>
-                                                <input type="text" class="form-control" id="reg_country" value="<?php echo esc_attr( ( $doctor_meta['reg_country'][0] ?? '' ) ); ?>" tabindex="1" name="meta[reg_country]" placeholder="<?php echo esc_attr__( 'Country of registration', 'doctor2go-connect' ); ?>"/>
+                                                <input type="text" class="form-control" id="reg_country" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'reg_country' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[reg_country]" placeholder="<?php echo esc_attr__( 'Country of registration', 'doctor2go-connect' ); ?>"/>
 
                                                 <label class="form-label small mt-2" for="reg_link">
                                                     <?php echo esc_html__( 'Registration link', 'doctor2go-connect' ); ?>
                                                 </label>
-                                                <input type="text" inputmode="url" class="form-control" id="reg_link" value="<?php echo esc_url( $doctor_meta['reg_link'][0] ?? '' ); ?>" tabindex="1" name="meta[reg_link]" placeholder="https://"/>
+                                                <input type="text" inputmode="url" class="form-control" id="reg_link" value="<?php echo esc_url( $doctor_meta[ d2gc_name( 'reg_link' ) ][0] ?? '' ); ?>" tabindex="1" name="meta[reg_link]" placeholder="https://"/>
                                             </div>
 										</div>
                                         <div class="card">
@@ -429,7 +429,7 @@ class D2gConnect_Shortcodes {
                                                         <?php 
                                                         $types	  = d2gc_get_questionnaire_types();
                                                         foreach ( $types as $type => $label ) { ?>
-                                                            <option <?php echo ( $type == ( $doctor_meta['written_con_type'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr( $type ); ?>"><?php echo esc_html( $label ); ?></option>    
+                                                            <option <?php echo ( $type == ( $doctor_meta[ d2gc_name( 'written_con_type' ) ][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr( $type ); ?>"><?php echo esc_html( $label ); ?></option>    
                                                         <?php } ?>
                                                     </select>
                                                 </div>
@@ -474,8 +474,8 @@ class D2gConnect_Shortcodes {
                                             </div>
                                         </div>
 
-                                        <?php if ( isset( $doctor_meta['edus'] ) ) { ?>
-                                            <?php foreach ( $doctor_meta['edus'] as $edu ) { ?>
+                                        <?php if ( isset( $doctor_meta[ d2gc_name( 'edus' ) ] ) ) { ?>
+                                            <?php foreach ( $doctor_meta[ d2gc_name( 'edus' ) ] as $edu ) { ?>
                                                 <div class="row exp_edu edu_<?php echo esc_attr( $counter ); ?> align-items-start mb-2">
                                                     <?php if ( $counter > 0 ) { ?>
                                                         
@@ -568,8 +568,8 @@ class D2gConnect_Shortcodes {
                                             </div>
                                         </div>
 
-                                        <?php if ( isset( $doctor_meta['exps'] ) ) { ?>
-                                            <?php foreach ( $doctor_meta['exps'] as $exp ) { ?>
+                                        <?php if ( isset( $doctor_meta[ d2gc_name( 'exps' ) ] ) ) { ?>
+                                            <?php foreach ( $doctor_meta[ d2gc_name( 'exps' ) ] as $exp ) { ?>
                                                 <div class="row exp_edu exp_<?php echo esc_attr( $counter ); ?> align-items-start mb-2">
                                                     <?php if ( $counter > 0 ) { ?>
                                                         
@@ -668,8 +668,8 @@ class D2gConnect_Shortcodes {
                                             </div>
                                         </div>
 
-                                        <?php if ( isset( $doctor_meta['pubs'] ) ) { ?>
-                                            <?php foreach ( $doctor_meta['pubs'] as $exp ) { ?>
+                                        <?php if ( isset( $doctor_meta[ d2gc_name( 'pubs' ) ] ) ) { ?>
+                                            <?php foreach ( $doctor_meta[ d2gc_name( 'pubs' ) ] as $exp ) { ?>
                                                 <div class="row exp_edu exp_<?php echo esc_attr( $counter ); ?> align-items-start mb-2">
                                                     <?php if ( $counter > 0 ) { ?>
                                                         <a class="remove_btn" href="#">
@@ -747,7 +747,7 @@ class D2gConnect_Shortcodes {
 												<?php echo esc_html__( 'Code for booking calendar', 'doctor2go-connect' ); ?>
 											</h3>
 											<div class="form-table card">
-												<input type="text" class="form-control" id="d2g_cal_code" value="<?php echo esc_attr( ( $doctor_meta['d2g_cal_code'][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_cal_code]" placeholder="<?php echo esc_attr__( 'Shortcode or iframe for booking calendar', 'doctor2go-connect' ); ?>"/>
+												<input type="text" class="form-control" id="d2g_cal_code" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'cal_code' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[d2g_cal_code]" placeholder="<?php echo esc_attr__( 'Shortcode or iframe for booking calendar', 'doctor2go-connect' ); ?>"/>
 											</div>
 										<?php } else { ?>
 											<?php
@@ -770,12 +770,12 @@ class D2gConnect_Shortcodes {
                                                     </label>
                                                     <div class="row g-2 align-items-center">
                                                         <div class="col-8">
-                                                            <input type="text" class="form-control price_input" id="walk_in_price" value="<?php echo esc_attr( ( $doctor_meta['walk_in_price'][0] ?? '' ) ); ?>" tabindex="1" name="meta[walk_in_price]" placeholder="<?php echo esc_attr__( 'Walk-In price', 'doctor2go-connect' ); ?>*"/>
+                                                            <input type="text" class="form-control price_input" id="walk_in_price" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[walk_in_price]" placeholder="<?php echo esc_attr__( 'Walk-In price', 'doctor2go-connect' ); ?>*"/>
                                                         </div>
                                                         <div class="col-4">
                                                             <select class="form-select" name="meta[walk_in_currency]" id="walk_in_currency">
                                                                 <?php foreach ( $currencies as $currency ) { ?>
-                                                                    <option <?php echo ( $currency == ( $doctor_meta['walk_in_currency'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr( $currency ); ?>">
+                                                                    <option <?php echo ( $currency == ( $doctor_meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr( $currency ); ?>">
                                                                         <?php echo esc_html( $currency ); ?>
                                                                     </option>
                                                                 <?php } ?>
@@ -788,12 +788,12 @@ class D2gConnect_Shortcodes {
                                                     </label>
                                                     <div class="row g-2 align-items-center">
                                                         <div class="col-8">
-                                                            <input type="text" class="form-control price_input" id="written_con_price" value="<?php echo esc_attr( ( $doctor_meta['written_con_price'][0] ?? '' ) ); ?>" tabindex="1" name="meta[written_con_price]" placeholder="<?php echo esc_attr__( 'Written consult price', 'doctor2go-connect' ); ?>"/>
+                                                            <input type="text" class="form-control price_input" id="written_con_price" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[written_con_price]" placeholder="<?php echo esc_attr__( 'Written consult price', 'doctor2go-connect' ); ?>"/>
                                                         </div>
                                                         <div class="col-4">
                                                             <select class="form-select" name="meta[written_con_currency]" id="written_con_currency">
                                                                 <?php foreach ( $currencies as $currency ) { ?>
-                                                                    <option <?php echo ( $currency == ( $doctor_meta['written_con_currency'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr( $currency ); ?>">
+                                                                    <option <?php echo ( $currency == ( $doctor_meta[ d2gc_name( 'written_con_currency' ) ][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr( $currency ); ?>">
                                                                         <?php echo esc_html( $currency ); ?>
                                                                     </option>
                                                                 <?php } ?>
@@ -806,12 +806,12 @@ class D2gConnect_Shortcodes {
                                                     </label>
                                                     <div class="row g-2 align-items-center">
                                                         <div class="col-8">
-                                                            <input type="text" class="form-control price_input" id="video_con_price" value="<?php echo esc_attr( ( $doctor_meta['video_con_price'][0] ?? '' ) ); ?>" tabindex="1" name="meta[video_con_price]" placeholder="<?php echo esc_attr__( 'Video consultation price', 'doctor2go-connect' ); ?>"/>
+                                                            <input type="text" class="form-control price_input" id="video_con_price" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'video_con_price' ) ][0] ?? '' ) ); ?>" tabindex="1" name="meta[video_con_price]" placeholder="<?php echo esc_attr__( 'Video consultation price', 'doctor2go-connect' ); ?>"/>
                                                         </div>
                                                         <div class="col-4">
                                                             <select class="form-select" name="meta[video_con_currency]" id="video_con_currency">
                                                                 <?php foreach ( $currencies as $currency ) { ?>
-                                                                    <option <?php echo ( $currency == ( $doctor_meta['video_con_currency'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr( $currency ); ?>">
+                                                                    <option <?php echo ( $currency == ( $doctor_meta[ d2gc_name( 'video_con_currency' ) ][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr( $currency ); ?>">
                                                                         <?php echo esc_html( $currency ); ?>
                                                                     </option>
                                                                 <?php } ?>
@@ -823,7 +823,7 @@ class D2gConnect_Shortcodes {
 
                                                     <p class="mt-3 mb-4 simple_hide">
                                                         <label class="form-check-label">
-                                                            <input <?php echo ( ( $doctor_meta['d2g_intake_call'][0] ?? '' ) == 1 ) ? 'checked' : ''; ?> class="form-check-input" name="meta[d2g_intake_call]" type="checkbox" value="1">
+                                                            <input <?php echo ( ( $doctor_meta[ d2gc_name( 'intake_call' ) ][0] ?? '' ) == 1 ) ? 'checked' : ''; ?> class="form-check-input" name="meta[d2g_intake_call]" type="checkbox" value="1">
                                                             <span>
                                                                 <?php echo esc_html__( 'I offer a free intake call', 'doctor2go-connect' ); ?>
                                                             </span>
@@ -844,7 +844,7 @@ class D2gConnect_Shortcodes {
                                                 </p>
                                                 <!-- Vacation periods (same structure as in the WCC software). The fields have no name attribute,
                                                      so they are not saved with the profile; the JSON in #vacation-json-output is sent to WCC separately. -->
-                                                <?php $vacation_periods = get_post_meta( $pubProfileID, 'd2g_vacation_periods', true ); ?>
+                                                <?php $vacation_periods = get_post_meta( $pubProfileID, d2gc_name( 'vacation_periods' ), true ); ?>
                                                 <div class="vacation-editor mt-4" id="vacation-editor" data-doc-id="<?php echo esc_attr( $pubProfileID ); ?>">
                                                     <input type="hidden" id="vacation-json-output" value="<?php echo esc_attr( wp_json_encode( array( 'periods' => is_array( $vacation_periods ) ? $vacation_periods : array() ) ) ); ?>">
 
@@ -1144,7 +1144,7 @@ class D2gConnect_Shortcodes {
                                                                         <div class="col-8">
                                                                             <div class="mb-3">
                                                                                 <label class="form-label" for="adv_rule_price"><?php echo esc_html__( 'Price', 'doctor2go-connect' ); ?></label>
-                                                                                <input class="form-control" type="text" inputmode="decimal" id="adv_rule_price" value="<?php echo esc_attr( ( $doctor_meta['video_con_price'][0] ?? '' ) ?? '' ); ?>" placeholder="<?php echo esc_attr__( 'e.g. 40 or 40.50', 'doctor2go-connect' ); ?>">
+                                                                                <input class="form-control" type="text" inputmode="decimal" id="adv_rule_price" value="<?php echo esc_attr( ( $doctor_meta[ d2gc_name( 'video_con_price' ) ][0] ?? '' ) ?? '' ); ?>" placeholder="<?php echo esc_attr__( 'e.g. 40 or 40.50', 'doctor2go-connect' ); ?>">
                                                                             </div>
                                                                         </div>
                                                                         <div class="col-4">
@@ -1152,7 +1152,7 @@ class D2gConnect_Shortcodes {
                                                                                 <label class="form-label" for="adv_rule_currency"><?php echo esc_html__( 'Currency', 'doctor2go-connect' ); ?></label>
                                                                                 <select class="form-select" id="adv_rule_currency">
                                                                                     <?php foreach ( $currencies as $currency ) { ?>
-                                                                                        <option <?php selected( $currency, ( $doctor_meta['video_con_currency'][0] ?? '' ) ?? '' ); ?> value="<?php echo esc_attr( $currency ); ?>"><?php echo esc_html( $currency ); ?></option>
+                                                                                        <option <?php selected( $currency, ( $doctor_meta[ d2gc_name( 'video_con_currency' ) ][0] ?? '' ) ?? '' ); ?> value="<?php echo esc_attr( $currency ); ?>"><?php echo esc_html( $currency ); ?></option>
                                                                                     <?php } ?>
                                                                                 </select>
                                                                             </div>
@@ -1316,7 +1316,7 @@ class D2gConnect_Shortcodes {
 		}
 
 		if ( $a['meta_key'] != '' ) {
-			$args['meta_key'] = $a['meta_key'];
+			$args['meta_key'] = d2gc_field_name( $a['meta_key'] );
 		}
 
 		$specialty      = d2gc_url_param( 'doctor-specialty' );
@@ -1333,16 +1333,16 @@ class D2gConnect_Shortcodes {
 		// email consult: written_con_price not empty
 		if ( 'email' === $consult_type ) {
 			$args['meta_query'][] = array(
-				'key'     => 'written_con_price',
+				'key'     => d2gc_name( 'written_con_price' ),
 				'value'   => '',
 				'compare' => '!=',
 			);
 		}
 
-		// video consult: d2g_availability_check = 1
+		// video consult: availability_check = 1
 		if ( 'video' === $consult_type ) {
 			$args['meta_query'][] = array(
-				'key'     => 'd2g_availability_check',
+				'key'     => d2gc_name( 'availability_check' ),
 				'value'   => '1',
 				'compare' => '=',
 			);
@@ -1350,7 +1350,7 @@ class D2gConnect_Shortcodes {
 
 		if ( 'walkin' === $consult_type ) {
 			$args['meta_query'][] = array(
-				'key'     => 'd2g_walk_in',
+				'key'     => d2gc_name( 'walk_in' ),
 				'value'   => '1',
 				'compare' => '=',
 			);
@@ -1392,7 +1392,7 @@ class D2gConnect_Shortcodes {
 		if ( $intake == 1 ) {
 			$args['meta_query'] = array(
 				array(
-					'key'   => 'd2g_intake_call',
+					'key'   => d2gc_name( 'intake_call' ),
 					'value' => $intake,
 				),
 			);
@@ -1552,25 +1552,25 @@ class D2gConnect_Shortcodes {
 		// Email consult: written_con_price not empty.
 		if ( 'email' === $consult_type ) {
 			$args['meta_query'][] = array(
-				'key'     => 'written_con_price',
+				'key'     => d2gc_name( 'written_con_price' ),
 				'value'   => '',
 				'compare' => '!=',
 			);
 		}
 
-		// Video consult: d2g_availability_check = 1.
+		// Video consult: availability_check = 1.
 		if ( 'video' === $consult_type ) {
 			$args['meta_query'][] = array(
-				'key'     => 'd2g_availability_check',
+				'key'     => d2gc_name( 'availability_check' ),
 				'value'   => '1',
 				'compare' => '=',
 			);
 		}
 
-		// Walk-in consult: d2g_walk_in = 1.
+		// Walk-in consult: walk_in = 1.
 		if ( 'walkin' === $consult_type ) {
 			$args['meta_query'][] = array(
-				'key'     => 'd2g_walk_in',
+				'key'     => d2gc_name( 'walk_in' ),
 				'value'   => '1',
 				'compare' => '=',
 			);
@@ -1782,9 +1782,9 @@ class D2gConnect_Shortcodes {
 		$post             = get_post( $a['doc_id'] );
 		$d2gc_profile_data = new D2GC_Profile_Data( $post, true );
 		if ( get_post_thumbnail_id( $a['doc_id'] ) ) {
-			$feat_pic = wp_get_attachment_image_src( get_post_thumbnail_id( $a['doc_id'] ), 'd2g-doc-pic' )[0];
+			$feat_pic = wp_get_attachment_image_src( get_post_thumbnail_id( $a['doc_id'] ), d2gc_name( 'doc_pic' ) )[0];
 		} elseif ( get_option( 'd2gc_placeholder' ) != '' ) {
-				$feat_pic = wp_get_attachment_image_src( get_option( 'd2gc_placeholder' ), 'd2g-doc-pic' )[0];
+				$feat_pic = wp_get_attachment_image_src( get_option( 'd2gc_placeholder' ), d2gc_name( 'doc_pic' ) )[0];
 		} else {
 			$feat_pic = plugin_dir_url( __FILE__ ) . 'images/doctor-placeholder.jpg';
 		}
@@ -1976,8 +1976,8 @@ class D2gConnect_Shortcodes {
 
 		// Verify nonce on POST (this is your “processing form data” part).
 		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) {
-			$nonce = isset( $_POST['d2g_login_nonce'] ) ? sanitize_key( wp_unslash( $_POST['d2g_login_nonce'] ) ) : '';
-			if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'd2g_login_action' ) ) {
+			$nonce = isset( $_POST['d2gc_login_nonce'] ) ? sanitize_key( wp_unslash( $_POST['d2gc_login_nonce'] ) ) : '';
+			if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'd2gc_login_action' ) ) {
 				echo '<p>' . esc_html__( 'Security check failed. Please reload the page and try again.', 'doctor2go-connect' ) . '</p>';
 				return ob_get_clean();
 			}
@@ -1990,7 +1990,7 @@ class D2gConnect_Shortcodes {
 		<form method="post" class="w-100 w-md-50 mx-auto border card-body" action="<?php echo esc_url( wp_login_url( $redirect_to ) ); ?>" id="custom-loginform">
 			<?php
 			// Add nonce field to the form.
-			wp_nonce_field( 'd2g_login_action', 'd2g_login_nonce' );
+			wp_nonce_field( 'd2gc_login_action', 'd2gc_login_nonce' );
 			?>
 
 			<div class="mb-3">
@@ -2080,11 +2080,11 @@ class D2gConnect_Shortcodes {
 		$request_method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : 'GET';
 
 		if ( 'POST' === $request_method ) {
-			$nonce = isset( $_POST['d2g_lost_password_nonce'] )
-				? sanitize_key( wp_unslash( $_POST['d2g_lost_password_nonce'] ) )
+			$nonce = isset( $_POST['d2gc_lost_password_nonce'] )
+				? sanitize_key( wp_unslash( $_POST['d2gc_lost_password_nonce'] ) )
 				: '';
 
-			if ( ! wp_verify_nonce( $nonce, 'd2g_lost_password_action' ) ) {
+			if ( ! wp_verify_nonce( $nonce, 'd2gc_lost_password_action' ) ) {
 				return '<p>' . esc_html__( 'Security check failed. Please reload the page and try again.', 'doctor2go-connect' ) . '</p>';
 			}
 		}
@@ -2103,7 +2103,7 @@ class D2gConnect_Shortcodes {
 
 		<div class="d2g_form_wrapper tiny-conatiner py-4">
 			<form id="lostpasswordform" action="<?php echo esc_url( $action_url ); ?>" method="post" class="w-100 w-md-50 mx-auto border rounded-3 p-4 bg-light shadow-sm">
-				<?php wp_nonce_field( 'd2g_lost_password_action', 'd2g_lost_password_nonce' ); ?>
+				<?php wp_nonce_field( 'd2gc_lost_password_action', 'd2gc_lost_password_nonce' ); ?>
                 <!-- altacha Widget check if shortcode is active -->
                 <?php if ( shortcode_exists( 'altcha' ) ) : ?>
                     <div class="mb-3">
@@ -2151,8 +2151,8 @@ class D2gConnect_Shortcodes {
 		// If POST: verify nonce + validate + sanitize password fields.
 		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) {
 
-			$nonce = isset( $_POST['d2g_reset_password_nonce'] ) ? sanitize_key( wp_unslash( $_POST['d2g_reset_password_nonce'] ) ) : '';
-			if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'd2g_reset_password_action' ) ) {
+			$nonce = isset( $_POST['d2gc_reset_password_nonce'] ) ? sanitize_key( wp_unslash( $_POST['d2gc_reset_password_nonce'] ) ) : '';
+			if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'd2gc_reset_password_action' ) ) {
 				return '<p class="error">' . esc_html__( 'Security check failed. Please reload the page and try again.', 'doctor2go-connect' ) . '</p>';
 			}
 
@@ -2206,7 +2206,7 @@ class D2gConnect_Shortcodes {
 			<form id="resetpasswordform" method="post" class="w-100 w-md-50 mx-auto border rounded-3 p-4 bg-light shadow-sm">
 				<?php
 				// Nonce field.
-				wp_nonce_field( 'd2g_reset_password_action', 'd2g_reset_password_nonce' );
+				wp_nonce_field( 'd2gc_reset_password_action', 'd2gc_reset_password_nonce' );
 				?>
 
 				<!-- Keep these so POST has the same values; avoids relying on GET on submit -->
@@ -2270,7 +2270,7 @@ class D2gConnect_Shortcodes {
 
 			$errors = array();
 
-			if ( ! isset( $_POST['d2g_reg_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['d2g_reg_nonce'] ) ), 'd2g_registration_action' ) ) {
+			if ( ! isset( $_POST['d2gc_reg_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['d2gc_reg_nonce'] ) ), 'd2gc_registration_action' ) ) {
 				$errors[] = __( 'Security check failed. Please refresh the page.', 'doctor2go-connect' );
 			} else {
 
@@ -2356,7 +2356,7 @@ class D2gConnect_Shortcodes {
 
 						if (
 							isset( $_GET['redirect_to'], $_GET['redirect_to_nonce'] ) &&
-							wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['redirect_to_nonce'] ) ), 'd2g_redirect_to' )
+							wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['redirect_to_nonce'] ) ), 'd2gc_redirect_to' )
 						) {
 							$raw_redirect = sanitize_url( wp_unslash( $_GET['redirect_to'] ) );
 							$safe_redirect = wp_validate_redirect( $raw_redirect, $redirect_url );
@@ -2389,7 +2389,7 @@ class D2gConnect_Shortcodes {
 				$action_url = add_query_arg(
 					array(
 						'redirect_to'       => $redirect_to,
-						'redirect_to_nonce' => wp_create_nonce( 'd2g_redirect_to' ),
+						'redirect_to_nonce' => wp_create_nonce( 'd2gc_redirect_to' ),
 					),
 					$action_url
 				);
@@ -2400,7 +2400,7 @@ class D2gConnect_Shortcodes {
 		?>
 		<div class="d2g_form_wrapper card" style="max-width: 600px; margin:0 auto;">
 			<form id="custom-registration-form" method="post" action="<?php echo esc_url( $action_url ); ?>" class="card-body" novalidate>
-				<?php wp_nonce_field( 'd2g_registration_action', 'd2g_reg_nonce' ); ?>
+				<?php wp_nonce_field( 'd2gc_registration_action', 'd2gc_reg_nonce' ); ?>
 
 				<div id="error" class="alert alert-danger d-none"></div>
 
@@ -2700,8 +2700,8 @@ class D2gConnect_Shortcodes {
 							foreach ( $appointments as $appointment ) {
 								// get doc info for appointment
 								$docObj       = $this->d2gc_get_doctor_by_wcc_id( $appointment->user_id )[0];
-								$doc_email    = get_post_meta( $docObj->ID, 'd2g_main_email', true );
-								$orgKey       = get_post_meta( $docObj->ID, 'organisation_key', true );
+								$doc_email    = get_post_meta( $docObj->ID, d2gc_name( 'main_email' ), true );
+								$orgKey       = get_post_meta( $docObj->ID, d2gc_name( 'organisation_key' ), true );
 								$client_token = $tokensAssArray[ $orgKey ];
 
 
@@ -2781,7 +2781,7 @@ class D2gConnect_Shortcodes {
 						<?php } else { ?>
 							<?php foreach ( $appointments as $appointment ) {
 								$docObj                     = $this->d2gc_get_doctor_by_wcc_id( $appointment->user_id )[0];
-								$doc_email                  = get_post_meta( $docObj->ID, 'd2g_main_email', true );
+								$doc_email                  = get_post_meta( $docObj->ID, d2gc_name( 'main_email' ), true );
 								// with a reference the buttons carry the reference, never the token
 								$d2gc_single_appointment    = d2gc_single_appointment($appointment, $docObj, $client_ref ? '' : $client_token, $timezone, $currLang, $d2gAdmin, false, $doc_email, $client_ref);
 								$structuredAppointments     += $d2gc_single_appointment;
@@ -2847,7 +2847,7 @@ class D2gConnect_Shortcodes {
 		$user_id = get_current_user_id();
 		$errors  = array();
 
-		if ( ! isset( $_POST['d2g_account_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['d2g_account_nonce'] ) ), 'd2g_account_action') ) {
+		if ( ! isset( $_POST['d2gc_account_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['d2gc_account_nonce'] ) ), 'd2gc_account_action') ) {
 			$errors[] = __( 'Security check failed. Please refresh the page and try again.', 'doctor2go-connect' );
 		}
 
@@ -2913,7 +2913,7 @@ class D2gConnect_Shortcodes {
                 ?>
 
                 <form id="custom-registration-form" method="post">
-                    <?php wp_nonce_field( 'd2g_account_action', 'd2g_account_nonce' ); ?>
+                    <?php wp_nonce_field( 'd2gc_account_action', 'd2gc_account_nonce' ); ?>
 
                     <div class="mb-3">
                         <label for="first_name" class="form-label"><?php echo esc_html__( 'First name', 'doctor2go-connect' ); ?></label>
@@ -3093,7 +3093,7 @@ class D2gConnect_Shortcodes {
                 'posts_per_page' => -1, // or any limit you want
                 'meta_query'     => array(
                     array(
-                        'key'   => 'organisation_key',
+                        'key'   => d2gc_name( 'organisation_key' ),
                         'value' => $orgsArray, // Replace with your actual keys
 
                     ),
@@ -3108,7 +3108,7 @@ class D2gConnect_Shortcodes {
                 <?php
                 while ( $query->have_posts() ) :
                     $query->the_post();
-                    $orgKey = get_post_meta( get_the_ID(), 'organisation_key', true );
+                    $orgKey = get_post_meta( get_the_ID(), d2gc_name( 'organisation_key' ), true );
                     $title  = get_the_title();
                     // doctor image
                     $feat_pic = wp_get_attachment_image_src( get_post_thumbnail_id( get_the_ID() ), 'thumbnail' )[0];
@@ -3211,7 +3211,7 @@ class D2gConnect_Shortcodes {
 			'post_type'  => d2gc_name( 'doctor' ),
 			'meta_query' => array(
 				array(
-					'key'   => 'wcc_user_id',
+					'key'   => d2gc_name( 'wcc_user_id' ),
 					'value' => $wcc_user_id,
 				),
 			),

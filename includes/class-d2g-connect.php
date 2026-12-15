@@ -224,7 +224,7 @@ class D2gConnect {
 			function () {
 				// if possible try not to queue this all over the admin by adding your settings GET page val into next
 				$page = d2gc_url_param( 'page' );
-				if ( empty( $page ) || 'd2g-connect-admin-display' !== $page ) {
+				if ( empty( $page ) || 'd2gc-settings' !== $page ) {
 					return; }
 
 				wp_enqueue_media();

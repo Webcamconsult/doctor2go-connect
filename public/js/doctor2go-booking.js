@@ -35,12 +35,12 @@
             appointment_manager_url: d2gGetAppointmentManagerUrl(response)
         };
 
-        localStorage.setItem('d2g_booking_confirmation', JSON.stringify(confirmationData));
+        localStorage.setItem('d2gc_booking_confirmation', JSON.stringify(confirmationData));
     }
 
     function d2gGetStoredBookingConfirmation(){
         try{
-            var raw = localStorage.getItem('d2g_booking_confirmation');
+            var raw = localStorage.getItem('d2gc_booking_confirmation');
             return raw ? JSON.parse(raw) : null;
         } catch(e){
             console.error(e);
@@ -276,7 +276,7 @@
             return;
         }
 
-        var timezone = d2gcBookingVars.d2g_timezone && d2gcBookingVars.d2g_timezone !== '' ? d2gcBookingVars.d2g_timezone : Intl.DateTimeFormat().resolvedOptions().timeZone;
+        var timezone = d2gcBookingVars.timezone && d2gcBookingVars.timezone !== '' ? d2gcBookingVars.timezone : Intl.DateTimeFormat().resolvedOptions().timeZone;
         var docSlots = '';
         var calendarEl = document.getElementById('calendar');
         if( ! calendarEl ){

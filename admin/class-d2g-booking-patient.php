@@ -90,9 +90,9 @@ class D2GC_Booking_User {
             ? absint( wp_unslash( $_POST['wp_doc_id'] ) )
             : 0;
 
-        $docOrgKey = get_post_meta( $wpDocID, 'organisation_key', true );
-        $docKey    = get_post_meta( $wpDocID, 'user_key', true );
-        $docWCC_ID = get_post_meta( $wpDocID, 'wcc_user_id', true );
+        $docOrgKey = get_post_meta( $wpDocID, d2gc_name( 'organisation_key' ), true );
+        $docKey    = get_post_meta( $wpDocID, d2gc_name( 'user_key' ), true );
+        $docWCC_ID = get_post_meta( $wpDocID, d2gc_name( 'wcc_user_id' ), true );
 
         $message            = d2gc_get_post_text( 'comment' );
         $appointment_date   = d2gc_get_post_text( 'start' );
@@ -476,7 +476,7 @@ class D2GC_Booking_User {
 			wp_die();
 		}
 
-		$orgKey = get_post_meta( $docObj->ID, 'organisation_key', true );
+		$orgKey = get_post_meta( $docObj->ID, d2gc_name( 'organisation_key' ), true );
 
 		$response = wp_remote_request(
 			get_option( 'd2gc_api_url_short' ) . 'appointments/' . $app_id . '.json',
@@ -556,12 +556,12 @@ class D2GC_Booking_User {
 		$client_reason  = isset( $_POST['optie_reason'] ) ? sanitize_text_field( wp_unslash( $_POST['optie_reason'] ) ) : '';
 		$currLang       = explode( '_', get_locale() )[0];
 
-		$docKey     = get_post_meta( $wpDocID, 'user_key', true );
-		$docOrgKey  = get_post_meta( $wpDocID, 'organisation_key', true ); 
-		$docWCC_ID  = get_post_meta( $wpDocID, 'wcc_user_id', true );
-		$orgSlug    = get_post_meta( $wpDocID, 'organisation_subdomain', true ) . '.';
-		$price      = get_post_meta( $wpDocID, 'walk_in_price', true );
-		$currency   = get_post_meta( $wpDocID, 'walk_in_currency', true );
+		$docKey     = get_post_meta( $wpDocID, d2gc_name( 'user_key' ), true );
+		$docOrgKey  = get_post_meta( $wpDocID, d2gc_name( 'organisation_key' ), true ); 
+		$docWCC_ID  = get_post_meta( $wpDocID, d2gc_name( 'wcc_user_id' ), true );
+		$orgSlug    = get_post_meta( $wpDocID, d2gc_name( 'organisation_subdomain' ), true ) . '.';
+		$price      = get_post_meta( $wpDocID, d2gc_name( 'walk_in_price' ), true );
+		$currency   = get_post_meta( $wpDocID, d2gc_name( 'walk_in_currency' ), true );
 		$baseUrl    = get_option( 'd2gc_wcc_base_url' );
 
 		$unixTime = time();
@@ -797,13 +797,13 @@ class D2GC_Booking_User {
 		$file_2_base64 = self::get_posted_file( 'file_2_base64', 'pdf' );
 		$file_3_base64 = self::get_posted_file( 'file_3_base64', 'pdf' );
 
-		$docKey    = get_post_meta( $wpDocID, 'user_key', true );
-		$docOrgKey = get_post_meta( $wpDocID, 'organisation_key', true );
-		$docWCC_ID = get_post_meta( $wpDocID, 'wcc_user_id', true );
-		$orgSlug   = get_post_meta( $wpDocID, 'organisation_subdomain', true ) . '.';
+		$docKey    = get_post_meta( $wpDocID, d2gc_name( 'user_key' ), true );
+		$docOrgKey = get_post_meta( $wpDocID, d2gc_name( 'organisation_key' ), true );
+		$docWCC_ID = get_post_meta( $wpDocID, d2gc_name( 'wcc_user_id' ), true );
+		$orgSlug   = get_post_meta( $wpDocID, d2gc_name( 'organisation_subdomain' ), true ) . '.';
 		$baseUrl   = get_option( 'd2gc_wcc_base_url' );
-		$price     = get_post_meta( $wpDocID, 'written_con_price', true );
-		$currency  = get_post_meta( $wpDocID, 'written_con_currency', true );
+		$price     = get_post_meta( $wpDocID, d2gc_name( 'written_con_price' ), true );
+		$currency  = get_post_meta( $wpDocID, d2gc_name( 'written_con_currency' ), true );
 
 		$unixTime = time();
 		$superKey = get_option( 'd2gc_wcc_token' );
@@ -914,7 +914,7 @@ class D2GC_Booking_User {
 			'post_type'  => d2gc_name( 'doctor' ),
 			'meta_query' => array(
 				array(
-					'key'   => 'wcc_user_id',
+					'key'   => d2gc_name( 'wcc_user_id' ),
 					'value' => $wcc_user_id,
 				),
 			),

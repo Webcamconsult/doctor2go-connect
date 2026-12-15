@@ -918,7 +918,7 @@ document.addEventListener("DOMContentLoaded", () => {
         render();
     });
 
-    // save in WordPress (meta d2g_vacation_periods) and send to WCC, see D2gConnect_Public::d2gc_update_vacation_periods()
+    // save in WordPress (field vacation_periods) and send to WCC, see D2gConnect_Public::d2gc_update_vacation_periods()
     if (saveBtn) {
         const editor = document.getElementById("vacation-editor");
         const msg = document.getElementById("vacation_msg");

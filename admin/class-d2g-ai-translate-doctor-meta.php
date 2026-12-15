@@ -141,7 +141,7 @@ class D2GC_Doctor_AI_Translator {
         $source_meta_fields = array();
 
         foreach ( $meta_fields as $field_key ) {
-            $source_meta_fields[ $field_key ] = get_post_meta( $source_post_id, $field_key, true );
+            $source_meta_fields[ $field_key ] = get_post_meta( $source_post_id, d2gc_field_name( $field_key ), true );
         }
 
         $translated = $this->translate_fields_with_ai(
@@ -192,7 +192,7 @@ class D2GC_Doctor_AI_Translator {
         if ( isset( $translated['meta_fields'] ) && is_array( $translated['meta_fields'] ) ) {
             foreach ( $meta_fields as $field_key ) {
                 if ( array_key_exists( $field_key, $translated['meta_fields'] ) ) {
-                    update_post_meta( $current_post_id, $field_key, wp_slash( $this->clean_translation( $translated['meta_fields'][ $field_key ] ) ) );
+                    update_post_meta( $current_post_id, d2gc_field_name( $field_key ), wp_slash( $this->clean_translation( $translated['meta_fields'][ $field_key ] ) ) );
                     $saved_meta_keys[] = $field_key;
                 }
             }

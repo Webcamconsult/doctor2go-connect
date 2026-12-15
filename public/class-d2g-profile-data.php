@@ -48,12 +48,12 @@ class D2GC_Profile_Data {
 			// get feat pic data
 			if ( get_post_thumbnail_id( $this->doctor_profile_ID ) ) {
 				$thumb_id              = get_post_thumbnail_id( $this->doctor_profile_ID );
-				$this->feat_pic        = wp_get_attachment_image_src( $thumb_id, 'd2g-doc-pic' )[0] ?? '';
-				$this->feat_pic_square = wp_get_attachment_image_src( $thumb_id, 'd2g-doc-pic-square' )[0] ?? '';
+				$this->feat_pic        = wp_get_attachment_image_src( $thumb_id, d2gc_name( 'doc_pic' ) )[0] ?? '';
+				$this->feat_pic_square = wp_get_attachment_image_src( $thumb_id, d2gc_name( 'doc_pic_square' ) )[0] ?? '';
 				$this->feat_pic_full   = wp_get_attachment_image_src( $thumb_id, 'full' )[0] ?? '';
 			} elseif ( get_option( 'd2gc_placeholder' ) != '' ) {
-					$this->feat_pic        = wp_get_attachment_image_src( get_option( 'd2gc_placeholder' ), 'd2g-doc-pic' )[0] ?? '';
-					$this->feat_pic_square = wp_get_attachment_image_src( get_option( 'd2gc_placeholder' ), 'd2g-doc-pic-square' )[0] ?? '';
+					$this->feat_pic        = wp_get_attachment_image_src( get_option( 'd2gc_placeholder' ), d2gc_name( 'doc_pic' ) )[0] ?? '';
+					$this->feat_pic_square = wp_get_attachment_image_src( get_option( 'd2gc_placeholder' ), d2gc_name( 'doc_pic_square' ) )[0] ?? '';
 					$this->feat_pic_full   = wp_get_attachment_image_src( get_option( 'd2gc_placeholder' ), 'full' )[0] ?? '';
 			} else {
 				$this->feat_pic        = plugin_dir_url( __FILE__ ) . 'images/doctor-placeholder.jpg';
@@ -61,9 +61,9 @@ class D2GC_Profile_Data {
 			}
 
 			// sets work experiences / educations / puublications as array in the profile data object
-			$this->exps = $this->d2gc_unserialzer_checker( $this->doctor_meta['exps'] ?? '' );
-			$this->edus = $this->d2gc_unserialzer_checker( $this->doctor_meta['edus'] ?? '' );
-			$this->pubs = $this->d2gc_unserialzer_checker( $this->doctor_meta['pubs'] ?? '' );
+			$this->exps = $this->d2gc_unserialzer_checker( $this->doctor_meta[ d2gc_name( 'exps' ) ] ?? '' );
+			$this->edus = $this->d2gc_unserialzer_checker( $this->doctor_meta[ d2gc_name( 'edus' ) ] ?? '' );
+			$this->pubs = $this->d2gc_unserialzer_checker( $this->doctor_meta[ d2gc_name( 'pubs' ) ] ?? '' );
 		} else {
 			d2gc_log( 'D2GC profile data: the doctor is not a post but ' . gettype( $this->doctor ) );
 			$this->doctor_profile_ID = null; // fallback
@@ -75,8 +75,8 @@ class D2GC_Profile_Data {
 
 
 	private function d2gc_get_locations( $doctor_meta ) {
-		if ( isset( $doctor_meta['locations_to_go'] ) ) {
-			$this->locations = maybe_unserialize( $doctor_meta['locations_to_go'][0] );
+		if ( isset( $doctor_meta[ d2gc_name( 'locations_to_go' ) ] ) ) {
+			$this->locations = maybe_unserialize( $doctor_meta[ d2gc_name( 'locations_to_go' ) ][0] );
 		}
 		return $this->locations;
 	}

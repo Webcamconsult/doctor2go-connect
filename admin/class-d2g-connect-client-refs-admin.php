@@ -31,8 +31,8 @@ class D2GC_Client_Refs_Admin {
 	}
 
 	public static function menu() {
-		add_submenu_page( 'd2g-connect-admin-display', __( 'Client references', 'doctor2go-connect' ), __( 'Client references', 'doctor2go-connect' ), 'manage_options', self::PAGE, array( __CLASS__, 'render' ) );
-		add_submenu_page( 'd2g-connect-admin-display', __( 'Event Log', 'doctor2go-connect' ), __( 'Event Log', 'doctor2go-connect' ), 'manage_options', self::LOG_PAGE, array( __CLASS__, 'render_log' ) );
+		add_submenu_page( 'd2gc-settings', __( 'Client references', 'doctor2go-connect' ), __( 'Client references', 'doctor2go-connect' ), 'manage_options', self::PAGE, array( __CLASS__, 'render' ) );
+		add_submenu_page( 'd2gc-settings', __( 'Event Log', 'doctor2go-connect' ), __( 'Event Log', 'doctor2go-connect' ), 'manage_options', self::LOG_PAGE, array( __CLASS__, 'render_log' ) );
 	}
 
 	private static function url( $page, $args = array() ) {

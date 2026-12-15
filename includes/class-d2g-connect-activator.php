@@ -108,7 +108,7 @@ class D2gConnect_Activator {
 				'post_status'      => 'any',
 				'numberposts'      => 1,
 				'fields'           => 'ids',
-				'meta_key'         => 'd2g_page_identifier',
+				'meta_key'         => d2gc_name( 'page_identifier' ),
 				'meta_value'       => $page_type,
 				'lang'             => '', // Polylang: all languages (get_posts() suppresses filters by default, so WPML doesn't filter either)
 			)
@@ -137,9 +137,9 @@ class D2gConnect_Activator {
 			}
 		}
 
-		update_post_meta( $post_id, 'd2g_page_identifier', $page_type );
+		update_post_meta( $post_id, d2gc_name( 'page_identifier' ), $page_type );
 		if ( $protected ) {
-			update_post_meta( $post_id, 'd2g_page_accessebility', 'protected' );
+			update_post_meta( $post_id, d2gc_name( 'page_accessebility' ), 'protected' );
 		}
 	}
 }

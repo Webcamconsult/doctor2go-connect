@@ -32,7 +32,7 @@ function d2gc_meta_box_personal_cb( $post ) {
 	);
 
 	// one nonce for all doctor boxes (verified in D2gConnect_Admin::d2gc_meta_box_save())
-	wp_nonce_field( 'd2g_meta_box_nonce', 'meta_box_nonce' );
+	wp_nonce_field( 'd2gc_meta_box_nonce', 'meta_box_nonce' );
 	?>
 	<div class="row">
 		<?php
@@ -41,7 +41,7 @@ function d2gc_meta_box_personal_cb( $post ) {
 			<div class="col-sm-4">
 				<div>
 					<label for="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $name ); ?></label><br>
-					<input type="text" name="<?php echo esc_attr( $key ); ?>" id="<?php echo esc_attr( $key ); ?>" value="<?php echo ( isset( $values[ $key ][0] ) ? esc_attr( $values[ $key ][0] ) : '' ); ?>"/>
+					<input type="text" name="<?php echo esc_attr( $key ); ?>" id="<?php echo esc_attr( $key ); ?>" value="<?php echo ( isset( $values[ d2gc_field_name( $key ) ][0] ) ? esc_attr( $values[ d2gc_field_name( $key ) ][0] ) : '' ); ?>"/>
 				</div>
 			</div>
 			<?php
@@ -88,8 +88,8 @@ function d2gc_meta_box_prices_cb( $post ) {
 				<div class="d2gc-box-field">
 					<span class="d2gc-box-field__label"><?php echo esc_html( $label ); ?></span>
 					<div class="d2gc-price-input d2gc-price-input--readonly">
-						<input type="text" readonly value="<?php echo esc_attr( $values[ $prefix . '_price' ][0] ?? '' ); ?>" aria-label="<?php echo esc_attr__( 'Price', 'doctor2go-connect' ); ?>">
-						<input type="text" readonly value="<?php echo esc_attr( $values[ $prefix . '_currency' ][0] ?? '' ); ?>" aria-label="<?php echo esc_attr__( 'Currency', 'doctor2go-connect' ); ?>" class="d2gc-currency">
+						<input type="text" readonly value="<?php echo esc_attr( $values[ d2gc_name( $prefix . '_price' ) ][0] ?? '' ); ?>" aria-label="<?php echo esc_attr__( 'Price', 'doctor2go-connect' ); ?>">
+						<input type="text" readonly value="<?php echo esc_attr( $values[ d2gc_name( $prefix . '_currency' ) ][0] ?? '' ); ?>" aria-label="<?php echo esc_attr__( 'Currency', 'doctor2go-connect' ); ?>" class="d2gc-currency">
 					</div>
 				</div>
 			<?php } ?>
@@ -103,10 +103,10 @@ function d2gc_meta_box_prices_cb( $post ) {
 			<div class="d2gc-box-field">
 				<label for="<?php echo esc_attr( $prefix ); ?>_price"><?php echo esc_html( $label ); ?></label>
 				<div class="d2gc-price-input">
-					<input type="text" inputmode="decimal" id="<?php echo esc_attr( $prefix ); ?>_price" name="meta[<?php echo esc_attr( $prefix ); ?>_price]" value="<?php echo esc_attr( $values[ $prefix . '_price' ][0] ?? '' ); ?>" placeholder="<?php echo esc_attr__( 'Price', 'doctor2go-connect' ); ?>">
+					<input type="text" inputmode="decimal" id="<?php echo esc_attr( $prefix ); ?>_price" name="meta[<?php echo esc_attr( $prefix ); ?>_price]" value="<?php echo esc_attr( $values[ d2gc_name( $prefix . '_price' ) ][0] ?? '' ); ?>" placeholder="<?php echo esc_attr__( 'Price', 'doctor2go-connect' ); ?>">
 					<select name="meta[<?php echo esc_attr( $prefix ); ?>_currency]" id="<?php echo esc_attr( $prefix ); ?>_currency" aria-label="<?php echo esc_attr__( 'Currency', 'doctor2go-connect' ); ?>">
 						<?php foreach ( $currencies as $currency ) { ?>
-							<option <?php selected( $currency, $values[ $prefix . '_currency' ][0] ?? '' ); ?> value="<?php echo esc_attr( $currency ); ?>"><?php echo esc_html( $currency ); ?></option>
+							<option <?php selected( $currency, $values[ d2gc_name( $prefix . '_currency' ) ][0] ?? '' ); ?> value="<?php echo esc_attr( $currency ); ?>"><?php echo esc_html( $currency ); ?></option>
 						<?php } ?>
 					</select>
 				</div>
@@ -116,8 +116,8 @@ function d2gc_meta_box_prices_cb( $post ) {
 		<div class="d2gc-box-field">
 			<span class="d2gc-box-field__label"><?php echo esc_html__( 'Video consultation (standard price)', 'doctor2go-connect' ); ?></span>
 			<div class="d2gc-price-input d2gc-price-input--readonly">
-				<input type="text" readonly value="<?php echo esc_attr( $values['video_con_price'][0] ?? '' ); ?>" aria-label="<?php echo esc_attr__( 'Price', 'doctor2go-connect' ); ?>">
-				<input type="text" readonly value="<?php echo esc_attr( $values['video_con_currency'][0] ?? '' ); ?>" aria-label="<?php echo esc_attr__( 'Currency', 'doctor2go-connect' ); ?>" class="d2gc-currency">
+				<input type="text" readonly value="<?php echo esc_attr( $values[ d2gc_name( 'video_con_price' ) ][0] ?? '' ); ?>" aria-label="<?php echo esc_attr__( 'Price', 'doctor2go-connect' ); ?>">
+				<input type="text" readonly value="<?php echo esc_attr( $values[ d2gc_name( 'video_con_currency' ) ][0] ?? '' ); ?>" aria-label="<?php echo esc_attr__( 'Currency', 'doctor2go-connect' ); ?>" class="d2gc-currency">
 			</div>
 			<p class="description"><?php echo esc_html__( 'Set in the profile editor together with the booking rules (availabilities), a different price can be set per booking rule.', 'doctor2go-connect' ); ?></p>
 		</div>
@@ -138,7 +138,7 @@ function d2gc_meta_box_questionnaires_cb( $post ) {
 			<label for="written_con_type"><?php echo esc_html__( 'E-mail consult questionnaire', 'doctor2go-connect' ); ?></label>
 			<select name="meta[written_con_type]" id="written_con_type">
 				<?php foreach ( d2gc_get_questionnaire_types() as $type => $label ) { ?>
-					<option <?php selected( $type, $values['written_con_type'][0] ?? '' ); ?> value="<?php echo esc_attr( $type ); ?>"><?php echo esc_html( $label ); ?></option>
+					<option <?php selected( $type, $values[ d2gc_name( 'written_con_type' ) ][0] ?? '' ); ?> value="<?php echo esc_attr( $type ); ?>"><?php echo esc_html( $label ); ?></option>
 				<?php } ?>
 			</select>
 			<p class="description"><?php echo esc_html__( 'The form patients fill in when they request e-mail advice.', 'doctor2go-connect' ); ?></p>
@@ -214,7 +214,7 @@ function d2gc_meta_box_filters_cb( $post ) {
 function d2gc_meta_box_availability_cb( $post ) {
 	$periods = array();
 	foreach ( D2GC_Translations::get_post_translation_ids( $post->ID ) as $id ) {
-		$periods = get_post_meta( $id, 'd2g_vacation_periods', true );
+		$periods = get_post_meta( $id, d2gc_name( 'vacation_periods' ), true );
 		if ( is_array( $periods ) && $periods ) {
 			break;
 		}
@@ -264,11 +264,11 @@ function d2gc_meta_box_availability_cb( $post ) {
 function d2gc_meta_box_work_cb( $post ) {
 	$doctor_meta = get_post_meta( $post->ID );
 
-	if ( isset( $doctor_meta['exps'] ) ) {
-		$doctor_meta['exps'] = maybe_unserialize( $doctor_meta['exps'][0] );
+	if ( isset( $doctor_meta[ d2gc_name( 'exps' ) ] ) ) {
+		$doctor_meta[ d2gc_name( 'exps' ) ] = maybe_unserialize( $doctor_meta[ d2gc_name( 'exps' ) ][0] );
 	}
 
-	wp_nonce_field( 'd2g_meta_box_nonce', 'meta_box_nonce' );
+	wp_nonce_field( 'd2gc_meta_box_nonce', 'meta_box_nonce' );
 	?>
 	<div class="form-table exp_wrapper">
 		<?php $counter = 0; ?>
@@ -293,8 +293,8 @@ function d2gc_meta_box_work_cb( $post ) {
 				<strong><?php echo esc_html__( 'company', 'doctor2go-connect' ); ?></strong>
 			</div>
 		</div>
-		<?php if ( isset( $doctor_meta['exps'] ) ) { ?>
-			<?php foreach ( $doctor_meta['exps'] as $exp ) { ?>
+		<?php if ( isset( $doctor_meta[ d2gc_name( 'exps' ) ] ) ) { ?>
+			<?php foreach ( $doctor_meta[ d2gc_name( 'exps' ) ] as $exp ) { ?>
 				<div class="row exp_edu exp_<?php echo esc_attr( $counter ); ?>">
 					<?php if ( $counter > 0 ) { ?>
 						<a class="remove_btn btn-add" href="#"><span class="icon-minus-circled"></span> </a>
@@ -353,11 +353,11 @@ function d2gc_meta_box_work_cb( $post ) {
 function d2gc_meta_box_education_cb( $post ) {
 	$doctor_meta = get_post_meta( $post->ID );
 
-	if ( isset( $doctor_meta['edus'] ) ) {
-		$doctor_meta['edus'] = maybe_unserialize( $doctor_meta['edus'][0] );
+	if ( isset( $doctor_meta[ d2gc_name( 'edus' ) ] ) ) {
+		$doctor_meta[ d2gc_name( 'edus' ) ] = maybe_unserialize( $doctor_meta[ d2gc_name( 'edus' ) ][0] );
 	}
 
-	wp_nonce_field( 'd2g_meta_box_nonce', 'meta_box_nonce' );
+	wp_nonce_field( 'd2gc_meta_box_nonce', 'meta_box_nonce' );
 	?>
 	<div class="form-table edu_wrapper">
 		<?php $counter = 0; ?>
@@ -382,8 +382,8 @@ function d2gc_meta_box_education_cb( $post ) {
 				<strong><?php echo esc_html__( 'institution', 'doctor2go-connect' ); ?></strong>
 			</div>
 		</div>
-		<?php if ( isset( $doctor_meta['edus'] ) ) { ?>
-			<?php foreach ( $doctor_meta['edus'] as $edu ) { ?>
+		<?php if ( isset( $doctor_meta[ d2gc_name( 'edus' ) ] ) ) { ?>
+			<?php foreach ( $doctor_meta[ d2gc_name( 'edus' ) ] as $edu ) { ?>
 				<div class="row exp_edu edu_<?php echo esc_attr( $counter ); ?>">
 					<?php if ( $counter > 0 ) { ?>
 						<a class="remove_btn btn-add" href="#"><span class="icon-minus-circled"></span> </a>
@@ -442,11 +442,11 @@ function d2gc_meta_box_education_cb( $post ) {
 function d2gc_meta_box_publications_cb( $post ) {
 	$doctor_meta = get_post_meta( $post->ID );
 
-	if ( isset( $doctor_meta['pubs'] ) ) {
-		$doctor_meta['pubs'] = maybe_unserialize( $doctor_meta['pubs'][0] );
+	if ( isset( $doctor_meta[ d2gc_name( 'pubs' ) ] ) ) {
+		$doctor_meta[ d2gc_name( 'pubs' ) ] = maybe_unserialize( $doctor_meta[ d2gc_name( 'pubs' ) ][0] );
 	}
 
-	wp_nonce_field( 'd2g_meta_box_nonce', 'meta_box_nonce' );
+	wp_nonce_field( 'd2gc_meta_box_nonce', 'meta_box_nonce' );
 	?>
 	<div class="form-table pub_wrapper">
 		<?php $counter = 0; ?>
@@ -470,8 +470,8 @@ function d2gc_meta_box_publications_cb( $post ) {
 				<strong><?php echo esc_html__( 'publication Date', 'doctor2go-connect' ); ?></strong>
 			</div>
 		</div>
-		<?php if ( isset( $doctor_meta['pubs'] ) ) { ?>
-			<?php foreach ( $doctor_meta['pubs'] as $exp ) { ?>
+		<?php if ( isset( $doctor_meta[ d2gc_name( 'pubs' ) ] ) ) { ?>
+			<?php foreach ( $doctor_meta[ d2gc_name( 'pubs' ) ] as $exp ) { ?>
 				<div class="row exp_edu exp_<?php echo esc_attr( $counter ); ?>">
 					<?php if ( $counter > 0 ) { ?>
 						<a class="remove_btn btn-add" href="#"><span class="icon-minus-circled"></span> </a>
@@ -532,7 +532,7 @@ function d2gc_meta_box_page_type_cb( $post ) {
 
 	$page_meta = get_post_meta( $post->ID );
 
-	wp_nonce_field( 'd2g_meta_box_nonce', 'meta_box_nonce' );
+	wp_nonce_field( 'd2gc_meta_box_nonce', 'meta_box_nonce' );
 	$pages = array(
 		'My profile',
 		'Doctors',
@@ -561,7 +561,7 @@ function d2gc_meta_box_page_type_cb( $post ) {
 		foreach ( $pages as $page ) {
 			$value = strtolower( str_replace( ' ', '_', $page ) );
 			?>
-			<option <?php echo ( ( $page_meta['d2g_page_identifier'][0] ?? '' ) == $value ) ? 'selected' : ''; ?> value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $page ); ?></option>
+			<option <?php echo ( ( $page_meta[ d2gc_name( 'page_identifier' ) ][0] ?? '' ) == $value ) ? 'selected' : ''; ?> value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $page ); ?></option>
 		<?php } ?>
 		
 	</select>
@@ -574,7 +574,7 @@ function d2gc_meta_box_email_type_cb( $post ) {
 
 	$page_meta = get_post_meta( $post->ID );
 
-	wp_nonce_field( 'd2g_meta_box_nonce', 'meta_box_nonce' );
+	wp_nonce_field( 'd2gc_meta_box_nonce', 'meta_box_nonce' );
 	$emailTypes = array(
 		'cancellation_doctor'  => __( 'Cancellation for doctor', 'doctor2go-connect' ),
 		'cancellation_patient' => __( 'Cancellation for patient', 'doctor2go-connect' ),
@@ -589,7 +589,7 @@ function d2gc_meta_box_email_type_cb( $post ) {
 		foreach ( $emailTypes as $key => $label ) {
 			$value = strtolower( str_replace( ' ', '_', $key ) );
 			?>
-			<option <?php echo ( ( $page_meta['d2g_email_identifier'][0] ?? '' ) == $value ) ? 'selected' : ''; ?> value="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></option>
+			<option <?php echo ( ( $page_meta[ d2gc_name( 'email_identifier' ) ][0] ?? '' ) == $value ) ? 'selected' : ''; ?> value="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></option>
 		<?php } ?>
 		
 	</select>

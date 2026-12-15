@@ -237,7 +237,7 @@ class D2gConnect_Public {
             'in_tabs'               => (bool) $in_tabs,
             'd2gc_waiting_room_url' => get_option( 'd2gc_waiting_room_url' ),
             'recaptcha_site_key'    => (string) $site_key,
-            'd2g_timezone'          => ! empty( $patient_meta[ d2gc_name( 'p_timezone' ) ][0] ) ? $patient_meta[ d2gc_name( 'p_timezone' ) ][0] : '',
+            'timezone'              => ! empty( $patient_meta[ d2gc_name( 'p_timezone' ) ][0] ) ? $patient_meta[ d2gc_name( 'p_timezone' ) ][0] : '',
             'is_user_logged_in'     => is_user_logged_in(),
             'appointments_url'      => $d2gAdmin::d2gc_page_url( $currLang, 'appointments', true )['url'],
             'appointment_conf_url'  => $d2gAdmin::d2gc_page_url( $currLang, 'appointment_confirmation', true )['url'],
@@ -295,7 +295,7 @@ class D2gConnect_Public {
 					'url'          => admin_url( 'admin-ajax.php' ),
 					'delete_nonce' => wp_create_nonce( 'd2gc_delete_wcc_appointment_nonce' ),
 					'mail_nonce'   => wp_create_nonce( 'd2gc_send_ajax_d2g_email' ),
-					'delete_pic'   => wp_create_nonce( 'd2g_delete_pic' ),
+					'delete_pic'   => wp_create_nonce( 'd2gc_delete_pic' ),
 				),
 
 				/* user */
@@ -467,7 +467,7 @@ class D2gConnect_Public {
 		}
 
 		if ( $meta_key !== '' ) {
-			$args['meta_key'] = $meta_key;
+			$args['meta_key'] = d2gc_field_name( $meta_key );
 		}
 
 		$checker = 0;
@@ -511,16 +511,16 @@ class D2gConnect_Public {
 		// email consult: written_con_price not empty
 		if ( 'email' === $consult_type ) {
 			$args['meta_query'][] = array(
-				'key'     => 'written_con_price',
+				'key'     => d2gc_name( 'written_con_price' ),
 				'value'   => '',
 				'compare' => '!=',
 			);
 		}
 
-		// video consult: d2g_availability_check = 1
+		// video consult: availability_check = 1
 		if ( 'video' === $consult_type ) {
 			$args['meta_query'][] = array(
-				'key'     => 'd2g_availability_check',
+				'key'     => d2gc_name( 'availability_check' ),
 				'value'   => '1',
 				'compare' => '=',
 			);
@@ -528,7 +528,7 @@ class D2gConnect_Public {
 
 		if ( 'walkin' === $consult_type ) {
 			$args['meta_query'][] = array(
-				'key'     => 'd2g_walk_in',
+				'key'     => d2gc_name( 'walk_in' ),
 				'value'   => '1',
 				'compare' => '=',
 			);
@@ -639,16 +639,16 @@ class D2gConnect_Public {
 		// email consult: written_con_price not empty
 		if ( 'email' === $consult_type ) {
 			$args['meta_query'][] = array(
-				'key'     => 'written_con_price',
+				'key'     => d2gc_name( 'written_con_price' ),
 				'value'   => '',
 				'compare' => '!=',
 			);
 		}
 
-		// video consult: d2g_availability_check = 1
+		// video consult: availability_check = 1
 		if ( 'video' === $consult_type ) {
 			$args['meta_query'][] = array(
-				'key'     => 'd2g_availability_check',
+				'key'     => d2gc_name( 'availability_check' ),
 				'value'   => '1',
 				'compare' => '=',
 			);
@@ -656,7 +656,7 @@ class D2gConnect_Public {
 
 		if ( 'walkin' === $consult_type ) {
 			$args['meta_query'][] = array(
-				'key'     => 'd2g_walk_in',
+				'key'     => d2gc_name( 'walk_in' ),
 				'value'   => '1',
 				'compare' => '=',
 			);
@@ -761,7 +761,7 @@ class D2gConnect_Public {
 		$patient_mail = is_user_logged_in() ? $currUser->user_email : D2GC_Booking_User::d2gc_get_request_client_email();
 		$patient_name = isset( $_POST['client_name'] ) ? sanitize_text_field( wp_unslash( $_POST['client_name'] ) ) : '';
 		$patient_name = '' !== $patient_name ? $patient_name : $currUser->display_name;
-		$doctor_mail  = sanitize_email( get_post_meta( $docObj->ID, 'd2g_main_email', true ) );
+		$doctor_mail  = sanitize_email( get_post_meta( $docObj->ID, d2gc_name( 'main_email' ), true ) );
 		$doctor_name  = $docObj->post_title;
 		$site_mail    = $this->d2gc_wp_mail_from( '' );
 		$site_name    = $this->d2gc_wp_mail_from_name( '' );
@@ -950,7 +950,7 @@ class D2gConnect_Public {
 
 		$post_meta = get_post_meta( $post->ID );
 
-		if ( isset( $post_meta['d2g_page_accessebility'][0] ) && 'protected' === $post_meta['d2g_page_accessebility'][0] && ! is_user_logged_in() ) {
+		if ( isset( $post_meta[ d2gc_name( 'page_accessebility' ) ][0] ) && 'protected' === $post_meta[ d2gc_name( 'page_accessebility' ) ][0] && ! is_user_logged_in() ) {
 			$currLang = explode( '_', get_locale() )[0];
 			$d2gAdmin = new D2GC_Doctor_Profile();
 			$pageData = $d2gAdmin::d2gc_page_url( $currLang, 'login', true );
@@ -1177,9 +1177,9 @@ class D2gConnect_Public {
             }
         }
 
-        $docKey    = get_post_meta( $wpDocID, 'user_key', true );
-        $docOrgKey = get_post_meta( $wpDocID, 'organisation_key', true );
-        $docWCC_ID = get_post_meta( $wpDocID, 'wcc_user_id', true );
+        $docKey    = get_post_meta( $wpDocID, d2gc_name( 'user_key' ), true );
+        $docOrgKey = get_post_meta( $wpDocID, d2gc_name( 'organisation_key' ), true );
+        $docWCC_ID = get_post_meta( $wpDocID, d2gc_name( 'wcc_user_id' ), true );
 
         if ( empty( $docKey ) ) {
             wp_send_json_error(
@@ -1189,8 +1189,8 @@ class D2gConnect_Public {
             );
         }
 
-        update_post_meta($wpDocID, 'simple_booking_rules', $clean_rules);
-        D2GC_Doctor_Sync::sync( $wpDocID, array( 'simple_booking_rules' ), false ); // same rules in all languages
+        update_post_meta($wpDocID, d2gc_name( 'simple_booking_rules' ), $clean_rules);
+        D2GC_Doctor_Sync::sync( $wpDocID, array( d2gc_name( 'simple_booking_rules' ) ), false ); // same rules in all languages
 
         $myTime   = new DateTime();
         $unixTime = $myTime->format( 'U' );
@@ -1331,7 +1331,7 @@ class D2gConnect_Public {
             return null;
         }
 
-        $docKey = get_post_meta( $wpDocID, 'user_key', true );
+        $docKey = get_post_meta( $wpDocID, d2gc_name( 'user_key' ), true );
         if ( empty( $docKey ) ) {
             return new WP_Error( 'no_token', __( 'Doctor token not found.', 'doctor2go-connect' ) );
         }
@@ -1346,7 +1346,7 @@ class D2gConnect_Public {
             ),
             // WCC: vacation_periods = JSON.parse(params[:simple_rules_json]), stored as {"periods"=>[...]}
             'simple_rules_json' => wp_json_encode( array( 'periods' => $periods ) ),
-            'user_id'           => get_post_meta( $wpDocID, 'wcc_user_id', true ),
+            'user_id'           => get_post_meta( $wpDocID, d2gc_name( 'wcc_user_id' ), true ),
         );
 
         $response = wp_remote_request(
@@ -1379,7 +1379,7 @@ class D2gConnect_Public {
     }
 
     /**
-     * AJAX: save the vacation periods of a doctor in WordPress (meta d2g_vacation_periods) and send them to WCC.
+     * AJAX: save the vacation periods of a doctor in WordPress (field vacation_periods) and send them to WCC.
      * Logged-in only, the user must be allowed to edit this doctor profile.
      */
     function d2gc_update_vacation_periods() {
@@ -1400,8 +1400,8 @@ class D2gConnect_Public {
             wp_send_json_error( array( 'message' => $periods->get_error_message() ) );
         }
 
-        update_post_meta( $wpDocID, 'd2g_vacation_periods', $periods );
-        D2GC_Doctor_Sync::sync( $wpDocID, array( 'd2g_vacation_periods' ), false ); // same periods in all languages
+        update_post_meta( $wpDocID, d2gc_name( 'vacation_periods' ), $periods );
+        D2GC_Doctor_Sync::sync( $wpDocID, array( d2gc_name( 'vacation_periods' ) ), false ); // same periods in all languages
 
         $sent = $this->d2gc_send_vacation_periods_to_wcc( $wpDocID, $periods );
         if ( is_wp_error( $sent ) ) {

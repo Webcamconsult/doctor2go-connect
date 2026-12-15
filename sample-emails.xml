@@ -59,7 +59,7 @@
 		<wp:post_password><![CDATA[]]></wp:post_password>
 		<wp:is_sticky>0</wp:is_sticky>
 		<wp:postmeta>
-			<wp:meta_key><![CDATA[d2g_email_identifier]]></wp:meta_key>
+			<wp:meta_key><![CDATA[d2gc_email_identifier]]></wp:meta_key>
 			<wp:meta_value><![CDATA[registration]]></wp:meta_value>
 		</wp:postmeta>
 	</item>
@@ -89,7 +89,7 @@
 		<wp:post_password><![CDATA[]]></wp:post_password>
 		<wp:is_sticky>0</wp:is_sticky>
 		<wp:postmeta>
-			<wp:meta_key><![CDATA[d2g_email_identifier]]></wp:meta_key>
+			<wp:meta_key><![CDATA[d2gc_email_identifier]]></wp:meta_key>
 			<wp:meta_value><![CDATA[cancellation_patient]]></wp:meta_value>
 		</wp:postmeta>
 	</item>
@@ -118,7 +118,7 @@
 		<wp:post_password><![CDATA[]]></wp:post_password>
 		<wp:is_sticky>0</wp:is_sticky>
 		<wp:postmeta>
-			<wp:meta_key><![CDATA[d2g_email_identifier]]></wp:meta_key>
+			<wp:meta_key><![CDATA[d2gc_email_identifier]]></wp:meta_key>
 			<wp:meta_value><![CDATA[cancellation_doctor]]></wp:meta_value>
 		</wp:postmeta>
 	</item>
@@ -146,7 +146,7 @@
 		<wp:post_password><![CDATA[]]></wp:post_password>
 		<wp:is_sticky>0</wp:is_sticky>
 		<wp:postmeta>
-			<wp:meta_key><![CDATA[d2g_email_identifier]]></wp:meta_key>
+			<wp:meta_key><![CDATA[d2gc_email_identifier]]></wp:meta_key>
 			<wp:meta_value><![CDATA[lead_confirmation]]></wp:meta_value>
 		</wp:postmeta>
 	</item>

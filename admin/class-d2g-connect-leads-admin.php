@@ -21,7 +21,7 @@ class D2GC_Leads_Admin {
 	}
 
 	public static function menu() {
-		add_submenu_page( 'd2g-connect-admin-display', __( 'Leads', 'doctor2go-connect' ), __( 'Leads', 'doctor2go-connect' ), 'manage_options', self::PAGE, array( __CLASS__, 'render' ) );
+		add_submenu_page( 'd2gc-settings', __( 'Leads', 'doctor2go-connect' ), __( 'Leads', 'doctor2go-connect' ), 'manage_options', self::PAGE, array( __CLASS__, 'render' ) );
 	}
 
 	private static function url( $args = array() ) {

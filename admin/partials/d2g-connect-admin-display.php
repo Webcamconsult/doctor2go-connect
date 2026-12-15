@@ -260,7 +260,7 @@ if ( $d2gc_has_translations ) {
 					<div class="d2gc-card__body">
 						<div class="d2gc-setting d2gc-media">
 							<?php if ( get_option( 'd2gc_placeholder' ) ) { ?>
-								<img class="d2gc-media__preview" src="<?php echo esc_url( wp_get_attachment_image_src( get_option( 'd2gc_placeholder' ), 'd2g-doc-pic' )[0] ?? '' ); ?>" alt="">
+								<img class="d2gc-media__preview" src="<?php echo esc_url( wp_get_attachment_image_src( get_option( 'd2gc_placeholder' ), d2gc_name( 'doc_pic' ) )[0] ?? '' ); ?>" alt="">
 							<?php } ?>
 							<input readonly class="hide" type="text" name="d2gc_placeholder" value="<?php echo esc_attr( get_option( 'd2gc_placeholder' ) ); ?>"/>
 							<p><button class="button wpse-228085-upload"><?php echo esc_html__( 'Upload', 'doctor2go-connect' ); ?></button></p>

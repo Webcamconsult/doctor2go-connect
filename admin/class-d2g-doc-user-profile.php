@@ -46,7 +46,7 @@ class D2GC_Doctor_Profile {
 	 * The fields of the front-end profile editor (shortcode d2gc_profile_edit) that are saved. Everything else in the
 	 * request is ignored, e.g. the fields that doctor2go.online manages (keys, locations, tariffs, status).
 	 *
-	 * @return string[] meta keys
+	 * @return string[] names of the form fields, stored under d2gc_field_name()
 	 */
 	private static function d2gc_get_profile_fields() {
 		$fields = array(
@@ -68,7 +68,7 @@ class D2GC_Doctor_Profile {
 
 	/**
 	 * Whether the current user may edit the given doctor profile.
-	 * Editors and admins may edit every profile, doctors only the profile linked to them via d2g_user_id.
+	 * Editors and admins may edit every profile, doctors only the profile linked to them via the field user_id.
 	 *
 	 * @param int $post_id
 	 * @return bool
@@ -84,7 +84,7 @@ class D2GC_Doctor_Profile {
 			return true;
 		}
 
-		$owner_id = absint( get_post_meta( $post_id, 'd2g_user_id', true ) );
+		$owner_id = absint( get_post_meta( $post_id, d2gc_name( 'user_id' ), true ) );
 
 		return $owner_id && get_current_user_id() === $owner_id;
 	}
@@ -99,7 +99,7 @@ class D2GC_Doctor_Profile {
 			'post_status' => 'any',
 			'meta_query'  => array(
 				array(
-					'key'   => 'd2g_user_id',
+					'key'   => d2gc_name( 'user_id' ),
 					'value' => $currUserID,
 				),
 			),
@@ -116,7 +116,7 @@ class D2GC_Doctor_Profile {
 			'post_type'  => 'page',
 			'meta_query' => array(
 				array(
-					'key'   => 'd2g_page_identifier',
+					'key'   => d2gc_name( 'page_identifier' ),
 					'value' => ( $d2g_page_identifier ) ?: 'my_profile',
 				),
 			),
@@ -156,8 +156,8 @@ class D2GC_Doctor_Profile {
 			);
 
 			$doctor_id = (int) wp_insert_post( $post );
-			update_post_meta( $doctor_id, 'd2g_main_email', $userdata['user_email'] );
-			update_post_meta( $doctor_id, 'd2g_user_id', $user_id );
+			update_post_meta( $doctor_id, d2gc_name( 'main_email' ), $userdata['user_email'] );
+			update_post_meta( $doctor_id, d2gc_name( 'user_id' ), $user_id );
 		}
 	}
 
@@ -228,7 +228,7 @@ class D2GC_Doctor_Profile {
 			}
 
 			$new_url = self::d2gc_page_url( (string) D2GC_Translations::get_post_language( $doc_id ) );
-			update_post_meta( $doc_id, 'd2g_edit_url', '<a target="_blank" href="' . $new_url . '?edit=' . $doc_id . '">edit</a>' );
+			update_post_meta( $doc_id, d2gc_name( 'edit_url' ), '<a target="_blank" href="' . $new_url . '?edit=' . $doc_id . '">edit</a>' );
 
 			d2gc_clear_page_cache();
 
@@ -246,19 +246,19 @@ class D2GC_Doctor_Profile {
 	 */
 	public static function d2gc_set_doc_meta( $user_id, $user_data ) {
 		$doc_meta = array(
-			'd2g_user_id'            => (string) $user_id,
-			'tariffs'                => $user_data['tariffs'] ?? '',
-			'vat_rules'              => $user_data['vat_rules'] ?? '',
-			'user_key'               => $user_data['user_key'] ?? '',
-			'wcc_user_id'            => $user_data['user_id'] ?? '',
-			'organisation_key'       => $user_data['organisation_key'] ?? '',
-			'd2g_emp_title'          => $user_data['user_title'] ?? '',
-			'd2g_first_name'         => $user_data['user_first_name'] ?? '',
-			'd2g_last_name'          => $user_data['user_last_name'] ?? '',
-			'd2g_organisation'       => $user_data['organisation_name'] ?? '',
-			'd2g_main_email'         => $user_data['user_email'] ?? '',
-			'organisation_subdomain' => $user_data['organisation_subdomain'] ?? '',
-			'locations_to_go'        => $user_data['locations'] ?? '',
+			d2gc_name( 'user_id' ) => (string) $user_id,
+			d2gc_name( 'tariffs' ) => $user_data['tariffs'] ?? '',
+			d2gc_name( 'vat_rules' ) => $user_data['vat_rules'] ?? '',
+			d2gc_name( 'user_key' ) => $user_data['user_key'] ?? '',
+			d2gc_name( 'wcc_user_id' ) => $user_data['user_id'] ?? '',
+			d2gc_name( 'organisation_key' ) => $user_data['organisation_key'] ?? '',
+			d2gc_name( 'emp_title' ) => $user_data['user_title'] ?? '',
+			d2gc_name( 'first_name' ) => $user_data['user_first_name'] ?? '',
+			d2gc_name( 'last_name' ) => $user_data['user_last_name'] ?? '',
+			d2gc_name( 'organisation' ) => $user_data['organisation_name'] ?? '',
+			d2gc_name( 'main_email' ) => $user_data['user_email'] ?? '',
+			d2gc_name( 'organisation_subdomain' ) => $user_data['organisation_subdomain'] ?? '',
+			d2gc_name( 'locations_to_go' ) => $user_data['locations'] ?? '',
 
 		);
 		return $doc_meta;
@@ -321,7 +321,7 @@ class D2GC_Doctor_Profile {
 
 		/* ---------- update ---------- */
 		$doc_id     = $docs[0]->ID;
-		$wcc_status = get_post_meta( $doc_id, 'wcc_status', true );
+		$wcc_status = get_post_meta( $doc_id, d2gc_name( 'wcc_status' ), true );
 		$state      = $user_data['organisation_state'] ?? '';
 		$status     = $docs[0]->post_status;
 		if ( 'inactive' === $state ) {
@@ -339,7 +339,7 @@ class D2GC_Doctor_Profile {
 				update_post_meta( $doc->ID, $key, $value );
 			}
 			if ( $wcc_status ) {
-				update_post_meta( $doc->ID, 'wcc_status', $wcc_status );
+				update_post_meta( $doc->ID, d2gc_name( 'wcc_status' ), $wcc_status );
 			}
 			$update = array(
 				'ID'          => $doc->ID,
@@ -351,7 +351,7 @@ class D2GC_Doctor_Profile {
 			wp_update_post( $update );
 		}
 
-		self::d2gc_update_wp_user_from_wcc( (int) get_post_meta( $doc_id, 'd2g_user_id', true ), $user_data );
+		self::d2gc_update_wp_user_from_wcc( (int) get_post_meta( $doc_id, d2gc_name( 'user_id' ), true ), $user_data );
 
 		d2gc_clear_page_cache();
 
@@ -376,7 +376,7 @@ class D2GC_Doctor_Profile {
 				'lang'           => '', // all languages (Polylang)
 				'meta_query'     => array(
 					array(
-						'key'   => 'wcc_user_id',
+						'key'   => d2gc_name( 'wcc_user_id' ),
 						'value' => (string) $wcc_user_id,
 					),
 				),
@@ -407,7 +407,7 @@ class D2GC_Doctor_Profile {
 	 *
 	 * - booking_rules {"rules":[...]} (or advanced_booking_rules, or a plain list) -> simple_booking_rules, the list
 	 *   both booking rule editors and the profile read
-	 * - vacation_periods {"periods":[...]} (or a plain list) -> d2g_vacation_periods (vacation notice, consult buttons)
+	 * - vacation_periods {"periods":[...]} (or a plain list) -> vacation_periods (vacation notice, consult buttons)
 	 * - prices video / walkin / email -> video_con_*, walk_in_*, written_con_* (consult buttons, payment requests)
 	 *
 	 * @param array $user_data
@@ -415,17 +415,17 @@ class D2GC_Doctor_Profile {
 	 */
 	public static function d2gc_get_wcc_doctor_meta( $user_data ) {
 		$fields = array(
-			'user_key'               => 'user_key',
-			'organisation_key'       => 'organisation_key',
-			'organisation_subdomain' => 'organisation_subdomain',
-			'organisation_name'      => 'd2g_organisation',
-			'user_title'             => 'd2g_emp_title',
-			'user_first_name'        => 'd2g_first_name',
-			'user_last_name'         => 'd2g_last_name',
-			'user_email'             => 'd2g_main_email',
-			'tariffs'                => 'tariffs',
-			'vat_rules'              => 'vat_rules',
-			'locations'              => 'locations_to_go',
+			'user_key'               => d2gc_name( 'user_key' ),
+			'organisation_key'       => d2gc_name( 'organisation_key' ),
+			'organisation_subdomain' => d2gc_name( 'organisation_subdomain' ),
+			'organisation_name'      => d2gc_name( 'organisation' ),
+			'user_title'             => d2gc_name( 'emp_title' ),
+			'user_first_name'        => d2gc_name( 'first_name' ),
+			'user_last_name'         => d2gc_name( 'last_name' ),
+			'user_email'             => d2gc_name( 'main_email' ),
+			'tariffs'                => d2gc_name( 'tariffs' ),
+			'vat_rules'              => d2gc_name( 'vat_rules' ),
+			'locations'              => d2gc_name( 'locations_to_go' ),
 		);
 		$meta = array();
 		foreach ( $fields as $field => $key ) {
@@ -469,7 +469,7 @@ class D2GC_Doctor_Profile {
 				}
 				$clean[] = $clean_rule;
 			}
-			$meta['simple_booking_rules'] = $clean;
+			$meta[ d2gc_name( 'simple_booking_rules' ) ] = $clean;
 		}
 
 		/* vacation periods */
@@ -479,7 +479,7 @@ class D2GC_Doctor_Profile {
 			if ( is_wp_error( $periods ) ) {
 				return new WP_Error( 'd2gc_invalid_vacation_periods', 'vacation_periods: every period needs start_date and end_date as YYYY-MM-DD, end not before start.', array( 'status' => 400 ) );
 			}
-			$meta['d2g_vacation_periods'] = $periods;
+			$meta[ d2gc_name( 'vacation_periods' ) ] = $periods;
 		}
 
 		/* prices */
@@ -499,14 +499,14 @@ class D2GC_Doctor_Profile {
 					if ( ! preg_match( '/^\d+(\.\d{1,2})?$/', $price ) ) {
 						return new WP_Error( 'd2gc_invalid_price', 'prices.' . $type . '.price must be a number (0 or more, max. 2 decimals).', array( 'status' => 400 ) );
 					}
-					$meta[ $prefix . '_price' ] = $price;
+					$meta[ d2gc_name( $prefix . '_price' ) ] = $price;
 				}
 				if ( ! empty( $entry['currency'] ) ) {
 					$currency = strtoupper( (string) $entry['currency'] );
 					if ( ! preg_match( '/^[A-Z]{3}$/', $currency ) ) {
 						return new WP_Error( 'd2gc_invalid_currency', 'prices.' . $type . '.currency must be a 3 letter code (e.g. EUR).', array( 'status' => 400 ) );
 					}
-					$meta[ $prefix . '_currency' ] = $currency;
+					$meta[ d2gc_name( $prefix . '_currency' ) ] = $currency;
 				}
 			}
 		}
@@ -619,7 +619,7 @@ class D2GC_Doctor_Profile {
 		$current_status = get_post_status($update_id);
 		$post_status    = isset($_POST['post_status']) ? sanitize_key(wp_unslash($_POST['post_status'])) : $current_status;
 		if (!in_array($post_status, ['draft', 'pending', 'publish'], true)) $post_status = $current_status;
-		if ('publish' === $post_status && 'publish' !== $current_status && 'inactive' === get_post_meta($update_id, 'wcc_status', true) && !current_user_can('edit_others_posts')) $post_status = $current_status;
+		if ('publish' === $post_status && 'publish' !== $current_status && 'inactive' === get_post_meta($update_id, d2gc_name( 'wcc_status' ), true) && !current_user_can('edit_others_posts')) $post_status = $current_status;
 
 		// Prepare Post Update
 		$my_update = [
@@ -632,10 +632,10 @@ class D2GC_Doctor_Profile {
 		if (is_wp_error($insertID)) { echo 'error'; wp_die(); }
 
 		// Update Meta
-		foreach ($doc_data_meta as $meta_key => $meta_value) update_post_meta($update_id, $meta_key, $meta_value);
+		foreach ($doc_data_meta as $meta_key => $meta_value) update_post_meta($update_id, d2gc_field_name($meta_key), $meta_value);
 
 		// Update Edit URL
-		update_post_meta($update_id,'d2g_edit_url',sprintf('<a target="_blank" href="%s?edit=%d">%s</a>',esc_url(self::d2gc_page_url($currLang)),absint($update_id),esc_html__('edit','doctor2go-connect')));
+		update_post_meta($update_id,d2gc_name( 'edit_url' ),sprintf('<a target="_blank" href="%s?edit=%d">%s</a>',esc_url(self::d2gc_page_url($currLang)),absint($update_id),esc_html__('edit','doctor2go-connect')));
 
 		// Update Taxonomies
 		if (!empty($doc_tax)) self::d2gc_updateDocTerms($doc_tax, $update_id);
@@ -771,7 +771,7 @@ class D2GC_Doctor_Profile {
 
 
 	public static function d2gc_delete_profile_pic() {
-		if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_wpnonce'] ) ), 'd2g_delete_pic' ) ) {
+		if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_wpnonce'] ) ), 'd2gc_delete_pic' ) ) {
 			wp_die( 'Security failed' );
 		}
 
@@ -802,7 +802,7 @@ class D2GC_Doctor_Profile {
 	*/
 	public static function d2gc_translate_post_meta( $value, $key, $lang ) {
 
-		if ( 'd2g_edit_url' === $key ) {
+		if ( d2gc_name( 'edit_url' ) === $key ) {
 
 			$new_url = self::d2gc_page_url( $lang );
 			$part2   = explode( '?edit=', $value )[1];

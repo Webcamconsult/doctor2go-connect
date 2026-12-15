@@ -7,8 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Keeps the language independent data of a doctor the same in all its translations (Polylang / WPML, see D2GC_Translations).
  * Whichever translation was edited is copied to the others, there is no fixed source language.
  *
- * Not synced here: the availability fields (d2g_walk_in, d2g_availability_check, d2g_first_availability, d2g_tariffs,
- * d2g_last_synced, d2g_timecode), those are written to all translations by D2gConnect_Worker (cron).
+ * Not synced here: the availability fields (walk_in, availability_check, first_availability, tariffs_text,
+ * last_synced, timecode), those are written to all translations by D2gConnect_Worker (cron).
  *
  * @since 1.0.2
  */
@@ -25,9 +25,11 @@ class D2GC_Doctor_Sync {
 	 * Meta keys that link the doctor to WCC. Never copied when empty: an incomplete translation must not
 	 * remove the WCC connection of the others.
 	 *
-	 * @var string[]
+	 * @return string[]
 	 */
-	private static $identity_keys = array( 'd2g_user_id', 'wcc_user_id', 'user_key', 'organisation_key', 'organisation_subdomain' );
+	private static function identity_keys() {
+		return array( d2gc_name( 'user_id' ), d2gc_name( 'wcc_user_id' ), d2gc_name( 'user_key' ), d2gc_name( 'organisation_key' ), d2gc_name( 'organisation_subdomain' ) );
+	}
 
 	/**
 	 * Post statuses that are synced (trash, auto-draft etc. are not).
@@ -110,7 +112,7 @@ class D2GC_Doctor_Sync {
 				continue;
 			}
 			$value = get_post_meta( $source, $key, true );
-			if ( ( '' === $value || null === $value ) && in_array( $key, self::$identity_keys, true ) ) {
+			if ( ( '' === $value || null === $value ) && in_array( $key, self::identity_keys(), true ) ) {
 				continue;
 			}
 			foreach ( $targets as $target_id ) {
@@ -163,24 +165,24 @@ class D2GC_Doctor_Sync {
 			return get_taxonomy( $key )->labels->name;
 		}
 		$labels = array(
-			'd2g_first_name'    => __( 'First name', 'doctor2go-connect' ),
-			'd2g_last_name'     => __( 'Last name', 'doctor2go-connect' ),
-			'd2g_emp_title'     => __( 'Title', 'doctor2go-connect' ),
-			'd2g_organisation'  => __( 'Organisation', 'doctor2go-connect' ),
-			'd2g_address'       => __( 'Address', 'doctor2go-connect' ),
-			'd2g_zip'           => __( 'Zip code', 'doctor2go-connect' ),
-			'd2g_city'          => __( 'City', 'doctor2go-connect' ),
-			'tel'               => __( 'Phone', 'doctor2go-connect' ),
-			'd2g_mobile'        => __( 'Mobile', 'doctor2go-connect' ),
-			'd2g_main_email'    => __( 'E-mail', 'doctor2go-connect' ),
-			'reg_nr'            => __( 'Registration number', 'doctor2go-connect' ),
-			'reg_country'       => __( 'Country of registration', 'doctor2go-connect' ),
-			'reg_link'          => __( 'Registration link', 'doctor2go-connect' ),
-			'walk_in_price'     => __( 'Walk-in price', 'doctor2go-connect' ),
-			'written_con_price' => __( 'E-mail advice price', 'doctor2go-connect' ),
-			'video_con_price'   => __( 'Video consultation price', 'doctor2go-connect' ),
-			'simple_booking_rules' => __( 'Booking rules', 'doctor2go-connect' ),
-			'd2g_vacation_periods' => __( 'Vacation periods', 'doctor2go-connect' ),
+			d2gc_name( 'first_name' ) => __( 'First name', 'doctor2go-connect' ),
+			d2gc_name( 'last_name' ) => __( 'Last name', 'doctor2go-connect' ),
+			d2gc_name( 'emp_title' ) => __( 'Title', 'doctor2go-connect' ),
+			d2gc_name( 'organisation' ) => __( 'Organisation', 'doctor2go-connect' ),
+			d2gc_name( 'address' ) => __( 'Address', 'doctor2go-connect' ),
+			d2gc_name( 'zip' ) => __( 'Zip code', 'doctor2go-connect' ),
+			d2gc_name( 'city' ) => __( 'City', 'doctor2go-connect' ),
+			d2gc_name( 'tel' ) => __( 'Phone', 'doctor2go-connect' ),
+			d2gc_name( 'mobile' ) => __( 'Mobile', 'doctor2go-connect' ),
+			d2gc_name( 'main_email' ) => __( 'E-mail', 'doctor2go-connect' ),
+			d2gc_name( 'reg_nr' ) => __( 'Registration number', 'doctor2go-connect' ),
+			d2gc_name( 'reg_country' ) => __( 'Country of registration', 'doctor2go-connect' ),
+			d2gc_name( 'reg_link' ) => __( 'Registration link', 'doctor2go-connect' ),
+			d2gc_name( 'walk_in_price' ) => __( 'Walk-in price', 'doctor2go-connect' ),
+			d2gc_name( 'written_con_price' ) => __( 'E-mail advice price', 'doctor2go-connect' ),
+			d2gc_name( 'video_con_price' ) => __( 'Video consultation price', 'doctor2go-connect' ),
+			d2gc_name( 'simple_booking_rules' ) => __( 'Booking rules', 'doctor2go-connect' ),
+			d2gc_name( 'vacation_periods' ) => __( 'Vacation periods', 'doctor2go-connect' ),
 			'_thumbnail_id'     => __( 'Profile picture', 'doctor2go-connect' ),
 		);
 		return isset( $labels[ $key ] ) ? $labels[ $key ] : $key;
@@ -289,13 +291,13 @@ class D2GC_Doctor_Sync {
 	 * @return int 0 when the post is not a new translation
 	 */
 	private static function get_pull_source( $post_id ) {
-		if ( metadata_exists( 'post', $post_id, 'user_key' ) || metadata_exists( 'post', $post_id, 'd2g_user_id' ) ) {
+		if ( metadata_exists( 'post', $post_id, d2gc_name( 'user_key' ) ) || metadata_exists( 'post', $post_id, d2gc_name( 'user_id' ) ) ) {
 			return 0;
 		}
 
 		$candidates = array();
 		foreach ( D2GC_Translations::get_post_translation_ids( $post_id ) as $translation_id ) {
-			if ( $translation_id !== (int) $post_id && get_post_meta( $translation_id, 'user_key', true ) ) {
+			if ( $translation_id !== (int) $post_id && get_post_meta( $translation_id, d2gc_name( 'user_key' ), true ) ) {
 				$candidates[ $translation_id ] = get_post_modified_time( 'U', true, $translation_id );
 			}
 		}
@@ -323,46 +325,46 @@ class D2GC_Doctor_Sync {
 	public static function get_synced_meta_keys() {
 		$keys = array(
 			// link to WCC and the WordPress user
-			'd2g_user_id',
-			'wcc_user_id',
-			'user_key',
-			'organisation_key',
-			'organisation_subdomain',
-			'd2g_main_email',
+			d2gc_name( 'user_id' ),
+			d2gc_name( 'wcc_user_id' ),
+			d2gc_name( 'user_key' ),
+			d2gc_name( 'organisation_key' ),
+			d2gc_name( 'organisation_subdomain' ),
+			d2gc_name( 'main_email' ),
 			// name, title, address, contact, registration
-			'd2g_first_name',
-			'd2g_last_name',
-			'd2g_emp_title',
-			'd2g_organisation',
-			'd2g_address',
-			'd2g_zip',
-			'd2g_city',
-			'tel',
-			'd2g_mobile',
-			'reg_nr',
-			'reg_country',
-			'reg_link',
-			'd2g_cal_code',
+			d2gc_name( 'first_name' ),
+			d2gc_name( 'last_name' ),
+			d2gc_name( 'emp_title' ),
+			d2gc_name( 'organisation' ),
+			d2gc_name( 'address' ),
+			d2gc_name( 'zip' ),
+			d2gc_name( 'city' ),
+			d2gc_name( 'tel' ),
+			d2gc_name( 'mobile' ),
+			d2gc_name( 'reg_nr' ),
+			d2gc_name( 'reg_country' ),
+			d2gc_name( 'reg_link' ),
+			d2gc_name( 'cal_code' ),
 			// prices and consultation settings
-			'written_con_price',
-			'written_con_currency',
-			'written_con_type',
-			'intake_type',
-			'walk_in_price',
-			'walk_in_currency',
-			'video_con_price',
-			'video_con_currency',
-			'avg_price',
-			'avg_price_currency',
-			'd2g_intake_call',
-			'd2g_service_price',
-			'd2g_custom_service_price',
-			'tariffs',
-			'vat_rules',
-			'locations_to_go',
+			d2gc_name( 'written_con_price' ),
+			d2gc_name( 'written_con_currency' ),
+			d2gc_name( 'written_con_type' ),
+			d2gc_name( 'intake_type' ),
+			d2gc_name( 'walk_in_price' ),
+			d2gc_name( 'walk_in_currency' ),
+			d2gc_name( 'video_con_price' ),
+			d2gc_name( 'video_con_currency' ),
+			d2gc_name( 'avg_price' ),
+			d2gc_name( 'avg_price_currency' ),
+			d2gc_name( 'intake_call' ),
+			d2gc_name( 'service_price' ),
+			d2gc_name( 'custom_service_price' ),
+			d2gc_name( 'tariffs' ),
+			d2gc_name( 'vat_rules' ),
+			d2gc_name( 'locations_to_go' ),
 			// availability and absence
-			'simple_booking_rules',
-			'd2g_vacation_periods',
+			d2gc_name( 'simple_booking_rules' ),
+			d2gc_name( 'vacation_periods' ),
 			// profile picture
 			'_thumbnail_id',
 		);
@@ -462,7 +464,7 @@ class D2GC_Doctor_Sync {
 					}
 					$value = get_post_meta( $doctor_id, $key, true );
 
-					if ( ( '' === $value || null === $value ) && in_array( $key, self::$identity_keys, true ) ) {
+					if ( ( '' === $value || null === $value ) && in_array( $key, self::identity_keys(), true ) ) {
 						continue;
 					}
 					update_post_meta( $target_id, $key, $value );
