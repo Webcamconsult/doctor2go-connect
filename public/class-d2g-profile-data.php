@@ -191,7 +191,7 @@ class D2GC_Profile_Data {
 			$timeZoneChange = new DateTimeZone( $timezone );
 			$datetimeObj->setTimezone( $timeZoneChange );
 
-			$this->firstAvailibility = $datetimeObj->format( 'd/m/Y' ) . ' ' . esc_html__( ' at ', 'doctor2go-connect' ) . ' ' . $datetimeObj->format( 'H:i' ) . '  (' . explode( '/', $timezone )[1] . ') ' . '<span class=" icon-info"></span><div class="hidden_info simple_hide">' . esc_html__( 'First availibility', 'doctor2go-connect' ) . '</div>';
+			$this->firstAvailibility = $datetimeObj->format( 'd/m/Y' ) . ' ' . esc_html__( ' at ', 'doctor2go-connect' ) . ' ' . $datetimeObj->format( 'H:i' ) . '  (' . explode( '/', $timezone )[1] . ') ' . '<span class=" icon-info"></span><div class="hidden_info simple_hide">' . esc_html__( 'First availability', 'doctor2go-connect' ) . '</div>';
 			return $this->firstAvailibility;
 
 		}

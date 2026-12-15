@@ -178,6 +178,7 @@ Please use the support forum of this plugin on WordPress.org.
 * Fixed: monthly booking rules (advanced editor) were saved as weekly rules on the website.
 * Fixed: PHP warnings for new pages, the users list, patients without bookings and doctors without data.
 * Fixed: the placeholder image for doctors without a photo.
+* Translations completed: Romanian, German, Spanish and Dutch.
 
 = 1.0.3 =
 * New: sample e-mail templates (`sample-emails.xml`) for import, and links to the admin, doctor and patient manuals on the settings page.
