@@ -62,9 +62,38 @@ class D2GC_Email {
 		$site_url = home_url( '/' );
 		$footer   = self::footer( $language );
 
+		add_filter( 'safe_style_css', array( __CLASS__, 'allowed_css' ) );
 		ob_start();
 		include d2gc_locate_template( 'email/email-template.php' );
-		return (string) ob_get_clean();
+		$html = (string) ob_get_clean();
+		remove_filter( 'safe_style_css', array( __CLASS__, 'allowed_css' ) );
+		return $html;
+	}
+
+	/**
+	 * HTML that is allowed in the content of an e-mail (wp_kses() in the template): as in posts, and what e-mails of
+	 * other plugins use for their layout. No scripts or forms.
+	 *
+	 * @return array
+	 */
+	public static function allowed_html() {
+		$allowed          = wp_kses_allowed_html( 'post' );
+		$allowed['style'] = array( 'type' => true, 'media' => true );
+		foreach ( array( 'table', 'tbody', 'thead', 'tfoot', 'tr', 'td', 'th' ) as $tag ) {
+			$allowed[ $tag ] = array_merge( $allowed[ $tag ] ?? array(), array_fill_keys( array( 'align', 'valign', 'bgcolor', 'width', 'height', 'border', 'cellpadding', 'cellspacing', 'background' ), true ) );
+		}
+		$allowed['center'] = array( 'style' => true, 'class' => true );
+		return $allowed;
+	}
+
+	/** @return string[] protocols in links and images, cid: = images inside the e-mail */
+	public static function allowed_protocols() {
+		return array_merge( wp_allowed_protocols(), array( 'cid' ) );
+	}
+
+	/** (safe_style_css, only while an e-mail is rendered) */
+	public static function allowed_css( $properties ) {
+		return array_merge( $properties, array( 'display', 'word-wrap', 'overflow-wrap', 'word-break', 'mso-line-height-rule', 'mso-table-lspace', 'mso-table-rspace', '-webkit-text-size-adjust' ) );
 	}
 
 	/**

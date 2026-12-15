@@ -81,32 +81,32 @@ function add_form_row( type, rowID){
 	if(type == 'edu' || type == 'exp'){
 		var row = '<div class="row exp_edu ' + type +'_'+newRowID+'"><a class="remove_btn btn-add" href="#"><span class="icon-minus-circled"></span> </a>' +
 			'<div class="col-sm-3"><div class="row"><div class="col-sm-6">' +
-			'<input type="text" class="" id="d2g_exp_edu_start_date' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_start_date]" placeholder="' + myStrData.str_start + '"/>'+
-			'</div><div class="col-sm-6"><input type="text" class="" id="d2g_exp_edu_end_date' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_end_date]" placeholder="' + myStrData.str_end + '"/>'+
+			'<input type="text" class="" id="d2g_exp_edu_start_date' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_start_date]" placeholder="' + d2gcAdminData.str_start + '"/>'+
+			'</div><div class="col-sm-6"><input type="text" class="" id="d2g_exp_edu_end_date' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_end_date]" placeholder="' + d2gcAdminData.str_end + '"/>'+
 			'</div></div></div>';
 		if(type == 'edu'){
 			
 			row = row +
-				'<div class="col-sm-3"><input type="text" class="" id="d2g_exp_edu_study' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_study]" placeholder="' + myStrData.str_study_area + '"/></div>' +
-				'<div class="col-sm-3"><input type="text" class="" id="d2g_exp_edu_title' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_title]" placeholder="' + myStrData.str_degree + '"/></div>' +
-				'<div class="col-sm-3"><input type="text" class="" id="d2g_exp_edu_org' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_org]" placeholder="' + myStrData.str_institution + '"/></div>' +
+				'<div class="col-sm-3"><input type="text" class="" id="d2g_exp_edu_study' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_study]" placeholder="' + d2gcAdminData.str_study_area + '"/></div>' +
+				'<div class="col-sm-3"><input type="text" class="" id="d2g_exp_edu_title' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_title]" placeholder="' + d2gcAdminData.str_degree + '"/></div>' +
+				'<div class="col-sm-3"><input type="text" class="" id="d2g_exp_edu_org' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_org]" placeholder="' + d2gcAdminData.str_institution + '"/></div>' +
 				'</div>';
 		} else {
 			row = row +
-				'<div class="col-sm-3"><input type="text" class="" id="d2g_exp_edu_expertise" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_expertise]" placeholder="' + myStrData.str_expertise + '"/></div>' +
-				'<div class="col-sm-3"><input type="text" class="" id="d2g_exp_edu_title" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_title]" placeholder="' + myStrData.str_position + '"/></div>' +
-				'<div class="col-sm-3"><input type="text" class="" id="d2g_exp_edu_org' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_org]" placeholder="' + myStrData.str_organisation + '"/></div>' +
+				'<div class="col-sm-3"><input type="text" class="" id="d2g_exp_edu_expertise" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_expertise]" placeholder="' + d2gcAdminData.str_expertise + '"/></div>' +
+				'<div class="col-sm-3"><input type="text" class="" id="d2g_exp_edu_title" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_title]" placeholder="' + d2gcAdminData.str_position + '"/></div>' +
+				'<div class="col-sm-3"><input type="text" class="" id="d2g_exp_edu_org' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_org]" placeholder="' + d2gcAdminData.str_organisation + '"/></div>' +
 				'</div>';
 		}
 	} else {
 
 		var row = '<div class="row exp_edu  ' + type +'_'+newRowID+'"><a class="remove_btn btn-add" href="#"><span class="icon-minus-circled"></span> </a>' +
-			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_title' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_title]" placeholder="' + myStrData.str_title + '"/></div>' +
-			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_link' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_link]" placeholder="' + myStrData.str_web_link + '"/></div>' +
-			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_journal' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_journal]" placeholder="' + myStrData.str_journal + '"/></div>' +
-			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_type' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_type]" placeholder="' + myStrData.str_type_of_publication + '"/></div>' +
-			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_author' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_author]" placeholder="' + myStrData.str_author+ '"/></div>' +
-			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_date' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_date]" placeholder="' + myStrData.str_publication_date + '"/></div>' +
+			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_title' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_title]" placeholder="' + d2gcAdminData.str_title + '"/></div>' +
+			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_link' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_link]" placeholder="' + d2gcAdminData.str_web_link + '"/></div>' +
+			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_journal' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_journal]" placeholder="' + d2gcAdminData.str_journal + '"/></div>' +
+			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_type' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_type]" placeholder="' + d2gcAdminData.str_type_of_publication + '"/></div>' +
+			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_author' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_author]" placeholder="' + d2gcAdminData.str_author+ '"/></div>' +
+			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_date' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_date]" placeholder="' + d2gcAdminData.str_publication_date + '"/></div>' +
 			'</div>';
 	}
 
@@ -193,9 +193,9 @@ jQuery(document).ready(function($){
 // Check: D2GC_Doctor_Sync::ajax_check (read-only). Align: D2GC_Doctor_Sync::ajax_align in batches of 10.
 jQuery(function ($) {
 	var $box = $('#d2gc-translations');
-	if (!$box.length || typeof myStrData === 'undefined') return;
+	if (!$box.length || typeof d2gcAdminData === 'undefined') return;
 
-	var s        = myStrData;
+	var s        = d2gcAdminData;
 	var nonce    = $box.data('nonce');
 	var $check   = $('#d2gc-translations-check');
 	var $align   = $('#d2gc-translations-align');
@@ -424,7 +424,7 @@ jQuery(function ($) {
 
 		e.preventDefault();
 		e.stopImmediatePropagation();
-		var text = (typeof myStrData !== 'undefined' && myStrData.filters_missing) ? myStrData.filters_missing : 'Please choose at least one value for: %s';
+		var text = (typeof d2gcAdminData !== 'undefined' && d2gcAdminData.filters_missing) ? d2gcAdminData.filters_missing : 'Please choose at least one value for: %s';
 		$error.prop('hidden', false).find('p').text(text.replace('%s', labels.join(', ')));
 		$('.d2gc-doctor-tabs .nav-tab[data-tab="filters"]').trigger('click');
 		$('html, body').animate({ scrollTop: $box.offset().top - 60 }, 200);
@@ -438,9 +438,9 @@ jQuery(function ($) {
 // D2gConnect_Cron::ajax_list, then D2gConnect_Cron::ajax_run in batches of 3 (each doctor is one call to doctor2go.online).
 jQuery(function ($) {
 	var $box = $('#d2gc-availability-sync');
-	if (!$box.length || typeof myStrData === 'undefined') return;
+	if (!$box.length || typeof d2gcAdminData === 'undefined') return;
 
-	var s        = myStrData;
+	var s        = d2gcAdminData;
 	var nonce    = $box.data('nonce');
 	var $run     = $('#d2gc-availability-sync-run');
 	var $spinner = $('#d2gc-availability-sync-spinner');

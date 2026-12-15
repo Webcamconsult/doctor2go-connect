@@ -63,7 +63,7 @@ class D2gConnect_Shortcodes {
 			$atts
 		);
 
-		$d2gAdmin = new \D2G_doc_user_profile();
+		$d2gAdmin = new \D2GC_Doctor_Profile();
 
 		$currLang  = explode( '_', get_locale() )[0];
 		$currUser  = wp_get_current_user();
@@ -151,7 +151,7 @@ class D2gConnect_Shortcodes {
 		<div class="d2g_doctor-form container d2g_wrapper alignwide">
 			<div class="row">
 				<div class="col-12 outer_form_wrapper">
-					<form id="doctor_post" name="new_post" method="post" action="<?php echo esc_html( $permalink ); ?>" enctype="multipart/form-data">
+					<form id="doctor_post" name="new_post" method="post" action="<?php echo esc_url( $permalink ); ?>" enctype="multipart/form-data">
 						<div class="row mb-4">
 							<div class="col-12">
 								<p id="submitwrap" class="d-flex flex-wrap gap-2 justify-content-center mt-5">
@@ -375,7 +375,7 @@ class D2gConnect_Shortcodes {
                                                     </p>
                                                     <div class="profile_pic_wrapper" style="max-width:400px">
                                                         <a class="del_img_link btn btn-outline-danger flaticon-dustbin mb-2" data-doc-id="<?php echo esc_html( $pubProfileID ); ?>" data-image-id="<?php echo esc_html( $img_ID ); ?>" href="#">x</a>
-                                                        <img class="img-fluid" src="<?php echo esc_html( $feat_pic_full ); ?>">
+                                                        <img class="img-fluid" src="<?php echo esc_url( $feat_pic_full ); ?>">
                                                     </div>
                                                 <?php } ?>
                                             </div>
@@ -1173,7 +1173,7 @@ class D2gConnect_Shortcodes {
                                                                      <?php if($simple_booking_rules){
                                                                         foreach($simple_booking_rules as $rule){ ?>
                                                                             <li class="list-group-item rule-item d-flex justify-content-between align-items-center">
-                                                                                <span class="rule-text"><?php echo esc_html( $days[$rule['wdays']] );?> <?php echo esc_html__('between', 'doctor2go-connect')?> <?php echo esc_html($rule['start_time']);?> <?php echo esc_html__('and', 'doctor2go-connect')?> <?php echo esc_html($rule['end_time']);?>. <?php echo esc_html__('Weekly interval:', 'doctor2go-connect')?>  <?php echo esc_html($rule['week_interval']);?></span>
+                                                                                <span class="rule-text"><?php echo esc_html( $days[ $rule['wdays'] ?? '' ] ?? '' );?> <?php echo esc_html__('between', 'doctor2go-connect')?> <?php echo esc_html($rule['start_time']);?> <?php echo esc_html__('and', 'doctor2go-connect')?> <?php echo esc_html($rule['end_time']);?>. <?php echo esc_html__('Weekly interval:', 'doctor2go-connect')?>  <?php echo esc_html( $rule['week_interval'] ?? '' );?></span>
                                                                                 <div class="btn-group btn-group-sm rule-actions" role="group">
                                                                                     <button class="btn btn-outline-secondary edit-rule-btn" type="button"><?php echo esc_html__( 'Edit', 'doctor2go-connect' ); ?></button>
                                                                                     <button class="btn btn-danger remove-rule-btn" type="button"><?php echo esc_html__( 'Remove', 'doctor2go-connect' ); ?></button>
@@ -1275,7 +1275,7 @@ class D2gConnect_Shortcodes {
 	*/
 	public function d2gc_doctors_listing( $atts ) {
 
-		global $cssClass;
+		global $d2gc_css_class;
 
 		$a = shortcode_atts(
 			array(
@@ -1291,13 +1291,13 @@ class D2gConnect_Shortcodes {
 		);
 
 		if ( $a['columns'] == '4' ) {
-			$cssClass = 'col-sm-3'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- global read by the templates and their overrides in themes
+			$d2gc_css_class = 'col-sm-3';
 		} elseif ( $a['columns'] == '3' ) {
-			$cssClass = 'col-sm-4'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- global read by the templates and their overrides in themes
+			$d2gc_css_class = 'col-sm-4';
 		} elseif ( $a['columns'] == '2' ) {
-			$cssClass = 'col-sm-6'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- global read by the templates and their overrides in themes
+			$d2gc_css_class = 'col-sm-6';
 		} else {
-			$cssClass = 'col-sm-12'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- global read by the templates and their overrides in themes
+			$d2gc_css_class = 'col-sm-12';
 		}
 
 		$args = array(
@@ -1428,7 +1428,7 @@ class D2gConnect_Shortcodes {
 			<?php if ( $maxPage > 1 ) { ?>
 				<div class="center load_more_btn_wrapper"><a class="more_doctors button btn btn-primary wp-block-button__link" data-page="2"><?php echo esc_html__( 'load more', 'doctor2go-connect' ); ?></a></div>
 			<?php } ?>
-			<input id="cssClass" type="hidden" value="<?php echo esc_html( $cssClass ); ?>">
+			<input id="cssClass" type="hidden" value="<?php echo esc_html( $d2gc_css_class ); ?>">
 			<input id="posts_per_page" type="hidden" value="<?php echo esc_html( $a['posts_per_page'] ); ?>">
 			<input id="orderby" type="hidden" value="<?php echo esc_html( $a['orderby'] ); ?>">
 			<input id="order" type="hidden" value="<?php echo esc_html( $a['order'] ); ?>">
@@ -1439,8 +1439,8 @@ class D2gConnect_Shortcodes {
 			<?php
 
 			wp_localize_script(
-				'd2g-load-doctors',
-				'myShortcodeData',
+				'd2gc-load-doctors',
+				'd2gcListingData',
 				array(
 					'template' 	=> $a['template'],
 					'maxPage'  	=> $maxPage,
@@ -1488,7 +1488,7 @@ class D2gConnect_Shortcodes {
 		);
 
 		$currLang = explode( '_', get_locale() )[0];
-		$d2gAdmin = new D2G_doc_user_profile();
+		$d2gAdmin = new D2GC_Doctor_Profile();
 		$pageDoc  = $d2gAdmin::d2gc_page_url( $currLang, 'doctors', false );
 
 		// Specialties.
@@ -1744,8 +1744,8 @@ class D2gConnect_Shortcodes {
 		}
 
 		wp_localize_script(
-			'd2g-load-doctors',
-			'myShortcodeDataFilters',
+			'd2gc-load-doctors',
+			'd2gcFilterData',
 			array(
 				'_wpnonce'             => wp_create_nonce( 'doc_call' ),
 				'ajax_url'             => admin_url( 'admin-ajax.php' ),
@@ -1778,7 +1778,7 @@ class D2gConnect_Shortcodes {
 			$atts
 		);
 		$post             = get_post( $a['doc_id'] );
-		$d2g_profile_data = new D2G_ProfileData( $post, true );
+		$d2gc_profile_data = new D2GC_Profile_Data( $post, true );
 		if ( get_post_thumbnail_id( $a['doc_id'] ) ) {
 			$feat_pic = wp_get_attachment_image_src( get_post_thumbnail_id( $a['doc_id'] ), 'd2g-doc-pic' )[0];
 		} elseif ( get_option( 'd2gc_placeholder' ) != '' ) {
@@ -1796,9 +1796,9 @@ class D2gConnect_Shortcodes {
 			<div class="inner bg_white">
 				<header>
 					<h3><?php echo esc_html( $post->post_title ); ?></h3>
-					<?php if ( $d2g_profile_data->specialties !== false ) { ?>
+					<?php if ( $d2gc_profile_data->specialties !== false ) { ?>
 						<h4 class="specialties">
-							<?php foreach ( $d2g_profile_data->specialties as $specialty ) { ?>
+							<?php foreach ( $d2gc_profile_data->specialties as $specialty ) { ?>
 								<span><?php echo esc_html( $specialty->name ); ?></span>
 							<?php } ?>
 						</h4>
@@ -1812,7 +1812,7 @@ class D2gConnect_Shortcodes {
 				}
 				?>
 			</div>
-			<a class="button btn btn-primary wp-block-button__link" href="<?php echo esc_html( get_the_permalink() ); ?>"><?php echo esc_html__( 'view doctor', 'doctor2go-connect' ); ?></a>
+			<a class="button btn btn-primary wp-block-button__link" href="<?php echo esc_url( get_the_permalink() ); ?>"><?php echo esc_html__( 'view doctor', 'doctor2go-connect' ); ?></a>
 		</article>
 		<?php
 		/* Restore original Post Data */
@@ -1966,7 +1966,7 @@ class D2gConnect_Shortcodes {
 		// Determine the default redirect URL after login.
 		$locale_parts    = explode( '_', get_locale() );
 		$currLang        = isset( $locale_parts[0] ) ? sanitize_key( $locale_parts[0] ) : 'en';
-		$d2gAdmin        = new D2G_doc_user_profile();
+		$d2gAdmin        = new D2GC_Doctor_Profile();
 		$defaultRedirect = $d2gAdmin::d2gc_page_url( $currLang, 'dashboard', true );
 
 		$redirect_to_req = isset( $_REQUEST['redirect_to'] ) ? esc_url_raw( wp_unslash( $_REQUEST['redirect_to'] ) ) : ''; // raw for redirects/requests. [web:197]
@@ -2093,7 +2093,7 @@ class D2gConnect_Shortcodes {
 		$currLang     	= sanitize_key( $locale_parts[0] ?? 'en' );
 		$action_url 	= add_query_arg( 'wp_lang', $locale, site_url( 'wp-login.php?action=lostpassword', 'login_post' ) );
 
-		$d2gAdmin = new D2G_doc_user_profile();
+		$d2gAdmin = new D2GC_Doctor_Profile();
 		$pageData = $d2gAdmin::d2gc_page_url( $currLang, 'password_reset_sent', true );
 		$redirect = isset( $pageData['url'] ) ? esc_url( $pageData['url'] ) : '';
 
@@ -2179,7 +2179,7 @@ class D2gConnect_Shortcodes {
 
 			$locale_parts = explode( '_', get_locale() );
 			$currLang     = isset( $locale_parts[0] ) ? sanitize_key( $locale_parts[0] ) : 'en';
-			$d2gAdmin     = new D2G_doc_user_profile();
+			$d2gAdmin     = new D2GC_Doctor_Profile();
 			$pageData     = $d2gAdmin::d2gc_page_url( $currLang, 'login', true );
 
 			$login_url   = isset( $pageData['url'] ) ? esc_url( $pageData['url'] ) : '';
@@ -2333,7 +2333,7 @@ class D2gConnect_Shortcodes {
 						);
 
 						$currLang = explode( '_', get_locale() )[0];
-						$d2gAdmin = new D2G_doc_user_profile();
+						$d2gAdmin = new D2GC_Doctor_Profile();
 						$pageData = $d2gAdmin::d2gc_page_url( $currLang, 'patient_dashboard', true );
 
 						d2gc_programmatic_login( $username );
@@ -2493,8 +2493,8 @@ class D2gConnect_Shortcodes {
 		<?php
 
 		wp_localize_script(
-			'd2g-public',
-			'd2gRegistrationVars',
+			'd2gc-public',
+			'd2gcRegistrationVars',
 			array(
 				'msg_required'      => esc_html__( 'Please fill in all marked fields. ', 'doctor2go-connect' ),
 				'msg_pass_short'    => esc_html__( 'Your password is too short. ', 'doctor2go-connect' ),
@@ -2514,7 +2514,7 @@ class D2gConnect_Shortcodes {
 	
 	// shortcode patient dashbaord
 	public function d2gc_patient_dashbaord() {
-		$d2gAdmin = new D2G_doc_user_profile();
+		$d2gAdmin = new D2GC_Doctor_Profile();
 		$currLang = explode( '_', get_locale() )[0];
 		$pages    = array(
 			'account_settings' => 'd2cif-registration-id-card',
@@ -2527,7 +2527,7 @@ class D2gConnect_Shortcodes {
 		// patient / user data
 		$currUser  = wp_get_current_user();
 		$user_meta = get_user_meta( $currUser->ID );
-		$tokensAssArray  = maybe_unserialize( $user_meta['tokens'][0] );
+		$tokensAssArray  = array_filter( (array) maybe_unserialize( $user_meta['tokens'][0] ?? '' ) );
         
 		$tokensSimpleArr = array();
 		foreach ( $tokensAssArray as $token ) {
@@ -2589,7 +2589,7 @@ class D2gConnect_Shortcodes {
 
 
 	public function d2gc_patient_menu() {
-        $d2gAdmin = new D2G_doc_user_profile();
+        $d2gAdmin = new D2GC_Doctor_Profile();
         $currLang = explode('_', get_locale())[0];
         $pageData = '';
         $pages = array(
@@ -2632,15 +2632,15 @@ class D2gConnect_Shortcodes {
 			return D2GC_Email_Verification::messages_html() . D2GC_Email_Verification::notice_html();
 		}
 		// initialize class to get dynamic links
-		$d2gAdmin = new D2G_doc_user_profile();
+		$d2gAdmin = new D2GC_Doctor_Profile();
 		$currLang = explode( '_', get_locale() )[0];
 		// get client info from WP DB
 		$currUser        = wp_get_current_user();
 		$user_meta       = get_user_meta( $currUser->ID );
 		// same fallback as the confirmation page: an empty time zone would crash the date display
 		$timezone        = ( $user_meta['p_timezone'][0] ?? '' ) ?: ( d2gc_get_user_timezone() ?: 'Europe/Amsterdam' );
-		$tokensCheck     = $user_meta['tokens'][0];
-		$tokensAssArray  = maybe_unserialize( $user_meta['tokens'][0] );
+		$tokensCheck     = $user_meta['tokens'][0] ?? '';
+		$tokensAssArray  = array_filter( (array) maybe_unserialize( $user_meta['tokens'][0] ?? '' ) );
 		$tokensSimpleArr = array();
 		foreach ( $tokensAssArray as $token ) {
 			$tokensSimpleArr[] = $token;
@@ -2722,7 +2722,7 @@ class D2gConnect_Shortcodes {
 	// shortcode patient appointments
 	public function d2gc_appointment_confirmation() {
 		// initialize class to get dynamic links
-		$d2gAdmin = new D2G_doc_user_profile();
+		$d2gAdmin = new D2GC_Doctor_Profile();
 		$currLang = explode( '_', get_locale() )[0];
 		// two ways in: the reference from the confirmation box after a booking (the token stays on the server),
 		// or the link in the WCC booking mail with the client_token (only the owner of the e-mail address has it)
@@ -2985,8 +2985,8 @@ class D2gConnect_Shortcodes {
 
 	// shortcode to show liked posts
 	public function d2gc_liked_posts() {
-		global $cssClass;
-		$cssClass    = 'col-sm-6 col-md-4'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- global read by the templates and their overrides in themes
+		global $d2gc_css_class;
+		$d2gc_css_class    = 'col-sm-6 col-md-4';
 		$liked_posts = d2gc_get_liked_posts();
 
 		if ( empty( $liked_posts ) ) {
@@ -3040,18 +3040,19 @@ class D2gConnect_Shortcodes {
 			return D2GC_Email_Verification::messages_html() . D2GC_Email_Verification::notice_html();
 		}
 		// initialize class to get dynamic links
-		$d2gAdmin = new D2G_doc_user_profile();
+		$d2gAdmin = new D2GC_Doctor_Profile();
 		$currLang = explode( '_', get_locale() )[0];
 		// get client info from WP DB
 		$currUser       = wp_get_current_user();
 		$user_meta      = get_user_meta( $currUser->ID );
-		$tokensCheck    = $user_meta['tokens'][0];
-		$tokensAssArray = maybe_unserialize( $user_meta['tokens'][0] );
+		$tokensCheck    = $user_meta['tokens'][0] ?? '';
+		$tokensAssArray = array_filter( (array) maybe_unserialize( $user_meta['tokens'][0] ?? '' ) );
+		$orgsArray      = array();
 		foreach ( $tokensAssArray as $org => $token ) {
 			$orgsArray[] = $org;
 		}
 
-		$d2gAdmin = new D2G_doc_user_profile();
+		$d2gAdmin = new D2GC_Doctor_Profile();
 		$currLang = explode( '_', get_locale() )[0];
 		$pageData = $d2gAdmin::d2gc_page_url( $currLang, 'secure_patient_portal', true );
 
@@ -3145,7 +3146,9 @@ class D2gConnect_Shortcodes {
 	 */
 	private function get_patient_appointments_simple( $tokens = array() ) {
 
-    
+		if ( empty( $tokens[0] ) ) {
+			return '[]'; // no bookings yet, nothing to ask
+		}
 
 		$myTime   = new DateTime();
 		$unixTime = $myTime->format( 'U' );

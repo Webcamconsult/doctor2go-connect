@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
     // Send the timezone to WordPress via AJAX
-    fetch(ajaxurl, {
+    fetch(d2gcTimezone.ajax_url, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded',

@@ -62,7 +62,7 @@ class D2GC_Email_Verification {
 
 	private static function page_url( $page ) {
 		$lang = explode( '_', get_locale() )[0];
-		$data = D2G_doc_user_profile::d2gc_page_url( $lang, $page, true );
+		$data = D2GC_Doctor_Profile::d2gc_page_url( $lang, $page, true );
 		return ! empty( $data['url'] ) ? $data['url'] : home_url( '/' );
 	}
 

@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @package d2g-connect
  */
 
-class D2G_ProfileData {
+class D2GC_Profile_Data {
 	public $doctor;
 	public $doctor_meta;
 	public $doctor_profile_ID;

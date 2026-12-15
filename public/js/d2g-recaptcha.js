@@ -20,48 +20,48 @@ function correctCaptchaCalendar(response) {
     captchaCodeCalendar = response;
 }
 
-function d2gOnloadCallback() {
+function d2gcOnloadCallback() {
 
     if (typeof grecaptcha === 'undefined') {
         return;
     }
 
     // Registration captcha
-    if (document.getElementById(d2gRecaptchaVars.elementIdRegistration)) {
-        grecaptcha.render(d2gRecaptchaVars.elementIdRegistration, {
-            sitekey: d2gRecaptchaVars.siteKey,
+    if (document.getElementById(d2gcRecaptchaVars.elementIdRegistration)) {
+        grecaptcha.render(d2gcRecaptchaVars.elementIdRegistration, {
+            sitekey: d2gcRecaptchaVars.siteKey,
             callback: correctCaptchaRegistration
         });
     }
 
     // Login captcha
-    if (document.getElementById(d2gRecaptchaVars.elementIdLogin)) {
-        grecaptcha.render(d2gRecaptchaVars.elementIdLogin, {
-            sitekey: d2gRecaptchaVars.siteKey,
+    if (document.getElementById(d2gcRecaptchaVars.elementIdLogin)) {
+        grecaptcha.render(d2gcRecaptchaVars.elementIdLogin, {
+            sitekey: d2gcRecaptchaVars.siteKey,
             callback: correctCaptchaLogin
         });
     }
 
     // Walk-in captcha
-    if (document.getElementById(d2gRecaptchaVars.elementIdWalkin)) {
-        grecaptcha.render(d2gRecaptchaVars.elementIdWalkin, {
-            sitekey: d2gRecaptchaVars.siteKey,
+    if (document.getElementById(d2gcRecaptchaVars.elementIdWalkin)) {
+        grecaptcha.render(d2gcRecaptchaVars.elementIdWalkin, {
+            sitekey: d2gcRecaptchaVars.siteKey,
             callback: correctCaptchaWalkin
         });
     }
 
     // Email captcha
-    if (document.getElementById(d2gRecaptchaVars.elementIdEmail)) {
-        grecaptcha.render(d2gRecaptchaVars.elementIdEmail, {
-            sitekey: d2gRecaptchaVars.siteKey,
+    if (document.getElementById(d2gcRecaptchaVars.elementIdEmail)) {
+        grecaptcha.render(d2gcRecaptchaVars.elementIdEmail, {
+            sitekey: d2gcRecaptchaVars.siteKey,
             callback: correctCaptchaEmail
         });
     }
 
     // Calendar captcha
-    if (document.getElementById(d2gRecaptchaVars.elementIdCalendar)) {
-        grecaptcha.render(d2gRecaptchaVars.elementIdCalendar, {
-            sitekey: d2gRecaptchaVars.siteKey,
+    if (document.getElementById(d2gcRecaptchaVars.elementIdCalendar)) {
+        grecaptcha.render(d2gcRecaptchaVars.elementIdCalendar, {
+            sitekey: d2gcRecaptchaVars.siteKey,
             callback: correctCaptchaCalendar
         });
     }

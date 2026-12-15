@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const saveBtn = document.getElementById("save-simple-rules-btn");
     const jsonOutput = document.getElementById("simple-rules-json-output");
     const anchorDateInput = document.querySelector(".anchor-date-input");
-    const i18n = (typeof d2gBookingRulesData !== "undefined" && d2gBookingRulesData.i18n) ? d2gBookingRulesData.i18n : {};
+    const i18n = (typeof d2gcBookingRulesData !== "undefined" && d2gcBookingRulesData.i18n) ? d2gcBookingRulesData.i18n : {};
 
 
     if (!form || !saveBtn) return;
@@ -412,12 +412,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Async function that uses jQuery $.post with a callback
 async function send_simple_rules() {
-    var dsr = typeof d2gBookingRulesData !== "undefined" ? d2gBookingRulesData : null;
+    var dsr = typeof d2gcBookingRulesData !== "undefined" ? d2gcBookingRulesData : null;
     var i18n = dsr && dsr.i18n ? dsr.i18n : {};
 
 
     if (!dsr || !dsr.ajax || !dsr.ajax.url) {
-        throw new Error(i18n.missing_ajax_url || "d2gBookingRulesData.ajax.url is missing");
+        throw new Error(i18n.missing_ajax_url || "d2gcBookingRulesData.ajax.url is missing");
     }
 
 
@@ -458,7 +458,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const typeSelect = document.getElementById("rule-type-select");
     const rulesContainer = document.getElementById("rules-container");
     const jsonOutput = document.getElementById("rules-json-output");
-    const i18n = (typeof d2gBookingRulesData !== "undefined" && d2gBookingRulesData.i18n) ? d2gBookingRulesData.i18n : {};
+    const i18n = (typeof d2gcBookingRulesData !== "undefined" && d2gcBookingRulesData.i18n) ? d2gcBookingRulesData.i18n : {};
 
 
     if (!addRuleBtn) return;
@@ -763,14 +763,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 jQuery(document).ready(function($){
     $('#save-adv-rules-btn').click(function(){
-        var dsr = typeof d2gBookingRulesData !== "undefined" ? d2gBookingRulesData : null;
+        var dsr = typeof d2gcBookingRulesData !== "undefined" ? d2gcBookingRulesData : null;
         var i18n = dsr && dsr.i18n ? dsr.i18n : {};
         var $btn = $(this);
         var $msg = $('#adv_book_msg');
 
 
         if (!dsr || !dsr.ajax || !dsr.ajax.url) {
-            throw new Error(i18n.missing_ajax_url || "d2gBookingRulesData.ajax.url is missing");
+            throw new Error(i18n.missing_ajax_url || "d2gcBookingRulesData.ajax.url is missing");
         }
 
         if ($btn.prop('disabled')) return; // already saving
@@ -833,7 +833,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const jsonOutput = document.getElementById("vacation-json-output");
     const template = document.getElementById("vacation-item-template");
     const saveBtn = document.getElementById("save-vacation-btn");
-    const i18n = (typeof d2gBookingRulesData !== "undefined" && d2gBookingRulesData.i18n) ? d2gBookingRulesData.i18n : {};
+    const i18n = (typeof d2gcBookingRulesData !== "undefined" && d2gcBookingRulesData.i18n) ? d2gcBookingRulesData.i18n : {};
 
     let periods = [];
     let editingIndex = null;
@@ -930,7 +930,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const msg = document.getElementById("vacation_msg");
         const spinner = saveBtn.querySelector(".spinner-border");
         const label = saveBtn.querySelector(".btn-label");
-        const dsr = typeof d2gBookingRulesData !== "undefined" ? d2gBookingRulesData : null;
+        const dsr = typeof d2gcBookingRulesData !== "undefined" ? d2gcBookingRulesData : null;
 
         const showMsg = (type, text) => {
             if (!msg) return;
@@ -950,7 +950,7 @@ document.addEventListener("DOMContentLoaded", () => {
         saveBtn.addEventListener("click", () => {
             if (saveBtn.disabled) return;
             if (!dsr || !dsr.ajax || !dsr.ajax.url) {
-                showMsg("danger", i18n.missing_ajax_url || "d2gBookingRulesData.ajax.url is missing");
+                showMsg("danger", i18n.missing_ajax_url || "d2gcBookingRulesData.ajax.url is missing");
                 return;
             }
 

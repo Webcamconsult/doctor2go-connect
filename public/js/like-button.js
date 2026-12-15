@@ -6,16 +6,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const postId = this.dataset.postId;
 
             // If the user is logged in, send the like via AJAX
-            if (likeButtonData.nonce) {
-                fetch(likeButtonData.ajax_url, {
+            if (d2gcLikeButtonData.nonce) {
+                fetch(d2gcLikeButtonData.ajax_url, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
                     },
                     body: new URLSearchParams({
-                        action: 'handle_like',
+                        action: 'd2gc_handle_like',
                         post_id: postId,
-                        nonce: likeButtonData.nonce,
+                        nonce: d2gcLikeButtonData.nonce,
                     }),
                 })
                     .then(response => response.json())

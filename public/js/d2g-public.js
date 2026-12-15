@@ -6,7 +6,7 @@ function isEmail(email) {
 
 
 function checkStrength(password) {
-    if (typeof d2gPublicData === 'undefined') {
+    if (typeof d2gcPublicData === 'undefined') {
         return {
             check: 'NOK',
             msg: ''
@@ -16,7 +16,7 @@ function checkStrength(password) {
     if (!password || password.length < 12) {
         return {
             check: 'NOK',
-            msg: d2gPublicData.password.short
+            msg: d2gcPublicData.password.short
         };
     }
 
@@ -28,13 +28,13 @@ function checkStrength(password) {
     if (!hasLower || !hasUpper || !hasNumber || !hasSpecial) {
         return {
             check: 'NOK',
-            msg: d2gPublicData.password.weak
+            msg: d2gcPublicData.password.weak
         };
     }
 
     return {
         check: 'OK',
-        msg: d2gPublicData.password.strong
+        msg: d2gcPublicData.password.strong
     };
 }
 
@@ -90,11 +90,11 @@ function compressImage(file, maxWidth = 1024, quality = 0.7) {
 
 
 // Helper: add dynamic form rows (edu/exp/publications)
-// uses d2gPublicData.str.* keys
+// uses d2gcPublicData.str.* keys
 function add_form_row(type, rowID) {
-    if (typeof d2gPublicData === 'undefined') return;
+    if (typeof d2gcPublicData === 'undefined') return;
 
-    var s = d2gPublicData.str;
+    var s = d2gcPublicData.str;
     var newRowID = parseInt(rowID, 10) + 1;
 
     jQuery('.add_' + type).attr('data-entry-id', newRowID);
@@ -168,7 +168,7 @@ function initTooltips() {
 jQuery(document).ready(function ($) {
 
     // Guard: if localized data is missing, still let basic UI run
-    var d = (typeof d2gPublicData !== 'undefined') ? d2gPublicData : null;
+    var d = (typeof d2gcPublicData !== 'undefined') ? d2gcPublicData : null;
 
     /* =========================================
        GENERAL UI: popups, select2, toggles
@@ -694,42 +694,42 @@ jQuery(document).ready(function ($) {
         var rpass = $('#pass2').val();
         var checker_message = '';
 
-        // These messages still come from d2gRegistrationVars
+        // These messages still come from d2gcRegistrationVars
         $('.myrequired').each(function () {
             if ($(this).val() === "") {
                 checker = true;
-                checker_message = d2gRegistrationVars.msg_required;
+                checker_message = d2gcRegistrationVars.msg_required;
             }
         });
 
         if (pass.length < 8) {
             checker = true;
-            checker_message += ' ' + d2gRegistrationVars.msg_pass_short;
+            checker_message += ' ' + d2gcRegistrationVars.msg_pass_short;
         }
 
         if (pass !== rpass) {
             checker = true;
-            checker_message += ' ' + d2gRegistrationVars.msg_pass_match;
+            checker_message += ' ' + d2gcRegistrationVars.msg_pass_match;
         }
 
         if (isEmail(email) === 'notOK') {
             checker = true;
-            checker_message += ' ' + d2gRegistrationVars.msg_email_invalid;
+            checker_message += ' ' + d2gcRegistrationVars.msg_email_invalid;
         }
 
         if ($('#conf_privacy').is(':not(:checked)')) {
             checker = true;
-            checker_message += ' ' + d2gRegistrationVars.msg_privacy;
+            checker_message += ' ' + d2gcRegistrationVars.msg_privacy;
         }
 
         if ($('#conf_terms').is(':not(:checked)')) {
             checker = true;
-            checker_message += ' ' + d2gRegistrationVars.msg_terms;
+            checker_message += ' ' + d2gcRegistrationVars.msg_terms;
         }
 
         if ($('#conf_disclaimer').is(':not(:checked)')) {
             checker = true;
-            checker_message += ' ' + d2gRegistrationVars.msg_disclaimer;
+            checker_message += ' ' + d2gcRegistrationVars.msg_disclaimer;
         }
 
         if (checker) {
@@ -1242,7 +1242,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const file = this.files && this.files[0] ? this.files[0] : null;
 
             if (file && file.size > 10 * 1024 * 1024) {
-                alert(d2gPublicData.msg.img_to_big);
+                alert(d2gcPublicData.msg.img_to_big);
                 this.value = '';
                 clearPreview(this, preview);
                 return;

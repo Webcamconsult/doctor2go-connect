@@ -198,7 +198,6 @@ class D2GC_Privacy {
 				array( sprintf( /* translators: %s: roles */ __( 'The account was kept because it is not a patient account (role: %s). Delete it under Users if needed.', 'doctor2go-connect' ), implode( ', ', (array) $user->roles ) ) )
 			);
 		}
-		require_once ABSPATH . 'wp-admin/includes/user.php';
 		$deleted = wp_delete_user( $user->ID );
 		return self::done( $deleted, ! $deleted, $deleted ? array( __( 'The patient account has been deleted.', 'doctor2go-connect' ) ) : array( __( 'The patient account could not be deleted.', 'doctor2go-connect' ) ) );
 	}

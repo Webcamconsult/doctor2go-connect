@@ -1,5 +1,4 @@
 <?php
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template, loaded inside a plugin function; the variable names are used by template overrides in themes
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -18,25 +17,25 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @package d2g-connect
  * @since   1.0.0
  */
-global $d2g_profile_data;
-$location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
+global $d2gc_profile_data;
+$d2gc_location_check = $d2gc_profile_data->doctor_meta['locations_to_go'];
 ?>
 <article id="doctor_wrapper_v1" class="doctor_detail_v1 container  doc_details">
 	<div class="mb-3 only_mobile">
 		<div class="top_wrapper_mobile">
 			<header>
 				<h1 class="entry-title"><?php the_title(); ?></h1>
-				<?php if ( $d2g_profile_data->specialties !== false ) { ?>
+				<?php if ( $d2gc_profile_data->specialties !== false ) { ?>
 					<h2 class="specialties mb-3">
-						<?php foreach ( $d2g_profile_data->specialties as $specialty ) { ?>
-							<span><?php echo esc_html( $specialty->name ); ?></span>
+						<?php foreach ( $d2gc_profile_data->specialties as $d2gc_specialty ) { ?>
+							<span><?php echo esc_html( $d2gc_specialty->name ); ?></span>
 						<?php } ?>
 					</h2>
 				<?php } ?>
 			</header>
 			<div class="row mb-3 top_row">
 				<div class="col-sm-3">
-					<figure><img class="feat_pic card" style="width:100%" src="<?php echo esc_html( $d2g_profile_data->feat_pic_square ); ?>" alt="<?php the_title(); ?>"></figure>
+					<figure><img class="feat_pic card" style="width:100%" src="<?php echo esc_url( $d2gc_profile_data->feat_pic_square ); ?>" alt="<?php the_title(); ?>"></figure>
 				</div>
 				<div class="col-sm-9" id="info_top">
 					<div class="entry_content">
@@ -59,10 +58,10 @@ $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 				<div class="entry-wrapper"  id="info">
 					<header class="not_mobile">
 						<h1 class="entry-title"><?php the_title(); ?></h1>
-						<?php if ( $d2g_profile_data->specialties !== false ) { ?>
+						<?php if ( $d2gc_profile_data->specialties !== false ) { ?>
 							<h2 class="specialties">
-								<?php foreach ( $d2g_profile_data->specialties as $specialty ) { ?>
-									<span><?php echo esc_html( $specialty->name ); ?></span>
+								<?php foreach ( $d2gc_profile_data->specialties as $d2gc_specialty ) { ?>
+									<span><?php echo esc_html( $d2gc_specialty->name ); ?></span>
 								<?php } ?>
 							</h2>
 						<?php } ?>
@@ -72,12 +71,12 @@ $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 						<?php do_action( 'd2gc_info_box', 'detail', 'col-2' ); ?>
 					</div>
 					<?php
-					if ( $d2g_profile_data->doctor_meta['walk_in_price'][0] != '' ) {
+					if ( $d2gc_profile_data->doctor_meta['walk_in_price'][0] != '' ) {
 							do_action( 'd2gc_doctor_walkin_form' );
 					}
 					?>
 					<?php
-					if ( $d2g_profile_data->doctor_meta['written_con_price'][0] != '' ) {
+					if ( $d2gc_profile_data->doctor_meta['written_con_price'][0] != '' ) {
 							do_action( 'd2gc_doctor_written_con_form' );
 					}
 					?>
@@ -91,7 +90,7 @@ $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 					<div class="mb-5">
 						<!--ACTION HOOK LOCATIONS-->
 						<?php
-						if ( is_array( $location_check ) && count( $location_check ) > 0 ) {
+						if ( is_array( $d2gc_location_check ) && count( $d2gc_location_check ) > 0 ) {
 							do_action( 'd2gc_doctor_locations' );
 						}
 						?>
@@ -109,13 +108,13 @@ $location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
 	</div>
 </article>
 <?php
-$d2g_physician_schema = function_exists( 'd2gc_get_doctor_physician_schema' ) ? d2gc_get_doctor_physician_schema( $d2g_profile_data ) : false;
-if ( $d2g_physician_schema ) :
+$d2gc_physician_schema = function_exists( 'd2gc_get_doctor_physician_schema' ) ? d2gc_get_doctor_physician_schema( $d2gc_profile_data ) : false;
+if ( $d2gc_physician_schema ) :
     ?>
     <script type="application/ld+json">
         <?php
         echo wp_json_encode(
-            array_merge( array( '@context' => 'https://schema.org' ), $d2g_physician_schema ),
+            array_merge( array( '@context' => 'https://schema.org' ), $d2gc_physician_schema ),
             JSON_UNESCAPED_SLASHES
         );
         ?>

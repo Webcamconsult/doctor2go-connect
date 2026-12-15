@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @package d2g-connect
  */
-class D2G_doc_user_profile {
+class D2GC_Doctor_Profile {
 	public static function init() {
 
 		//
@@ -131,18 +131,14 @@ class D2G_doc_user_profile {
 	}
 
 	/*
-	* This function is called when setting is checked that profile is created locally when user is created localy, this function is not really used and my be removed in future
-	* There for no nonce check, because this is an internal function and not called via ajax
+	* (user_register, only with the setting "Create doctor user and profile locally") Creates the profile of a doctor that
+	* an administrator adds under Users > Add New. The role comes from the new user, which WordPress has created after its
+	* own nonce and permission checks, never from the request.
 	*/
 	public static function d2gc_create_doc_profile_locally( $user_id, $userdata ) {
 
-		if ( isset( $_POST['role'] ) && $_POST['role'] == 'doctor' ) {// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce not required for this internal action.
-			// get user object
-			$u = new WP_User( $user_id );
-
-			// Remove standard role and add new role
-			$u->remove_role( 'subscriber' );
-			$u->add_role( 'doctor' );
+		$user = get_userdata( $user_id );
+		if ( $user && in_array( 'doctor', (array) $user->roles, true ) && current_user_can( 'create_users' ) ) {
 
 			// creates the doctor profile post and sets some meta data (user_id and email)
 			$post = array(
@@ -550,7 +546,6 @@ class D2G_doc_user_profile {
 	public static function d2gc_update_doc() {
 		$nonce = isset($_POST['_wpnonce']) ? sanitize_text_field(wp_unslash($_POST['_wpnonce'])) : ''; if (!$nonce || !wp_verify_nonce($nonce, 'doc-update')) { wp_die('Invalid nonce'); }
 		
-		global $success;
 		$post_data = wp_unslash($_POST);
 		$update_id = isset($post_data['update_id']) ? absint($post_data['update_id']) : 0;
 		if (!$update_id) wp_die('Invalid ID');
@@ -852,4 +847,4 @@ class D2G_doc_user_profile {
 	}
 }
 
-D2G_doc_user_profile::init();
+D2GC_Doctor_Profile::init();

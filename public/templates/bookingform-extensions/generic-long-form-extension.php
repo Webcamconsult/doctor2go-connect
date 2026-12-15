@@ -1,5 +1,4 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template, loaded inside a plugin function; the variable names are used by template overrides in themes
 // Intake fields of the booking form for the long generic intake (medofenic_advice): the same fields and texts as the
 // long generic e-mail advice form (email-advice/generic-medofenic-email-form.php). The ids are the booking ids that
 // doctor2go-booking.js reads; images go through the hidden bookingdermapic fields, PDFs are sent as file_X_base64.
@@ -28,16 +27,16 @@
                     2 => array( 'picture-side.svg', __( 'Close-up photo', 'doctor2go-connect' ) ),
                     3 => array( 'Picture-scaled-up-additional.svg', __( 'Extra photo', 'doctor2go-connect' ) ),
                 );
-                foreach ( $d2gc_photo_uploads as $i => $d2gc_photo ) {
+                foreach ( $d2gc_photo_uploads as $d2gc_i => $d2gc_photo ) {
                     ?>
                     <div class="col-md-4">
                         <div class="mb-3">
                             <img src="<?php echo esc_url( plugins_url( 'images/' . $d2gc_photo[0], dirname( __FILE__ ) ) ); ?>" alt="" class="img-fluid mb-2">
-                            <label for="booking_image_<?php echo esc_attr( $i ); ?>" class="form-label btn btn-outline-primary">
+                            <label for="booking_image_<?php echo esc_attr( $d2gc_i ); ?>" class="form-label btn btn-outline-primary">
                                 <strong><?php echo esc_html( $d2gc_photo[1] ); ?></strong>
                             </label>
-                            <div class="image_placeholder border rounded mb-2 p-2" id="booking_image_placeholder_<?php echo esc_attr( $i ); ?>"></div>
-                            <input class="form-control simple_hide" type="file" name="booking_image_<?php echo esc_attr( $i ); ?>" id="booking_image_<?php echo esc_attr( $i ); ?>" accept="image/*,android/allowCamera">
+                            <div class="image_placeholder border rounded mb-2 p-2" id="booking_image_placeholder_<?php echo esc_attr( $d2gc_i ); ?>"></div>
+                            <input class="form-control simple_hide" type="file" name="booking_image_<?php echo esc_attr( $d2gc_i ); ?>" id="booking_image_<?php echo esc_attr( $d2gc_i ); ?>" accept="image/*,android/allowCamera">
                         </div>
                     </div>
                 <?php } ?>
@@ -50,12 +49,12 @@
             </legend>
             <div class="row mb-3">
                 <?php
-                $file_labels = array( 1 => __( 'Upload file 1', 'doctor2go-connect' ), 2 => __( 'Upload file 2', 'doctor2go-connect' ), 3 => __( 'Upload file 3', 'doctor2go-connect' ) );
-                foreach ( $file_labels as $i => $file_label ) {
+                $d2gc_file_labels = array( 1 => __( 'Upload file 1', 'doctor2go-connect' ), 2 => __( 'Upload file 2', 'doctor2go-connect' ), 3 => __( 'Upload file 3', 'doctor2go-connect' ) );
+                foreach ( $d2gc_file_labels as $d2gc_i => $d2gc_file_label ) {
                     ?>
                     <div class="col-md-4">
-                        <label for="booking_file_<?php echo esc_attr( $i ); ?>" class="form-label"><?php echo esc_html( $file_label ); ?></label>
-                        <input class="form-control" type="file" name="booking_file_<?php echo esc_attr( $i ); ?>" id="booking_file_<?php echo esc_attr( $i ); ?>" accept="application/pdf">
+                        <label for="booking_file_<?php echo esc_attr( $d2gc_i ); ?>" class="form-label"><?php echo esc_html( $d2gc_file_label ); ?></label>
+                        <input class="form-control" type="file" name="booking_file_<?php echo esc_attr( $d2gc_i ); ?>" id="booking_file_<?php echo esc_attr( $d2gc_i ); ?>" accept="application/pdf">
                     </div>
                 <?php } ?>
             </div>

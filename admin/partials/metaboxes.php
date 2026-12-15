@@ -223,7 +223,7 @@ function d2gc_meta_box_availability_cb( $post ) {
 	$today   = wp_date( 'Y-m-d' );
 	$format  = get_option( 'date_format' );
 	$tz      = wp_timezone();
-	$edit    = D2G_doc_user_profile::d2gc_page_url() . '?edit=' . $post->ID;
+	$edit    = D2GC_Doctor_Profile::d2gc_page_url() . '?edit=' . $post->ID;
 	?>
 	<?php if ( d2gc_booking_rules_editor_enabled() ) { ?>
 		<p>
@@ -561,7 +561,7 @@ function d2gc_meta_box_page_type_cb( $post ) {
 		foreach ( $pages as $page ) {
 			$value = strtolower( str_replace( ' ', '_', $page ) );
 			?>
-			<option <?php echo ( $page_meta['d2g_page_identifier'][0] == $value ) ? 'selected' : ''; ?> value="<?php echo esc_html( $value ); ?>"><?php echo esc_html( $page ); ?></option>
+			<option <?php echo ( ( $page_meta['d2g_page_identifier'][0] ?? '' ) == $value ) ? 'selected' : ''; ?> value="<?php echo esc_html( $value ); ?>"><?php echo esc_html( $page ); ?></option>
 		<?php } ?>
 		
 	</select>
@@ -589,7 +589,7 @@ function d2gc_meta_box_email_type_cb( $post ) {
 		foreach ( $emailTypes as $key => $label ) {
 			$value = strtolower( str_replace( ' ', '_', $key ) );
 			?>
-			<option <?php echo ( $page_meta['d2g_email_identifier'][0] == $value ) ? 'selected' : ''; ?> value="<?php echo esc_html( $key ); ?>"><?php echo esc_html( $label ); ?></option>
+			<option <?php echo ( ( $page_meta['d2g_email_identifier'][0] ?? '' ) == $value ) ? 'selected' : ''; ?> value="<?php echo esc_html( $key ); ?>"><?php echo esc_html( $label ); ?></option>
 		<?php } ?>
 		
 	</select>

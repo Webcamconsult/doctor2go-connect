@@ -122,11 +122,11 @@ class D2gConnect_Public {
 
 		if ( get_option( 'd2gc_recaptcha_site_key' ) != '' && get_option( 'd2gc_deactivate_recapctha_script' ) != 1 ) {
 			$recaptcha_site_key = get_option( 'd2gc_recaptcha_site_key' );
-			wp_enqueue_script('google-recaptcha', 'https://www.google.com/recaptcha/api.js?onload=d2gOnloadCallback&render=explicit', array(), $this->version, true );
-			wp_enqueue_script('d2g-recaptcha', plugin_dir_url( __FILE__ ) . 'js/d2g-recaptcha.js', array( 'google-recaptcha' ), '1.0', true);
+			wp_enqueue_script('d2gc-google-recaptcha', 'https://www.google.com/recaptcha/api.js?onload=d2gcOnloadCallback&render=explicit', array(), $this->version, true );
+			wp_enqueue_script('d2gc-recaptcha', plugin_dir_url( __FILE__ ) . 'js/d2g-recaptcha.js', array( 'd2gc-google-recaptcha' ), '1.0', true);
 			wp_localize_script(
-				'd2g-recaptcha',
-				'd2gRecaptchaVars',
+				'd2gc-recaptcha',
+				'd2gcRecaptchaVars',
 				array(
 					'siteKey' => esc_attr( $recaptcha_site_key ),
 					'elementIdRegistration' => 'captcha_registration',
@@ -139,14 +139,14 @@ class D2gConnect_Public {
 		}
 
 		//load doctors
-		wp_enqueue_script( 'd2g-load-doctors', plugin_dir_url( __FILE__ ) . 'js/load-doctors.js', array( 'jquery' ), $this->version . '.' . filemtime( plugin_dir_path( __FILE__ ) . 'js/load-doctors.js' ), true );
+		wp_enqueue_script( 'd2gc-load-doctors', plugin_dir_url( __FILE__ ) . 'js/load-doctors.js', array( 'jquery' ), $this->version . '.' . filemtime( plugin_dir_path( __FILE__ ) . 'js/load-doctors.js' ), true );
 
         //edit booking rules doctors (not when the admin lets doctors do this in doctor2go.online)
 		if ( d2gc_booking_rules_editor_enabled() ) {
 			wp_enqueue_script( 'd2gc-booking-editor', plugin_dir_url( __FILE__ ) . 'js/booking-editor.js', array( 'jquery' ), $this->version, true );
 	        wp_localize_script(
 	            'd2gc-booking-editor',
-	            'd2gBookingRulesData',
+	            'd2gcBookingRulesData',
 	            array(
 
 	                /* AJAX + security */
@@ -167,7 +167,7 @@ class D2gConnect_Public {
 	                    'unavailable'                   => esc_html__( 'Unavailable', 'doctor2go-connect' ),
 	                    'end_time_after_start'          => esc_html__( 'End time must be after the start time.', 'doctor2go-connect' ),
 	                    'time_window_overlap'           => esc_html__( 'This time window overlaps with an existing slot on this day.', 'doctor2go-connect' ),
-	                    'missing_ajax_url'              => esc_html__( 'd2gBookingRulesData.ajax.url is missing', 'doctor2go-connect' ),
+	                    'missing_ajax_url'              => esc_html__( 'd2gcBookingRulesData.ajax.url is missing', 'doctor2go-connect' ),
 	                    'request_failed'                => esc_html__( 'Request failed', 'doctor2go-connect' ),
 	                    'parse_incoming_rules_error'    => esc_html__( 'Could not parse incoming rules data for simple layout:', 'doctor2go-connect' ),
 	                    'parse_existing_rules_error'    => esc_html__( 'Could not parse existing rules:', 'doctor2go-connect' ),
@@ -212,7 +212,7 @@ class D2gConnect_Public {
 		wp_enqueue_script( $this->plugin_name . '-booking', plugin_dir_url( __FILE__ ) . 'js/doctor2go-booking.js', array( 'jquery' ), $this->version . '.' . filemtime( plugin_dir_path( __FILE__ ) . 'js/doctor2go-booking.js' ), true );
 
 		$site_key     = get_option( 'd2gc_recaptcha_site_key' );
-		$d2gAdmin     = new D2G_doc_user_profile();
+		$d2gAdmin     = new D2GC_Doctor_Profile();
 		$currLang     = explode( '_', get_locale() )[0];
 		$only_cal     = false; // keep your original logic here if needed
 		$patient_meta = get_user_meta( get_current_user_id() );
@@ -256,13 +256,13 @@ class D2gConnect_Public {
             ),
         );
 
-		wp_add_inline_script( $this->plugin_name . '-booking', 'const d2gBookingVars = ' . wp_json_encode( $booking_vars ) . ';', 'before' );
+		wp_add_inline_script( $this->plugin_name . '-booking', 'const d2gcBookingVars = ' . wp_json_encode( $booking_vars ) . ';', 'before' );
 
 
 
 		// like button
 		wp_enqueue_script( $this->plugin_name . '-likebtn', plugin_dir_url( __FILE__ ) . 'js/like-button.js', array( 'jquery' ), $this->version, true );
-		wp_localize_script($this->plugin_name . '-likebtn','likeButtonData',
+		wp_localize_script($this->plugin_name . '-likebtn','d2gcLikeButtonData',
 			array(
 				'ajax_url' => admin_url( 'admin-ajax.php' ),
 				'nonce'    => wp_create_nonce( 'like_nonce' )
@@ -275,10 +275,10 @@ class D2gConnect_Public {
 		// custom js needs to come last
         ////////////////////////////////////
 		$current_user = wp_get_current_user();
-		wp_enqueue_script( 'd2g-public', plugin_dir_url( __FILE__ ) . 'js/d2g-public.js', array( 'jquery' ), $this->version . '.' . filemtime( plugin_dir_path( __FILE__ ) . 'js/d2g-public.js' ), true );
+		wp_enqueue_script( 'd2gc-public', plugin_dir_url( __FILE__ ) . 'js/d2g-public.js', array( 'jquery' ), $this->version . '.' . filemtime( plugin_dir_path( __FILE__ ) . 'js/d2g-public.js' ), true );
 		wp_localize_script(
-			'd2g-public',
-			'd2gPublicData',
+			'd2gc-public',
+			'd2gcPublicData',
 			array(
 
 				/* AJAX + security */
@@ -393,7 +393,7 @@ class D2gConnect_Public {
 		add_shortcode( 'd2gc_liked_posts', array( $this->shortcode_loader, 'd2gc_liked_posts' ) );
 		add_shortcode( 'd2gc_patient_portal', array( $this->shortcode_loader, 'd2gc_patient_portal' ) );
 		add_shortcode( 'd2gc_appointment_confirmation', array( $this->shortcode_loader, 'd2gc_appointment_confirmation' ) );
-		add_shortcode( 'doctor_consultancy_tabs', array( $this->shortcode_loader, 'd2gc_single_doctor_consultancy_tabs' ) );
+		add_shortcode( 'd2gc_doctor_consultancy_tabs', array( $this->shortcode_loader, 'd2gc_single_doctor_consultancy_tabs' ) );
 	}
 
 
@@ -410,7 +410,7 @@ class D2gConnect_Public {
 			wp_die( 'Security failed' );
 		}
 
-		global $cssClass;
+		global $d2gc_css_class;
 
 		// Safely get POST variables with defaults
 		$posts_per_page = isset( $_POST['posts_per_page'] ) ? absint( wp_unslash( $_POST['posts_per_page'] ) ) : 10;
@@ -418,7 +418,7 @@ class D2gConnect_Public {
 		$orderby        = isset( $_POST['orderby'] ) ? sanitize_text_field( wp_unslash( $_POST['orderby'] ) ) : '';
 		$order          = isset( $_POST['order'] ) ? sanitize_text_field( wp_unslash( $_POST['order'] ) ) : '';
 		$meta_key       = isset( $_POST['meta_key'] ) ? sanitize_key( wp_unslash( $_POST['meta_key'] ) ) : '';
-		$cssClass       = isset( $_POST['cssClass'] ) ? sanitize_html_class( wp_unslash( $_POST['cssClass'] ) ) : ''; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- global read by the templates and their overrides in themes
+		$d2gc_css_class       = isset( $_POST['cssClass'] ) ? sanitize_html_class( wp_unslash( $_POST['cssClass'] ) ) : '';
 		$specialty      = isset( $_POST['specialty'] ) ? absint( wp_unslash( $_POST['specialty'] ) ) : '';
 		$doctorLanguage = isset( $_POST['doctor-language'] ) ? absint( wp_unslash( $_POST['doctor-language'] ) ) : '';
 		$country        = isset( $_POST['country-origin'] ) ? absint( wp_unslash( $_POST['country-origin'] ) ) : '';
@@ -555,7 +555,7 @@ class D2gConnect_Public {
 		$page           = isset( $_POST['page'] ) ? absint( wp_unslash( $_POST['page'] ) ) : 1;
 		$orderby        = isset( $_POST['orderby'] ) ? sanitize_text_field( wp_unslash( $_POST['orderby'] ) ) : '';
 		$order          = isset( $_POST['order'] ) ? sanitize_text_field( wp_unslash( $_POST['order'] ) ) : '';
-		$cssClass       = isset( $_POST['cssClass'] ) ? sanitize_html_class( wp_unslash( $_POST['cssClass'] ) ) : '';
+		$d2gc_css_class       = isset( $_POST['cssClass'] ) ? sanitize_html_class( wp_unslash( $_POST['cssClass'] ) ) : '';
 		$specialty      = isset( $_POST['specialty'] ) ? absint( wp_unslash( $_POST['specialty'] ) ) : '';
 		$doctorLanguage = isset( $_POST['doctor-language'] ) ? absint( wp_unslash( $_POST['doctor-language'] ) ) : '';
 		$country        = isset( $_POST['country-origin'] ) ? absint( wp_unslash( $_POST['country-origin'] ) ) : '';
@@ -563,7 +563,7 @@ class D2gConnect_Public {
 		$post_id        = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : 0;
 		$consult_type 	= isset( $_POST['consult_type'] ) ? sanitize_text_field( wp_unslash( $_POST['consult_type'] ) ) : '';
 
-		global $cssClass;
+		global $d2gc_css_class;
 
 		$args = array(
 			'post_type'      => 'd2g_doctor',
@@ -682,12 +682,12 @@ class D2gConnect_Public {
 		$wp_lang  = determine_locale();
 		$currLang = explode( '_', $wp_lang )[0];
 
-		$d2gAdmin = new D2G_doc_user_profile();
+		$d2gAdmin = new D2GC_Doctor_Profile();
 		$pageData = $d2gAdmin::d2gc_page_url( $currLang, 'reset_password', true );
 
 		$content  = esc_html__( 'Someone has requested a password reset.', 'doctor2go-connect' ) . "\n\n";
-		$content .= esc_html__( 'Website name: ', 'doctor2go-connect' ) .' '. get_option( 'blogname' ) . "\n";
-		$content .= esc_html__( 'User name: ', 'doctor2go-connect' ) . $user_data->data->user_email . "\n\n";
+		$content .= esc_html__( 'Website name: ', 'doctor2go-connect' ) .' ' . esc_html( get_option( 'blogname' ) ) . "\n";
+		$content .= esc_html__( 'User name: ', 'doctor2go-connect' ) . esc_html( $user_data->data->user_email ) . "\n\n";
 		$content .= esc_html__( 'If this was not intended, simply ignore this e-mail. Nothing will happen. ', 'doctor2go-connect' ) . "\n\n";
 		$content .= esc_html__( 'To reset your password, visit the following address: ', 'doctor2go-connect' ) . "\n";
 		$content .= add_query_arg(
@@ -723,8 +723,8 @@ class D2gConnect_Public {
 		}
 
 		$app_id      = isset( $_POST['app_id'] ) ? sanitize_text_field( wp_unslash( $_POST['app_id'] ) ) : '';
-		$appointment = D2G_booking_wcc_user::d2gc_get_own_appointment( $app_id );
-		$docObj      = $appointment ? ( D2G_booking_wcc_user::d2gc_get_doctor_by_wcc_id( $appointment->user_id )[0] ?? null ) : null;
+		$appointment = D2GC_Booking_User::d2gc_get_own_appointment( $app_id );
+		$docObj      = $appointment ? ( D2GC_Booking_User::d2gc_get_doctor_by_wcc_id( $appointment->user_id )[0] ?? null ) : null;
 		if ( ! $docObj ) {
 			wp_send_json( array( 'message' => 'error' ), 403 );
 		}
@@ -738,7 +738,7 @@ class D2gConnect_Public {
 
 		// people involved: from the logged-in user / the WCC client and the appointment, never from the request
 		$currUser     = wp_get_current_user();
-		$patient_mail = is_user_logged_in() ? $currUser->user_email : D2G_booking_wcc_user::d2gc_get_request_client_email();
+		$patient_mail = is_user_logged_in() ? $currUser->user_email : D2GC_Booking_User::d2gc_get_request_client_email();
 		$patient_name = isset( $_POST['client_name'] ) ? sanitize_text_field( wp_unslash( $_POST['client_name'] ) ) : '';
 		$patient_name = '' !== $patient_name ? $patient_name : $currUser->display_name;
 		$doctor_mail  = sanitize_email( get_post_meta( $docObj->ID, 'd2g_main_email', true ) );
@@ -787,10 +787,10 @@ class D2gConnect_Public {
 		$content = str_replace( '%link%', esc_url( $link ), $content );
 		$content = str_replace( '%from_email%', esc_html( $reply_to ), $content ); // the address of the other person (sender address is the site)
 		$content = str_replace( '%to_email%', esc_html( $to_email ), $content );
-		$content = str_replace( '%bic%', $bic, $content );
-		$content = str_replace( '%iban%', $iban, $content );
-		$content = str_replace( '%app_date%', $app_date, $content );
-		$content = str_replace( '%comment%', $comment, $content );
+		$content = str_replace( '%bic%', esc_html( $bic ), $content );
+		$content = str_replace( '%iban%', esc_html( $iban ), $content );
+		$content = str_replace( '%app_date%', esc_html( $app_date ), $content );
+		$content = str_replace( '%comment%', esc_html( $comment ), $content );
 
 		$content = wpautop( $content );
 
@@ -841,6 +841,11 @@ class D2gConnect_Public {
 			$super_key = (string) get_option( 'd2gc_wcc_token' );
 			$unix_time = time();
 
+			// without a token everybody could calculate the hash
+			if ( '' === $super_key ) {
+				wp_die( esc_html__( 'Login failed', 'doctor2go-connect' ), '', array( 'response' => 403 ) );
+			}
+
 			if ( ! $time || $unix_time - $time > 300000 ) {
 				wp_die( esc_html__( 'The link is not valid anymore', 'doctor2go-connect' ) );
 			}
@@ -864,7 +869,7 @@ class D2gConnect_Public {
 
 				if ( true === $response ) {
 					$currLang = explode( '_', get_locale() )[0];
-					$d2gAdmin = new D2G_doc_user_profile();
+					$d2gAdmin = new D2GC_Doctor_Profile();
 					$pageData = $d2gAdmin::d2gc_page_url( $currLang, 'my_profile', true );
 					wp_safe_redirect( $pageData['url'] );
 					exit;
@@ -877,7 +882,7 @@ class D2gConnect_Public {
 		// Link from doctor2go.online to a page of this site: only a redirect (wp_safe_redirect to own pages),
 		// nothing is changed, so no nonce is needed.
 		if ( $redirect_url && ! $wcc_redirect ) {
-			$d2gAdmin = new D2G_doc_user_profile();
+			$d2gAdmin = new D2GC_Doctor_Profile();
 			$pageData  = $d2gAdmin::d2gc_page_url( $lang, 'login', true );
 			$pageData2 = $d2gAdmin::d2gc_page_url( $lang, $redirect_to, true );
 
@@ -931,7 +936,7 @@ class D2gConnect_Public {
 
 		if ( isset( $post_meta['d2g_page_accessebility'][0] ) && 'protected' === $post_meta['d2g_page_accessebility'][0] && ! is_user_logged_in() ) {
 			$currLang = explode( '_', get_locale() )[0];
-			$d2gAdmin = new D2G_doc_user_profile();
+			$d2gAdmin = new D2GC_Doctor_Profile();
 			$pageData = $d2gAdmin::d2gc_page_url( $currLang, 'login', true );
 			wp_safe_redirect( $pageData['url'] );
 			exit;
@@ -947,7 +952,7 @@ class D2gConnect_Public {
 		}
 
 		$currLang = explode( '_', get_locale() )[0];
-		$d2gAdmin = new D2G_doc_user_profile();
+		$d2gAdmin = new D2GC_Doctor_Profile();
 
 		if ( is_wp_error( $user ) ) {
 
@@ -1067,6 +1072,43 @@ class D2gConnect_Public {
         return ( floor( (float) $price ) == (float) $price ) ? (int) $price : round( (float) $price, 2 );
     }
 
+    /**
+     * A booking rule of the editor (booking-editor.js) with only the known fields. Three kinds of rules: every x weeks
+     * (wdays, week_interval), e.g. the 2nd Monday of the month (week_of_month, wdays) and every x months on a date
+     * (mdays, month_interval).
+     *
+     * @param array $rule
+     * @return array price and currency are null when invalid
+     */
+    public static function d2gc_clean_booking_rule( $rule ) {
+        $currency = strtoupper( (string) ( $rule['currency'] ?? '' ) );
+        $clean    = array(
+            'anchor_date' => is_numeric( $rule['anchor_date'] ?? null ) ? absint( $rule['anchor_date'] ) : null,
+            'start_time'  => sanitize_text_field( $rule['start_time'] ?? '' ),
+            'end_time'    => sanitize_text_field( $rule['end_time'] ?? '' ),
+        );
+
+        if ( isset( $rule['mdays'] ) ) {
+            $clean['mdays']          = absint( $rule['mdays'] );
+            $clean['month_interval'] = absint( $rule['month_interval'] ?? 1 );
+        } elseif ( isset( $rule['week_of_month'] ) ) {
+            $clean['week_of_month'] = (int) $rule['week_of_month']; // -1 = the last one
+            $clean['wdays']         = absint( $rule['wdays'] ?? 0 );
+        } else {
+            $clean['wdays']         = absint( $rule['wdays'] ?? 0 );
+            $clean['week_interval'] = absint( $rule['week_interval'] ?? 1 );
+        }
+
+        $clean['price']    = self::d2gc_clean_rule_price( $rule['price'] ?? null );
+        $clean['currency'] = preg_match( '/^[A-Z]{3}$/', $currency ) ? $currency : null;
+
+        // set by doctor2go.online, kept as it is
+        if ( isset( $rule['questionnaire'] ) && is_scalar( $rule['questionnaire'] ) && '' !== (string) $rule['questionnaire'] ) {
+            $clean['questionnaire'] = sanitize_text_field( (string) $rule['questionnaire'] );
+        }
+        return $clean;
+    }
+
     function d2gc_update_booking_rules() {
         check_ajax_referer( 'send_booking_rules_nonce', 'send_booking_rules_nonce' );
         if ( ! d2gc_booking_rules_editor_enabled() ) {
@@ -1074,7 +1116,6 @@ class D2gConnect_Public {
         }
 
         $wpDocID        = isset( $_POST['wp_doc_id'] ) ? absint( wp_unslash( $_POST['wp_doc_id'] ) ) : 0;
-        $rules_json     = isset( $_POST['simple_rules_json'] ) ? wp_unslash( $_POST['simple_rules_json'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, every field is sanitised after decoding
         $anchor_date    = isset( $_POST['anchor_date'] ) ? sanitize_text_field( wp_unslash( $_POST['anchor_date'] ) ) : '';
         $type           = isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '';
 
@@ -1089,7 +1130,7 @@ class D2gConnect_Public {
             );
         }
 
-        if ( ! D2G_doc_user_profile::d2gc_current_user_can_edit_doctor( $wpDocID ) ) {
+        if ( ! D2GC_Doctor_Profile::d2gc_current_user_can_edit_doctor( $wpDocID ) ) {
             wp_send_json_error(
                 array(
                     'message' => __( 'You are not allowed to edit this profile.', 'doctor2go-connect' ),
@@ -1098,30 +1139,19 @@ class D2gConnect_Public {
             );
         }
 
-        $rules_data = json_decode( $rules_json, true );
-
-        if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $rules_data ) ) {
-            wp_send_json_error(
-                array(
-                    'message' => 'Invalid rules JSON.',
-                    'json_error' => json_last_error_msg(),
-                )
-            );
-        }
-
+        // only the cleaned rules are used from here on, for saving and for the API
+        $rules_data  = isset( $_POST['simple_rules_json'] ) ? map_deep( json_decode( sanitize_textarea_field( wp_unslash( $_POST['simple_rules_json'] ) ), true ), 'sanitize_text_field' ) : null;
         $clean_rules = array();
+
+        if ( ! is_array( $rules_data ) ) {
+            wp_send_json_error( array( 'message' => 'Invalid rules JSON.' ) );
+        }
 
         if ( ! empty( $rules_data['rules'] ) && is_array( $rules_data['rules'] ) ) {
             foreach ( $rules_data['rules'] as $rule ) {
-                $clean_rules[] = array(
-                    'anchor_date'   => isset( $rule['anchor_date'] ) && null !== $rule['anchor_date'] ? absint( $rule['anchor_date'] ) : null,
-                    'start_time'    => isset( $rule['start_time'] ) ? sanitize_text_field( $rule['start_time'] ) : '',
-                    'end_time'      => isset( $rule['end_time'] ) ? sanitize_text_field( $rule['end_time'] ) : '',
-                    'wdays'         => isset( $rule['wdays'] ) ? absint( $rule['wdays'] ) : 0,
-                    'week_interval' => isset( $rule['week_interval'] ) ? absint( $rule['week_interval'] ) : 1,
-                    'price'         => $this->d2gc_clean_rule_price( $rule['price'] ?? null ),
-                    'currency'      => isset( $rule['currency'] ) && preg_match( '/^[A-Z]{3}$/', strtoupper( (string) $rule['currency'] ) ) ? strtoupper( $rule['currency'] ) : null,
-                );
+                if ( is_array( $rule ) ) {
+                    $clean_rules[] = self::d2gc_clean_booking_rule( $rule );
+                }
             }
         }
 
@@ -1165,7 +1195,7 @@ class D2gConnect_Public {
                     'hash'  => $myHash,
                     'type'  => 'user',
                 ),
-                'rules_json'               => $rules_json, // validated as JSON above
+                'rules_json'               => wp_json_encode( array( 'rules' => $clean_rules ) ),
                 'user_id'                  => $docWCC_ID,
                 'is_simple_form'           => false 
             );
@@ -1347,12 +1377,11 @@ class D2gConnect_Public {
         }
 
         $wpDocID = isset( $_POST['wp_doc_id'] ) ? absint( wp_unslash( $_POST['wp_doc_id'] ) ) : 0;
-        if ( ! D2G_doc_user_profile::d2gc_current_user_can_edit_doctor( $wpDocID ) ) {
+        if ( ! D2GC_Doctor_Profile::d2gc_current_user_can_edit_doctor( $wpDocID ) ) {
             wp_send_json_error( array( 'message' => __( 'You are not allowed to edit this profile.', 'doctor2go-connect' ) ), 403 );
         }
 
-        $json    = isset( $_POST['vacation_json'] ) ? wp_unslash( $_POST['vacation_json'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, every value is sanitized in d2gc_clean_vacation_periods()
-        $decoded = json_decode( $json, true );
+        $decoded = isset( $_POST['vacation_json'] ) ? map_deep( json_decode( sanitize_textarea_field( wp_unslash( $_POST['vacation_json'] ) ), true ), 'sanitize_text_field' ) : null;
         $periods = $this->d2gc_clean_vacation_periods( is_array( $decoded ) && isset( $decoded['periods'] ) ? $decoded['periods'] : null );
 
         if ( is_wp_error( $periods ) ) {

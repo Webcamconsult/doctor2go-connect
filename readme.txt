@@ -4,7 +4,7 @@ Tags: online practice, doctors, appointments, telemedicine, booking
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.3
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -166,6 +166,16 @@ Please use the support forum of this plugin on WordPress.org.
 6. Plugin settings in wp-admin.
 
 == Changelog ==
+
+= 1.0.4 =
+* Security: the doctor role is never taken from a registration request, only an administrator can add doctors locally.
+* Security: the login link from doctor2go.online is refused when no organisation API token is set.
+* Security: booking rules and vacation periods are cleaned completely before they are saved and sent.
+* Security: names and comments are escaped in e-mails, links are escaped as URLs.
+* Admin CSS and JS are only loaded on the screens of the plugin.
+* Changed: prefixes for all global variables, script names, JavaScript objects and classes. The shortcode is now [d2gc_user_name], [d2g_user_name] still works. Template overrides in themes keep working.
+* Fixed: monthly booking rules (advanced editor) were saved as weekly rules on the website.
+* Fixed: PHP warnings for new pages, the users list and patients without bookings.
 
 = 1.0.3 =
 * New: sample e-mail templates (`sample-emails.xml`) for import, and links to the admin, doctor and patient manuals on the settings page.

@@ -25,7 +25,7 @@ class D2gConnect_Worker {
             return;
         }
 
-        $profile = new \D2G_ProfileData( get_post( $doctor_id ) );
+        $profile = new \D2GC_Profile_Data( get_post( $doctor_id ) );
         $availabilityDataJson = $profile->d2gc_get_availability_data( $docKey );
 
         if ( ! $availabilityDataJson ) {

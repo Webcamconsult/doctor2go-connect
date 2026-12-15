@@ -56,7 +56,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<tr>
 						<td class="d2gc-mail-pad" style="padding: 0 30px;">
 							<div class="d2gc-mail-body" style="border-top: solid 1px #d9d9d9; padding: 15px 0; color: #444; line-height: 1.6; font-size: 12px; font-family: Arial, sans-serif; word-wrap: break-word; overflow-wrap: break-word;">
-								<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the e-mail itself ?>
+								<?php echo wp_kses( $content, D2GC_Email::allowed_html(), D2GC_Email::allowed_protocols() ); ?>
 							</div>
 						</td>
 					</tr>

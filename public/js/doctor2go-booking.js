@@ -20,7 +20,7 @@
     }
 
     function d2gGetAppointmentManagerUrl(response){
-        var redirectURLBase = d2gBookingVars.appointment_conf_url;
+        var redirectURLBase = d2gcBookingVars.appointment_conf_url;
         // the server keeps the token; the page finds the appointment by the reference
         return redirectURLBase + '?ref=' + encodeURIComponent(response.ref || '');
     }
@@ -63,7 +63,7 @@
             + '    <div class="modal-content">'
             + '      <div class="modal-header">'
             + '        <h5 class="modal-title" id="d2gBookingConfirmationModalLabel">'
-            +              d2gEscapeHtml(d2gBookingVars.i18n.video_consultation_title || 'Video consultation confirmation')
+            +              d2gEscapeHtml(d2gcBookingVars.i18n.video_consultation_title || 'Video consultation confirmation')
             + '        </h5>'
             + '        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>'
             + '      </div>'
@@ -74,7 +74,7 @@
             + '              <div></div>'
             + '              <a href="' + d2gEscapeHtml(data.appointment_manager_url) + '">'
             + '                <span class="d2g-booking-confirmation__badge badge rounded-pill text-primary bg-white px-3 py-2">'
-            +                    d2gEscapeHtml(d2gBookingVars.i18n.your_appointment || 'Your appointment')
+            +                    d2gEscapeHtml(d2gcBookingVars.i18n.your_appointment || 'Your appointment')
             + '                </span>'
             + '              </a>'
             + '            </div>'
@@ -93,8 +93,8 @@
             + '              </div>'
             + '            </div>'
             + '            <div class="d2g-booking-confirmation__text">'
-            + '              <p class="mb-2">' + d2gEscapeHtml(d2gBookingVars.i18n.reservation_success) + '</p>'
-            + '              <p class="mb-0"><a href="' + d2gEscapeHtml(data.appointment_manager_url) + '">' + d2gEscapeHtml(d2gBookingVars.i18n.reservation_link_text) + '</a></p>'
+            + '              <p class="mb-2">' + d2gEscapeHtml(d2gcBookingVars.i18n.reservation_success) + '</p>'
+            + '              <p class="mb-0"><a href="' + d2gEscapeHtml(data.appointment_manager_url) + '">' + d2gEscapeHtml(d2gcBookingVars.i18n.reservation_link_text) + '</a></p>'
             + '            </div>'
             + '          </div>'
             + '        </div>'
@@ -276,7 +276,7 @@
             return;
         }
 
-        var timezone = d2gBookingVars.d2g_timezone && d2gBookingVars.d2g_timezone !== '' ? d2gBookingVars.d2g_timezone : Intl.DateTimeFormat().resolvedOptions().timeZone;
+        var timezone = d2gcBookingVars.d2g_timezone && d2gcBookingVars.d2g_timezone !== '' ? d2gcBookingVars.d2g_timezone : Intl.DateTimeFormat().resolvedOptions().timeZone;
         var docSlots = '';
         var calendarEl = document.getElementById('calendar');
         if( ! calendarEl ){
@@ -289,7 +289,7 @@
                 left: 'title',
                 center: ''
             },
-            initialDate: d2gBookingVars.current_date,
+            initialDate: d2gcBookingVars.current_date,
             navLinks: true,
             navLinkDayClick: function( date, jsEvent ) {
                 jsEvent.preventDefault();
@@ -297,7 +297,7 @@
             },
             moreLinkContent: function(arg){
                 return {
-                    html: '<span class="d2g-availability-label">' + d2gBookingVars.i18n.more_slots_text + '</span>'
+                    html: '<span class="d2g-availability-label">' + d2gcBookingVars.i18n.more_slots_text + '</span>'
                 };
             },
             moreLinkDidMount: function(arg){
@@ -315,7 +315,7 @@
             events: function(fetchInfo, successCallback, failureCallback){
                 var docId = d2gGetDocId();
 
-                if( d2gBookingVars.only_cal === false ){
+                if( d2gcBookingVars.only_cal === false ){
                     var parentElement = document.getElementById('icon_list_' + docId);
                     if( parentElement ){
                         var hasChildWithClass = parentElement.querySelector('.icon-clock') !== null;
@@ -328,7 +328,7 @@
                     return;
                 }
 
-                var ajax_url = d2gBookingVars.ajax_url;
+                var ajax_url = d2gcBookingVars.ajax_url;
 
                 $.ajax({
                     url: ajax_url,
@@ -336,12 +336,12 @@
                     data: {
                         action : 'd2gc_load_availability_data',
                         doc_id : docId,
-                        load_data_nonce : d2gBookingVars.load_data_nonce
+                        load_data_nonce : d2gcBookingVars.load_data_nonce
                     },
                     success: function(response){
                         console.log(response);
 
-                        if( d2gBookingVars.only_cal === false ){
+                        if( d2gcBookingVars.only_cal === false ){
                             if( response.data.walkin_check === true ){
                                 $('.walk_in_button').removeClass('simple_hide');
                             }
@@ -353,7 +353,7 @@
                                 $('body').find('.booking_con').css('display', 'list-item');
                             } else {
                                 $('.fillup_' + docId).each(function(){
-                                    $(this).html(d2gBookingVars.i18n.not_available);
+                                    $(this).html(d2gcBookingVars.i18n.not_available);
                                 });
                             }
 
@@ -364,7 +364,7 @@
                             }
                         }
 
-                        if( d2gBookingVars.in_tabs === true ){
+                        if( d2gcBookingVars.in_tabs === true ){
                             if( response.data.walkin_check === true ){
                                 $('.walk_in_button').removeClass('simple_hide');
                             }
@@ -375,7 +375,7 @@
                                 });
                             } else {
                                 $('.fillup_' + docId).each(function(){
-                                    $(this).html(d2gBookingVars.i18n.not_available);
+                                    $(this).html(d2gcBookingVars.i18n.not_available);
                                 });
                             }
 
@@ -398,7 +398,7 @@
                     }
                 });
             },
-            locale: d2gBookingVars.locale,
+            locale: d2gcBookingVars.locale,
             timeZone: timezone,
             slotDuration: '00:15:00',
             scrollTime: '09:00:00',
@@ -416,14 +416,14 @@
                 var stDate = stDateParts[2] + '/' + stDateParts[1] + '/' + stDateParts[0];
                 var part1Time = part1[1].indexOf('-') !== -1 ? part1[1].split('-')[0] : part1[1].split('+')[0];
                 part1Time = part1Time.slice(0, -3);
-                var niceStart = stDate + ' ' + d2gBookingVars.i18n.at + ' ' + part1Time + ' (' + timezone + ')';
+                var niceStart = stDate + ' ' + d2gcBookingVars.i18n.at + ' ' + part1Time + ' (' + timezone + ')';
 
                 var part2 = info.event.endStr.split('T');
                 var endDateParts = part2[0].split('-');
                 var endDate = endDateParts[2] + '/' + endDateParts[1] + '/' + endDateParts[0];
                 var part2Time = part2[1].indexOf('-') !== -1 ? part2[1].split('-')[0] : part2[1].split('+')[0];
                 part2Time = part2Time.slice(0, -3);
-                var niceEnd = endDate + ' ' + d2gBookingVars.i18n.at + ' ' + part2Time + ' (' + timezone + ')';
+                var niceEnd = endDate + ' ' + d2gcBookingVars.i18n.at + ' ' + part2Time + ' (' + timezone + ')';
 
                 var doc_location = '';
                 var doc_location_id = '';
@@ -431,7 +431,7 @@
                     doc_location = info.event._def.extendedProps.location.location_name + ': ' + info.event._def.extendedProps.location.location_full_adress_url;
                     doc_location_id = info.event._def.extendedProps.location.location_id;
                 } else {
-                    doc_location = d2gBookingVars.i18n.video;
+                    doc_location = d2gcBookingVars.i18n.video;
                 }
 
                 $('#start').html(niceStart);
@@ -482,7 +482,7 @@
                     location_name = info.event._def.extendedProps.location.location_name;
                     partStart = '<span class="physical">';
                 } else {
-                    location_name = d2gBookingVars.i18n.video;
+                    location_name = d2gcBookingVars.i18n.video;
                     partStart = '<span class="online">';
                 }
                 var partEnd = '</span>';
@@ -539,7 +539,7 @@
             }
 
             var checker = false;
-            var ajax_url = d2gBookingVars.ajax_url;
+            var ajax_url = d2gcBookingVars.ajax_url;
             var email = $('#patient_email').val();
             var uname = $('#uname').val();
             var pass = $('#pass1').val();
@@ -561,7 +561,7 @@
                 if ($(this).val() === '') {
                     $(this).css('border', '1px solid #ff5000');
                     checker = true;
-                    checker_message = d2gBookingVars.i18n.fill_required;
+                    checker_message = d2gcBookingVars.i18n.fill_required;
                 }
             });
 
@@ -571,25 +571,25 @@
                 if (el && el.files && el.files[0] && el.files[0].size > 1.5 * 1024 * 1024) {
                     $(el).css('border', '1px solid #ff5000');
                     checker = true;
-                    checker_message += d2gBookingVars.i18n.file_too_large.replace('%s', $('<div>').text(el.files[0].name).html()) + '<br>';
+                    checker_message += d2gcBookingVars.i18n.file_too_large.replace('%s', $('<div>').text(el.files[0].name).html()) + '<br>';
                 }
             });
 
             if (isEmail(email) === 'notOK') {
                 $('#patient_email').css('border-color', '#ff5000');
                 checker = true;
-                checker_message = checker_message + d2gBookingVars.i18n.invalid_email + '<br>';
+                checker_message = checker_message + d2gcBookingVars.i18n.invalid_email + '<br>';
             }
 
             if (!$('#conf_all_vc').is(':checked')) {
                 checker = true;
-                checker_message += d2gBookingVars.i18n.legal_check + '<br>';
+                checker_message += d2gcBookingVars.i18n.legal_check + '<br>';
             }
 
-            if (d2gBookingVars.recaptcha_site_key && d2gBookingVars.recaptcha_site_key !== '') {
+            if (d2gcBookingVars.recaptcha_site_key && d2gcBookingVars.recaptcha_site_key !== '') {
                 if (typeof captchaCodeCalendar === 'undefined' || !captchaCodeCalendar || captchaCodeCalendar.length === 0) {
                     checker = true;
-                    checker_message += d2gBookingVars.i18n.recaptcha_required;
+                    checker_message += d2gcBookingVars.i18n.recaptcha_required;
                 }
             }
 
@@ -651,7 +651,7 @@
                             $btn.prop('disabled', false); // deactivate the button
                             $('#booking_form_wrapper').addClass('simple_hide');
                         } else {
-                            var answer = '<p>' + d2gBookingVars.i18n.error_general + '</p>';
+                            var answer = '<p>' + d2gcBookingVars.i18n.error_general + '</p>';
                             $('#error').html(answer).removeClass('simple_hide');
                             $('#loader_booking').hide();
                             $('#booking_form').removeClass('loading');
@@ -662,14 +662,14 @@
                     }).fail(function () {
                         $('#loader_booking').hide();
                         $('#booking_form').removeClass('loading');
-                        $('#error').html('<p>' + d2gBookingVars.i18n.error_general + '</p>').removeClass('simple_hide');
+                        $('#error').html('<p>' + d2gcBookingVars.i18n.error_general + '</p>').removeClass('simple_hide');
                         $('body').scrollTo('#booking_form_wrapper', { duration: 'slow', offset: -260 });
                     });
                 }).catch(function(err){
                     console.log(err);
                     $('#loader_booking').hide();
                     $('#booking_form').removeClass('loading');
-                    $('#error').html('<p>' + d2gBookingVars.i18n.error_general + '</p>').removeClass('simple_hide');
+                    $('#error').html('<p>' + d2gcBookingVars.i18n.error_general + '</p>').removeClass('simple_hide');
                     $('body').scrollTo('#booking_form_wrapper', { duration: 'slow', offset: -260 });
                 });
             } else {
@@ -682,9 +682,9 @@
     }
 
     // Vacation notice on the doctor profile, shown below the doctor's name.
-    // d2gBookingVars.vacation is only set while a vacation period is active (see d2gc_get_vacation_notice_data()).
+    // d2gcBookingVars.vacation is only set while a vacation period is active (see d2gc_get_vacation_notice_data()).
     function d2gInitHolidayAlert(){
-        var vacation = d2gBookingVars.vacation;
+        var vacation = d2gcBookingVars.vacation;
         if( ! vacation || $('.d2g-vacation-notice-top').length ){
             return;
         }

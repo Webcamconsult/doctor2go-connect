@@ -1,5 +1,4 @@
 <?php
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template, loaded inside a plugin function; the variable names are used by template overrides in themes
 /**
  * Doctor Single Content Template
  *
@@ -18,14 +17,14 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-global $d2g_profile_data;
+global $d2gc_profile_data;
 //
 // patient data
 //
-$patient        = wp_get_current_user();
-$patient_meta   = get_user_meta( $patient->ID );
-$location_check = $d2g_profile_data->doctor_meta['locations_to_go'];
-$post_ID		 = $d2g_profile_data->doctor_profile_ID;
+$d2gc_patient        = wp_get_current_user();
+$d2gc_patient_meta   = get_user_meta( $d2gc_patient->ID );
+$d2gc_location_check = $d2gc_profile_data->doctor_meta['locations_to_go'];
+$post_ID		 = $d2gc_profile_data->doctor_profile_ID;
 
 ?>
 
@@ -38,10 +37,10 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
                     <?php // phone header (above the picture); the desktop header sits next to it in #intro ?>
                         <header class="d-md-none pe-5 mb-3">
                             <h1 class="entry-title text-primary fw-semibold mb-1"><?php the_title(); ?></h1>
-                            <?php if ( $d2g_profile_data->specialties !== false ) { ?>
+                            <?php if ( $d2gc_profile_data->specialties !== false ) { ?>
                                 <h2 class="specialties text-primary fs-6 fw-normal mb-0">
-                                    <?php foreach ($d2g_profile_data->specialties as $specialty){ ?>
-                                        <span><?php echo esc_html($specialty->name); ?></span>
+                                    <?php foreach ($d2gc_profile_data->specialties as $d2gc_specialty){ ?>
+                                        <span><?php echo esc_html($d2gc_specialty->name); ?></span>
                                     <?php } ?>
                                 </h2>
                             <?php } ?>
@@ -50,20 +49,20 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
                         <div class="col-4 col-sm-3">
                             <?php
                             // imgix parameters only when imgix is on; otherwise the square image size
-                            $profile_pic = ( 1 == get_option( 'd2gc_use_imgix' ) )
-                                ? $d2g_profile_data->feat_pic_full . '&w=230&h=230&fit=crop&crop=faces'
-                                : $d2g_profile_data->feat_pic_square;
+                            $d2gc_profile_pic = ( 1 == get_option( 'd2gc_use_imgix' ) )
+                                ? $d2gc_profile_data->feat_pic_full . '&w=230&h=230&fit=crop&crop=faces'
+                                : $d2gc_profile_data->feat_pic_square;
                             ?>
-                            <figure class="mb-0"><img class="profile_pic shadow" src="<?php echo esc_url( $profile_pic ); ?>" alt="<?php the_title_attribute(); ?>"></figure>
+                            <figure class="mb-0"><img class="profile_pic shadow" src="<?php echo esc_url( $d2gc_profile_pic ); ?>" alt="<?php the_title_attribute(); ?>"></figure>
                         </div>
                         <div class="col-8 col-sm-9" id="intro">
                             <div class="inner_wrapper">
                                     <header class="d-none d-md-block pe-5 mb-3">
                                         <h1 class="entry-title text-primary fw-semibold mb-1"><?php the_title(); ?></h1>
-                                        <?php if ( $d2g_profile_data->specialties !== false ) { ?>
+                                        <?php if ( $d2gc_profile_data->specialties !== false ) { ?>
                                             <h2 class="specialties text-primary fs-5 fw-normal mb-0">
-                                                <?php foreach ($d2g_profile_data->specialties as $specialty){ ?>
-                                                    <span><?php echo esc_html($specialty->name); ?></span>
+                                                <?php foreach ($d2gc_profile_data->specialties as $d2gc_specialty){ ?>
+                                                    <span><?php echo esc_html($d2gc_specialty->name); ?></span>
                                                 <?php } ?>
                                             </h2>
                                         <?php } ?>
@@ -106,13 +105,13 @@ $post_ID		 = $d2g_profile_data->doctor_profile_ID;
 	<?php do_action( 'd2gc_back_to_overview' ); ?>
 </article>
 <?php
-$d2g_physician_schema = function_exists( 'd2gc_get_doctor_physician_schema' ) ? d2gc_get_doctor_physician_schema( $d2g_profile_data ) : false;
-if ( $d2g_physician_schema ) :
+$d2gc_physician_schema = function_exists( 'd2gc_get_doctor_physician_schema' ) ? d2gc_get_doctor_physician_schema( $d2gc_profile_data ) : false;
+if ( $d2gc_physician_schema ) :
     ?>
     <script type="application/ld+json">
         <?php
         echo wp_json_encode(
-            array_merge( array( '@context' => 'https://schema.org' ), $d2g_physician_schema ),
+            array_merge( array( '@context' => 'https://schema.org' ), $d2gc_physician_schema ),
             JSON_UNESCAPED_SLASHES
         );
         ?>

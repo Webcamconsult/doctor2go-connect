@@ -2,8 +2,8 @@ jQuery(document).ready(function($){
     $('.more_doctors').click(function(){
         $('body').scrollTo('#end', {duration: 'slow', offset: -200});
         var pageNr = parseInt($(this).attr('data-page'));
-        var ajax_url = myShortcodeData.ajax_url;
-        var maxPage = myShortcodeData.maxPage;
+        var ajax_url = d2gcListingData.ajax_url;
+        var maxPage = d2gcListingData.maxPage;
 
         var intake_val = 0;
 
@@ -19,13 +19,13 @@ jQuery(document).ready(function($){
 
         var data = {
             'action'                    : 'd2gc_doctor_call',
-            'template'                  : myShortcodeData.template,
+            'template'                  : d2gcListingData.template,
             'page'                      : pageNr,
             'cssClass'					: $('#cssClass').val(),
             'orderby'					: $('#orderby').val(),
             'order'						: $('#order').val(),
             'meta_key'					: $('#meta_key').val(),
-            'posts_per_page'            : myShortcodeData.posts_per_page,
+            'posts_per_page'            : d2gcListingData.posts_per_page,
             'specialty'                 : $('#specialty_filter').val(),
             'doctor-language'           : $('#language_filter').val(),
             'country-origin'            : $('#country_filter').val(),
@@ -33,7 +33,7 @@ jQuery(document).ready(function($){
             'use_ai_info'               : $('#use_ai_info').val(),
             'intake'                    : intake_val,
             'sub_title'                 : subtitle_val,
-            '_wpnonce'   				: myShortcodeData._wpnonce,  // Inline nonce
+            '_wpnonce'   				: d2gcListingData._wpnonce,  // Inline nonce
             
         };
         
@@ -76,7 +76,7 @@ jQuery(document).ready(function($){
         $('#doctor_wrapper').fadeOut();
         $('#search_error').css('display', 'none');
 
-        if ( myShortcodeDataFilters.standalone_checker == 'false' ) { 
+        if ( d2gcFilterData.standalone_checker == 'false' ) { 
 
             var currentUrl = window.location.href;
             var url = new URL(currentUrl);
@@ -121,7 +121,7 @@ jQuery(document).ready(function($){
 
         
 
-        var ajax_url = myShortcodeDataFilters.ajax_url;
+        var ajax_url = d2gcFilterData.ajax_url;
         var data = {
             'action'                    : 'd2gc_doctor_call',
             'specialty'                 : $('#specialty_filter').val(),
@@ -143,20 +143,20 @@ jQuery(document).ready(function($){
             'cssClass'					: $('#cssClass').val(),
             'my_action'                 : 'filter',
             'resp'						: 'default',
-            '_wpnonce'   				: myShortcodeDataFilters._wpnonce,  // Inline nonce
+            '_wpnonce'   				: d2gcFilterData._wpnonce,  // Inline nonce
         };
 
         console.log('Filter data:', data);
 
 
-        if ( myShortcodeDataFilters.standalone_checker == 'false' ) {
+        if ( d2gcFilterData.standalone_checker == 'false' ) {
             //
             // since 2.8 ajaxurl is always defined in the admin header and points to admin-ajax.php
             jQuery.post(ajax_url, data, function(response) {
                 $('#doctor_filter_wrapper').css('opacity', '1');
                 //console.log('res:' + response);
                 if(response == 0){
-                    response = myShortcodeDataFilters.str_no_doctors_found;
+                    response = d2gcFilterData.str_no_doctors_found;
                 }
                 $('#doctor_wrapper_outer').removeClass('loading_doctors');
                 $('#doctor_wrapper').html(response);
@@ -180,7 +180,7 @@ jQuery(document).ready(function($){
             if (totalDoctors > 0) {
                 $('#search_submit').css('display', 'inline-block');
             } else {
-                $('#search_error').css('display', 'block').html(myShortcodeDataFilters.str_no_doctors_found);
+                $('#search_error').css('display', 'block').html(d2gcFilterData.str_no_doctors_found);
             }
 
             if (totalDoctors <= postsPerPage) {

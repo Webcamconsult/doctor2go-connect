@@ -71,7 +71,7 @@ class D2gConnect {
 	public function __construct() {
 
 		$this->plugin_name = 'doctor2go-connect';
-		$this->version     = '1.0.3';
+		$this->version     = '1.0.4';
 
 		$this->load_dependencies();
 		$this->define_admin_hooks();
@@ -284,8 +284,8 @@ class D2gConnect {
 		
 
 		// ajax function for handling liked posts
-		$this->loader->add_action( 'wp_ajax_handle_like', $plugin_public, 'd2gc_handle_like' );
-		$this->loader->add_action( 'wp_ajax_nopriv_handle_like', $plugin_public, 'd2gc_handle_like' );
+		$this->loader->add_action( 'wp_ajax_d2gc_handle_like', $plugin_public, 'd2gc_handle_like' );
+		$this->loader->add_action( 'wp_ajax_nopriv_d2gc_handle_like', $plugin_public, 'd2gc_handle_like' );
 
 		// send d2gc email
 		$this->loader->add_action( 'wp_ajax_d2gc_send_ajax_d2g_email', $plugin_public, 'd2gc_send_ajax_d2g_email' );

@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @package d2g-connect
  */
-class D2G_booking_wcc_user {
+class D2GC_Booking_User {
 	public static function init() {
 
 		// create appointment with intake form
@@ -777,7 +777,7 @@ class D2G_booking_wcc_user {
 		$superKey = get_option( 'd2gc_wcc_token' );
 		$myHash   = hash( 'sha256', $unixTime . '_' . $docKey . '_' . $superKey );
 
-		$d2gAdmin         = new D2G_doc_user_profile();
+		$d2gAdmin         = new D2GC_Doctor_Profile();
 		$currLang         = explode( '_', get_locale() )[0];
 		$confirmation_url = $d2gAdmin::d2gc_page_url( $currLang, 'email_advice_confirmation', false );
 
@@ -945,11 +945,11 @@ class D2G_booking_wcc_user {
 
 		if ( $currUser->ID != 0 ) {
 			// update the list of client tokens from organisations
-			$ids               = maybe_unserialize( get_user_meta( $currUser->ID )['ids'][0] );
+			$ids               = array_filter( (array) get_user_meta( $currUser->ID, 'ids', true ) );
 			$ids[ $docOrgKey ] = $client->_id;
 			update_user_meta( $currUser->ID, 'ids', $ids );
 
-			$tokens               = maybe_unserialize( get_user_meta( $currUser->ID )['tokens'][0] );
+			$tokens               = array_filter( (array) get_user_meta( $currUser->ID, 'tokens', true ) );
 			$tokens[ $docOrgKey ] = $client->authentication_token;
 			update_user_meta( $currUser->ID, 'tokens', $tokens );
 		}
@@ -1048,4 +1048,4 @@ class D2G_booking_wcc_user {
 	}
 }
 
-D2G_booking_wcc_user::init();
+D2GC_Booking_User::init();

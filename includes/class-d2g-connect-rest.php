@@ -269,7 +269,7 @@ class D2GC_Rest {
 		}
 
 		$user_key = (string) self::get_payload( $request )['user_key'];
-		$docs     = D2G_doc_user_profile::d2gc_get_doctors_by_wcc_id( $request->get_param( 'wcc_user_id' ) );
+		$docs     = D2GC_Doctor_Profile::d2gc_get_doctors_by_wcc_id( $request->get_param( 'wcc_user_id' ) );
 		foreach ( $docs as $doc ) {
 			if ( hash_equals( (string) get_post_meta( $doc->ID, 'user_key', true ), $user_key ) ) {
 				return true;
@@ -300,14 +300,14 @@ class D2GC_Rest {
 	}
 
 	/**
-	 * Creates or updates the doctor (see D2G_doc_user_profile::d2gc_sync_doctor_from_wcc()).
+	 * Creates or updates the doctor (see D2GC_Doctor_Profile::d2gc_sync_doctor_from_wcc()).
 	 *
 	 * @param WP_REST_Request $request
 	 * @return WP_REST_Response
 	 */
 	public static function doctor_sync( $request ) {
 		try {
-			$result = D2G_doc_user_profile::d2gc_sync_doctor_from_wcc( self::get_payload( $request ) );
+			$result = D2GC_Doctor_Profile::d2gc_sync_doctor_from_wcc( self::get_payload( $request ) );
 		} catch ( Throwable $e ) {
 			$result = new WP_Error( 'd2gc_exception', $e->getMessage() . ' (' . basename( $e->getFile() ) . ':' . $e->getLine() . ')', array( 'status' => 500 ) );
 		}
@@ -346,7 +346,7 @@ class D2GC_Rest {
 	public static function set_doctor_status( $request ) {
 		$wcc_user_id = (string) $request->get_param( 'wcc_user_id' );
 		$status      = self::get_payload( $request )['status'] ?? '';
-		$docs        = D2G_doc_user_profile::d2gc_get_doctors_by_wcc_id( $wcc_user_id );
+		$docs        = D2GC_Doctor_Profile::d2gc_get_doctors_by_wcc_id( $wcc_user_id );
 
 		if ( ! in_array( $status, array( 'publish', 'draft' ), true ) ) {
 			return new WP_REST_Response(
@@ -385,7 +385,7 @@ class D2GC_Rest {
 	 * @return WP_REST_Response the status of all translations, 404 if there is no doctor with this id
 	 */
 	private static function get_status_response( $wcc_user_id ) {
-		$docs = D2G_doc_user_profile::d2gc_get_doctors_by_wcc_id( $wcc_user_id );
+		$docs = D2GC_Doctor_Profile::d2gc_get_doctors_by_wcc_id( $wcc_user_id );
 
 		if ( ! $docs ) {
 			$response = new WP_REST_Response(

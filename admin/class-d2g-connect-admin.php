@@ -61,17 +61,10 @@ class D2gConnect_Admin {
 	 */
 	public function d2gc_enqueue_styles() {
 
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in D2gConnect_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The D2gConnect_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
+		if ( ! $this->d2gc_is_plugin_screen() ) {
+			return;
+		}
+
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/d2g-connect-admin.css', array(), $this->version, 'all' );
 		wp_enqueue_style( $this->plugin_name . '-grid', plugin_dir_url( __FILE__ ) . 'css/d2g-grid.css', array(), $this->version, 'all' );
 		wp_enqueue_style( $this->plugin_name . '-fontello', plugin_dir_url( __FILE__ ) . 'fonts/fontello/css/fontello.css', array(), $this->version, 'all' );
@@ -80,6 +73,30 @@ class D2gConnect_Admin {
 		if ( $this->d2gc_is_doctor_edit_screen() ) {
 			wp_enqueue_style( $this->plugin_name . '-select', plugins_url( 'public/css/select2.min.css', __DIR__ ), array(), $this->version, 'all' );
 		}
+	}
+
+	/**
+	 * The CSS and JS of the plugin are only loaded on its own admin screens: the pages of the Doctor2Go Connect menu, the
+	 * doctors (with their filters) and the e-mail templates.
+	 *
+	 * @return bool
+	 */
+	private function d2gc_is_plugin_screen() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen ) {
+			return false;
+		}
+		if ( in_array( $screen->post_type, array( 'd2g_doctor', 'd2g_emails' ), true ) ) {
+			return true;
+		}
+		$pages = array(
+			'd2g-connect-admin-display',
+			'd2g-connect-inline-widgets',
+			D2GC_Leads_Admin::PAGE,
+			D2GC_Client_Refs_Admin::PAGE,
+			D2GC_Client_Refs_Admin::LOG_PAGE,
+		);
+		return in_array( $GLOBALS['plugin_page'] ?? '', $pages, true );
 	}
 
 	/**
@@ -97,24 +114,17 @@ class D2gConnect_Admin {
 	 */
 	public function d2gc_enqueue_scripts() {
 
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in Webcamconsult_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The Webcamconsult_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
+		if ( ! $this->d2gc_is_plugin_screen() ) {
+			return;
+		}
+
 		$deps = array( 'jquery' );
 		if ( $this->d2gc_is_doctor_edit_screen() ) {
 			wp_register_script( $this->plugin_name . '-select', plugins_url( 'public/js/select2.full.min.js', __DIR__ ), array( 'jquery' ), $this->version, false );
 			$deps[] = $this->plugin_name . '-select';
 		}
 		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/d2g-connect-admin.js', $deps, $this->version, false );
-		wp_localize_script( $this->plugin_name, 'myStrData', [
+		wp_localize_script( $this->plugin_name, 'd2gcAdminData', [
 			'str_start' 				=> esc_html__( 'start date', 'doctor2go-connect' ),
 			'str_end' 					=> esc_html__( 'end date', 'doctor2go-connect' ),
 			'str_study_area' 			=> esc_html__( 'study area', 'doctor2go-connect' ),
@@ -726,11 +736,11 @@ class D2gConnect_Admin {
 
 		switch ( $column_name ) {
 			case 'wcc_user_id':
-				return $user_meta['wcc_user_id'][0];
+				return esc_html( $user_meta['wcc_user_id'][0] ?? '' );
 			case 'user_key':
-				return $user_meta['user_key'][0];
+				return esc_html( $user_meta['user_key'][0] ?? '' );
 			case 'organisation_key':
-				return $user_meta['organisation_key'][0];
+				return esc_html( $user_meta['organisation_key'][0] ?? '' );
 			default:
 		}
 		return $val;
@@ -964,7 +974,7 @@ class D2gConnect_Admin {
 		if ( in_array( get_post_type( $post_id ), $included_cpts ) ) {
 
 			// the profile editor in the language of this post (not of the current request, e.g. a REST call from WCC)
-			$new_url = D2G_doc_user_profile::d2gc_page_url( (string) D2GC_Translations::get_post_language( $post_id ) );
+			$new_url = D2GC_Doctor_Profile::d2gc_page_url( (string) D2GC_Translations::get_post_language( $post_id ) );
 
 			update_post_meta( $post_id, 'd2g_edit_url', '<a target="_blank" href="' . $new_url . '?edit=' . $post_id . '">edit</a>' );
 
