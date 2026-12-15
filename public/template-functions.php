@@ -2275,9 +2275,9 @@ function d2gc_load_availability_data() {
 
 	$doc_id = isset( $_POST['doc_id'] ) ? absint( wp_unslash( $_POST['doc_id'] ) ) : 0;
 
-	if ( ! $doc_id ) {
+	// only doctors that visitors can see (and the own draft of a doctor or editor)
+	if ( d2gc_name( 'doctor' ) !== get_post_type( $doc_id ) || ( 'publish' !== get_post_status( $doc_id ) && ! D2GC_Doctor_Profile::d2gc_current_user_can_edit_doctor( $doc_id ) ) ) {
 		wp_send_json_error( array( 'message' => 'Invalid doctor ID' ) );
-		wp_die();
 	}
 
 	$profileClass         = new D2GC_Profile_Data( $doc_id );
