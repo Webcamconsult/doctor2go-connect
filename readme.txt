@@ -131,6 +131,8 @@ The following libraries are bundled, all under GPL-compatible licenses. They run
 * Select2 4.2.0 (MIT): [https://select2.org](https://select2.org)
 * jQuery ScrollTo 2.1.3 (MIT): [https://github.com/flesler/jquery.scrollTo](https://github.com/flesler/jquery.scrollTo)
 
+The icon font (`public/fonts/d2gc-custom-font`) and the images in this plugin are own designs of the plugin authors, released under the GPLv2 or later like the plugin itself. The font file was generated with the IcoMoon app.
+
 == Frequently Asked Questions ==
 
 = Do I need a doctor2go.online account? =
@@ -175,6 +177,7 @@ Please use the support forum of this plugin on WordPress.org.
 * Changed: the settings page no longer hides notices of WordPress and other plugins.
 * Fixed: the doctors in wp-admin can be sorted by first and last name.
 * Removed: the icon font in wp-admin (WordPress' own icons are used) and inline scripts. The readable Bootstrap stylesheet is included.
+* Changed: new placeholder picture for doctors without a photo.
 
 = 1.0.4 =
 * Security: the doctor role is never taken from a registration request, only an administrator can add doctors locally.
