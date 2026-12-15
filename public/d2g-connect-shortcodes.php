@@ -2542,7 +2542,7 @@ class D2gConnect_Shortcodes {
 		// patient / user data
 		$currUser  = wp_get_current_user();
 		$user_meta = get_user_meta( $currUser->ID );
-		$tokensAssArray  = array_filter( (array) maybe_unserialize( $user_meta['tokens'][0] ?? '' ) );
+		$tokensAssArray  = array_filter( (array) maybe_unserialize( $user_meta[ d2gc_name( 'tokens' ) ][0] ?? '' ) );
         
 		$tokensSimpleArr = array();
 		foreach ( $tokensAssArray as $token ) {
@@ -2653,9 +2653,9 @@ class D2gConnect_Shortcodes {
 		$currUser        = wp_get_current_user();
 		$user_meta       = get_user_meta( $currUser->ID );
 		// same fallback as the confirmation page: an empty time zone would crash the date display
-		$timezone        = ( $user_meta['p_timezone'][0] ?? '' ) ?: ( d2gc_get_user_timezone() ?: 'Europe/Amsterdam' );
-		$tokensCheck     = $user_meta['tokens'][0] ?? '';
-		$tokensAssArray  = array_filter( (array) maybe_unserialize( $user_meta['tokens'][0] ?? '' ) );
+		$timezone        = ( $user_meta[ d2gc_name( 'p_timezone' ) ][0] ?? '' ) ?: ( d2gc_get_user_timezone() ?: 'Europe/Amsterdam' );
+		$tokensCheck     = $user_meta[ d2gc_name( 'tokens' ) ][0] ?? '';
+		$tokensAssArray  = array_filter( (array) maybe_unserialize( $user_meta[ d2gc_name( 'tokens' ) ][0] ?? '' ) );
 		$tokensSimpleArr = array();
 		foreach ( $tokensAssArray as $token ) {
 			$tokensSimpleArr[] = $token;
@@ -2831,6 +2831,10 @@ class D2gConnect_Shortcodes {
 				if ( 'p_bday' === $key ) {
 					$value = preg_match( '/^\d{4}-\d{2}/', $value ) ? substr( $value, 0, 7 ) : '';
 				}
+				// the plugin's own fields: p_tel is stored as d2gc_p_tel. First / last name and fields added with the filter keep their name.
+				if ( in_array( $key, array( 'p_tel', 'p_gender', 'p_timezone', 'p_bday', 'conf_terms' ), true ) ) {
+					$key = d2gc_name( $key );
+				}
 				update_user_meta( $user_id, $key, $value );
 			}
 		}
@@ -2933,22 +2937,22 @@ class D2gConnect_Shortcodes {
 
                     <div class="mb-3">
                         <label for="p_tel" class="form-label"><?php echo esc_html__( 'Phone', 'doctor2go-connect' ); ?></label>
-                        <input type="text" name="meta[p_tel]" id="p_tel" class="form-control" required value="<?php echo isset( $user_meta['p_tel'][0] ) ? esc_attr( $user_meta['p_tel'][0] ) : ''; ?>">
+                        <input type="text" name="meta[p_tel]" id="p_tel" class="form-control" required value="<?php echo isset( $user_meta[ d2gc_name( 'p_tel' ) ][0] ) ? esc_attr( $user_meta[ d2gc_name( 'p_tel' ) ][0] ) : ''; ?>">
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label" for="p_bday"><?php echo esc_html__( 'Date of Birth: month/year  ', 'doctor2go-connect' ); ?></label>
                         <?php // month/year like the booking forms; older accounts may still have a full date stored ?>
-                        <input class="form-control" type="month" name="meta[p_bday]" id="p_bday" value="<?php echo isset( $user_meta['p_bday'][0] ) ? esc_attr( substr( $user_meta['p_bday'][0], 0, 7 ) ) : ''; ?>" placeholder="<?php echo esc_attr__( 'Select your date of birth', 'doctor2go-connect' ); ?>">
+                        <input class="form-control" type="month" name="meta[p_bday]" id="p_bday" value="<?php echo isset( $user_meta[ d2gc_name( 'p_bday' ) ][0] ) ? esc_attr( substr( $user_meta[ d2gc_name( 'p_bday' ) ][0], 0, 7 ) ) : ''; ?>" placeholder="<?php echo esc_attr__( 'Select your date of birth', 'doctor2go-connect' ); ?>">
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label" for="p_gender"><?php echo esc_html__( 'Gender', 'doctor2go-connect' ); ?></label>
                         <select name="meta[p_gender]" id="p_gender" class="form-select">
-                            <option <?php selected( isset( $user_meta['p_gender'][0] ) ? $user_meta['p_gender'][0] : '', '0' ); ?> value="0"><?php echo esc_html__( 'make a choice', 'doctor2go-connect' ); ?></option>
-                            <option <?php selected( isset( $user_meta['p_gender'][0] ) ? $user_meta['p_gender'][0] : '', 'male' ); ?> value="male"><?php echo esc_html__( 'male', 'doctor2go-connect' ); ?></option>
-                            <option <?php selected( isset( $user_meta['p_gender'][0] ) ? $user_meta['p_gender'][0] : '', 'female' ); ?> value="female"><?php echo esc_html__( 'female', 'doctor2go-connect' ); ?></option>
-                            <option <?php selected( isset( $user_meta['p_gender'][0] ) ? $user_meta['p_gender'][0] : '', 'other' ); ?> value="other"><?php echo esc_html__( 'other', 'doctor2go-connect' ); ?></option>
+                            <option <?php selected( isset( $user_meta[ d2gc_name( 'p_gender' ) ][0] ) ? $user_meta[ d2gc_name( 'p_gender' ) ][0] : '', '0' ); ?> value="0"><?php echo esc_html__( 'make a choice', 'doctor2go-connect' ); ?></option>
+                            <option <?php selected( isset( $user_meta[ d2gc_name( 'p_gender' ) ][0] ) ? $user_meta[ d2gc_name( 'p_gender' ) ][0] : '', 'male' ); ?> value="male"><?php echo esc_html__( 'male', 'doctor2go-connect' ); ?></option>
+                            <option <?php selected( isset( $user_meta[ d2gc_name( 'p_gender' ) ][0] ) ? $user_meta[ d2gc_name( 'p_gender' ) ][0] : '', 'female' ); ?> value="female"><?php echo esc_html__( 'female', 'doctor2go-connect' ); ?></option>
+                            <option <?php selected( isset( $user_meta[ d2gc_name( 'p_gender' ) ][0] ) ? $user_meta[ d2gc_name( 'p_gender' ) ][0] : '', 'other' ); ?> value="other"><?php echo esc_html__( 'other', 'doctor2go-connect' ); ?></option>
                         </select>
                     </div>
 
@@ -2959,7 +2963,7 @@ class D2gConnect_Shortcodes {
                             <?php foreach ( $timezones as $group => $zones ) { ?>
                                 <optgroup label="<?php echo esc_attr( $group ); ?>">
                                     <?php foreach ( $zones as $key => $name ) { ?>
-                                        <option <?php selected( isset( $user_meta['p_timezone'][0] ) ? $user_meta['p_timezone'][0] : '', $key ); ?> value="<?php echo esc_attr( $key ); ?>">
+                                        <option <?php selected( isset( $user_meta[ d2gc_name( 'p_timezone' ) ][0] ) ? $user_meta[ d2gc_name( 'p_timezone' ) ][0] : '', $key ); ?> value="<?php echo esc_attr( $key ); ?>">
                                             <?php echo esc_html( $name ); ?>
                                         </option>
                                     <?php } ?>
@@ -3077,8 +3081,8 @@ class D2gConnect_Shortcodes {
 		// get client info from WP DB
 		$currUser       = wp_get_current_user();
 		$user_meta      = get_user_meta( $currUser->ID );
-		$tokensCheck    = $user_meta['tokens'][0] ?? '';
-		$tokensAssArray = array_filter( (array) maybe_unserialize( $user_meta['tokens'][0] ?? '' ) );
+		$tokensCheck    = $user_meta[ d2gc_name( 'tokens' ) ][0] ?? '';
+		$tokensAssArray = array_filter( (array) maybe_unserialize( $user_meta[ d2gc_name( 'tokens' ) ][0] ?? '' ) );
 		$orgsArray      = array();
 		foreach ( $tokensAssArray as $org => $token ) {
 			$orgsArray[] = $org;

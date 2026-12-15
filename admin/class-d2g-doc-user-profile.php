@@ -298,9 +298,9 @@ class D2GC_Doctor_Profile {
 				return $user_id;
 			}
 
-			update_user_meta( $user_id, 'wcc_user_id', $user_data['user_id'] );
-			update_user_meta( $user_id, 'user_key', $user_data['user_key'] ?? '' );
-			update_user_meta( $user_id, 'organisation_key', $user_data['organisation_key'] ?? '' );
+			update_user_meta( $user_id, d2gc_name( 'wcc_user_id' ), $user_data['user_id'] );
+			update_user_meta( $user_id, d2gc_name( 'user_key' ), $user_data['user_key'] ?? '' );
+			update_user_meta( $user_id, d2gc_name( 'organisation_key' ), $user_data['organisation_key'] ?? '' );
 
 			$doc_id = self::d2gc_create_doc_profile( $user_data, self::d2gc_set_doc_meta( $user_id, $user_data ), $user_id );
 			foreach ( $meta as $key => $value ) {
@@ -537,7 +537,7 @@ class D2GC_Doctor_Profile {
 		if ( count( $update ) > 1 ) {
 			wp_update_user( $update );
 		}
-		update_user_meta( $user_id, 'user_key', $user_data['user_key'] ?? get_user_meta( $user_id, 'user_key', true ) );
+		update_user_meta( $user_id, d2gc_name( 'user_key' ), $user_data['user_key'] ?? get_user_meta( $user_id, d2gc_name( 'user_key' ), true ) );
 	}
 
 	/**

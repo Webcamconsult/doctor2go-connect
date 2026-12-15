@@ -93,7 +93,7 @@ if (is_user_logged_in()) {
                         <div class="col-sm-4">
                             <div>
                                 <label class="form-label" for="option_bday"><?php echo esc_html__( 'Date of Birth: month/year  ', 'doctor2go-connect' ); ?></label>
-                                <input class="form-control" type="month" name="option_bday" id="option_bday" value="<?php echo esc_attr( ( $d2gc_user_meta['p_bday'][0] ?? '' ) ); ?>" placeholder="<?php echo esc_attr__( 'Select your date of birth', 'doctor2go-connect' ); ?>">
+                                <input class="form-control" type="month" name="option_bday" id="option_bday" value="<?php echo esc_attr( ( $d2gc_user_meta[ d2gc_name( 'p_bday' ) ][0] ?? '' ) ); ?>" placeholder="<?php echo esc_attr__( 'Select your date of birth', 'doctor2go-connect' ); ?>">
                                 
                             </div>
                         </div>
@@ -101,10 +101,10 @@ if (is_user_logged_in()) {
                             <div>
                                 <label class="form-label" for="written_optie_aanhef"><?php echo esc_html__( 'Gender', 'doctor2go-connect' ); ?></label>
                                 <select name="optie_aanhef" class="form-select" id="written_optie_aanhef">
-                                    <option <?php echo ( '0' == ( $d2gc_user_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="0"><?php echo esc_html__( 'make a choice', 'doctor2go-connect' ); ?></option>
-                                    <option <?php echo ( 'male' == ( $d2gc_user_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr__( 'male', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'male', 'doctor2go-connect' ); ?></option>
-                                    <option <?php echo ( 'female' == ( $d2gc_user_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr__( 'female', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'female', 'doctor2go-connect' ); ?></option>
-                                    <option <?php echo ( 'other' == ( $d2gc_user_meta['p_gender'][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr__( 'other', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'other', 'doctor2go-connect' ); ?></option>
+                                    <option <?php echo ( '0' == ( $d2gc_user_meta[ d2gc_name( 'p_gender' ) ][0] ?? '' ) ) ? 'selected' : ''; ?> value="0"><?php echo esc_html__( 'make a choice', 'doctor2go-connect' ); ?></option>
+                                    <option <?php echo ( 'male' == ( $d2gc_user_meta[ d2gc_name( 'p_gender' ) ][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr__( 'male', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'male', 'doctor2go-connect' ); ?></option>
+                                    <option <?php echo ( 'female' == ( $d2gc_user_meta[ d2gc_name( 'p_gender' ) ][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr__( 'female', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'female', 'doctor2go-connect' ); ?></option>
+                                    <option <?php echo ( 'other' == ( $d2gc_user_meta[ d2gc_name( 'p_gender' ) ][0] ?? '' ) ) ? 'selected' : ''; ?> value="<?php echo esc_attr__( 'other', 'doctor2go-connect' ); ?>"><?php echo esc_html__( 'other', 'doctor2go-connect' ); ?></option>
                                 </select>
                             </div>
                         </div>

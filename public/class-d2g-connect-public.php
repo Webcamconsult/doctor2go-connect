@@ -228,7 +228,7 @@ class D2gConnect_Public {
             'in_tabs'               => (bool) $in_tabs,
             'd2gc_waiting_room_url' => get_option( 'd2gc_waiting_room_url' ),
             'recaptcha_site_key'    => (string) $site_key,
-            'd2g_timezone'          => ! empty( $patient_meta['p_timezone'][0] ) ? $patient_meta['p_timezone'][0] : '',
+            'd2g_timezone'          => ! empty( $patient_meta[ d2gc_name( 'p_timezone' ) ][0] ) ? $patient_meta[ d2gc_name( 'p_timezone' ) ][0] : '',
             'is_user_logged_in'     => is_user_logged_in(),
             'appointments_url'      => $d2gAdmin::d2gc_page_url( $currLang, 'appointments', true )['url'],
             'appointment_conf_url'  => $d2gAdmin::d2gc_page_url( $currLang, 'appointment_confirmation', true )['url'],
@@ -752,7 +752,7 @@ class D2gConnect_Public {
 		$site_name    = $this->d2gc_wp_mail_from_name( '' );
 
 		// appointment date in the patient's time zone, same format as in the patient dashboard
-		$timezone = ( is_user_logged_in() ? get_user_meta( $currUser->ID, 'p_timezone', true ) : '' ) ?: ( d2gc_get_user_timezone() ?: 'Europe/Amsterdam' );
+		$timezone = ( is_user_logged_in() ? get_user_meta( $currUser->ID, d2gc_name( 'p_timezone' ), true ) : '' ) ?: ( d2gc_get_user_timezone() ?: 'Europe/Amsterdam' );
 		$date     = new DateTime( $appointment->date );
 		$date->setTimezone( new DateTimeZone( $timezone ) );
 		$app_date = $date->format( 'd/m/Y' ) . ' ' . __( ' at ', 'doctor2go-connect' ) . ' ' . $date->format( 'H:i' ) . '  (' . $timezone . ')';
@@ -856,7 +856,7 @@ class D2gConnect_Public {
 
 			$my_user = get_users(
 				array(
-					'meta_key'   => 'user_key',
+					'meta_key'   => d2gc_name( 'user_key' ),
 					'meta_value' => $user_key,
 					'number'     => 1,
 				)
@@ -1029,7 +1029,7 @@ class D2gConnect_Public {
 
 		if ( is_user_logged_in() ) {
 			$user_id     = get_current_user_id();
-			$liked_posts = get_user_meta( $user_id, 'liked_posts', true );
+			$liked_posts = get_user_meta( $user_id, d2gc_name( 'liked_posts' ), true );
 			$liked_posts = $liked_posts ? $liked_posts : array();
 
 			if ( in_array( $post_id, $liked_posts, true ) ) {
@@ -1040,7 +1040,7 @@ class D2gConnect_Public {
 				$action        = 'liked';
 			}
 
-			update_user_meta( $user_id, 'liked_posts', $liked_posts );
+			update_user_meta( $user_id, d2gc_name( 'liked_posts' ), $liked_posts );
 			wp_send_json_success(
 				array(
 					'message' => 'Success',

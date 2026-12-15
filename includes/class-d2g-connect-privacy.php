@@ -151,7 +151,7 @@ class D2GC_Privacy {
 		if ( ! $user ) {
 			return array( 'data' => array(), 'done' => true );
 		}
-		$tokens = get_user_meta( $user->ID, 'tokens', true );
+		$tokens = get_user_meta( $user->ID, d2gc_name( 'tokens' ), true );
 		$data   = array(
 			array(
 				'name'  => __( 'E-mail address confirmed', 'doctor2go-connect' ),

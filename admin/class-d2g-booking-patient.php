@@ -179,7 +179,7 @@ class D2GC_Booking_User {
             if ( 'update_user' === $user_action && $wp_user_id > 0 ) {
                 update_user_meta( $wp_user_id, 'first_name', $patient_fname );
                 update_user_meta( $wp_user_id, 'last_name', $patient_lname );
-                update_user_meta( $wp_user_id, 'p_tel', $patientTel );
+                update_user_meta( $wp_user_id, d2gc_name( 'p_tel' ), $patientTel );
             }
 
         } 
@@ -309,7 +309,7 @@ class D2GC_Booking_User {
 		}
 
 		if ( is_user_logged_in() ) {
-			$tokens = maybe_unserialize( get_user_meta( get_current_user_id(), 'tokens', true ) );
+			$tokens = maybe_unserialize( get_user_meta( get_current_user_id(), d2gc_name( 'tokens' ), true ) );
 			return ( is_array( $tokens ) ) ? array_values( array_filter( $tokens ) ) : array();
 		}
 
@@ -893,8 +893,8 @@ class D2GC_Booking_User {
 			$currUser->ID = 'anonymous-' . $d1->format( 'U' );
 		}
 
-		$timeZone = ! empty( $userMeta['p_timezone'][0] )
-			? $userMeta['p_timezone'][0]
+		$timeZone = ! empty( $userMeta[ d2gc_name( 'p_timezone' ) ][0] )
+			? $userMeta[ d2gc_name( 'p_timezone' ) ][0]
 			: d2gc_get_user_timezone();
 
 		$language = explode( '_', get_locale() )[0];
@@ -945,13 +945,13 @@ class D2GC_Booking_User {
 
 		if ( $currUser->ID != 0 ) {
 			// update the list of client tokens from organisations
-			$ids               = array_filter( (array) get_user_meta( $currUser->ID, 'ids', true ) );
+			$ids               = array_filter( (array) get_user_meta( $currUser->ID, d2gc_name( 'ids' ), true ) );
 			$ids[ $docOrgKey ] = $client->_id;
-			update_user_meta( $currUser->ID, 'ids', $ids );
+			update_user_meta( $currUser->ID, d2gc_name( 'ids' ), $ids );
 
-			$tokens               = array_filter( (array) get_user_meta( $currUser->ID, 'tokens', true ) );
+			$tokens               = array_filter( (array) get_user_meta( $currUser->ID, d2gc_name( 'tokens' ), true ) );
 			$tokens[ $docOrgKey ] = $client->authentication_token;
-			update_user_meta( $currUser->ID, 'tokens', $tokens );
+			update_user_meta( $currUser->ID, d2gc_name( 'tokens' ), $tokens );
 		}
 
 		return $client;
@@ -1009,7 +1009,7 @@ class D2GC_Booking_User {
 
 		$user = wp_insert_user( $user_input );
 
-		update_user_meta( $user, 'p_tel', $user_data['p_tel'] );
+		update_user_meta( $user, d2gc_name( 'p_tel' ), $user_data['p_tel'] );
 
 		// $response = programmatic_login( $user_login );
 

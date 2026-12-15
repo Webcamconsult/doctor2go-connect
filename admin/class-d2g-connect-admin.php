@@ -737,11 +737,11 @@ class D2gConnect_Admin {
 
 		switch ( $column_name ) {
 			case 'wcc_user_id':
-				return esc_html( $user_meta['wcc_user_id'][0] ?? '' );
+				return esc_html( $user_meta[ d2gc_name( 'wcc_user_id' ) ][0] ?? '' );
 			case 'user_key':
-				return esc_html( $user_meta['user_key'][0] ?? '' );
+				return esc_html( $user_meta[ d2gc_name( 'user_key' ) ][0] ?? '' );
 			case 'organisation_key':
-				return esc_html( $user_meta['organisation_key'][0] ?? '' );
+				return esc_html( $user_meta[ d2gc_name( 'organisation_key' ) ][0] ?? '' );
 			default:
 		}
 		return $val;

@@ -366,8 +366,8 @@ class D2GC_Client_Refs {
 	 * token in the account keeps it.
 	 */
 	public static function add_to_user( $user_id, $org_key, $client_id, $token ) {
-		$ids    = get_user_meta( $user_id, 'ids', true );
-		$tokens = get_user_meta( $user_id, 'tokens', true );
+		$ids    = get_user_meta( $user_id, d2gc_name( 'ids' ), true );
+		$tokens = get_user_meta( $user_id, d2gc_name( 'tokens' ), true );
 		$ids    = is_array( $ids ) ? $ids : array();
 		$tokens = is_array( $tokens ) ? $tokens : array();
 
@@ -376,8 +376,8 @@ class D2GC_Client_Refs {
 		}
 		$ids[ $org_key ]    = $client_id;
 		$tokens[ $org_key ] = $token;
-		update_user_meta( $user_id, 'ids', $ids );
-		update_user_meta( $user_id, 'tokens', $tokens );
+		update_user_meta( $user_id, d2gc_name( 'ids' ), $ids );
+		update_user_meta( $user_id, d2gc_name( 'tokens' ), $tokens );
 	}
 
 	/* ---------------------------------------------------------------------------------------------------------

@@ -183,8 +183,8 @@ class D2GC_Profile_Data {
 			$datetimeObj = DateTime::createFromFormat( 'Y-m-d\TH:i:s+', $docSlotsArray[0]->start );
 			$timezone    = ( d2gc_get_user_timezone() != '' ) ? d2gc_get_user_timezone() : 'Europe/Amsterdam';
 
-			if ( ( $user_meta['p_timezone'][0] ?? '' ) ) {
-				$timezone = ( $user_meta['p_timezone'][0] ?? '' );
+			if ( ( $user_meta[ d2gc_name( 'p_timezone' ) ][0] ?? '' ) ) {
+				$timezone = ( $user_meta[ d2gc_name( 'p_timezone' ) ][0] ?? '' );
 			}
 
 			$timeZoneChange = new DateTimeZone( $timezone );
