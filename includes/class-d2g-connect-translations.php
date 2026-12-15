@@ -50,9 +50,9 @@ class D2GC_Translations {
 
 			case 'wpml':
 				$element_type = 'post_' . get_post_type( $post_id );
-				$trid         = apply_filters( 'wpml_element_trid', null, $post_id, $element_type ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook
+				$trid         = self::wpml( 'wpml_element_trid', null, $post_id, $element_type );
 				if ( $trid ) {
-					$translations = (array) apply_filters( 'wpml_get_element_translations', null, $trid, $element_type ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook
+					$translations = (array) self::wpml( 'wpml_get_element_translations', null, $trid, $element_type );
 					foreach ( $translations as $translation ) {
 						if ( ! empty( $translation->element_id ) ) {
 							$ids[] = $translation->element_id;
@@ -85,7 +85,7 @@ class D2GC_Translations {
 				return (string) pll_get_post_language( $post_id, 'slug' );
 
 			case 'wpml':
-				$details = apply_filters( 'wpml_post_language_details', null, $post_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook
+				$details = self::wpml( 'wpml_post_language_details', null, $post_id );
 				return is_array( $details ) && ! empty( $details['language_code'] ) ? (string) $details['language_code'] : '';
 		}
 		return '';
@@ -105,7 +105,7 @@ class D2GC_Translations {
 				break;
 
 			case 'wpml':
-				$languages = array_keys( (array) apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook
+				$languages = array_keys( (array) self::wpml( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) ) );
 				break;
 		}
 
@@ -129,7 +129,7 @@ class D2GC_Translations {
 				return function_exists( 'pll_is_translated_taxonomy' ) && pll_is_translated_taxonomy( $taxonomy );
 
 			case 'wpml':
-				return (bool) apply_filters( 'wpml_is_translated_taxonomy', false, $taxonomy ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook
+				return (bool) self::wpml( 'wpml_is_translated_taxonomy', false, $taxonomy );
 		}
 		return false;
 	}
@@ -157,7 +157,7 @@ class D2GC_Translations {
 				break;
 
 			case 'wpml':
-				$translated = (int) apply_filters( 'wpml_object_id', $term_id, $taxonomy, false, $language ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook
+				$translated = (int) self::wpml( 'wpml_object_id', $term_id, $taxonomy, false, $language );
 				break;
 		}
 
@@ -192,7 +192,7 @@ class D2GC_Translations {
 				break;
 
 			case 'wpml':
-				do_action( 'wpml_register_single_string', 'doctor2go-connect', $name, $value ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook
+				self::wpml( 'wpml_register_single_string', 'doctor2go-connect', $name, $value );
 				break;
 		}
 	}
@@ -218,10 +218,21 @@ class D2GC_Translations {
 
 			case 'wpml':
 				if ( '' !== $language ) {
-					return (string) apply_filters( 'wpml_translate_single_string', $value, 'doctor2go-connect', $name, $language ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook
+					return (string) self::wpml( 'wpml_translate_single_string', $value, 'doctor2go-connect', $name, $language );
 				}
-				return (string) apply_filters( 'wpml_translate_single_string', $value, 'doctor2go-connect', $name ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook
+				return (string) self::wpml( 'wpml_translate_single_string', $value, 'doctor2go-connect', $name );
 		}
 		return $value;
+	}
+
+	/**
+	 * Calls one of WPML's own hooks (its public API works with hooks only).
+	 *
+	 * @param string $hook    e.g. wpml_object_id
+	 * @param mixed  ...$args first the value, then the other arguments
+	 * @return mixed
+	 */
+	public static function wpml( $hook, ...$args ) {
+		return apply_filters( $hook, ...$args ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- hooks of the WPML plugin
 	}
 }

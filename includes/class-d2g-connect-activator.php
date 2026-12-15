@@ -108,8 +108,8 @@ class D2gConnect_Activator {
 				'post_status'      => 'any',
 				'numberposts'      => 1,
 				'fields'           => 'ids',
-				'meta_key'         => 'd2g_page_identifier', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_key
-				'meta_value'       => $page_type, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_query_meta_value
+				'meta_key'         => 'd2g_page_identifier',
+				'meta_value'       => $page_type,
 				'lang'             => '', // Polylang: all languages (get_posts() suppresses filters by default, so WPML doesn't filter either)
 			)
 		);

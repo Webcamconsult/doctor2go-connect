@@ -78,8 +78,7 @@ class D2GC_Privacy {
 	 * ------------------------------------------------------------------------------------------------------ */
 
 	public static function export_bookings( $email ) {
-		global $wpdb;
-		$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT id, type, doctor_post_id, booking_ref, created_at, expires_at FROM %i WHERE email = %s', D2GC_Client_Refs::table(), self::normalize( $email ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$rows  = D2GC_Client_Refs::get_by_email( self::normalize( $email ) );
 		$items = array();
 		foreach ( $rows as $row ) {
 			$items[] = array(
@@ -108,8 +107,7 @@ class D2GC_Privacy {
 	 * ------------------------------------------------------------------------------------------------------ */
 
 	public static function export_leads( $email ) {
-		global $wpdb;
-		$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT id, source_type, intent, status, created_at FROM %i WHERE LOWER(email) = %s', D2GC_Leads::table(), self::normalize( $email ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$rows  = D2GC_Leads::get_by_email( self::normalize( $email ) );
 		$items = array();
 		foreach ( $rows as $row ) {
 			$items[] = array(
@@ -127,8 +125,7 @@ class D2GC_Privacy {
 	}
 
 	public static function erase_leads( $email ) {
-		global $wpdb;
-		$deleted = (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE LOWER(email) = %s', D2GC_Leads::table(), self::normalize( $email ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$deleted = D2GC_Leads::delete_by_email( self::normalize( $email ) );
 		return self::done(
 			$deleted > 0,
 			false,

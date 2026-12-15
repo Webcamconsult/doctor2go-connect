@@ -65,9 +65,7 @@ class D2GC_Profile_Data {
 			$this->edus = $this->d2gc_unserialzer_checker( $this->doctor_meta['edus'] ?? '' );
 			$this->pubs = $this->d2gc_unserialzer_checker( $this->doctor_meta['pubs'] ?? '' );
 		} else {
-			if ( get_option( 'd2gc_debug' ) == 1 ) {
-				error_log( 'Warning: $this->doctor is not an object: ' . print_r( $this->doctor, true ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log,WordPress.PHP.DevelopmentFunctions.error_log_print_r -- Debug logging.
-			}
+			d2gc_log( 'D2GC profile data: the doctor is not a post but ' . gettype( $this->doctor ) );
 			$this->doctor_profile_ID = null; // fallback
 		}
 

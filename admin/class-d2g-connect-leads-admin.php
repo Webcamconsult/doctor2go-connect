@@ -3,6 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery -- the plugin's own table, WordPress has no other function to read or write it
+
 /**
  * Admin page Doctor2Go Connect → Leads: follow the leads (status, attempts, errors), find them by e-mail address,
  * delete them (e.g. when someone asks) and send failed ones again. Administrators only.
@@ -46,12 +48,12 @@ class D2GC_Leads_Admin {
 		$done    = 0;
 
 		if ( 'delete' === $do && $lead_id ) {
-			$done = (int) $wpdb->delete( $table, array( 'lead_id' => $lead_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$done = (int) $wpdb->delete( $table, array( 'lead_id' => $lead_id ) );
 		} elseif ( 'delete_email' === $do && is_email( $email ) ) {
-			$done = (int) $wpdb->delete( $table, array( 'email' => $email ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$done = (int) $wpdb->delete( $table, array( 'email' => $email ) );
 			$email = '';
 		} elseif ( 'retry' === $do && $lead_id ) {
-			$wpdb->update( $table, array( 'status' => 'pending', 'attempts' => 0 ), array( 'lead_id' => $lead_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->update( $table, array( 'status' => 'pending', 'attempts' => 0 ), array( 'lead_id' => $lead_id ) );
 			$result = D2GC_Leads::attempt( $lead_id );
 			$done   = 'sent' === $result['status'] ? 1 : 0;
 		}
@@ -70,11 +72,9 @@ class D2GC_Leads_Admin {
 		$search = d2gc_url_param( 's' );
 		$paged  = max( 1, absint( d2gc_url_param( 'paged' ) ) );
 		$like   = '%' . $wpdb->esc_like( $search ) . '%';
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- own table
 		$total  = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE ( %s = '' OR email LIKE %s )", $table, $search, $like ) );
 		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE ( %s = '' OR email LIKE %s ) ORDER BY id DESC LIMIT %d OFFSET %d", $table, $search, $like, self::PER_PAGE, ( $paged - 1 ) * self::PER_PAGE ) );
 		$counts = $wpdb->get_results( $wpdb->prepare( 'SELECT status, COUNT(*) AS n FROM %i GROUP BY status', $table ), OBJECT_K );
-		// phpcs:enable
 		$days    = max( 1, (int) apply_filters( 'd2gc_lead_retention_days', 30 ) );
 		$labels  = array(
 			'sent'    => __( 'Sent', 'doctor2go-connect' ),

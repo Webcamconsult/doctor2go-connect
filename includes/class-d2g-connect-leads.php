@@ -3,6 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery -- the plugin's own table, WordPress has no other function to read or write it
+
 /**
  * Leads for doctor2go.online: a visitor leaves an e-mail address (e.g. to get a result or a page by e-mail) and
  * doctor2go.online sends the e-mails. One entry point for every lead source: d2gc_send_lead().
@@ -27,7 +29,7 @@ class D2GC_Leads {
 		add_action( 'init', array( __CLASS__, 'maybe_install' ) );
 		add_action( 'init', array( __CLASS__, 'ensure_scheduled' ) );
 		add_action( self::CRON_HOOK, array( __CLASS__, 'process_queue' ) );
-		add_filter( 'cron_schedules', array( __CLASS__, 'add_schedule' ) ); // phpcs:ignore WordPress.WP.CronInterval -- 15 minutes
+		add_filter( 'cron_schedules', array( __CLASS__, 'add_schedule' ) );
 	}
 
 	public static function table() {
@@ -194,7 +196,7 @@ class D2GC_Leads {
 
 		$now = current_time( 'mysql' );
 		global $wpdb;
-		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->insert(
 			self::table(),
 			array(
 				'lead_id'        => $lead_id,
@@ -274,8 +276,8 @@ class D2GC_Leads {
 			'post_type'   => d2gc_name( 'emails' ),
 			'post_status' => 'publish',
 			'numberposts' => 1,
-			'meta_key'    => 'd2g_email_identifier', // phpcs:ignore WordPress.DB.SlowDBQuery
-			'meta_value'  => $type, // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_key'    => 'd2g_email_identifier',
+			'meta_value'  => $type,
 		);
 
 		// No language given: the language of the current request (Polylang or WPML).
@@ -283,7 +285,7 @@ class D2GC_Leads {
 			if ( function_exists( 'pll_current_language' ) ) {
 				$language = (string) pll_current_language();
 			} else {
-				$language = (string) apply_filters( 'wpml_current_language', '' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hook
+				$language = (string) D2GC_Translations::wpml( 'wpml_current_language', '' );
 			}
 		}
 
@@ -294,12 +296,10 @@ class D2GC_Leads {
 				}
 			} elseif ( has_filter( 'wpml_current_language' ) ) {
 				// WPML filters get_posts by its current language, only with suppress_filters false.
-				// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own hooks
-				$current = apply_filters( 'wpml_current_language', '' );
-				do_action( 'wpml_switch_language', $language );
+				$current = D2GC_Translations::wpml( 'wpml_current_language', '' );
+				D2GC_Translations::wpml( 'wpml_switch_language', $language );
 				$found = get_posts( $args + array( 'suppress_filters' => false ) );
-				do_action( 'wpml_switch_language', $current );
-				// phpcs:enable
+				D2GC_Translations::wpml( 'wpml_switch_language', $current );
 			}
 			if ( ! empty( $found ) ) {
 				return $found[0];
@@ -320,7 +320,7 @@ class D2GC_Leads {
 	 */
 	public static function attempt( $lead_id ) {
 		global $wpdb;
-		$lead = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE lead_id = %s', self::table(), $lead_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$lead = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE lead_id = %s', self::table(), $lead_id ) );
 		if ( ! $lead || 'sent' === $lead->status ) {
 			return array( 'lead_id' => $lead_id, 'status' => $lead ? $lead->status : 'missing', 'error' => '' );
 		}
@@ -371,7 +371,7 @@ class D2GC_Leads {
 			$next   = wp_date( 'Y-m-d H:i:s', time() + self::RETRY_DELAYS[ min( $attempts, count( self::RETRY_DELAYS ) ) - 1 ] );
 		}
 
-		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->update(
 			self::table(),
 			array(
 				'status'       => $status,
@@ -384,8 +384,8 @@ class D2GC_Leads {
 			array( 'lead_id' => $lead_id )
 		);
 
-		if ( '' !== $error && 1 === (int) get_option( 'd2gc_debug' ) ) {
-			error_log( 'D2GC lead ' . $lead_id . ' attempt ' . $attempts . ': ' . $error ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		if ( '' !== $error ) {
+			d2gc_log( 'D2GC lead ' . $lead_id . ' attempt ' . $attempts . ': ' . $error );
 		}
 
 		return array( 'lead_id' => $lead_id, 'status' => $status, 'error' => $error );
@@ -397,7 +397,7 @@ class D2GC_Leads {
 	public static function process_queue() {
 		self::maybe_install();
 		global $wpdb;
-		$due = $wpdb->get_col( $wpdb->prepare( "SELECT lead_id FROM %i WHERE status = 'pending' AND next_attempt <= %s ORDER BY id LIMIT 20", self::table(), current_time( 'mysql' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$due = $wpdb->get_col( $wpdb->prepare( "SELECT lead_id FROM %i WHERE status = 'pending' AND next_attempt <= %s ORDER BY id LIMIT 20", self::table(), current_time( 'mysql' ) ) );
 		foreach ( $due as $lead_id ) {
 			self::attempt( $lead_id );
 		}
@@ -408,7 +408,7 @@ class D2GC_Leads {
 		 * @param int $days
 		 */
 		$days = max( 1, (int) apply_filters( 'd2gc_lead_retention_days', 30 ) );
-		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_at < %s', self::table(), wp_date( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_at < %s', self::table(), wp_date( 'Y-m-d H:i:s', time() - $days * DAY_IN_SECONDS ) ) );
 	}
 
 	/**
@@ -453,6 +453,28 @@ class D2GC_Leads {
 	}
 
 	/**
+	 * The leads of an e-mail address (personal data export).
+	 *
+	 * @param string $email lower case
+	 * @return object[]
+	 */
+	public static function get_by_email( $email ) {
+		global $wpdb;
+		return $wpdb->get_results( $wpdb->prepare( 'SELECT id, source_type, intent, status, created_at FROM %i WHERE LOWER(email) = %s', self::table(), $email ) );
+	}
+
+	/**
+	 * Deletes the leads of an e-mail address (personal data erasure).
+	 *
+	 * @param string $email lower case
+	 * @return int rows deleted
+	 */
+	public static function delete_by_email( $email ) {
+		global $wpdb;
+		return (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE LOWER(email) = %s', self::table(), $email ) );
+	}
+
+	/**
 	 * Newest leads for the settings page. The e-mail address is shortened.
 	 *
 	 * @param int $limit
@@ -461,7 +483,7 @@ class D2GC_Leads {
 	public static function get_recent( $limit = 50 ) {
 		self::maybe_install();
 		global $wpdb;
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT lead_id, email, source_type, intent, status, attempts, next_attempt, last_error, wcc_lead_id, created_at FROM %i ORDER BY id DESC LIMIT %d', self::table(), $limit ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT lead_id, email, source_type, intent, status, attempts, next_attempt, last_error, wcc_lead_id, created_at FROM %i ORDER BY id DESC LIMIT %d', self::table(), $limit ), ARRAY_A );
 		foreach ( $rows as &$row ) {
 			$parts        = explode( '@', $row['email'] );
 			$row['email'] = substr( $parts[0], 0, 2 ) . '…@' . ( $parts[1] ?? '' );

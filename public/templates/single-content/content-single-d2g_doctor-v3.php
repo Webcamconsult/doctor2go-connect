@@ -26,11 +26,16 @@ $d2gc_patient_meta   = get_user_meta( $d2gc_patient->ID );
 $d2gc_location_check = $d2gc_profile_data->doctor_meta['locations_to_go'] ?? null;
 $post_ID		 = $d2gc_profile_data->doctor_profile_ID;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hooks of the Bootscore theme, so the page gets the same width as the theme
+$d2gc_container_class = apply_filters( 'bootscore/class/container', 'container', 'single' );
+$d2gc_spacer_class    = apply_filters( 'bootscore/class/content/spacer', 'pt-3 pb-5', 'single' );
+// phpcs:enable
+
 ?>
 
 <article id="doctor_wrapper_v3" class="doctor_detail_v3 type-d2g_doctor  doc_details">
 	<div id="content_wrapper">
-		<div class="top mt-4 mt-md-5 mb-2 mb-md-5 <?php echo esc_attr(apply_filters('bootscore/class/container', 'container', 'single')); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of the Bootscore theme ?>">
+		<div class="top mt-4 mt-md-5 mb-2 mb-md-5 <?php echo esc_attr( $d2gc_container_class ); ?>">
             <div id="top_content" class="site-content card ">
                 <div class="card-body position-relative">
                     <div class="position-absolute top-0 end-0 m-3"><?php do_action('d2gc_like_button', $post_ID);?></div>
@@ -90,7 +95,7 @@ $post_ID		 = $d2gc_profile_data->doctor_profile_ID;
             </div>
         </div>
 		<div class="entry-wrapper">
-			<div id="main_content" class="site-content <?php echo esc_attr(apply_filters('bootscore/class/container', 'container', 'single')); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of the Bootscore theme ?> <?php echo esc_attr(apply_filters('bootscore/class/content/spacer', 'pt-3 pb-5', 'single')); ?>">
+			<div id="main_content" class="site-content <?php echo esc_attr( $d2gc_container_class ); ?> <?php echo esc_attr( $d2gc_spacer_class ); ?>">
 				<h2 class="text-primary d-flex align-items-center fw-semibold mb-3">
 					<?php echo esc_html__( 'Consultation offers', 'doctor2go-connect' ); ?>&nbsp;&nbsp;
 					<a href="#info_content" class="d2g-modal-trigger info_link text-decoration-none" aria-label="<?php echo esc_attr__( 'More info about the consultation types', 'doctor2go-connect' ); ?>">

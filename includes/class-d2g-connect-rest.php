@@ -106,7 +106,7 @@ class D2GC_Rest {
 		if ( $debug ) {
 			$entry['payload']  = self::mask_secrets( $payload );
 			$entry['response'] = $data;
-			error_log( 'D2GC ' . $route . ': ' . wp_json_encode( $entry ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- only with "Activate debug logging"
+			d2gc_log( 'D2GC ' . $route . ': ' . wp_json_encode( $entry ) );
 		}
 
 		$log = get_option( self::LOG_OPTION, array() );
@@ -397,7 +397,7 @@ class D2GC_Rest {
 					);
 				}
 			}
-			do_action( 'breeze_clear_all_cache' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of the Breeze cache plugin
+			d2gc_clear_page_cache();
 		}
 
 		return self::get_status_response( $wcc_user_id );

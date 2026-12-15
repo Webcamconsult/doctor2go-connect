@@ -60,26 +60,31 @@ class D2gConnect_Cron {
      * @return array next_run, last_run (unix or 0), newest / oldest d2g_last_synced (site time, '' if none), doctors
      */
     public static function get_status() {
-        global $wpdb;
-
-        // d2g_last_synced is stored as site time (Y-m-d H:i:s); 0 = never
-        $synced = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- status read on the settings page only
-            $wpdb->prepare(
-                "SELECT MAX(pm.meta_value) AS newest, MIN(pm.meta_value) AS oldest
-             FROM {$wpdb->postmeta} pm
-             INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-             INNER JOIN {$wpdb->postmeta} uk ON uk.post_id = pm.post_id AND uk.meta_key = 'user_key' AND uk.meta_value <> ''
-             WHERE pm.meta_key = 'd2g_last_synced' AND pm.meta_value LIKE '2%%'
-               AND p.post_type = %s AND p.post_status = 'publish'",
-                d2gc_name( 'doctor' )
+        $ids = get_posts(
+            array(
+                'post_type'      => d2gc_name( 'doctor' ),
+                'post_status'    => 'publish',
+                'posts_per_page' => -1,
+                'fields'         => 'ids',
+                'lang'           => '', // all languages (Polylang)
             )
         );
+        update_meta_cache( 'post', $ids );
+
+        // d2g_last_synced is stored as site time (Y-m-d H:i:s); 0 = never
+        $synced = array();
+        foreach ( $ids as $id ) {
+            $last_synced = (string) get_post_meta( $id, 'd2g_last_synced', true );
+            if ( strlen( $last_synced ) > 1 && '' !== (string) get_post_meta( $id, 'user_key', true ) ) {
+                $synced[] = $last_synced;
+            }
+        }
 
         return array(
             'next_run' => (int) wp_next_scheduled( self::HOOK ),
             'last_run' => (int) get_option( self::LAST_RUN_OPTION, 0 ),
-            'newest'   => $synced && $synced->newest ? $synced->newest : '',
-            'oldest'   => $synced && $synced->oldest ? $synced->oldest : '',
+            'newest'   => $synced ? max( $synced ) : '',
+            'oldest'   => $synced ? min( $synced ) : '',
             'doctors'  => count( self::get_doctors_to_sync() ),
         );
     }

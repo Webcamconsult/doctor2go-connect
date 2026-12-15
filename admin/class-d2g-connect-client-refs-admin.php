@@ -3,6 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery -- the plugin's own table, WordPress has no other function to read or write it
+
 /**
  * Admin pages Doctor2Go Connect → Client references and → Event Log. Administrators only.
  *
@@ -116,12 +118,10 @@ class D2GC_Client_Refs_Admin {
 		$search = d2gc_url_param( 's' );
 		$paged  = max( 1, absint( d2gc_url_param( 'paged' ) ) );
 		$like   = '%' . $wpdb->esc_like( strtolower( $search ) ) . '%';
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- own table
 		$total   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE ( %s = '' OR email LIKE %s )", $table, $search, $like ) );
 		$rows    = $wpdb->get_results( $wpdb->prepare( "SELECT id, email, type, booked_by, doctor_post_id, booking_ref, user_id, ref_expires, expires_at, created_at FROM %i WHERE ( %s = '' OR email LIKE %s ) ORDER BY id DESC LIMIT %d OFFSET %d", $table, $search, $like, self::PER_PAGE, ( $paged - 1 ) * self::PER_PAGE ) );
 		$waiting = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE user_id = 0', $table ) );
 		$active  = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE ref_expires > %s', $table, gmdate( 'Y-m-d H:i:s' ) ) );
-		// phpcs:enable
 		$types     = self::type_labels();
 		$booked_by = self::booked_by_labels();
 		$done      = sanitize_key( d2gc_url_param( 'done' ) );
@@ -256,7 +256,6 @@ class D2GC_Client_Refs_Admin {
 		$month_to   = $f_month ? gmdate( 'Y-m-t', strtotime( $f_month . '-01' ) ) : '';
 
 		$month_start = gmdate( 'Y-m-01' );
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- own table
 		$total      = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE ( %s = '' OR booking_ref = %s ) AND ( %s = '' OR event = %s ) AND ( %s = '' OR type = %s ) AND ( %s = '' OR created_on BETWEEN %s AND %s )", $table, $f_book, $f_book, $f_event, $f_event, $f_type, $f_type, $f_month, $month_from, $month_to ) );
 		$rows       = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE ( %s = '' OR booking_ref = %s ) AND ( %s = '' OR event = %s ) AND ( %s = '' OR type = %s ) AND ( %s = '' OR created_on BETWEEN %s AND %s ) ORDER BY id DESC LIMIT %d OFFSET %d", $table, $f_book, $f_book, $f_event, $f_event, $f_type, $f_type, $f_month, $month_from, $month_to, self::PER_PAGE, ( $paged - 1 ) * self::PER_PAGE ) );
 		$year       = $wpdb->get_results( $wpdb->prepare( 'SELECT event, COUNT(*) AS n FROM %i GROUP BY event', $table ), OBJECT_K );
@@ -265,7 +264,6 @@ class D2GC_Client_Refs_Admin {
 		$avg_days   = $wpdb->get_var( $wpdb->prepare( 'SELECT AVG(days_to_link) FROM %i WHERE event = %s', $table, D2GC_Client_Refs::EVENT_LINKED ) );
 		$months     = $wpdb->get_col( $wpdb->prepare( 'SELECT DISTINCT DATE_FORMAT(created_on, %s) AS m FROM %i ORDER BY m DESC', '%Y-%m', $table ) );
 		$open_guest = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE user_id = 0', D2GC_Client_Refs::table() ) );
-		// phpcs:enable
 		$linked_year = (int) ( $year[ D2GC_Client_Refs::EVENT_LINKED ]->n ?? 0 );
 		?>
 		<div class="wrap">

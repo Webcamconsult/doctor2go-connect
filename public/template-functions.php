@@ -235,7 +235,7 @@ function d2gc_get_header() {
 	<?php wp_body_open(); ?>
 <div class="wp-site-blocks">
 	<?php
-	echo $header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup
+	d2gc_print_blocks( $header );
 	echo '<main class="wp-block-group">';
 }
 
@@ -248,7 +248,7 @@ function d2gc_get_footer() {
 		return;
 	}
 	echo '</main>';
-	echo $GLOBALS['d2gc_block_footer'] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered block markup
+	d2gc_print_blocks( $GLOBALS['d2gc_block_footer'] ?? '' );
 	?>
 </div>
 	<?php wp_footer(); ?>
@@ -1263,9 +1263,7 @@ function d2gc_newsletter_subscribe( $email, $first_name = '', $last_name = '' ) 
 	);
 
 	if ( is_wp_error( $result ) ) {
-		if ( get_option( 'd2gc_debug' ) == 1 ) {
-			error_log( 'D2GC newsletter sign up failed: ' . $result->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug logging.
-		}
+		d2gc_log( 'D2GC newsletter sign up failed: ' . $result->get_error_message() );
 		return false;
 	}
 	return true;
@@ -2381,6 +2379,33 @@ function d2gc_get_tariff_string( $tariffs ) {
  */
 function d2gc_format_price( $price ) {
 	return ( floor( $price ) == $price ) ? (string) (int) $price : number_format( $price, 2, '.', '' );
+}
+
+/**
+ * Writes a line to the PHP error log, only with "Activate debug logging" in the settings.
+ *
+ * @param string $message
+ */
+function d2gc_log( $message ) {
+	if ( 1 === (int) get_option( 'd2gc_debug' ) ) {
+		error_log( $message ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- the debug logging setting
+	}
+}
+
+/**
+ * Empties the page cache of the Breeze plugin after a doctor changed. Does nothing without Breeze.
+ */
+function d2gc_clear_page_cache() {
+	do_action( 'breeze_clear_all_cache' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- hook of the Breeze plugin
+}
+
+/**
+ * Prints blocks that do_blocks() has rendered (the header and footer of a block theme).
+ *
+ * @param string $html
+ */
+function d2gc_print_blocks( $html ) {
+	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- made by WordPress from the theme's own template parts
 }
 
 /**

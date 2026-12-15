@@ -138,7 +138,6 @@ class D2GC_Booking_User {
                 if ( ! empty( $file_type['type'] ) && in_array( $file_type['type'], $allowed_mimes, true ) ) {
                     $img_type = $file_type['type'];
 
-                    // phpcs:ignore WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContents
                     $file_contents = file_get_contents( $tmp_name );
                     if ( false !== $file_contents ) {
                         $value = 'data:' . $img_type . ';base64,' . base64_encode( $file_contents );
@@ -244,9 +243,7 @@ class D2GC_Booking_User {
         );
 
         if ( is_wp_error( $response ) ) {
-            if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
-                error_log( 'API Error: ' . $response->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- only with WP_DEBUG
-            }
+            d2gc_log( 'D2GC booking: WCC API request failed: ' . $response->get_error_message() );
             wp_send_json( 'error' );
             wp_die();
         }
@@ -654,9 +651,7 @@ class D2GC_Booking_User {
 
 		// Verify nonce early and bail on failure.
 		if ( ! isset( $_POST['email_advice_form_nonce'] )|| ! wp_verify_nonce(sanitize_text_field( wp_unslash( $_POST['email_advice_form_nonce'] ) ), 'email_advice_form_action')) {
-			if ( get_option( 'd2gc_debug' ) == 1 ) {
-				error_log( 'D2GC written consult: nonce missing or invalid.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug logging.
-			}
+			d2gc_log( 'D2GC written consult: nonce missing or invalid.' );
 			return false; // stop processing immediately
 		}
 
@@ -679,18 +674,14 @@ class D2GC_Booking_User {
 			);
 
 			if ( is_wp_error( $recaptcha_verify ) ) {
-				if ( get_option( 'd2gc_debug' ) == 1 ) {
-					error_log( 'D2GC written consult: reCAPTCHA request failed: ' . $recaptcha_verify->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug logging.
-				}
+				d2gc_log( 'D2GC written consult: reCAPTCHA request failed: ' . $recaptcha_verify->get_error_message() );
 				return false;
 			}
 
 			$recaptcha_result = json_decode( wp_remote_retrieve_body( $recaptcha_verify ) );
 
 			if ( empty( $recaptcha_result ) || empty( $recaptcha_result->success ) ) {
-				if ( get_option( 'd2gc_debug' ) == 1 ) {
-					error_log( 'D2GC written consult: reCAPTCHA verification unsuccessful: ' . print_r( $recaptcha_result, true ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log,WordPress.PHP.DevelopmentFunctions.error_log_print_r -- Debug logging.
-				}
+				d2gc_log( 'D2GC written consult: reCAPTCHA verification unsuccessful: ' . wp_json_encode( $recaptcha_result ) );
 				return false;
 			}
 		}
@@ -733,7 +724,6 @@ class D2GC_Booking_User {
 				if ( ! empty( $file_type['type'] ) && in_array( $file_type['type'], $allowed_mimes, true ) ) {
 					$img_type = $file_type['type'];
 
-					// phpcs:ignore WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContents
 					$file_contents = file_get_contents( $tmp_name );
 					if ( false !== $file_contents ) {
 						$value = 'data:' . $img_type . ';base64,' . base64_encode( $file_contents );
@@ -831,9 +821,7 @@ class D2GC_Booking_User {
 		);
 
 		if ( is_wp_error( $response ) ) {
-			if ( get_option( 'd2gc_debug' ) == 1 ) {
-				error_log( 'D2GC written consult: WCC API request failed: ' . $response->get_error_message() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug logging.
-			}
+			d2gc_log( 'D2GC written consult: WCC API request failed: ' . $response->get_error_message() );
 			wp_die( esc_html__( 'There has been an error.', 'doctor2go-connect' ) );
 		}
 
@@ -871,9 +859,7 @@ class D2GC_Booking_User {
 			);
 		}
 
-		if ( get_option( 'd2gc_debug' ) == 1 ) {
-			error_log( 'D2GC written consult: WCC API responded without a url. Response body: ' . wp_remote_retrieve_body( $response ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug logging.
-		}
+		d2gc_log( 'D2GC written consult: WCC API responded without a url. Response body: ' . wp_remote_retrieve_body( $response ) );
 		wp_die( esc_html__( 'There has been an error.', 'doctor2go-connect' ) );
 	}
 

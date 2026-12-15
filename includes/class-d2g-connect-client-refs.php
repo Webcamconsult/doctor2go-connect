@@ -3,6 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery -- the plugin's own table, WordPress has no other function to read or write it
+
 /**
  * Client references: the WCC clients (id + authentication token) that bookings get back, kept on the server.
  *
@@ -137,7 +139,6 @@ class D2GC_Client_Refs {
 	 */
 	public static function delete_expired() {
 		global $wpdb;
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- own tables
 		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE expires_at < %s', self::table(), gmdate( 'Y-m-d H:i:s' ) ), ARRAY_A );
 		foreach ( $rows as $row ) {
 			if ( 0 === (int) $row['user_id'] ) {
@@ -146,7 +147,6 @@ class D2GC_Client_Refs {
 			$wpdb->delete( self::table(), array( 'id' => (int) $row['id'] ) );
 		}
 		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_on < %s', self::log_table(), gmdate( 'Y-m-d', time() - self::LOG_DAYS * DAY_IN_SECONDS ) ) );
-		// phpcs:enable
 	}
 
 	/** (deleted_user) A deleted account takes its rows with it. */
@@ -168,14 +168,25 @@ class D2GC_Client_Refs {
 		return self::delete_where( array( 'email' => strtolower( trim( (string) $email ) ) ), $event );
 	}
 
+	/**
+	 * The rows of an e-mail address, without the token (personal data export).
+	 *
+	 * @param string $email lower case
+	 * @return object[]
+	 */
+	public static function get_by_email( $email ) {
+		global $wpdb;
+		return $wpdb->get_results( $wpdb->prepare( 'SELECT id, type, doctor_post_id, booking_ref, created_at, expires_at FROM %i WHERE email = %s', self::table(), $email ) );
+	}
+
 	/** @return int rows deleted */
 	private static function delete_where( $where, $event ) {
 		global $wpdb;
 		$column = key( $where );
-		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE %i = %s', self::table(), $column, current( $where ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE %i = %s', self::table(), $column, current( $where ) ), ARRAY_A );
 		foreach ( $rows as $row ) {
 			self::log( $event, $row );
-			$wpdb->delete( self::table(), array( 'id' => (int) $row['id'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- own table
+			$wpdb->delete( self::table(), array( 'id' => (int) $row['id'] ) );
 		}
 		return count( $rows );
 	}
@@ -192,7 +203,7 @@ class D2GC_Client_Refs {
 		if ( self::EVENT_LINKED === $event && ! empty( $row['created_at'] ) ) {
 			$days = max( 0, (int) floor( ( time() - strtotime( $row['created_at'] . ' UTC' ) ) / DAY_IN_SECONDS ) );
 		}
-		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- own table
+		$wpdb->insert(
 			self::log_table(),
 			array(
 				'event'          => $event,
@@ -271,7 +282,7 @@ class D2GC_Client_Refs {
 		}
 
 		global $wpdb;
-		$saved = $wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- own table
+		$saved = $wpdb->insert(
 			self::table(),
 			array(
 				'ref_hash'       => '' !== $ref ? hash( 'sha256', $ref ) : null,
@@ -290,8 +301,8 @@ class D2GC_Client_Refs {
 				'created_at'     => gmdate( 'Y-m-d H:i:s', $now ),
 			)
 		);
-		if ( ! $saved && get_option( 'd2gc_debug' ) == 1 ) {
-			error_log( 'D2GC client refs: row could not be saved: ' . $wpdb->last_error ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug logging.
+		if ( ! $saved ) {
+			d2gc_log( 'D2GC client refs: row could not be saved: ' . $wpdb->last_error );
 		}
 
 		return $saved ? $ref : '';
@@ -315,7 +326,7 @@ class D2GC_Client_Refs {
 			return 0;
 		}
 		global $wpdb;
-		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE email = %s AND user_id = 0', self::table(), strtolower( $user->user_email ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE email = %s AND user_id = 0', self::table(), strtolower( $user->user_email ) ), ARRAY_A );
 		$linked = 0;
 		foreach ( $rows as $row ) {
 			$token = self::decrypt( $row['token'], self::aad( $row['email'], $row['org_key'], $row['client_id'] ) );
@@ -325,7 +336,7 @@ class D2GC_Client_Refs {
 				self::add_guest_history( $user->ID, $row, $trigger );
 				$linked++;
 			}
-			$wpdb->delete( self::table(), array( 'id' => (int) $row['id'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- own table
+			$wpdb->delete( self::table(), array( 'id' => (int) $row['id'] ) );
 		}
 		return $linked;
 	}
@@ -396,7 +407,7 @@ class D2GC_Client_Refs {
 			return null;
 		}
 		global $wpdb;
-		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE ref_hash = %s', self::table(), hash( 'sha256', $ref ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE ref_hash = %s', self::table(), hash( 'sha256', $ref ) ), ARRAY_A );
 		if ( ! $row || empty( $row['ref_expires'] ) || strtotime( $row['ref_expires'] . ' UTC' ) < time() ) {
 			return null;
 		}
