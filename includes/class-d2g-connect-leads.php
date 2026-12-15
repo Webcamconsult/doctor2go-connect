@@ -271,7 +271,7 @@ class D2GC_Leads {
 	 */
 	public static function email_template( $type, $language = '' ) {
 		$args = array(
-			'post_type'   => 'd2g_emails',
+			'post_type'   => d2gc_name( 'emails' ),
 			'post_status' => 'publish',
 			'numberposts' => 1,
 			'meta_key'    => 'd2g_email_identifier', // phpcs:ignore WordPress.DB.SlowDBQuery

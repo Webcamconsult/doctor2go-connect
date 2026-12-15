@@ -173,7 +173,7 @@ function d2gc_meta_box_filters_cb( $post ) {
 	<div class="notice notice-error inline d2gc-filters-error" hidden><p></p></div>
 	<div class="d2gc-box-fields d2gc-box-fields--2">
 		<?php
-		foreach ( get_object_taxonomies( 'd2g_doctor', 'objects' ) as $taxonomy ) {
+		foreach ( get_object_taxonomies( d2gc_name( 'doctor' ), 'objects' ) as $taxonomy ) {
 			if ( ! $taxonomy->show_ui || false !== $taxonomy->meta_box_cb ) {
 				continue;
 			}

@@ -33,7 +33,7 @@ class D2gConnect_Deactivator {
 	 * @since    1.0.0
 	 */
 	public static function deactivate() {
-		unregister_post_type( 'd2g_doctor' );
+		unregister_post_type( d2gc_name( 'doctor' ) );
 		wp_clear_scheduled_hook( 'd2gc_sync_doctors' );
 		wp_unschedule_hook( 'd2gc_sync_single_doctor' );
 		wp_clear_scheduled_hook( 'd2gc_retry_leads' );

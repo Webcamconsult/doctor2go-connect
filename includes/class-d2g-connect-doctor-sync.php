@@ -57,7 +57,7 @@ class D2GC_Doctor_Sync {
 	public static function get_doctor_groups() {
 		$posts = get_posts(
 			array(
-				'post_type'        => 'd2g_doctor',
+				'post_type'        => d2gc_name( 'doctor' ),
 				'post_status'      => self::$synced_statuses,
 				'numberposts'      => -1,
 				'fields'           => 'ids',
@@ -236,7 +236,7 @@ class D2GC_Doctor_Sync {
 		$sources = isset( $_POST['sources'] ) ? array_slice( array_map( 'absint', (array) wp_unslash( $_POST['sources'] ) ), 0, 10 ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in check_admin_request()
 		$done    = 0;
 		foreach ( $sources as $source ) {
-			if ( 'd2g_doctor' === get_post_type( $source ) && self::sync( $source, null, false ) ) {
+			if ( d2gc_name( 'doctor' ) === get_post_type( $source ) && self::sync( $source, null, false ) ) {
 				$done++;
 			}
 		}
@@ -256,7 +256,7 @@ class D2GC_Doctor_Sync {
 	 * @param WP_Post|null $post_before the post before this save (null for a new post)
 	 */
 	public static function on_save_post( $post_id, $post, $update = false, $post_before = null ) {
-		if ( ! $post instanceof WP_Post || 'd2g_doctor' !== $post->post_type ) {
+		if ( ! $post instanceof WP_Post || d2gc_name( 'doctor' ) !== $post->post_type ) {
 			return;
 		}
 		if ( self::$syncing || wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) ) {
@@ -439,7 +439,7 @@ class D2GC_Doctor_Sync {
 	 */
 	public static function sync( $doctor_id, $keys = null, $sync_status = true ) {
 		$doctor_id = absint( $doctor_id );
-		if ( self::$syncing || ! $doctor_id || 'd2g_doctor' !== get_post_type( $doctor_id ) ) {
+		if ( self::$syncing || ! $doctor_id || d2gc_name( 'doctor' ) !== get_post_type( $doctor_id ) ) {
 			return 0;
 		}
 

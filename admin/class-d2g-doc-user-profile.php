@@ -70,7 +70,7 @@ class D2GC_Doctor_Profile {
 	public static function d2gc_current_user_can_edit_doctor( $post_id ) {
 		$post_id = absint( $post_id );
 
-		if ( ! $post_id || ! is_user_logged_in() || 'd2g_doctor' !== get_post_type( $post_id ) ) {
+		if ( ! $post_id || ! is_user_logged_in() || d2gc_name( 'doctor' ) !== get_post_type( $post_id ) ) {
 			return false;
 		}
 
@@ -89,7 +89,7 @@ class D2GC_Doctor_Profile {
 	 */
 	public static function d2gc_get_pub_profile( $currUserID ) {
 		$args       = array(
-			'post_type'   => 'd2g_doctor',
+			'post_type'   => d2gc_name( 'doctor' ),
 			'post_status' => 'any',
 			'meta_query'  => array(
 				array(
@@ -145,7 +145,7 @@ class D2GC_Doctor_Profile {
 				'post_content' => '',
 				'post_status'  => 'draft',
 				'post_title'   => $userdata['user_email'],
-				'post_type'    => 'd2g_doctor',
+				'post_type'    => d2gc_name( 'doctor' ),
 				'post_author'  => $user_id,
 			);
 
@@ -210,7 +210,7 @@ class D2GC_Doctor_Profile {
 				'post_content' => '',
 				'post_status'  => 'draft',
 				'post_title'   => self::d2gc_get_wcc_title( $doc_data ),
-				'post_type'    => 'd2g_doctor',
+				'post_type'    => d2gc_name( 'doctor' ),
 				'post_author'  => $user_id,
 			);
 			// my_dump($post);
@@ -365,7 +365,7 @@ class D2GC_Doctor_Profile {
 	public static function d2gc_get_doctors_by_wcc_id( $wcc_user_id ) {
 		return get_posts(
 			array(
-				'post_type'      => 'd2g_doctor',
+				'post_type'      => d2gc_name( 'doctor' ),
 				'post_status'    => 'any',
 				'posts_per_page' => -1,
 				'lang'           => '', // all languages (Polylang)
@@ -600,7 +600,7 @@ class D2GC_Doctor_Profile {
 
 		// TAX (only the doctor taxonomies shown in the UI, so e.g. the Polylang language can not be changed)
 		$doc_tax     = [];
-		$allowed_tax = array_keys(wp_filter_object_list(get_object_taxonomies('d2g_doctor', 'objects'), ['show_ui' => true]));
+		$allowed_tax = array_keys(wp_filter_object_list(get_object_taxonomies(d2gc_name( 'doctor' ), 'objects'), ['show_ui' => true]));
 		if (isset($post_data['tax']) && is_array($post_data['tax'])) {
 			foreach ($post_data['tax'] as $tax_key => $tax_value) {
 				$tax_key = sanitize_key($tax_key);

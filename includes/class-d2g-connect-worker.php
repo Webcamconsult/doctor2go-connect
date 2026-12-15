@@ -15,7 +15,7 @@ class D2gConnect_Worker {
     public function sync_single_doctor( $doctor_id ) {
         $doctor_id = absint( $doctor_id );
 
-        if ( ! $doctor_id || 'd2g_doctor' !== get_post_type( $doctor_id ) ) {
+        if ( ! $doctor_id || d2gc_name( 'doctor' ) !== get_post_type( $doctor_id ) ) {
             return;
         }
 

@@ -206,14 +206,14 @@ class D2gConnect {
 		$this->loader->add_action( 'init', $plugin_admin, 'd2gc_hide_admin_bar' );
 
 		// this changes the admin columns for doctors
-		$this->loader->add_filter( 'manage_d2g_doctor_posts_columns', $plugin_admin, 'd2gc_filter_posts_columns' );
+		$this->loader->add_filter( 'manage_' . d2gc_name( 'doctor' ) . '_posts_columns', $plugin_admin, 'd2gc_filter_posts_columns' );
 		$this->loader->add_filter( 'manage_pages_columns', $plugin_admin, 'd2gc_filter_page_columns' );
-		$this->loader->add_filter( 'manage_d2g_emails_posts_columns', $plugin_admin, 'd2gc_filter_email_columns' );
-		$this->loader->add_action( 'manage_d2g_doctor_posts_custom_column', $plugin_admin, 'd2gc_doctor_column', 10, 2 );
+		$this->loader->add_filter( 'manage_' . d2gc_name( 'emails' ) . '_posts_columns', $plugin_admin, 'd2gc_filter_email_columns' );
+		$this->loader->add_action( 'manage_' . d2gc_name( 'doctor' ) . '_posts_custom_column', $plugin_admin, 'd2gc_doctor_column', 10, 2 );
 		$this->loader->add_action( 'manage_pages_custom_column', $plugin_admin, 'd2gc_page_column', 10, 2 );
-		$this->loader->add_action( 'manage_d2g_emails_posts_custom_column', $plugin_admin, 'd2gc_email_column', 10, 2 );
+		$this->loader->add_action( 'manage_' . d2gc_name( 'emails' ) . '_posts_custom_column', $plugin_admin, 'd2gc_email_column', 10, 2 );
 
-		$this->loader->add_filter( 'manage_edit-d2gc_doctor_sortable_columns', $plugin_admin, 'd2gc_doctor_sortable_columns' );
+		$this->loader->add_filter( 'manage_edit-' . d2gc_name( 'doctor' ) . '_sortable_columns', $plugin_admin, 'd2gc_doctor_sortable_columns' );
 		$this->loader->add_action( 'pre_get_posts', $plugin_admin, 'd2gc_posts_orderby' );
 
 		// this changes the admin columns for users
@@ -226,8 +226,8 @@ class D2gConnect {
 		$this->loader->add_filter( 'wp_insert_post_data', $plugin_admin, 'd2gc_check_required_filters', 10, 2 );
 		$this->loader->add_action( 'admin_notices', $plugin_admin, 'd2gc_required_filters_notice' );
 		$this->loader->add_action( 'edit_form_after_title', $plugin_admin, 'd2gc_doctor_edit_tabs' );
-		$this->loader->add_filter( 'get_user_option_metaboxhidden_d2g_doctor', $plugin_admin, 'd2gc_doctor_never_hide_tab_boxes' );
-		$this->loader->add_filter( 'get_user_option_meta-box-order_d2g_doctor', $plugin_admin, 'd2gc_doctor_meta_box_order' );
+		$this->loader->add_filter( 'get_user_option_metaboxhidden_' . d2gc_name( 'doctor' ), $plugin_admin, 'd2gc_doctor_never_hide_tab_boxes' );
+		$this->loader->add_filter( 'get_user_option_meta-box-order_' . d2gc_name( 'doctor' ), $plugin_admin, 'd2gc_doctor_meta_box_order' );
 
 		add_action(
 			'admin_enqueue_scripts',

@@ -1035,7 +1035,7 @@ class D2GC_Booking_User {
 	 */
 	public static function d2gc_get_doctor_by_wcc_id( $wcc_user_id ) {
 		$args   = array(
-			'post_type'  => 'd2g_doctor',
+			'post_type'  => d2gc_name( 'doctor' ),
 			'meta_query' => array(
 				array(
 					'key'   => 'wcc_user_id',

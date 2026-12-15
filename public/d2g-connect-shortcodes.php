@@ -173,7 +173,7 @@ class D2gConnect_Shortcodes {
 											<?php esc_html_e( 'unpublish profile', 'doctor2go-connect' ); ?>
 										</button>
 									<?php } ?>
-									<a target="_blank" class="btn btn-outline-primary wp-block-button__link" href="<?php echo esc_url( '/?post_type=d2g_doctor&p=' . absint( $pubProfileID ) . '&preview=true' ); ?>">
+									<a target="_blank" class="btn btn-outline-primary wp-block-button__link" href="<?php echo esc_url( '/?post_type=' . d2gc_name( 'doctor' ) . '&p=' . absint( $pubProfileID ) . '&preview=true' ); ?>">
 										<?php esc_html_e( 'preview profile', 'doctor2go-connect' ); ?>
 									</a>
 								</p>
@@ -1248,7 +1248,7 @@ class D2gConnect_Shortcodes {
 											<?php esc_html_e( 'unpublish profile', 'doctor2go-connect' ); ?>
 										</button>
 									<?php } ?>
-									<a target="_blank" class="btn btn-outline-primary wp-block-button__link" href="<?php echo esc_url( '/?post_type=d2g_doctor&p=' . absint( $pubProfileID ) . '&preview=true' ); ?>">
+									<a target="_blank" class="btn btn-outline-primary wp-block-button__link" href="<?php echo esc_url( '/?post_type=' . d2gc_name( 'doctor' ) . '&p=' . absint( $pubProfileID ) . '&preview=true' ); ?>">
 										<?php esc_html_e( 'preview profile', 'doctor2go-connect' ); ?>
 									</a>
 								</p>
@@ -1304,7 +1304,7 @@ class D2gConnect_Shortcodes {
 		}
 
 		$args = array(
-			'post_type'      => 'd2g_doctor',
+			'post_type'      => d2gc_name( 'doctor' ),
 			'posts_per_page' => $a['posts_per_page'],
 		);
 
@@ -1402,7 +1402,7 @@ class D2gConnect_Shortcodes {
 		$post_id = isset( $_GET['post_id'] ) ? absint( wp_unslash( $_GET['post_id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Single post view by ID.
 		if ( $post_id && $post_id != 0 ) {
 			$args = array(
-				'post_type' => 'd2g_doctor',
+				'post_type' => d2gc_name( 'doctor' ),
 				'p'         => $post_id,  // Sanitized ID
 			);
 		}
@@ -1527,13 +1527,13 @@ class D2gConnect_Shortcodes {
 		$countries = get_terms( $argsCountry );
 
 		$args = array(
-			'post_type'      => 'd2g_doctor',
+			'post_type'      => d2gc_name( 'doctor' ),
 			'posts_per_page' => -1,
 			'post_status'    => 'publish',
 		);
 
 		$args2 = array(
-			'post_type'      => 'd2g_doctor',
+			'post_type'      => d2gc_name( 'doctor' ),
 			'posts_per_page' => -1,
 			'post_status'    => 'publish',
 		);
@@ -1614,7 +1614,7 @@ class D2gConnect_Shortcodes {
 
 		if ( $post_id && 0 !== $post_id ) {
 			$args = array(
-				'post_type' => 'd2g_doctor',
+				'post_type' => d2gc_name( 'doctor' ),
 				'p'         => $post_id,
 			);
 		}
@@ -3027,7 +3027,7 @@ class D2gConnect_Shortcodes {
 
 		// WP_Query arguments
 		$args = array(
-			'post_type'      => 'd2g_doctor', // Custom post type
+			'post_type'      => d2gc_name( 'doctor' ), // Custom post type
 			'post__in'       => $liked_posts, // Include only specific post IDs
 			'orderby'        => 'post__in', // Maintain the order of IDs
 			'posts_per_page' => -1, // Retrieve all specified posts
@@ -3101,7 +3101,7 @@ class D2gConnect_Shortcodes {
             <h2><?php echo esc_html__( 'Your doctor\'s', 'doctor2go-connect' ); ?></h2>
             <?php
             $args = array(
-                'post_type'      => 'd2g_doctor',
+                'post_type'      => d2gc_name( 'doctor' ),
                 'posts_per_page' => -1, // or any limit you want
                 'meta_query'     => array(
                     array(
@@ -3264,7 +3264,7 @@ class D2gConnect_Shortcodes {
 	 */
 	private function d2gc_get_doctor_by_wcc_id( $wcc_user_id ) {
 		$args   = array(
-			'post_type'  => 'd2g_doctor',
+			'post_type'  => d2gc_name( 'doctor' ),
 			'meta_query' => array(
 				array(
 					'key'   => 'wcc_user_id',

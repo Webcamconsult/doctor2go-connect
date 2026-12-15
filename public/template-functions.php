@@ -205,7 +205,7 @@ function d2gc_get_vacation_notice_html( $doctor_id ) {
 function d2gc_redirect_single_template( $template ) {
 	global $post;
 
-	if ( $post->post_type == 'd2g_doctor' && ( 'single.php' == basename( $template ) || 'template-canvas.php' == basename( $template ) ) ) {
+	if ( $post->post_type == d2gc_name( 'doctor' ) && ( 'single.php' == basename( $template ) || 'template-canvas.php' == basename( $template ) ) ) {
 		$template = D2GC_PLUGIN_DIR . 'public/templates/single-d2g_doctor.php';
 	}
 
@@ -284,7 +284,7 @@ function d2gc_single_d2g_doctor_content() {
 function d2gc_setup_profile_data( $post ) {
 	global $wp_query;
 
-	if ( $post->post_type == 'd2g_doctor' ) {
+	if ( $post->post_type == d2gc_name( 'doctor' ) ) {
 		return d2gc_set_profile_data( new D2GC_Profile_Data( $post ) );
 	}
 }
@@ -481,7 +481,12 @@ function d2gc_locate_template( $template_name, $folder = 'templates', $debugMode
 */
 
 function d2gc_getArticleClass( $class = null, $post_id = null ) {
-	return join( ' ', get_post_class( $class, $post_id ) );
+	$classes = get_post_class( $class, $post_id );
+	// the CSS and JS use this class, whatever the name of the post type
+	if ( d2gc_name( 'doctor' ) === get_post_type( $post_id ) && ! in_array( 'type-d2g_doctor', $classes, true ) ) {
+		$classes[] = 'type-d2g_doctor';
+	}
+	return join( ' ', $classes );
 }
 
 
@@ -515,8 +520,12 @@ function d2gc_ttruncat( $text, $numb ) {
 function d2gc_body_class( $classes, $class ) {
 	global $post;
 	$currMeta = $post ? get_post_meta( $post->ID ) : array(); // no $post on 404, search, archives
-	if ( is_singular( 'd2g_doctor' ) ) {
+	if ( is_singular( d2gc_name( 'doctor' ) ) ) {
 		$classes[] = 'd2g-single-doctor';
+		// the CSS and JS use this class, whatever the name of the post type
+		if ( ! in_array( 'single-d2g_doctor', $classes, true ) ) {
+			$classes[] = 'single-d2g_doctor';
+		}
 		if ( d2gc_get_detail_page_view() != 'single-v2' ) {
 			$classes[] = 'sidebar-menu';
 		} else {

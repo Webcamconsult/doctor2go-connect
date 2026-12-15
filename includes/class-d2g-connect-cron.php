@@ -22,7 +22,7 @@ class D2gConnect_Cron {
         update_option( self::LAST_RUN_OPTION, time(), false );
 
         $doctors = get_posts([
-            'post_type'      => 'd2g_doctor',
+            'post_type'      => d2gc_name( 'doctor' ),
             'posts_per_page' => -1,
             'fields'         => 'ids'
         ]);
@@ -64,12 +64,15 @@ class D2gConnect_Cron {
 
         // d2g_last_synced is stored as site time (Y-m-d H:i:s); 0 = never
         $synced = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- status read on the settings page only
-            "SELECT MAX(pm.meta_value) AS newest, MIN(pm.meta_value) AS oldest
+            $wpdb->prepare(
+                "SELECT MAX(pm.meta_value) AS newest, MIN(pm.meta_value) AS oldest
              FROM {$wpdb->postmeta} pm
              INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
              INNER JOIN {$wpdb->postmeta} uk ON uk.post_id = pm.post_id AND uk.meta_key = 'user_key' AND uk.meta_value <> ''
-             WHERE pm.meta_key = 'd2g_last_synced' AND pm.meta_value LIKE '2%'
-               AND p.post_type = 'd2g_doctor' AND p.post_status = 'publish'"
+             WHERE pm.meta_key = 'd2g_last_synced' AND pm.meta_value LIKE '2%%'
+               AND p.post_type = %s AND p.post_status = 'publish'",
+                d2gc_name( 'doctor' )
+            )
         );
 
         return array(
@@ -89,7 +92,7 @@ class D2gConnect_Cron {
     public static function get_doctors_to_sync() {
         $ids = get_posts(
             array(
-                'post_type'      => 'd2g_doctor',
+                'post_type'      => d2gc_name( 'doctor' ),
                 'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
                 'posts_per_page' => -1,
                 'fields'         => 'ids',
@@ -147,7 +150,7 @@ class D2gConnect_Cron {
         $failed = array();
 
         foreach ( $ids as $id ) {
-            if ( 'd2g_doctor' !== get_post_type( $id ) ) {
+            if ( d2gc_name( 'doctor' ) !== get_post_type( $id ) ) {
                 continue;
             }
             $start = time();

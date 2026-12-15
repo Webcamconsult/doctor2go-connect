@@ -33,6 +33,18 @@ define( 'D2GC_PLUGIN_FILE', __FILE__ );
 define( 'D2GC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'D2GC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
+/**
+ * Name under which the plugin stores something in WordPress, e.g. d2gc_doctor.
+ *
+ * The filter has to be added in a mu-plugin: names are already used while the plugins load.
+ *
+ * @param string $name name without prefix
+ * @return string
+ */
+function d2gc_name( $name ) {
+	return (string) apply_filters( 'd2gc_name', 'd2gc_' . $name, $name );
+}
+
 
 
 

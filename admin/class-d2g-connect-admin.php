@@ -86,7 +86,7 @@ class D2gConnect_Admin {
 		if ( ! $screen ) {
 			return false;
 		}
-		if ( in_array( $screen->post_type, array( 'd2g_doctor', 'd2g_emails' ), true ) ) {
+		if ( in_array( $screen->post_type, array( d2gc_name( 'doctor' ), d2gc_name( 'emails' ) ), true ) ) {
 			return true;
 		}
 		$pages = array(
@@ -104,7 +104,7 @@ class D2gConnect_Admin {
 	 */
 	private function d2gc_is_doctor_edit_screen() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		return $screen && 'post' === $screen->base && 'd2g_doctor' === $screen->post_type;
+		return $screen && 'post' === $screen->base && d2gc_name( 'doctor' ) === $screen->post_type;
 	}
 
 	/**
@@ -248,7 +248,7 @@ class D2gConnect_Admin {
 				'author',
 			),
 		);
-		register_post_type( 'd2g_doctor', $args );
+		register_post_type( d2gc_name( 'doctor' ), $args );
 
 		$args = array(
 			'label'             => esc_html__( 'D2GC E-mail', 'doctor2go-connect' ),
@@ -271,7 +271,7 @@ class D2gConnect_Admin {
 				'author',
 			),
 		);
-		register_post_type( 'd2g_emails', $args );
+		register_post_type( d2gc_name( 'emails' ), $args );
 	}
 
 	/**
@@ -284,7 +284,7 @@ class D2gConnect_Admin {
 	 */
 	public function d2gc_pll_email_post_type( $post_types, $is_settings ) {
 		if ( $is_settings ) {
-			$post_types['d2g_emails'] = 'd2g_emails';
+			$post_types[d2gc_name( 'emails' )] = d2gc_name( 'emails' );
 		}
 		return $post_types;
 	}
@@ -314,7 +314,7 @@ class D2gConnect_Admin {
 				),
 			);
 
-			register_taxonomy( $taxonomy, array( 'd2g_doctor' ), $args );
+			register_taxonomy( $taxonomy, array( d2gc_name( 'doctor' ) ), $args );
 
 		}
 	}
@@ -389,7 +389,7 @@ class D2gConnect_Admin {
 	 * @return array
 	 */
 	public function d2gc_check_required_filters( $data, $postarr ) {
-		if ( 'd2g_doctor' !== $data['post_type'] || 'publish' !== $data['post_status'] || empty( $postarr['ID'] ) ) {
+		if ( d2gc_name( 'doctor' ) !== $data['post_type'] || 'publish' !== $data['post_status'] || empty( $postarr['ID'] ) ) {
 			return $data;
 		}
 		// only the wp-admin form (the Filters box sends its own nonce); WCC, the profile editor, quick edit: unchanged
@@ -878,16 +878,16 @@ class D2gConnect_Admin {
 	// function adds metaboxes with callback function where the html is defined
 	public function d2gc_meta_box_add() {
 		require_once 'partials/metaboxes.php';
-		add_meta_box( 'personal-info', 'Personal information', 'd2gc_meta_box_personal_cb', 'd2g_doctor', 'normal', 'high' );
-		add_meta_box( 'd2gc-prices', __( 'Prices', 'doctor2go-connect' ), 'd2gc_meta_box_prices_cb', 'd2g_doctor', 'normal', 'high' );
-		add_meta_box( 'd2gc-questionnaires', __( 'Questionnaires', 'doctor2go-connect' ), 'd2gc_meta_box_questionnaires_cb', 'd2g_doctor', 'normal', 'high' );
-		add_meta_box( 'education', 'Education', 'd2gc_meta_box_education_cb', 'd2g_doctor', 'normal', 'high' );
-		add_meta_box( 'work', 'Work experience', 'd2gc_meta_box_work_cb', 'd2g_doctor', 'normal', 'high' );
-		add_meta_box( 'publication', 'Publications', 'd2gc_meta_box_publications_cb', 'd2g_doctor', 'normal', 'high' );
-		add_meta_box( 'd2gc-availability', __( 'Availability & holiday', 'doctor2go-connect' ), 'd2gc_meta_box_availability_cb', 'd2g_doctor', 'normal', 'high' );
-		add_meta_box( 'd2gc-filters', __( 'Filters', 'doctor2go-connect' ), 'd2gc_meta_box_filters_cb', 'd2g_doctor', 'normal', 'high' );
+		add_meta_box( 'personal-info', 'Personal information', 'd2gc_meta_box_personal_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
+		add_meta_box( 'd2gc-prices', __( 'Prices', 'doctor2go-connect' ), 'd2gc_meta_box_prices_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
+		add_meta_box( 'd2gc-questionnaires', __( 'Questionnaires', 'doctor2go-connect' ), 'd2gc_meta_box_questionnaires_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
+		add_meta_box( 'education', 'Education', 'd2gc_meta_box_education_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
+		add_meta_box( 'work', 'Work experience', 'd2gc_meta_box_work_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
+		add_meta_box( 'publication', 'Publications', 'd2gc_meta_box_publications_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
+		add_meta_box( 'd2gc-availability', __( 'Availability & holiday', 'doctor2go-connect' ), 'd2gc_meta_box_availability_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
+		add_meta_box( 'd2gc-filters', __( 'Filters', 'doctor2go-connect' ), 'd2gc_meta_box_filters_cb', d2gc_name( 'doctor' ), 'normal', 'high' );
 		add_meta_box( 'page_type', 'Page type', 'd2gc_meta_box_page_type_cb', 'page', 'normal', 'high' );
-		add_meta_box( 'email_type', 'E-mail', 'd2gc_meta_box_email_type_cb', 'd2g_emails', 'normal', 'high' );
+		add_meta_box( 'email_type', 'E-mail', 'd2gc_meta_box_email_type_cb', d2gc_name( 'emails' ), 'normal', 'high' );
 	}
 
 	/**
@@ -901,7 +901,7 @@ class D2gConnect_Admin {
 	 * The tab boxes are never "hidden" via Screen Options: WordPress saves every box that is invisible at that moment
 	 * as hidden (postboxes.save_state), which would hide the boxes of the other tabs for good. The tabs decide alone.
 	 *
-	 * @param mixed $hidden metaboxhidden_d2g_doctor user option
+	 * @param mixed $hidden metaboxhidden_{post type} user option
 	 * @return mixed
 	 */
 	public function d2gc_doctor_never_hide_tab_boxes( $hidden ) {
@@ -909,7 +909,7 @@ class D2gConnect_Admin {
 	}
 
 	/**
-	 * (get_user_option_meta-box-order_d2g_doctor) The same box order on the doctor edit screen for every user, whatever
+	 * (get_user_option_meta-box-order_{post type}) The same box order on the doctor edit screen for every user, whatever
 	 * was dragged before. Boxes that do not exist on a site are skipped by WordPress, boxes not listed (other plugins)
 	 * follow below in their own order. Dragging is switched off in d2g-connect-admin.js.
 	 *
@@ -939,7 +939,7 @@ class D2gConnect_Admin {
 	 * @param WP_Post $post
 	 */
 	public function d2gc_doctor_edit_tabs( $post ) {
-		if ( 'd2g_doctor' !== $post->post_type ) {
+		if ( d2gc_name( 'doctor' ) !== $post->post_type ) {
 			return;
 		}
 		$tabs = array(
@@ -973,7 +973,7 @@ class D2gConnect_Admin {
 			return;
 		}
 
-		$included_cpts = array( 'd2g_doctor', 'page', 'd2g_emails' );
+		$included_cpts = array( d2gc_name( 'doctor' ), 'page', d2gc_name( 'emails' ) );
 
 		if ( in_array( get_post_type( $post_id ), $included_cpts ) ) {
 

@@ -233,7 +233,7 @@ class D2gConnect_Public {
             'appointments_url'      => $d2gAdmin::d2gc_page_url( $currLang, 'appointments', true )['url'],
             'appointment_conf_url'  => $d2gAdmin::d2gc_page_url( $currLang, 'appointment_confirmation', true )['url'],
             // active vacation of the doctor on this page (the_post has not run yet here, so the queried post is used)
-            'vacation'              => d2gc_get_vacation_notice_data( is_singular( 'd2g_doctor' ) ? get_queried_object_id() : 0 ),
+            'vacation'              => d2gc_get_vacation_notice_data( is_singular( d2gc_name( 'doctor' ) ) ? get_queried_object_id() : 0 ),
             'i18n'                  => array(
                 'walk_in_consult'          => esc_html__( 'walk-in consult', 'doctor2go-connect' ),
                 'not_available'            => esc_html__( 'not available', 'doctor2go-connect' ),
@@ -436,7 +436,7 @@ class D2gConnect_Public {
 
 
 		$args = array(
-			'post_type'      => 'd2g_doctor',
+			'post_type'      => d2gc_name( 'doctor' ),
 			'posts_per_page' => $posts_per_page,
 			'paged'          => $page,
 			'post_status'    => 'publish',
@@ -521,7 +521,7 @@ class D2gConnect_Public {
 		
 		if ( $post_id !== 0 ) {
 			$args = array(
-				'post_type' => 'd2g_doctor',
+				'post_type' => d2gc_name( 'doctor' ),
 				'p'         => $post_id,
 			);
 		}
@@ -572,7 +572,7 @@ class D2gConnect_Public {
 		global $d2gc_css_class;
 
 		$args = array(
-			'post_type'      => 'd2g_doctor',
+			'post_type'      => d2gc_name( 'doctor' ),
 			'posts_per_page' => $posts_per_page,
 			'paged'          => $page,
 			'post_status'    => 'publish',
@@ -649,14 +649,14 @@ class D2gConnect_Public {
 		
 		if ( $post_id !== 0 ) {
 			$args = array(
-				'post_type' => 'd2g_doctor',
+				'post_type' => d2gc_name( 'doctor' ),
 				'p'         => $post_id,
 			);
 		}
 
 		if ( $post_id !== 0 ) {
 			$args = array(
-				'post_type' => 'd2g_doctor',
+				'post_type' => d2gc_name( 'doctor' ),
 				'p'         => $post_id,
 			);
 		}

@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class D2GC_Doctor_AI_Translator {
 
     public function __construct() {
-        add_action( 'add_meta_boxes_d2g_doctor', array( $this, 'add_translate_metabox' ) );
+        add_action( 'add_meta_boxes_' . d2gc_name( 'doctor' ), array( $this, 'add_translate_metabox' ) );
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
         add_action( 'wp_ajax_d2gc_translate_doctor_fields_into_current_post', array( $this, 'ajax_translate_into_current_post' ) );
     }
@@ -16,7 +16,7 @@ class D2GC_Doctor_AI_Translator {
             'd2gc_ai_translate_into_current',
             'AI Translate Custom Fields',
             array( $this, 'render_translate_metabox' ),
-            'd2g_doctor',
+            d2gc_name( 'doctor' ),
             'side',
             'high'
         );
@@ -66,7 +66,7 @@ class D2GC_Doctor_AI_Translator {
 
         $screen = get_current_screen();
 
-        if ( ! $screen || 'd2g_doctor' !== $screen->post_type ) {
+        if ( ! $screen || d2gc_name( 'doctor' ) !== $screen->post_type ) {
             return;
         }
 
@@ -102,7 +102,7 @@ class D2GC_Doctor_AI_Translator {
         $current_post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
         $translate_post_fields = ! empty( $_POST['translate_post_fields'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['translate_post_fields'] ) );
 
-        if ( ! $current_post_id || 'd2g_doctor' !== get_post_type( $current_post_id ) ) {
+        if ( ! $current_post_id || d2gc_name( 'doctor' ) !== get_post_type( $current_post_id ) ) {
             wp_send_json_error( array( 'message' => 'Invalid doctor post.' ), 400 );
         }
 

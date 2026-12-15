@@ -380,10 +380,13 @@ input[type="date"] {
 }
 /* fixed box order on the doctor edit screen: no move up / down arrows, no drag cursor */
 .post-type-d2g_doctor .postbox .handle-order-higher,
-.post-type-d2g_doctor .postbox .handle-order-lower {
+.post-type-d2g_doctor .postbox .handle-order-lower,
+.post-type-d2gc_doctor .postbox .handle-order-higher,
+.post-type-d2gc_doctor .postbox .handle-order-lower {
 	display: none;
 }
-.post-type-d2g_doctor .postbox .hndle {
+.post-type-d2g_doctor .postbox .hndle,
+.post-type-d2gc_doctor .postbox .hndle {
 	cursor: default;
 }
 /* Filters box: select2 multi-selects in the wp-admin look. Self-contained on purpose: the WordPress button / input

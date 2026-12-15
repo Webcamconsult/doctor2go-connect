@@ -106,7 +106,7 @@ class D2GC_Lead_Form {
 	 * switched off (data-popup-off) appears, see the popup notes at the top.
 	 */
 	public static function doctor_popup() {
-		if ( ! self::doctor_popup_enabled() || ! is_singular( 'd2g_doctor' ) ) {
+		if ( ! self::doctor_popup_enabled() || ! is_singular( d2gc_name( 'doctor' ) ) ) {
 			return;
 		}
 		$doctor = get_queried_object_id();
@@ -163,7 +163,7 @@ class D2GC_Lead_Form {
 				'intent'          => 'send_link',
 				'source_id'       => $post ? (string) $post->ID : '',
 				'ai_result_link'  => $post ? get_permalink( $post ) : home_url( '/' ),
-				'doctor'          => $post && 'd2g_doctor' === $post->post_type ? (string) $post->ID : '',
+				'doctor'          => $post && d2gc_name( 'doctor' ) === $post->post_type ? (string) $post->ID : '',
 				'reminder'        => '1',
 				'dismiss'         => '0',
 				'consent_version' => 'v1',
@@ -361,7 +361,7 @@ class D2GC_Lead_Form {
 			'intent'         => sanitize_key( $field( 'intent' ) ) ?: 'send_link',
 			'source_id'      => $field( 'source_id' ),
 			'ai_result_link' => $ai_result_link,
-			'doctor_post_id' => $doctor && 'd2g_doctor' === get_post_type( $doctor ) ? $doctor : 0,
+			'doctor_post_id' => $doctor && d2gc_name( 'doctor' ) === get_post_type( $doctor ) ? $doctor : 0,
 			'reminder'       => '1' === $field( 'reminder' ),
 			'language'       => sanitize_key( $field( 'lang' ) ), // of the page: an AJAX call does not know it
 			'consent'        => array(
