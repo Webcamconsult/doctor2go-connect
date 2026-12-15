@@ -51,6 +51,16 @@
 
 
 jQuery(document).ready(function($){
+
+	// links that delete something ask first
+	$(document).on('click', '[data-d2gc-confirm]', function () {
+		return window.confirm($(this).attr('data-d2gc-confirm'));
+	});
+
+	// addresses to copy: a click selects the whole text
+	$(document).on('click', '[data-d2gc-select]', function () {
+		this.select();
+	});
 			
 	$('.add_exp').click(function(e){
 		e.preventDefault;
@@ -79,7 +89,7 @@ function add_form_row( type, rowID){
 	var newRowID = parseInt(rowID) + 1;
 	jQuery('.add_' + type).attr('data-entry-id', newRowID);
 	if(type == 'edu' || type == 'exp'){
-		var row = '<div class="row exp_edu ' + type +'_'+newRowID+'"><a class="remove_btn btn-add" href="#"><span class="icon-minus-circled"></span> </a>' +
+		var row = '<div class="row exp_edu ' + type +'_'+newRowID+'"><a class="remove_btn btn-add" href="#"><span class="dashicons dashicons-remove"></span> </a>' +
 			'<div class="col-sm-3"><div class="row"><div class="col-sm-6">' +
 			'<input type="text" class="" id="d2g_exp_edu_start_date' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_start_date]" placeholder="' + d2gcAdminData.str_start + '"/>'+
 			'</div><div class="col-sm-6"><input type="text" class="" id="d2g_exp_edu_end_date' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_exp_edu_end_date]" placeholder="' + d2gcAdminData.str_end + '"/>'+
@@ -100,7 +110,7 @@ function add_form_row( type, rowID){
 		}
 	} else {
 
-		var row = '<div class="row exp_edu  ' + type +'_'+newRowID+'"><a class="remove_btn btn-add" href="#"><span class="icon-minus-circled"></span> </a>' +
+		var row = '<div class="row exp_edu  ' + type +'_'+newRowID+'"><a class="remove_btn btn-add" href="#"><span class="dashicons dashicons-remove"></span> </a>' +
 			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_title' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_title]" placeholder="' + d2gcAdminData.str_title + '"/></div>' +
 			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_link' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_link]" placeholder="' + d2gcAdminData.str_web_link + '"/></div>' +
 			'<div class="col-sm-2"><input type="text" class="" id="d2g_pub_journal' + newRowID + '" value="" tabindex="1" size="40" name="meta[' + type + 's][' + newRowID + '][d2g_pub_journal]" placeholder="' + d2gcAdminData.str_journal + '"/></div>' +

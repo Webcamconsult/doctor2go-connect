@@ -297,7 +297,7 @@ function d2gc_meta_box_work_cb( $post ) {
 			<?php foreach ( $doctor_meta[ d2gc_name( 'exps' ) ] as $exp ) { ?>
 				<div class="row exp_edu exp_<?php echo esc_attr( $counter ); ?>">
 					<?php if ( $counter > 0 ) { ?>
-						<a class="remove_btn btn-add" href="#"><span class="icon-minus-circled"></span> </a>
+						<a class="remove_btn btn-add" href="#"><span class="dashicons dashicons-remove"></span> </a>
 					<?php } ?>
 					<div class="col-sm-3">
 						<div class="row">
@@ -386,7 +386,7 @@ function d2gc_meta_box_education_cb( $post ) {
 			<?php foreach ( $doctor_meta[ d2gc_name( 'edus' ) ] as $edu ) { ?>
 				<div class="row exp_edu edu_<?php echo esc_attr( $counter ); ?>">
 					<?php if ( $counter > 0 ) { ?>
-						<a class="remove_btn btn-add" href="#"><span class="icon-minus-circled"></span> </a>
+						<a class="remove_btn btn-add" href="#"><span class="dashicons dashicons-remove"></span> </a>
 					<?php } ?>
 					<div class="col-sm-3">
 						<div class="row">
@@ -474,7 +474,7 @@ function d2gc_meta_box_publications_cb( $post ) {
 			<?php foreach ( $doctor_meta[ d2gc_name( 'pubs' ) ] as $exp ) { ?>
 				<div class="row exp_edu exp_<?php echo esc_attr( $counter ); ?>">
 					<?php if ( $counter > 0 ) { ?>
-						<a class="remove_btn btn-add" href="#"><span class="icon-minus-circled"></span> </a>
+						<a class="remove_btn btn-add" href="#"><span class="dashicons dashicons-remove"></span> </a>
 					<?php } ?>
 					<div class="col-sm-2">
 						<input type="text" class="" id="d2g_pub_title" value="<?php echo esc_attr( $exp['d2g_pub_title'] ); ?>" tabindex="1" size="40" name="meta[pubs][<?php echo esc_attr( $counter ); ?>][d2g_pub_title]" placeholder="<?php echo esc_attr__( 'title', 'doctor2go-connect' ); ?>"/>

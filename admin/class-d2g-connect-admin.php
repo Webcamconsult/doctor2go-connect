@@ -65,9 +65,8 @@ class D2gConnect_Admin {
 			return;
 		}
 
-		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/d2g-connect-admin.css', array(), $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/d2g-connect-admin.css', array( 'dashicons' ), $this->version, 'all' );
 		wp_enqueue_style( $this->plugin_name . '-grid', plugin_dir_url( __FILE__ ) . 'css/d2g-grid.css', array(), $this->version, 'all' );
-		wp_enqueue_style( $this->plugin_name . '-fontello', plugin_dir_url( __FILE__ ) . 'fonts/fontello/css/fontello.css', array(), $this->version, 'all' );
 
 		// select2 for the Filters box on the doctor edit screen (the copy the public side uses)
 		if ( $this->d2gc_is_doctor_edit_screen() ) {

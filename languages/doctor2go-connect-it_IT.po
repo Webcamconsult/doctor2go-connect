@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Doctor2Go Connect 1.0.4\n"
+"Project-Id-Version: Doctor2Go Connect 1.0.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doctor2go-connect\n"
 "POT-Creation-Date: 2026-12-15T20:32:02+00:00\n"
 "PO-Revision-Date: 2026-12-15 21:00+0100\n"

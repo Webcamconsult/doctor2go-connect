@@ -120,7 +120,7 @@ class D2GC_Leads_Admin {
 
 			<?php if ( '' !== $search && is_email( $search ) && $total ) { ?>
 				<p style="clear:both">
-					<a class="button button-link-delete" href="<?php echo esc_url( self::action_url( 'delete_email', array( 'email' => $search ) ) ); ?>" onclick="return confirm('<?php echo esc_js( __( 'Delete all leads of this e-mail address?', 'doctor2go-connect' ) ); ?>')">
+					<a class="button button-link-delete" href="<?php echo esc_url( self::action_url( 'delete_email', array( 'email' => $search ) ) ); ?>" data-d2gc-confirm="<?php echo esc_attr( __( 'Delete all leads of this e-mail address?', 'doctor2go-connect' ) ); ?>">
 						<?php
 						/* translators: %d: number of leads */
 						printf( esc_html( _n( 'Delete the %d lead of this e-mail address', 'Delete all %d leads of this e-mail address', $total, 'doctor2go-connect' ) ), (int) $total );
@@ -160,7 +160,7 @@ class D2GC_Leads_Admin {
 							<?php if ( 'sent' !== $row->status ) { ?>
 								<a href="<?php echo esc_url( self::action_url( 'retry', array( 'lead' => $row->lead_id ) ) ); ?>"><?php echo esc_html__( 'Send again', 'doctor2go-connect' ); ?></a> |
 							<?php } ?>
-							<a class="submitdelete" href="<?php echo esc_url( self::action_url( 'delete', array( 'lead' => $row->lead_id ) ) ); ?>" onclick="return confirm('<?php echo esc_js( __( 'Delete this lead?', 'doctor2go-connect' ) ); ?>')"><?php echo esc_html__( 'Delete', 'doctor2go-connect' ); ?></a>
+							<a class="submitdelete" href="<?php echo esc_url( self::action_url( 'delete', array( 'lead' => $row->lead_id ) ) ); ?>" data-d2gc-confirm="<?php echo esc_attr( __( 'Delete this lead?', 'doctor2go-connect' ) ); ?>"><?php echo esc_html__( 'Delete', 'doctor2go-connect' ); ?></a>
 						</td>
 					</tr>
 				<?php } ?>

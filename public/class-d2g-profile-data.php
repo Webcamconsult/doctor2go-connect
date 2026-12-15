@@ -153,7 +153,7 @@ class D2GC_Profile_Data {
 				'user_is_active'  => false,
 
 			);
-			$respJson = json_encode( $respObj );
+			$respJson = wp_json_encode( $respObj );
 			return $respJson;
 		}
 	}

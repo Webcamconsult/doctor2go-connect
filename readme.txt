@@ -4,7 +4,7 @@ Tags: online practice, doctors, appointments, telemedicine, booking
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.3
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -125,7 +125,7 @@ If the separate ALTCHA plugin is active, its widget is shown on the login, regis
 
 The following libraries are bundled, all under GPL-compatible licenses. They run in the browser and do not send data anywhere.
 
-* Bootstrap 5.3.8 (MIT): [https://getbootstrap.com](https://getbootstrap.com). The stylesheet is an own build from the Bootstrap 5.3 source files ([https://github.com/twbs/bootstrap](https://github.com/twbs/bootstrap)), with a small addition for WordPress blocks.
+* Bootstrap 5.3.8 (MIT): [https://getbootstrap.com](https://getbootstrap.com). The stylesheet is an own build from the Bootstrap 5.3 source files ([https://github.com/twbs/bootstrap](https://github.com/twbs/bootstrap)), with a small addition for WordPress blocks. The readable version is included: `public/css/bootstrap.css`.
 * FullCalendar 6.1.22 with the Moment Timezone plugin (MIT): [https://fullcalendar.io](https://fullcalendar.io)
 * Moment Timezone 0.6.6 (MIT): [https://momentjs.com/timezone/](https://momentjs.com/timezone/)
 * Select2 4.2.0 (MIT): [https://select2.org](https://select2.org)
@@ -167,6 +167,14 @@ Please use the support forum of this plugin on WordPress.org.
 6. Plugin settings in wp-admin.
 
 == Changelog ==
+
+= 1.0.5 =
+* Changed: everything the plugin stores has the prefix d2gc_: also the fields of doctors, pages and e-mail templates, and the image sizes. The filter `d2gc_name` lets a website that started with an older version keep its stored names.
+* Changed: the old names from before version 1.0.2 ([d2g_*] shortcodes, d2g_* options, hooks and template variables) are no longer part of the plugin.
+* Changed: patients after registration and doctors with a login link are logged in with the standard WordPress login cookie, without a filter on the login check.
+* Changed: the settings page no longer hides notices of WordPress and other plugins.
+* Fixed: the doctors in wp-admin can be sorted by first and last name.
+* Removed: the icon font in wp-admin (WordPress' own icons are used) and inline scripts. The readable Bootstrap stylesheet is included.
 
 = 1.0.4 =
 * Security: the doctor role is never taken from a registration request, only an administrator can add doctors locally.

@@ -162,7 +162,7 @@ class D2GC_Client_Refs_Admin {
 
 			<?php if ( '' !== $search && is_email( $search ) && $total ) { ?>
 				<p style="clear:both">
-					<a class="button button-link-delete" href="<?php echo esc_url( self::action_url( 'delete_email', array( 'email' => $search ) ) ); ?>" onclick="return confirm('<?php echo esc_js( __( 'Delete all entries of this e-mail address?', 'doctor2go-connect' ) ); ?>')">
+					<a class="button button-link-delete" href="<?php echo esc_url( self::action_url( 'delete_email', array( 'email' => $search ) ) ); ?>" data-d2gc-confirm="<?php echo esc_attr( __( 'Delete all entries of this e-mail address?', 'doctor2go-connect' ) ); ?>">
 						<?php
 						/* translators: %d: number of entries */
 						printf( esc_html( _n( 'Delete the %d entry of this e-mail address', 'Delete all %d entries of this e-mail address', $total, 'doctor2go-connect' ) ), (int) $total );
@@ -209,7 +209,7 @@ class D2GC_Client_Refs_Admin {
 						</td>
 						<td><?php echo esc_html( self::local_time( $row->expires_at ) ); ?></td>
 						<td style="white-space:nowrap">
-							<a class="submitdelete" href="<?php echo esc_url( self::action_url( 'delete', array( 'id' => (int) $row->id ) ) ); ?>" onclick="return confirm('<?php echo esc_js( __( 'Delete this entry? A guest can then no longer link this booking to an account.', 'doctor2go-connect' ) ); ?>')"><?php echo esc_html__( 'Delete', 'doctor2go-connect' ); ?></a>
+							<a class="submitdelete" href="<?php echo esc_url( self::action_url( 'delete', array( 'id' => (int) $row->id ) ) ); ?>" data-d2gc-confirm="<?php echo esc_attr( __( 'Delete this entry? A guest can then no longer link this booking to an account.', 'doctor2go-connect' ) ); ?>"><?php echo esc_html__( 'Delete', 'doctor2go-connect' ); ?></a>
 						</td>
 					</tr>
 				<?php } ?>
