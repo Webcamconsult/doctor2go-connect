@@ -293,10 +293,8 @@ class D2gConnect_Admin {
 	* adds custom taxonomies
 	*/
 	public function d2gc_activate_myplugin_tax() {
-		$taxonomies = $this->d2gc_get_d2g_taxonomies();
-
-		foreach ( $taxonomies as $taxonomy ) {
-			$labels = $this->d2gc_get_tax_label( $taxonomy );
+		foreach ( self::d2gc_get_d2g_taxonomies() as $slug => $taxonomy ) {
+			$labels = $this->d2gc_get_tax_label( $slug );
 			$args   = array(
 				'hierarchical'          => true,
 				'labels'                => $labels,
@@ -308,7 +306,7 @@ class D2gConnect_Admin {
 				'update_count_callback' => '_update_post_term_count',
 				'query_var'             => true,
 				'rewrite'               => array(
-					'slug'         => $taxonomy,
+					'slug'         => $slug,
 					'with_front'   => false, // Don't display the category base before
 					'hierarchical' => true,
 				),
@@ -320,17 +318,16 @@ class D2gConnect_Admin {
 	}
 
 	/**
-	 * custom taxonimies for the website are declared here
+	 * The doctor taxonomies.
+	 *
+	 * @return string[] name in URLs, forms and the REST API => name of the taxonomy
 	 */
-	public function d2gc_get_d2g_taxonomies() {
+	public static function d2gc_get_d2g_taxonomies() {
 		return array(
-			// 'country-operation',
-			'country-origin',
-			'doctor-language',
-			// 'disease',
-			// 'doctor-degree',
-			'doctor-specialty',
-			'body-part',
+			'country-origin'   => d2gc_name( 'country_origin' ),
+			'doctor-language'  => d2gc_name( 'language' ),
+			'doctor-specialty' => d2gc_name( 'specialty' ),
+			'body-part'        => d2gc_name( 'body_part' ),
 		);
 	}
 
@@ -345,7 +342,7 @@ class D2gConnect_Admin {
 		 *
 		 * @param string[] $taxonomies
 		 */
-		return (array) apply_filters( 'd2gc_required_doctor_taxonomies', array( 'country-origin', 'doctor-language', 'doctor-specialty' ) );
+		return (array) apply_filters( 'd2gc_required_doctor_taxonomies', array( d2gc_name( 'country_origin' ), d2gc_name( 'language' ), d2gc_name( 'specialty' ) ) );
 	}
 
 	/**
@@ -561,9 +558,9 @@ class D2gConnect_Admin {
 			'd2g_first_name'            => __( 'Fist name', 'doctor2go-connect' ),
 			'd2g_last_name'             => __( 'Last name', 'doctor2go-connect' ),
 			'd2g_main_email'            => __( 'E-mail', 'doctor2go-connect' ),
-			'taxonomy-country-origin'   => __( 'Country', 'doctor2go-connect' ),
-			'taxonomy-doctor-language'  => __( 'Language', 'doctor2go-connect' ),
-			'taxonomy-doctor-specialty' => __( 'Specialisation', 'doctor2go-connect' ),
+			'taxonomy-' . d2gc_name( 'country_origin' ) => __( 'Country', 'doctor2go-connect' ),
+			'taxonomy-' . d2gc_name( 'language' ) => __( 'Language', 'doctor2go-connect' ),
+			'taxonomy-' . d2gc_name( 'specialty' ) => __( 'Specialisation', 'doctor2go-connect' ),
 			'organisation_subdomain'    => __( 'D2G domain', 'doctor2go-connect' ),
 			'organisation_key'          => __( 'D2G org. key', 'doctor2go-connect' ),
 			'wcc_user_id'               => __( 'D2G user ID', 'doctor2go-connect' ),

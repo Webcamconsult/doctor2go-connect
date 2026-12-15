@@ -386,7 +386,7 @@ class D2GC_Doctor_Sync {
 		 *
 		 * @param string[] $taxonomies
 		 */
-		return (array) apply_filters( 'd2gc_synced_doctor_taxonomies', array( 'doctor-specialty', 'doctor-language', 'country-origin', 'body-part' ) );
+		return (array) apply_filters( 'd2gc_synced_doctor_taxonomies', array( d2gc_name( 'specialty' ), d2gc_name( 'language' ), d2gc_name( 'country_origin' ), d2gc_name( 'body_part' ) ) );
 	}
 
 	/**

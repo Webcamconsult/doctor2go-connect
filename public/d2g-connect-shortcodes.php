@@ -102,10 +102,10 @@ class D2gConnect_Shortcodes {
         //nice_dump($simple_booking_rules);
 
 		// specialties
-		$specialties   = get_the_terms( $pubProfileID, 'doctor-specialty' );
+		$specialties   = get_the_terms( $pubProfileID, d2gc_name( 'specialty' ) );
 		$specArray     = ( $specialties !== false ) ? $this->prepArray( $specialties ) : '';
 		$argsSpecialty = array(
-			'taxonomy'   => 'doctor-specialty', // empty string(''), false, 0 don't work, and return empty array
+			'taxonomy'   => d2gc_name( 'specialty' ), // empty string(''), false, 0 don't work, and return empty array
 			'orderby'    => 'name',
 			'order'      => 'ASC',
 			'hide_empty' => false,
@@ -113,10 +113,10 @@ class D2gConnect_Shortcodes {
 		$allSpecialities = get_terms( $argsSpecialty );
 
 		// languages
-		$languages    = get_the_terms( $pubProfileID, 'doctor-language' );
+		$languages    = get_the_terms( $pubProfileID, d2gc_name( 'language' ) );
 		$langArray    = ( $languages !== false ) ? $this->prepArray( $languages ) : '';
 		$argsLanguage = array(
-			'taxonomy'   => 'doctor-language', // empty string(''), false, 0 don't work, and return empty array
+			'taxonomy'   => d2gc_name( 'language' ), // empty string(''), false, 0 don't work, and return empty array
 			'orderby'    => 'name',
 			'order'      => 'ASC',
 			'hide_empty' => false,
@@ -124,10 +124,10 @@ class D2gConnect_Shortcodes {
 		$allLanguages = get_terms( $argsLanguage );
 
 		// countries
-		$countries      = get_the_terms( $pubProfileID, 'country-origin' );
+		$countries      = get_the_terms( $pubProfileID, d2gc_name( 'country_origin' ) );
 		$countriesArray = ( $countries !== false ) ? $this->prepArray( $countries ) : '';
 		$argsCountry    = array(
-			'taxonomy'   => 'country-origin', // empty string(''), false, 0 don't work, and return empty array
+			'taxonomy'   => d2gc_name( 'country_origin' ), // empty string(''), false, 0 don't work, and return empty array
 			'orderby'    => 'name',
 			'order'      => 'ASC',
 			'hide_empty' => false,
@@ -1361,7 +1361,7 @@ class D2gConnect_Shortcodes {
 
 		if ( $specialty != '' && $specialty != '0' ) {
 			$args['tax_query'][] = array(
-				'taxonomy' => 'doctor-specialty',
+				'taxonomy' => d2gc_name( 'specialty' ),
 				'field'    => 'term_id',
 				'terms'    => array( (int) $specialty ),
 			);
@@ -1370,7 +1370,7 @@ class D2gConnect_Shortcodes {
 
 		if ( $doctorLanguage != '' && $doctorLanguage != '0' ) {
 			$args['tax_query'][] = array(
-				'taxonomy' => 'doctor-language',
+				'taxonomy' => d2gc_name( 'language' ),
 				'field'    => 'term_id',
 				'terms'    => array( (int) $doctorLanguage ),
 			);
@@ -1379,7 +1379,7 @@ class D2gConnect_Shortcodes {
 
 		if ( $country != '' && $country != '0' ) {
 			$args['tax_query'][] = array(
-				'taxonomy' => 'country-origin',
+				'taxonomy' => d2gc_name( 'country_origin' ),
 				'field'    => 'term_id',
 				'terms'    => array( (int) $country ),
 			);
@@ -1496,7 +1496,7 @@ class D2gConnect_Shortcodes {
 
 		// Specialties.
 		$argsSpecialty = array(
-			'taxonomy' => 'doctor-specialty',
+			'taxonomy' => d2gc_name( 'specialty' ),
 			'orderby'  => 'name',
 			'order'    => 'ASC',
 		);
@@ -1510,7 +1510,7 @@ class D2gConnect_Shortcodes {
 
 		// Languages.
 		$argsLanguage = array(
-			'taxonomy' => 'doctor-language',
+			'taxonomy' => d2gc_name( 'language' ),
 			'orderby'  => 'name',
 			'order'    => 'ASC',
 		);
@@ -1519,7 +1519,7 @@ class D2gConnect_Shortcodes {
 
 		// Countries.
 		$argsCountry = array(
-			'taxonomy' => 'country-origin',
+			'taxonomy' => d2gc_name( 'country_origin' ),
 			'orderby'  => 'name',
 			'order'    => 'ASC',
 		);
@@ -1581,7 +1581,7 @@ class D2gConnect_Shortcodes {
 
 		if ( '' !== $doctor_specialty && '0' !== $doctor_specialty ) {
 			$args['tax_query'][] = array(
-				'taxonomy' => 'doctor-specialty',
+				'taxonomy' => d2gc_name( 'specialty' ),
 				'field'    => 'term_id',
 				'terms'    => array( (int) $doctor_specialty ),
 			);
@@ -1590,7 +1590,7 @@ class D2gConnect_Shortcodes {
 
 		if ( '' !== $doctor_language && '0' !== $doctor_language ) {
 			$args['tax_query'][] = array(
-				'taxonomy' => 'doctor-language',
+				'taxonomy' => d2gc_name( 'language' ),
 				'field'    => 'term_id',
 				'terms'    => array( (int) $doctor_language ),
 			);
@@ -1599,7 +1599,7 @@ class D2gConnect_Shortcodes {
 
 		if ( '' !== $country_origin && '0' !== $country_origin ) {
 			$args['tax_query'][] = array(
-				'taxonomy' => 'country-origin',
+				'taxonomy' => d2gc_name( 'country_origin' ),
 				'field'    => 'term_id',
 				'terms'    => array( (int) $country_origin ),
 			);

@@ -459,7 +459,7 @@ class D2gConnect_Public {
 
 		if ( $specialty !== '' && $specialty !== 0 ) {
 			$args['tax_query'][] = array(
-				'taxonomy' => 'doctor-specialty',
+				'taxonomy' => d2gc_name( 'specialty' ),
 				'field'    => 'term_id',
 				'terms'    => array( $specialty ),
 			);
@@ -468,7 +468,7 @@ class D2gConnect_Public {
 
 		if ( $doctorLanguage !== '' && $doctorLanguage !== 0 ) {
 			$args['tax_query'][] = array(
-				'taxonomy' => 'doctor-language',
+				'taxonomy' => d2gc_name( 'language' ),
 				'field'    => 'term_id',
 				'terms'    => array( $doctorLanguage ),
 			);
@@ -477,7 +477,7 @@ class D2gConnect_Public {
 
 		if ( $country !== '' && $country !== 0 ) {
 			$args['tax_query'][] = array(
-				'taxonomy' => 'country-origin',
+				'taxonomy' => d2gc_name( 'country_origin' ),
 				'field'    => 'term_id',
 				'terms'    => array( $country ),
 			);
@@ -590,7 +590,7 @@ class D2gConnect_Public {
 
 		if ( $specialty !== '' && $specialty !== 0 ) {
 			$args['tax_query'][] = array(
-				'taxonomy' => 'doctor-specialty',
+				'taxonomy' => d2gc_name( 'specialty' ),
 				'field'    => 'term_id',
 				'terms'    => array( $specialty ),
 			);
@@ -599,7 +599,7 @@ class D2gConnect_Public {
 
 		if ( $doctorLanguage !== '' && $doctorLanguage !== 0 ) {
 			$args['tax_query'][] = array(
-				'taxonomy' => 'doctor-language',
+				'taxonomy' => d2gc_name( 'language' ),
 				'field'    => 'term_id',
 				'terms'    => array( $doctorLanguage ),
 			);
@@ -608,7 +608,7 @@ class D2gConnect_Public {
 
 		if ( $country !== '' && $country !== 0 ) {
 			$args['tax_query'][] = array(
-				'taxonomy' => 'country-origin',
+				'taxonomy' => d2gc_name( 'country_origin' ),
 				'field'    => 'term_id',
 				'terms'    => array( $country ),
 			);

@@ -1311,7 +1311,7 @@ function d2gc_show_walkin_form( $context = '' ) {
 	$currLang  = explode( '_', get_locale() )[0];
 	// countries
 	$argsCountry    = array(
-		'taxonomy'   => 'country-origin', // empty string(''), false, 0 don't work, and return empty array
+		'taxonomy'   => d2gc_name( 'country_origin' ), // empty string(''), false, 0 don't work, and return empty array
 		'orderby'    => 'name',
 		'order'      => 'ASC',
 		'hide_empty' => false,

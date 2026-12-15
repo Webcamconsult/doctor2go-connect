@@ -604,6 +604,7 @@ class D2GC_Doctor_Profile {
 		if (isset($post_data['tax']) && is_array($post_data['tax'])) {
 			foreach ($post_data['tax'] as $tax_key => $tax_value) {
 				$tax_key = sanitize_key($tax_key);
+				$tax_key = D2gConnect_Admin::d2gc_get_d2g_taxonomies()[$tax_key] ?? $tax_key;
 				if (!in_array($tax_key, $allowed_tax, true)) continue;
 				if (is_array($tax_value)) $doc_tax[$tax_key] = array_map('sanitize_text_field', $tax_value);
 				else $doc_tax[$tax_key] = sanitize_text_field($tax_value);

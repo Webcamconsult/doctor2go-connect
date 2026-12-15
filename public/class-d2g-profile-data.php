@@ -42,9 +42,9 @@ class D2GC_Profile_Data {
 			// set meta data locations
 			$this->locations = $this->d2gc_get_locations( $this->doctor_meta );
 			// get terms data
-			$this->specialties = get_the_terms( $this->doctor_profile_ID, 'doctor-specialty' );
-			$this->languages   = get_the_terms( $this->doctor_profile_ID, 'doctor-language' );
-			$this->countries   = get_the_terms( $this->doctor_profile_ID, 'country-origin' );
+			$this->specialties = get_the_terms( $this->doctor_profile_ID, d2gc_name( 'specialty' ) );
+			$this->languages   = get_the_terms( $this->doctor_profile_ID, d2gc_name( 'language' ) );
+			$this->countries   = get_the_terms( $this->doctor_profile_ID, d2gc_name( 'country_origin' ) );
 			// get feat pic data
 			if ( get_post_thumbnail_id( $this->doctor_profile_ID ) ) {
 				$thumb_id              = get_post_thumbnail_id( $this->doctor_profile_ID );

@@ -176,16 +176,6 @@ class D2gConnect {
 	 */
 	private function define_admin_hooks() {
 
-		// this might becomde dynamic from a settings page
-		$taxonomies = array(
-			'country-operation',
-			'country-origin',
-			'doctor-language',
-			'disease',
-			'doctor-degree',
-			'doctor-specialty',
-		);
-
 		$plugin_admin = new \D2gConnect_Admin( $this->get_plugin_name(), $this->get_version() );
 
 		// functions to add scripts

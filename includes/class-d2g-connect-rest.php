@@ -429,7 +429,7 @@ class D2GC_Rest {
 				$missing_taxonomies = array();
 				foreach ( D2gConnect_Admin::d2gc_get_required_taxonomies() as $taxonomy ) {
 					if ( taxonomy_exists( $taxonomy ) && ! wp_get_object_terms( $doc->ID, $taxonomy, array( 'fields' => 'ids' ) ) ) {
-						$missing_taxonomies[] = $taxonomy;
+						$missing_taxonomies[] = array_search( $taxonomy, D2gConnect_Admin::d2gc_get_d2g_taxonomies(), true ) ?: $taxonomy;
 					}
 				}
 
