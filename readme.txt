@@ -126,9 +126,9 @@ If the separate ALTCHA plugin is active, its widget is shown on the login, regis
 The following libraries are bundled in their distributed form (no build step), all under GPL-compatible licenses. They run in the browser and do not send data anywhere.
 
 * Bootstrap 5.3.8 (MIT): [https://getbootstrap.com](https://getbootstrap.com)
-* FullCalendar 6.1.15 with the Moment Timezone plugin (MIT): [https://fullcalendar.io](https://fullcalendar.io)
-* Moment Timezone (MIT): [https://momentjs.com/timezone/](https://momentjs.com/timezone/)
-* Select2 4.1.0-rc.0 (MIT): [https://select2.org](https://select2.org)
+* FullCalendar 6.1.22 with the Moment Timezone plugin (MIT): [https://fullcalendar.io](https://fullcalendar.io)
+* Moment Timezone 0.6.6 (MIT): [https://momentjs.com/timezone/](https://momentjs.com/timezone/)
+* Select2 4.2.0 (MIT): [https://select2.org](https://select2.org)
 * jQuery ScrollTo 2.1.3 (MIT): [https://github.com/flesler/jquery.scrollTo](https://github.com/flesler/jquery.scrollTo)
 
 == Frequently Asked Questions ==
