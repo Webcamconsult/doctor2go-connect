@@ -166,17 +166,17 @@ class D2GC_Doctor_AI_Translator {
             );
 
             if ( array_key_exists( 'post_title', $translated['post_fields'] ) ) {
-                $post_update['post_title'] = $translated['post_fields']['post_title'];
+                $post_update['post_title'] = sanitize_text_field( (string) $translated['post_fields']['post_title'] );
                 $updated_post_fields[] = 'post_title';
             }
 
             if ( array_key_exists( 'post_content', $translated['post_fields'] ) ) {
-                $post_update['post_content'] = $translated['post_fields']['post_content'];
+                $post_update['post_content'] = wp_kses_post( (string) $translated['post_fields']['post_content'] );
                 $updated_post_fields[] = 'post_content';
             }
 
             if ( array_key_exists( 'post_excerpt', $translated['post_fields'] ) ) {
-                $post_update['post_excerpt'] = $translated['post_fields']['post_excerpt'];
+                $post_update['post_excerpt'] = sanitize_textarea_field( (string) $translated['post_fields']['post_excerpt'] );
                 $updated_post_fields[] = 'post_excerpt';
             }
 
@@ -192,7 +192,7 @@ class D2GC_Doctor_AI_Translator {
         if ( isset( $translated['meta_fields'] ) && is_array( $translated['meta_fields'] ) ) {
             foreach ( $meta_fields as $field_key ) {
                 if ( array_key_exists( $field_key, $translated['meta_fields'] ) ) {
-                    update_post_meta( $current_post_id, $field_key, $translated['meta_fields'][ $field_key ] );
+                    update_post_meta( $current_post_id, $field_key, wp_slash( $this->clean_translation( $translated['meta_fields'][ $field_key ] ) ) );
                     $saved_meta_keys[] = $field_key;
                 }
             }
@@ -213,6 +213,23 @@ class D2GC_Doctor_AI_Translator {
                 'saved_keys'            => $saved_meta_keys,
             )
         );
+    }
+
+    /**
+     * Cleans a translated field like the profile editor does: plain text, links as URL.
+     *
+     * @param mixed  $value text or a (nested) list
+     * @param string $key   key of the value in the list
+     * @return string|array
+     */
+    private function clean_translation( $value, $key = '' ) {
+        if ( is_array( $value ) ) {
+            foreach ( $value as $sub_key => $sub_value ) {
+                $value[ $sub_key ] = $this->clean_translation( $sub_value, (string) $sub_key );
+            }
+            return $value;
+        }
+        return 'd2g_pub_link' === $key ? esc_url_raw( (string) $value ) : sanitize_text_field( (string) $value );
     }
 
     private function get_translatable_fields() {
