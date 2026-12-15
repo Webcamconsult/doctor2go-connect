@@ -932,7 +932,7 @@ jQuery(document).ready(function ($) {
         function showWrittenConError($btn, message) {
             $btn.prop('disabled', false);
             $('#written_con_error')
-                .html(message || 'Something went wrong while sending your request. Please try again.')
+                .html(message || d.msg.error_general)
                 .removeClass('simple_hide');
             $('body').scrollTo('#written_con_error', { duration: 'fast', offset: -180 });
         }
@@ -987,7 +987,7 @@ jQuery(document).ready(function ($) {
                 if (file.size > MAX_FILE_SIZE) {
                     checker = true;
                     $('#' + id).css('border-color', '#970808');
-                    checker_message += (file.name || id) + ' is larger than 1.5 MB.<br>';
+                    checker_message += d.msg.file_too_large.replace('%s', $('<div>').text(file.name || id).html()) + '<br>';
                 }
             });
 

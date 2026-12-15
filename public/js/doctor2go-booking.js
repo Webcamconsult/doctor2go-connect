@@ -528,7 +528,6 @@
             e.preventDefault();
 
             var $btn = $(this);
-            $btn.prop('disabled', true); // deactivate the button
 
             if ($('#tel_number').is(':checked')) {
                 return false;
@@ -590,6 +589,7 @@
             }
 
             if (checker === false) {
+                $btn.prop('disabled', true); // no double bookings, active again after an error
                 $('#booking_form').addClass('loading');
                 $('#error').addClass('simple_hide');
                 $('#app_msg').addClass('simple_hide');
@@ -641,13 +641,14 @@
                             d2gStoreBookingConfirmation(response);
                             d2gRenderBookingConfirmation();
                             $('#loader_booking').hide();
-                            $btn.prop('disabled', false); // deactivate the button
+                            $btn.prop('disabled', false);
                             $('#booking_form_wrapper').addClass('simple_hide');
                         } else {
                             var answer = '<p>' + d2gcBookingVars.i18n.error_general + '</p>';
                             $('#error').html(answer).removeClass('simple_hide');
                             $('#loader_booking').hide();
                             $('#booking_form').removeClass('loading');
+                            $btn.prop('disabled', false);
                             $('body').scrollTo('#booking_form_wrapper', { duration: 'slow', offset: -260 });
                         }
 
@@ -655,6 +656,7 @@
                     }).fail(function () {
                         $('#loader_booking').hide();
                         $('#booking_form').removeClass('loading');
+                        $btn.prop('disabled', false);
                         $('#error').html('<p>' + d2gcBookingVars.i18n.error_general + '</p>').removeClass('simple_hide');
                         $('body').scrollTo('#booking_form_wrapper', { duration: 'slow', offset: -260 });
                     });
@@ -662,6 +664,7 @@
                     console.error(err);
                     $('#loader_booking').hide();
                     $('#booking_form').removeClass('loading');
+                    $btn.prop('disabled', false);
                     $('#error').html('<p>' + d2gcBookingVars.i18n.error_general + '</p>').removeClass('simple_hide');
                     $('body').scrollTo('#booking_form_wrapper', { duration: 'slow', offset: -260 });
                 });

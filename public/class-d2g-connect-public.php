@@ -341,6 +341,9 @@ class D2gConnect_Public {
 
 					// written consultation
 					'invalid_email'   => esc_html__( 'You have entered an invalid e-mail.', 'doctor2go-connect' ),
+                    'error_general'     => esc_html__( 'Something went wrong. Please try again.', 'doctor2go-connect' ),
+                    /* translators: %s: file name */
+                    'file_too_large'    => esc_html__( '%s is larger than 1.5 MB.', 'doctor2go-connect' ),
                     'file_error'        => esc_html__( 'An error occurred while processing the files.', 'doctor2go-connect' ),
                     'show_password'     => esc_html__( 'Show password', 'doctor2go-connect' ),
                     'hide_password'     => esc_html__( 'Hide password', 'doctor2go-connect' ),
