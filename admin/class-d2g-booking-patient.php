@@ -173,12 +173,12 @@ class D2GC_Booking_User {
         if ( $currUser->ID != 0 ) {
 
             $user_action = isset( $_POST['user_action'] ) ? sanitize_text_field( wp_unslash( $_POST['user_action'] ) ) : '';
-            $wp_user_id  = isset( $_POST['wp_user_id'] ) ? absint( wp_unslash( $_POST['wp_user_id'] ) ) : 0;
 
-            if ( 'update_user' === $user_action && $wp_user_id > 0 ) {
-                update_user_meta( $wp_user_id, 'first_name', $patient_fname );
-                update_user_meta( $wp_user_id, 'last_name', $patient_lname );
-                update_user_meta( $wp_user_id, d2gc_name( 'p_tel' ), $patientTel );
+            // only the own account, never a user ID from the request
+            if ( 'update_user' === $user_action ) {
+                update_user_meta( $currUser->ID, 'first_name', $patient_fname );
+                update_user_meta( $currUser->ID, 'last_name', $patient_lname );
+                update_user_meta( $currUser->ID, d2gc_name( 'p_tel' ), $patientTel );
             }
 
         } 

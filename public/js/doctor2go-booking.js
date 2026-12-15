@@ -612,7 +612,6 @@
                         patient_lname: $('#patient_lname').val(),
                         wp_doc_id: $('#wp_doc_id').val(),
                         wcc_user_id: $('#wcc_user_id').val(),
-                        wp_user_id: $('#wp_user_id').val(),
                         docPrice: $('#hourly_price').val(),
                         comment: $('#patient_comment').val(),
                         user_action: user_action,

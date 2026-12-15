@@ -1171,7 +1171,6 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
                         <p class="text-muted mt-3"><?php echo esc_html__( '* These are mandatory fields', 'doctor2go-connect' ); ?></p>
                         <div class="simple_hide">
                             <input readonly type="text" id="wp_doc_id" class="form-control mb-2" value="<?php echo esc_attr( $post_id ); ?>">
-                            <input readonly type="text" id="wp_user_id" class="form-control mb-2" value="<?php echo esc_attr( $patient->ID ?: '' ); ?>">
                             <input readonly type="text" id="location_id" class="form-control mb-2" value="">
                             <input readonly type="text" id="start_str" class="form-control mb-2">
                             <input readonly type="text" id="end_str" class="form-control mb-2">
