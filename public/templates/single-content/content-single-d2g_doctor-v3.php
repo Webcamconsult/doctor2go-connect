@@ -9,7 +9,7 @@
  * as little as possible, but it does happen. When this occurs the version of the template file will.
  * be bumped and the readme will list any important changes.
  *
- * @see     https://plugin.doctor2go.online/docs/template-structure/
+ * @see     http://docs.doctor2go.online/template-structure/
  * @author  Webcamconsult
  * @package d2g-connect
  * @since   1.0.0

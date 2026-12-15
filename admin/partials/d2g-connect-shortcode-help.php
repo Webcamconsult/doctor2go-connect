@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * This file is used to markup the admin-facing aspects of the plugin.
  *
- * @link       https://plugin.doctor2go.online
+ * @link       https://demo-plugin.doctor2go.online
  * @since      1.0.0
  *
  * @package    Webcamconsult

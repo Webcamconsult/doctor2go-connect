@@ -3,3 +3,23 @@
 .gitignore export-ignore
 phpcs.xml export-ignore
 public/js/derm2check-register-zoeken.user.js export-ignore
+# old images the plugin does not use itself (kept in git for existing sites)
+public/css/images/myloader.gif export-ignore
+public/images/account-small.jpg export-ignore
+public/images/account.jpg export-ignore
+public/images/appointments-small.jpg export-ignore
+public/images/appointments.jpg export-ignore
+public/images/free-intake-small.png export-ignore
+public/images/free-intake.png export-ignore
+public/images/heart-small.jpg export-ignore
+public/images/heart.jpg export-ignore
+public/images/patient-small-white.png export-ignore
+public/images/patient-small.jpg export-ignore
+public/images/patient-small.png export-ignore
+public/images/questionnaire-small.jpg export-ignore
+public/images/questionnaire.jpg export-ignore
+public/images/questionnaire.png export-ignore
+public/images/search-doctors.jpg export-ignore
+public/images/view-doctor-small.png export-ignore
+public/images/view-doctor.png export-ignore
+public/images/web.png export-ignore

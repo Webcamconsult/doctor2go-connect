@@ -6,7 +6,7 @@
  * missing in the form would be emptied), the tabs only show/hide panels of that form (see d2g-connect-admin.js).
  * The translations tool is outside the form, it works via AJAX (D2GC_Doctor_Sync::ajax_check / ajax_align).
  *
- * @link       https://plugin.doctor2go.online
+ * @link       https://demo-plugin.doctor2go.online
  * @since      1.0.0
  *
  * @package    doctor2go-connect
