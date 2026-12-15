@@ -248,6 +248,7 @@ class D2gConnect {
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'd2gc_enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'd2gc_enqueue_scripts' );
 
+		$this->loader->add_action( 'init', $plugin_public, 'd2gc_register_scripts' );
 		$this->loader->add_action( 'init', $plugin_public, 'd2gc_register_shortcodes' );
 
 		// load more doctors

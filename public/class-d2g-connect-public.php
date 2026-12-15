@@ -105,6 +105,15 @@ class D2gConnect_Public {
 	}
 
 	/**
+	 * (init) Registers the scripts that get data from the shortcodes (wp_localize_script). Block themes run the
+	 * shortcodes before wp_enqueue_scripts: without this the data would be lost there.
+	 */
+	public function d2gc_register_scripts() {
+		wp_register_script( 'd2gc-load-doctors', plugin_dir_url( __FILE__ ) . 'js/load-doctors.js', array( 'jquery' ), $this->version . '.' . filemtime( plugin_dir_path( __FILE__ ) . 'js/load-doctors.js' ), true );
+		wp_register_script( 'd2gc-public', plugin_dir_url( __FILE__ ) . 'js/d2g-public.js', array( 'jquery' ), $this->version . '.' . filemtime( plugin_dir_path( __FILE__ ) . 'js/d2g-public.js' ), true );
+	}
+
+	/**
 	 * Register the JavaScript for the public-facing side of the site.
 	 *
 	 * @since    1.0.0
@@ -139,7 +148,7 @@ class D2gConnect_Public {
 		}
 
 		//load doctors
-		wp_enqueue_script( 'd2gc-load-doctors', plugin_dir_url( __FILE__ ) . 'js/load-doctors.js', array( 'jquery' ), $this->version . '.' . filemtime( plugin_dir_path( __FILE__ ) . 'js/load-doctors.js' ), true );
+		wp_enqueue_script( 'd2gc-load-doctors' ); // registered in d2gc_register_scripts()
 
         //edit booking rules doctors (not when the admin lets doctors do this in doctor2go.online)
 		if ( d2gc_booking_rules_editor_enabled() ) {
@@ -261,11 +270,11 @@ class D2gConnect_Public {
 
 
 		// like button
-		wp_enqueue_script( $this->plugin_name . '-likebtn', plugin_dir_url( __FILE__ ) . 'js/like-button.js', array( 'jquery' ), $this->version, true );
+		wp_enqueue_script( $this->plugin_name . '-likebtn', plugin_dir_url( __FILE__ ) . 'js/like-button.js', array( 'jquery' ), $this->version . '.' . filemtime( plugin_dir_path( __FILE__ ) . 'js/like-button.js' ), true );
 		wp_localize_script($this->plugin_name . '-likebtn','d2gcLikeButtonData',
 			array(
 				'ajax_url' => admin_url( 'admin-ajax.php' ),
-				'nonce'    => wp_create_nonce( 'like_nonce' )
+				'nonce'    => is_user_logged_in() ? wp_create_nonce( 'like_nonce' ) : '', // empty: the likes of visitors stay in the browser
 			)
 		);
 
@@ -275,7 +284,7 @@ class D2gConnect_Public {
 		// custom js needs to come last
         ////////////////////////////////////
 		$current_user = wp_get_current_user();
-		wp_enqueue_script( 'd2gc-public', plugin_dir_url( __FILE__ ) . 'js/d2g-public.js', array( 'jquery' ), $this->version . '.' . filemtime( plugin_dir_path( __FILE__ ) . 'js/d2g-public.js' ), true );
+		wp_enqueue_script( 'd2gc-public' ); // registered in d2gc_register_scripts()
 		wp_localize_script(
 			'd2gc-public',
 			'd2gcPublicData',
