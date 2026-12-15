@@ -2000,7 +2000,7 @@ class D2gConnect_Shortcodes {
 			<div class="mb-3">
                 <div class="input-group">
                     <input type="password" name="pwd" id="user_pass" class="form-control js-password-field" required placeholder="<?php esc_attr_e( 'Enter your password', 'doctor2go-connect' ); ?>">
-                    <button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="Show password">
+                    <button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="<?php esc_attr_e( 'Show password', 'doctor2go-connect' ); ?>">
                         <i class="icon d2cif-eye"></i>
                     </button>
                 </div>
@@ -2223,7 +2223,7 @@ class D2gConnect_Shortcodes {
 					</label>
                     <div class="input-group">
                         <input type="password" name="new_password" id="new_password" class="form-control js-password-field pass1" required>
-                        <button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="Show password">
+                        <button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="<?php esc_attr_e( 'Show password', 'doctor2go-connect' ); ?>">
                             <i class="icon d2cif-eye"></i>
                         </button>
                     </div>
@@ -2237,7 +2237,7 @@ class D2gConnect_Shortcodes {
 					</label>
                     <div class="input-group">
                         <input type="password" name="confirm_password" id="confirm_password" class="form-control js-password-field" required>
-                        <button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="Show password">
+                        <button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="<?php esc_attr_e( 'Show password', 'doctor2go-connect' ); ?>">
                             <i class="icon d2cif-eye"></i>
                         </button>
                     </div>
@@ -2259,7 +2259,7 @@ class D2gConnect_Shortcodes {
 	function d2gc_registration_form() {
 
 		if ( is_user_logged_in() ) {
-			return '<p>You are already registered and logged in.</p>';
+			return '<p>' . esc_html__( 'You are already registered and logged in.', 'doctor2go-connect' ) . '</p>';
 		}
 
 		$recaptcha_site_key = get_option( 'd2gc_recaptcha_site_key' );
@@ -2466,7 +2466,7 @@ class D2gConnect_Shortcodes {
 					
                     <div class="input-group">
                         <input class="form-control myrequired js-password-field pass1" type="password" name="password" id="pass1" required>
-                        <button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="Show password">
+                        <button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="<?php esc_attr_e( 'Show password', 'doctor2go-connect' ); ?>">
                             <i class="icon d2cif-eye"></i>
                         </button>
                     </div>
@@ -2478,7 +2478,7 @@ class D2gConnect_Shortcodes {
 					<label for="pass2" class="form-label"><?php echo esc_html__( 'Confirm Password', 'doctor2go-connect' ); ?>*</label>
 					<div class="input-group">
 						<input class="form-control myrequired js-password-field pass2" type="password" name="confirm_password" id="pass2" required>
-						<button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="Show password">
+						<button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="<?php esc_attr_e( 'Show password', 'doctor2go-connect' ); ?>">
 							<i class="icon d2cif-eye"></i>
 						</button>
 					</div>
@@ -2977,7 +2977,7 @@ class D2gConnect_Shortcodes {
                         <label for="password" class="form-label"><?php echo esc_html__( 'Password', 'doctor2go-connect' ); ?></label>
                         <div class="input-group">
                             <input type="password" name="password" id="password" class="form-control js-password-field pass1">
-                            <button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="Show password">
+                            <button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="<?php esc_attr_e( 'Show password', 'doctor2go-connect' ); ?>">
                                 <i class="icon d2cif-eye"></i>
                             </button>
                         </div>
@@ -2989,7 +2989,7 @@ class D2gConnect_Shortcodes {
                         <label for="confirm_password" class="form-label"><?php echo esc_html__( 'Confirm Password', 'doctor2go-connect' ); ?></label>
                         <div class="input-group">
                             <input type="password" name="confirm_password" id="confirm_password" class="form-control js-password-field pass2">
-                            <button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="Show password">
+                            <button class="btn btn-outline-secondary js-toggle-password" type="button" aria-label="<?php esc_attr_e( 'Show password', 'doctor2go-connect' ); ?>">
                                 <i class="icon d2cif-eye"></i>
                             </button>
                         </div>

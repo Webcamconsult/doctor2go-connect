@@ -341,6 +341,9 @@ class D2gConnect_Public {
 
 					// written consultation
 					'invalid_email'   => esc_html__( 'You have entered an invalid e-mail.', 'doctor2go-connect' ),
+                    'file_error'        => esc_html__( 'An error occurred while processing the files.', 'doctor2go-connect' ),
+                    'show_password'     => esc_html__( 'Show password', 'doctor2go-connect' ),
+                    'hide_password'     => esc_html__( 'Hide password', 'doctor2go-connect' ),
                     'img_to_big'        => esc_html__( 'The image is too big (max 10MB), please upload a smaller image.', 'doctor2go-connect' ),
 				),
 
@@ -708,7 +711,7 @@ class D2gConnect_Public {
 			array(
 				'action'  => 'rp',
 				'key'     => $key,
-				'login'   => $user_login,
+				'login'   => rawurlencode( $user_login ),
 				'wp_lang' => $wp_lang,
 			),
 			$pageData['url']

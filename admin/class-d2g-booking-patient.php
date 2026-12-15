@@ -56,7 +56,7 @@ class D2GC_Booking_User {
             return false;
         }
 
-        if ( get_option( 'd2gc_recaptcha_site_key' ) !== '' ) {
+        if ( get_option( 'd2gc_recaptcha_site_key' ) ) {
             $secret_key = get_option( 'd2gc_recaptcha_secret_key' );
 
             $recaptcha_response = isset( $_POST['g-recaptcha-response'] )
@@ -665,7 +665,7 @@ class D2GC_Booking_User {
 
 		// Validate CAPTCHA.
 		$secret_key = get_option( 'd2gc_recaptcha_secret_key' );
-		if ( '' !== $secret_key ) {
+		if ( $secret_key ) {
 			$recaptcha_response = isset( $_POST['g-recaptcha-response'] )? sanitize_text_field( wp_unslash( $_POST['g-recaptcha-response'] ) ): '';
 			$remote_ip = isset( $_SERVER['REMOTE_ADDR'] )? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ): '';
 

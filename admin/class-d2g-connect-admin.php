@@ -747,8 +747,8 @@ class D2gConnect_Admin {
 			'd2gc_admin_mail' => 'sanitize_email',
 			'd2gc_local_user' => 'absint',
 			'd2gc_placeholder' => 'absint',
-			'd2gc_recaptcha_site_key' => array( $this, 'd2gc_validate_secret' ),
-			'd2gc_recaptcha_secret_key' => array( $this, 'd2gc_validate_secret' ),
+			'd2gc_recaptcha_site_key' => array( $this, 'd2gc_sanitize_optional_key' ),
+			'd2gc_recaptcha_secret_key' => array( $this, 'd2gc_sanitize_optional_key' ),
 			'd2gc_admin_access' => 'absint',
 			'd2gc_single_header_footer' => 'absint',
 			'd2gc_deactivate_recapctha_script' => 'absint',
@@ -791,6 +791,11 @@ class D2gConnect_Admin {
 	public function d2gc_sanitize_number_or_empty( $value ) {
 		$value = trim( (string) $value );
 		return '' === $value ? '' : (string) absint( $value );
+	}
+
+	// captcha keys may stay empty (= no captcha)
+	public function d2gc_sanitize_optional_key( $value ) {
+		return is_string( $value ) ? sanitize_text_field( $value ) : '';
 	}
 
 	public function d2gc_validate_secret( $value ) {

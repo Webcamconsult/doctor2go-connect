@@ -244,11 +244,11 @@ jQuery(document).ready(function ($) {
         if ($input.attr('type') === 'password') {
             $input.attr('type', 'text');
             $icon.removeClass('bi-eye').addClass('bi-eye-slash');
-            $button.attr('aria-label', 'Hide password');
+            $button.attr('aria-label', d2gcPublicData.msg.hide_password);
         } else {
             $input.attr('type', 'password');
             $icon.removeClass('bi-eye-slash').addClass('bi-eye');
-            $button.attr('aria-label', 'Show password');
+            $button.attr('aria-label', d2gcPublicData.msg.show_password);
         }
     });
 
@@ -1112,7 +1112,7 @@ jQuery(document).ready(function ($) {
                     .catch(function (error) {
                         console.error('Image/PDF handling failed:', error);
                         $('#loader').hide();
-                        showWrittenConError($btn, 'An error occurred while processing the files.');
+                        showWrittenConError($btn, d2gcPublicData.msg.file_error);
                     });
 
             } else {
