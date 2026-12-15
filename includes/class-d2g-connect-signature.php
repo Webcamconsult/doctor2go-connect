@@ -20,7 +20,8 @@ class D2GC_Signature {
 	const SSO_MAX_AGE = MINUTE_IN_SECONDS;
 
 	/**
-	 * Whether the old signatures, sha256( time_userkey_token ), still work. Only until doctor2go.online has switched.
+	 * Whether the old signatures, sha256( time_userkey_token ), still work: no, unless a site allows them while
+	 * its doctor2go.online server has not switched yet.
 	 *
 	 * @return bool
 	 */
@@ -28,9 +29,9 @@ class D2GC_Signature {
 		/**
 		 * Filters whether the old signatures of doctor2go.online are accepted next to the new ones.
 		 *
-		 * @param bool $accept
+		 * @param bool $accept default false
 		 */
-		return (bool) apply_filters( 'd2gc_accept_old_signatures', true );
+		return (bool) apply_filters( 'd2gc_accept_old_signatures', false );
 	}
 
 	/** @return string the old hash */

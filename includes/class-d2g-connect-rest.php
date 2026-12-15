@@ -3,8 +3,8 @@
  * REST routes that doctor2go.online (WCC) calls.
  *
  * Every request is signed with headers (see D2GC_Signature): X-D2GC-Timestamp, X-D2GC-User-Key, X-D2GC-Signature.
- * The old handshake (timestamp, user_key and hash in the body or query string) works as long as D2GC_Signature
- * accepts old signatures.
+ * The old handshake (timestamp, user_key and hash in the body or query string) is refused, unless the site allows it
+ * with the filter d2gc_accept_old_signatures.
  *
  * POST /wp-json/d2gc/v1/doctor-sync
  * Creates or updates a doctor. Body (JSON): the doctor data (user_email, user_id, user_first_name, ...).
