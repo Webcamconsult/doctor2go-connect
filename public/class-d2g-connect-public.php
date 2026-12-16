@@ -854,6 +854,8 @@ class D2gConnect_Public {
 		$user_key     = isset( $_GET['user_key'] ) ? sanitize_text_field( wp_unslash( $_GET['user_key'] ) ) : '';
 		$time         = isset( $_GET['time'] ) ? absint( wp_unslash( $_GET['time'] ) ) : 0;
 		$hash         = isset( $_GET['hash'] ) ? sanitize_text_field( wp_unslash( $_GET['hash'] ) ) : '';
+		// doctor2go.online sends the new signature next to the old hash
+		$hash         = ! empty( $_GET['signature'] ) ? sanitize_text_field( wp_unslash( $_GET['signature'] ) ) : $hash;
 		$app_id       = isset( $_GET['app'] ) ? sanitize_text_field( wp_unslash( $_GET['app'] ) ) : 0;
 		$client_token = isset( $_GET['client_token'] ) ? sanitize_text_field( wp_unslash( $_GET['client_token'] ) ) : '';
         $client_id    = isset( $_GET['client_id'] ) ? sanitize_text_field( wp_unslash( $_GET['client_id'] ) ) : 0;
