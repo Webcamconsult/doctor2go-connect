@@ -1124,7 +1124,7 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
                                     </div>
                                     <div class="col-sm-6">
                                         <label class="form-label" for="booking_option_bday"><?php echo esc_html__( 'Date of Birth: month/year  ', 'doctor2go-connect' ); ?></label>
-                                        <input class="form-control" type="month" name="booking_option_bday" id="booking_option_bday" value="<?php echo esc_attr( ( $patient_meta[ d2gc_name( 'p_bday' ) ][0] ?? '' ) ); ?>" placeholder="<?php echo esc_attr__( 'Select your date of birth', 'doctor2go-connect' ); ?>">
+                                        <input class="form-control" type="month" name="booking_option_bday" id="booking_option_bday" value="<?php echo esc_attr( substr( (string) ( $patient_meta[ d2gc_name( 'p_bday' ) ][0] ?? '' ), 0, 7 ) ); // month field: older accounts have a full date ?>" placeholder="<?php echo esc_attr__( 'Select your date of birth', 'doctor2go-connect' ); ?>">
                                     </div>
                                     <div class="col-sm-6">                                        
                                         <label class="form-label" for="booking_optie_aanhef"><?php echo esc_html__( 'Gender', 'doctor2go-connect' ); ?></label>
