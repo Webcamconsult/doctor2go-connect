@@ -1200,6 +1200,13 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
                             <div class="col-12">
                                 <label class="form-label fw-bold"><span class="icon d2cif-landmark"></span> <?php echo esc_html__( 'Location', 'doctor2go-connect' ); ?></label>
                                 <div id="location" class="form-control-plaintext"></div>
+                                <?php // slot at a location: Google Maps only loads after the visitor clicks (it receives the IP address), see doctor2go-booking.js ?>
+                                <div id="d2gc_booking_map" class="d2gc-booking-map" hidden>
+                                    <p class="small text-muted mb-2"><?php echo esc_html__( 'The map is loaded from Google Maps. Google then receives your IP address.', 'doctor2go-connect' ); ?></p>
+                                    <button type="button" class="btn btn-outline-primary btn-sm d2gc-booking-map-show"><?php echo esc_html__( 'Show map', 'doctor2go-connect' ); ?></button>
+                                    <a class="ms-3 small d2gc-booking-map-link" href="#" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Open in Google Maps', 'doctor2go-connect' ); ?></a>
+                                    <div class="d2gc-booking-map-frame mt-3"></div>
+                                </div>
                             </div>
                             <div class="col-12 mb-3">
                                 <label class="form-label fw-bold"><span class="icon d2cif-user"></span> <?php echo esc_html__( 'Your info', 'doctor2go-connect' ); ?></label>
@@ -1324,17 +1331,39 @@ function d2gc_confirmation_checkboxes( $form = '', $disclaimer = true ) {
 	$pageDataPriv  = $d2gAdmin::d2gc_page_url( $currLang, 'privacy_policy', true );
 	$pageDataTerms = $d2gAdmin::d2gc_page_url( $currLang, 'terms_and_conditions', true );
 	$pageDataDiscl = $d2gAdmin::d2gc_page_url( $currLang, 'disclaimer', true );
+
+	// a legal page that is not published (e.g. still the draft from the activation) has no URL: its name without a link
+	$not_published = array();
+	$legal_link    = function ( $page_data, $label ) use ( &$not_published ) {
+		if ( empty( $page_data['url'] ) ) {
+			$not_published[] = $label;
+			return esc_html( $label );
+		}
+		return '<a target="_blank" href="' . esc_url( $page_data['url'] ) . '">' . esc_html( $label ) . '</a>';
+	};
+	$terms_link = $legal_link( $pageDataTerms, __( 'terms & conditions', 'doctor2go-connect' ) );
+	$priv_link  = $legal_link( $pageDataPriv, __( 'privacy rules', 'doctor2go-connect' ) );
+	$discl_link = $disclaimer === true ? $legal_link( $pageDataDiscl, __( 'disclaimer', 'doctor2go-connect' ) ) : '';
 	?>
 	<div id="conf_boxes">
 		<p>
 			<label for="conf_all<?php echo esc_attr( $form ); ?>"><input id="conf_all<?php echo esc_attr( $form ); ?>" name="meta[conf_terms]" type="checkbox" value="yes"> <?php echo esc_html__( 'I accept the:', 'doctor2go-connect' ); ?></label>&nbsp;
-			<a target="_blank" href="<?php echo esc_url( $pageDataTerms['url'] ); ?>"><?php echo esc_html__( 'terms & conditions', 'doctor2go-connect' ); ?></a>, 
-            <a target="_blank" href="<?php echo esc_url( $pageDataPriv['url'] ); ?>"><?php echo esc_html__( 'privacy rules', 'doctor2go-connect' ); ?></a>  
+			<?php echo wp_kses_post( $terms_link ); ?>, 
+            <?php echo wp_kses_post( $priv_link ); ?>  
             <?php if ( $disclaimer === true ) {?>
-			and <a target="_blank" href="<?php echo esc_url( $pageDataDiscl['url'] ); ?>"><?php echo esc_html__( 'disclaimer', 'doctor2go-connect' ); ?></a>
+			and <?php echo wp_kses_post( $discl_link ); ?>
 		    <?php } ?>
 
 		</p>
+		<?php // only for people who can publish the pages, never for visitors ?>
+		<?php if ( $not_published && current_user_can( 'edit_pages' ) ) { ?>
+			<p class="alert alert-warning small">
+				<?php
+				/* translators: %s: names of pages, e.g. "terms & conditions, disclaimer" */
+				echo esc_html( sprintf( __( 'Not published yet: %s. Publish these pages before you go online.', 'doctor2go-connect' ), implode( ', ', $not_published ) ) );
+				?>
+			</p>
+		<?php } ?>
 		<?php // newsletter sign up only on the consult forms (video, walk-in, e-mail advice), not on the registration form ?>
 		<?php if ( '' !== $form && d2gc_newsletter_enabled() ) { ?>
 		<p class="d2gc-newsletter-signup">
@@ -1355,17 +1384,18 @@ function d2gc_newsletter_enabled() {
 }
 
 /**
- * Signs a visitor up for the newsletter (Newsletter plugin) when the newsletter checkbox of a consult form was ticked.
+ * Signs a visitor up for the newsletter (Newsletter plugin) when the newsletter checkbox of a form was ticked.
  * A failed sign up never stops the consult request, it is only logged with debug logging on.
  * The Newsletter plugin's own settings decide about double opt-in and the welcome / confirmation e-mail.
  *
+ * @param bool   $wanted the newsletter checkbox was ticked (read by the form handler after its nonce check)
  * @param string $email
  * @param string $first_name
  * @param string $last_name
  * @return bool true when the visitor was signed up
  */
-function d2gc_newsletter_subscribe( $email, $first_name = '', $last_name = '' ) {
-	if ( empty( d2gc_get_post_text( 'newsletter' ) ) || ! d2gc_newsletter_enabled() || ! is_email( $email ) ) {
+function d2gc_newsletter_subscribe( $wanted, $email, $first_name = '', $last_name = '' ) {
+	if ( ! $wanted || ! d2gc_newsletter_enabled() || ! is_email( $email ) ) {
 		return false;
 	}
 
@@ -1391,7 +1421,7 @@ function d2gc_show_back_btn() {
 	$d2gAdmin   = new D2GC_Doctor_Profile();
 	$doctorsURL = $d2gAdmin::d2gc_page_url( $currLang, 'doctors', false );
 	?>
-	<div class="btn_wrapper center mb-l mt-l">    
+	<div class="btn_wrapper text-center my-5">
 		<a id="backLink" class="btn btn-secondary wp-block-button__link" href="<?php echo esc_url( $doctorsURL ); ?>"><?php echo esc_html__( 'back to overview', 'doctor2go-connect' ); ?></a>
 	</div>
 	
@@ -2382,10 +2412,11 @@ function d2gc_load_availability_data() {
 			$docSlotsArray     		= $availabilityDataObj->availabilities;
 			$firstAvailibilityStr 	= $profileClass->d2gc_get_first_avialibility( $docSlotsArray );
 			$firstAvailibility 		= $profileClass->d2gc_get_first_avialibility( $docSlotsArray, 'date' );
-			update_post_meta( $doc_id, d2gc_name( 'first_availability' ), $firstAvailibility );
+			// both are made from the availability answer of doctor2go.online: cleaned before they are stored
+			update_post_meta( $doc_id, d2gc_name( 'first_availability' ), sanitize_text_field( (string) $firstAvailibility ) );
 			$tariffs           		= $profileClass->d2gc_get_tariffs( $docSlotsArray );
 			$tariffStr         		= d2gc_get_tariff_string( $tariffs );
-			update_post_meta( $doc_id, d2gc_name( 'tariffs_text' ), $tariffStr );
+			update_post_meta( $doc_id, d2gc_name( 'tariffs_text' ), sanitize_text_field( (string) $tariffStr ) );
 		} else {
             update_post_meta( $doc_id, d2gc_name( 'tariffs_text' ), 0 );
             update_post_meta( $doc_id, d2gc_name( 'availability_check' ), 0 );

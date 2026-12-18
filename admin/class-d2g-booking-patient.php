@@ -289,7 +289,7 @@ class D2GC_Booking_User {
 
         if ( isset( $appointment['url'] ) ) {
 
-            d2gc_newsletter_subscribe( $patientEmail, $patient_fname, $patient_lname );
+            d2gc_newsletter_subscribe( '' !== d2gc_get_post_text( 'newsletter' ), $patientEmail, $patient_fname, $patient_lname );
 
             self::d2gc_consult_created( 'video', $wpDocID, $patientEmail, $patient_fname, $patient_lname, $patientTel, $docPrice, $currency );
 
@@ -624,7 +624,7 @@ class D2GC_Booking_User {
 
 		if ( isset( $response_body->url ) ) {
 			// the walk-in form has one name field
-			d2gc_newsletter_subscribe( $client_email, $client_name );
+			d2gc_newsletter_subscribe( '' !== d2gc_get_post_text( 'newsletter' ), $client_email, $client_name );
 			self::d2gc_consult_created( 'walk_in', $wpDocID, $client_email, $client_name, '', $client_tel, $price, $currency );
 
 			$waiting_room_full_url = 'https://' . $orgSlug . $baseUrl . $response_body->url;
@@ -885,7 +885,7 @@ class D2GC_Booking_User {
 		}
 
 		if ( isset( $response_body->url ) ) {
-			d2gc_newsletter_subscribe( $client_email, $first_name, $last_name );
+			d2gc_newsletter_subscribe( '' !== d2gc_get_post_text( 'newsletter' ), $client_email, $first_name, $last_name );
 			self::d2gc_consult_created( 'email_advice', $wpDocID, $client_email, $first_name, $last_name, '', $price, $currency );
 
 			// WCC's payment page for this email advice (the questionnaire was already sent with the form)

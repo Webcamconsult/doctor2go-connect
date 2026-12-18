@@ -375,8 +375,14 @@ class D2gConnect_Admin {
 			return $data;
 		}
 		// only the wp-admin form (the Filters box sends its own nonce); WCC, the profile editor, quick edit: unchanged
-		$nonce = isset( $_POST['d2gc_filters_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['d2gc_filters_nonce'] ) ) : '';
-		if ( ! wp_verify_nonce( $nonce, 'd2gc_filters' ) || 'publish' === get_post_status( $postarr['ID'] ) ) {
+		if ( ! isset( $_POST['d2gc_filters_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['d2gc_filters_nonce'] ) ), 'd2gc_filters' ) ) {
+			return $data;
+		}
+		if ( ! current_user_can( 'edit_post', $postarr['ID'] ) ) {
+			return $data;
+		}
+		// already online: stays online
+		if ( 'publish' === get_post_status( $postarr['ID'] ) ) {
 			return $data;
 		}
 

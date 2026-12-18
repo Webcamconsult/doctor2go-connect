@@ -31,6 +31,13 @@ class D2GC_Lead_Form {
 	const ACTION = 'd2gc_lead';
 
 	/**
+	 * Nonce of the form. The page may come from a page cache, so the script fetches a fresh one (NONCE_ACTION) just
+	 * before it sends the form.
+	 */
+	const NONCE        = 'd2gc_lead_form';
+	const NONCE_ACTION = 'd2gc_lead_nonce';
+
+	/**
 	 * Settings of the box on doctor pages (Settings → Advanced → Lead boxes). Off until switched on.
 	 * The texts are empty by default (= the translated default text) and can be translated with Polylang / WPML.
 	 */
@@ -46,8 +53,10 @@ class D2GC_Lead_Form {
 
 	public static function init() {
 		add_shortcode( 'd2gc_lead_form', array( __CLASS__, 'shortcode' ) );
-		add_action( 'wp_ajax_' . self::ACTION, array( __CLASS__, 'ajax' ) );
-		add_action( 'wp_ajax_nopriv_' . self::ACTION, array( __CLASS__, 'ajax' ) );
+		add_action( 'wp_ajax_' . self::ACTION, array( __CLASS__, 'ajax_send_lead' ) );
+		add_action( 'wp_ajax_nopriv_' . self::ACTION, array( __CLASS__, 'ajax_send_lead' ) );
+		add_action( 'wp_ajax_' . self::NONCE_ACTION, array( __CLASS__, 'ajax_get_nonce' ) );
+		add_action( 'wp_ajax_nopriv_' . self::NONCE_ACTION, array( __CLASS__, 'ajax_get_nonce' ) );
 		add_action( 'wp_footer', array( __CLASS__, 'doctor_popup' ), 5 );
 		add_action( 'admin_init', array( __CLASS__, 'register_doctor_texts' ) );
 	}
@@ -193,8 +202,9 @@ class D2GC_Lead_Form {
 			'd2gc-lead-form',
 			'd2gcLeadForm',
 			array(
-				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'action'  => self::ACTION,
+				'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+				'action'      => self::ACTION,
+				'nonceAction' => self::NONCE_ACTION,
 				'i18n'    => array(
 					'error'   => __( 'Something went wrong. Please try again.', 'doctor2go-connect' ),
 					'sending' => __( 'Sending…', 'doctor2go-connect' ),
@@ -314,23 +324,30 @@ class D2GC_Lead_Form {
 	}
 
 	/**
+	 * (AJAX) A fresh nonce for the form: a page from a page cache can have an expired one.
+	 */
+	public static function ajax_get_nonce() {
+		nocache_headers();
+		wp_send_json_success( array( 'nonce' => wp_create_nonce( self::NONCE ) ) );
+	}
+
+	/**
 	 * (AJAX) Checks the form and sends the lead.
 	 */
-	public static function ajax() {
-		// phpcs:disable WordPress.Security.NonceVerification.Missing -- public form on cached pages; protected by honeypot, limits and the d2gc_lead_form_check filter
-		$field = function ( $key ) {
-			return isset( $_POST[ $key ] ) && is_string( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) : '';
-		};
+	public static function ajax_send_lead() {
+		if ( ! check_ajax_referer( self::NONCE, 'nonce', false ) ) {
+			self::fail( __( 'Something went wrong. Please try again.', 'doctor2go-connect' ) );
+		}
 
-		if ( '' !== $field( 'website' ) ) {
+		if ( '' !== d2gc_get_post_text( 'website' ) ) {
 			wp_send_json_success( array( 'message' => self::success_message() ) ); // a bot: pretend it worked
 		}
 
-		$email = sanitize_email( $field( 'email' ) );
+		$email = sanitize_email( d2gc_get_post_text( 'email' ) );
 		if ( ! is_email( $email ) ) {
 			self::fail( __( 'Please enter a valid e-mail address.', 'doctor2go-connect' ) );
 		}
-		if ( '1' !== $field( 'consent' ) ) {
+		if ( '1' !== d2gc_get_post_text( 'consent' ) ) {
 			self::fail( __( 'Please agree that we may use your e-mail address for this.', 'doctor2go-connect' ) );
 		}
 
@@ -348,25 +365,25 @@ class D2GC_Lead_Form {
 			self::fail( __( 'Too many requests. Please try again later.', 'doctor2go-connect' ) );
 		}
 
-		$ai_result_link = esc_url_raw( isset( $_POST['ai_result_link'] ) && is_string( $_POST['ai_result_link'] ) ? wp_unslash( $_POST['ai_result_link'] ) : '' );
+		$ai_result_link = esc_url_raw( d2gc_get_post_text( 'ai_result_link' ) );
 		// only links to this site, so the form can not be used to send other links in our name
 		if ( '' !== $ai_result_link && wp_parse_url( $ai_result_link, PHP_URL_HOST ) !== wp_parse_url( home_url(), PHP_URL_HOST ) ) {
 			$ai_result_link = '';
 		}
-		$doctor = absint( $field( 'doctor' ) );
+		$doctor = absint( d2gc_get_post_text( 'doctor' ) );
 
 		$args = array(
 			'email'          => $email,
-			'source_type'    => sanitize_key( $field( 'source_type' ) ) ?: 'page',
-			'intent'         => sanitize_key( $field( 'intent' ) ) ?: 'send_link',
-			'source_id'      => $field( 'source_id' ),
+			'source_type'    => sanitize_key( d2gc_get_post_text( 'source_type' ) ) ?: 'page',
+			'intent'         => sanitize_key( d2gc_get_post_text( 'intent' ) ) ?: 'send_link',
+			'source_id'      => d2gc_get_post_text( 'source_id' ),
 			'ai_result_link' => $ai_result_link,
 			'doctor_post_id' => $doctor && d2gc_name( 'doctor' ) === get_post_type( $doctor ) ? $doctor : 0,
-			'reminder'       => '1' === $field( 'reminder' ),
-			'language'       => sanitize_key( $field( 'lang' ) ), // of the page: an AJAX call does not know it
+			'reminder'       => '1' === d2gc_get_post_text( 'reminder' ),
+			'language'       => sanitize_key( d2gc_get_post_text( 'lang' ) ), // of the page: an AJAX call does not know it
 			'consent'        => array(
 				'given'        => true,
-				'text_version' => $field( 'consent_version' ),
+				'text_version' => d2gc_get_post_text( 'consent_version' ),
 				'date'         => wp_date( 'c' ),
 			),
 		);
@@ -391,11 +408,10 @@ class D2GC_Lead_Form {
 		}
 
 		// newsletter checkbox ticked: same sign up as the consult forms (Newsletter plugin, its own opt-in settings)
-		d2gc_newsletter_subscribe( $email );
+		d2gc_newsletter_subscribe( '1' === d2gc_get_post_text( 'newsletter' ), $email );
 
 		// pending = doctor2go.online was not reached yet, the retry sends it: the visitor still gets the e-mail
 		wp_send_json_success( array( 'message' => self::success_message() ) );
-		// phpcs:enable
 	}
 
 	private static function success_message() {

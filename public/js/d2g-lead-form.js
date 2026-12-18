@@ -41,7 +41,13 @@
     button.disabled = true;
     button.textContent = window.d2gcLeadForm.i18n.sending;
 
-    fetch(window.d2gcLeadForm.ajaxUrl, { method: 'POST', body: data, credentials: 'same-origin' })
+    // first a fresh nonce (the page may come from a page cache), then the form itself
+    fetch(window.d2gcLeadForm.ajaxUrl + '?action=' + encodeURIComponent(window.d2gcLeadForm.nonceAction), { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (response) { return response.json(); })
+      .then(function (json) {
+        data.set('nonce', json && json.success ? json.data.nonce : '');
+        return fetch(window.d2gcLeadForm.ajaxUrl, { method: 'POST', body: data, credentials: 'same-origin' });
+      })
       .then(function (response) { return response.json(); })
       .then(function (json) {
         var message = json && json.data && json.data.message ? json.data.message : window.d2gcLeadForm.i18n.error;

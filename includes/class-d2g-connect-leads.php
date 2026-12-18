@@ -377,8 +377,9 @@ class D2GC_Leads {
 				'status'       => $status,
 				'attempts'     => $attempts,
 				'next_attempt' => $next,
-				'last_error'   => $error,
-				'wcc_lead_id'  => $wcc_id,
+				// both come from the answer of doctor2go.online: cleaned before they are stored
+				'last_error'   => sanitize_textarea_field( $error ),
+				'wcc_lead_id'  => substr( sanitize_text_field( $wcc_id ), 0, 64 ),
 				'updated_at'   => current_time( 'mysql' ),
 			),
 			array( 'lead_id' => $lead_id )

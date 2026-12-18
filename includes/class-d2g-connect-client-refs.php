@@ -241,10 +241,11 @@ class D2GC_Client_Refs {
 	 * @return string the reference for the confirmation page, '' when there is none
 	 */
 	public static function store( $args ) {
-		$email     = strtolower( trim( (string) ( $args['email'] ?? '' ) ) );
-		$org_key   = (string) ( $args['org_key'] ?? '' );
-		$client_id = (string) ( $args['client_id'] ?? '' );
-		$token     = (string) ( $args['token'] ?? '' );
+		// client id, token and appointment id come from the booking answer of doctor2go.online: cleaned before they are stored
+		$email     = strtolower( sanitize_email( (string) ( $args['email'] ?? '' ) ) );
+		$org_key   = sanitize_text_field( (string) ( $args['org_key'] ?? '' ) );
+		$client_id = sanitize_text_field( (string) ( $args['client_id'] ?? '' ) );
+		$token     = sanitize_text_field( (string) ( $args['token'] ?? '' ) );
 		if ( ! is_email( $email ) || '' === $org_key || '' === $client_id || '' === $token ) {
 			return '';
 		}
@@ -290,7 +291,7 @@ class D2GC_Client_Refs {
 				'org_key'        => $org_key,
 				'client_id'      => $client_id,
 				'token'          => self::encrypt( $token, self::aad( $email, $org_key, $client_id ) ),
-				'appointment_id' => (string) ( $args['appointment_id'] ?? '' ),
+				'appointment_id' => sanitize_text_field( (string) ( $args['appointment_id'] ?? '' ) ),
 				'type'           => $type,
 				'booked_by'      => $booked_by,
 				'doctor_post_id' => $doctor,

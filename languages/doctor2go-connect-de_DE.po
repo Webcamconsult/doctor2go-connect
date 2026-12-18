@@ -4113,3 +4113,7 @@ msgstr "Sie beschreiben Ihre Beschwerden in einem Formular, auf Wunsch mit Fotos
 
 msgid "You speak to the doctor by video right away, without an appointment. You enter a virtual waiting room, and the doctor will attend to you as soon as possible."
 msgstr "Sie sprechen sofort und ohne Termin per Video mit dem Arzt. Sie betreten ein virtuelles Wartezimmer, und der Arzt ist so schnell wie möglich für Sie da."
+
+#, php-format
+msgid "Not published yet: %s. Publish these pages before you go online."
+msgstr "Noch nicht veröffentlicht: %s. Veröffentlichen Sie diese Seiten, bevor Sie online gehen."

@@ -4116,3 +4116,7 @@ msgstr "Descrieți problema într-un formular, opțional cu fotografii, și prim
 
 msgid "You speak to the doctor by video right away, without an appointment. You enter a virtual waiting room, and the doctor will attend to you as soon as possible."
 msgstr "Vorbiți imediat cu medicul prin video, fără programare. Intrați într-o sală de așteptare virtuală, iar medicul vă va primi cât mai repede posibil."
+
+#, php-format
+msgid "Not published yet: %s. Publish these pages before you go online."
+msgstr "Încă nepublicat: %s. Publicați aceste pagini înainte de a intra online."

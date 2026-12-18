@@ -126,12 +126,13 @@ class D2GC_Doctor_Profile {
 		}
 		$pages   = get_posts( $args );
 		$page_id = $pages ? $pages[0]->ID : 0;
+		// no published page (e.g. a draft): empty, not get_permalink( 0 ), which would give the URL of the current page
+		$url = $page_id ? get_permalink( $page_id ) : '';
 		if ( $title == false ) {
-			$profile_edit_url = get_permalink( $page_id );
-			return $profile_edit_url;
+			return $url;
 		} else {
-			$page['title'] = get_the_title( $page_id );
-			$page['url']   = get_permalink( $page_id );
+			$page['title'] = $page_id ? get_the_title( $page_id ) : '';
+			$page['url']   = $url;
 			return $page;
 		}
 	}
@@ -171,16 +172,37 @@ class D2GC_Doctor_Profile {
 		$user_input = array(
 			'user_login'   => $user_login,
 			'user_pass'    => ! empty( $user_data['pass'] ) ? $user_data['pass'] : wp_generate_password( 24 ),
-			'user_email'   => $user_data['user_email'],
-			'first_name'   => $user_data['user_first_name'],
-			'last_name'    => $user_data['user_last_name'],
-			'display_name' => $user_data['user_full_name'],
+			'user_email'   => sanitize_email( (string) ( $user_data['user_email'] ?? '' ) ),
+			'first_name'   => sanitize_text_field( (string) ( $user_data['user_first_name'] ?? '' ) ),
+			'last_name'    => sanitize_text_field( (string) ( $user_data['user_last_name'] ?? '' ) ),
+			'display_name' => sanitize_text_field( (string) ( $user_data['user_full_name'] ?? '' ) ),
 			'role'         => d2gc_name( 'doctor_role' ),
 		);
 
 		$user = wp_insert_user( $user_input );
 
 		return $user;
+	}
+
+	/**
+	 * Cleans a value from doctor2go.online before it is stored: text with sanitize_text_field(), numbers and true/false
+	 * as they are, lists value by value (keys too). Anything else becomes an empty text.
+	 *
+	 * @param mixed $value
+	 * @return mixed
+	 */
+	public static function d2gc_sanitize_wcc_value( $value ) {
+		if ( is_array( $value ) ) {
+			$clean = array();
+			foreach ( $value as $key => $item ) {
+				$clean[ is_int( $key ) ? $key : sanitize_text_field( (string) $key ) ] = self::d2gc_sanitize_wcc_value( $item );
+			}
+			return $clean;
+		}
+		if ( is_int( $value ) || is_float( $value ) || is_bool( $value ) || null === $value ) {
+			return $value;
+		}
+		return is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
 	}
 
 	/**
@@ -223,12 +245,12 @@ class D2GC_Doctor_Profile {
 
 			if ( count( $doc_data_meta ) > 0 ) {
 				foreach ( $doc_data_meta as $meta_key => $meta_value ) {
-					add_post_meta( $doc_id, $meta_key, $meta_value, true );
+					add_post_meta( $doc_id, $meta_key, self::d2gc_sanitize_wcc_value( $meta_value ), true );
 				}
 			}
 
 			$new_url = self::d2gc_page_url( (string) D2GC_Translations::get_post_language( $doc_id ) );
-			update_post_meta( $doc_id, d2gc_name( 'edit_url' ), '<a target="_blank" href="' . $new_url . '?edit=' . $doc_id . '">edit</a>' );
+			update_post_meta( $doc_id, d2gc_name( 'edit_url' ), '<a target="_blank" href="' . esc_url( $new_url . '?edit=' . $doc_id ) . '">edit</a>' );
 
 			d2gc_clear_page_cache();
 
@@ -261,7 +283,7 @@ class D2GC_Doctor_Profile {
 			d2gc_name( 'locations_to_go' ) => $user_data['locations'] ?? '',
 
 		);
-		return $doc_meta;
+		return array_map( array( __CLASS__, 'd2gc_sanitize_wcc_value' ), $doc_meta );
 	}
 
 	/**
@@ -355,9 +377,9 @@ class D2GC_Doctor_Profile {
 				return $user_id;
 			}
 
-			update_user_meta( $user_id, d2gc_name( 'wcc_user_id' ), $user_data['user_id'] );
-			update_user_meta( $user_id, d2gc_name( 'user_key' ), $user_data['user_key'] ?? '' );
-			update_user_meta( $user_id, d2gc_name( 'organisation_key' ), $user_data['organisation_key'] ?? '' );
+			update_user_meta( $user_id, d2gc_name( 'wcc_user_id' ), self::d2gc_sanitize_wcc_value( $user_data['user_id'] ?? '' ) );
+			update_user_meta( $user_id, d2gc_name( 'user_key' ), self::d2gc_sanitize_wcc_value( $user_data['user_key'] ?? '' ) );
+			update_user_meta( $user_id, d2gc_name( 'organisation_key' ), self::d2gc_sanitize_wcc_value( $user_data['organisation_key'] ?? '' ) );
 
 			$doc_id = self::d2gc_create_doc_profile( $user_data, self::d2gc_set_doc_meta( $user_id, $user_data ), $user_id );
 			foreach ( $meta as $key => $value ) {
@@ -487,7 +509,7 @@ class D2GC_Doctor_Profile {
 			if ( ! array_key_exists( $field, $user_data ) || null === $user_data[ $field ] ) {
 				continue;
 			}
-			$meta[ $key ] = is_scalar( $user_data[ $field ] ) ? sanitize_text_field( (string) $user_data[ $field ] ) : $user_data[ $field ];
+			$meta[ $key ] = self::d2gc_sanitize_wcc_value( $user_data[ $field ] );
 		}
 
 		/* booking rules */

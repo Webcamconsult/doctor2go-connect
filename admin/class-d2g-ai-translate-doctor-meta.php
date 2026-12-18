@@ -224,10 +224,13 @@ class D2GC_Doctor_AI_Translator {
      */
     private function clean_translation( $value, $key = '' ) {
         if ( is_array( $value ) ) {
+            // the keys come from the AI answer too: cleaned like the values
+            $clean = array();
             foreach ( $value as $sub_key => $sub_value ) {
-                $value[ $sub_key ] = $this->clean_translation( $sub_value, (string) $sub_key );
+                $clean_key           = is_int( $sub_key ) ? $sub_key : sanitize_text_field( (string) $sub_key );
+                $clean[ $clean_key ] = $this->clean_translation( $sub_value, (string) $clean_key );
             }
-            return $value;
+            return $clean;
         }
         return 'd2g_pub_link' === $key ? esc_url_raw( (string) $value ) : sanitize_text_field( (string) $value );
     }

@@ -58,15 +58,23 @@ class D2gConnect_Activator {
 			'Patient registration'      => '[d2gc_registration_form]',
 			'Appointment confirmation'  => '[d2gc_appointment_confirmation]',
 			'Email advice confirmation' => 'Your email advice has been successfully submitted. Our doctors will get back to you within two working days.',
-			'Privacy policy'            => 'To be compliant with GDPR you will need to fill this page in.',
-			'Terms and conditions'      => 'Here comes the terms &  conditions from your company.',
-			'Disclaimer'                => 'Here comes the disclaimer from your company.',
 			'Password reset sent'       => 'We have received your request for a password reset, please check your email and click on the link to reset your password.',
 
 		);
 
 		foreach ( $otherPages as $title => $content ) {
 			self::create_page( $title, $content, false );
+		}
+
+		// legal pages only have a placeholder text: they start as draft, the site owner writes and publishes them
+		$legalPages = array(
+			'Privacy policy'       => 'To be compliant with GDPR you will need to fill this page in.',
+			'Terms and conditions' => 'Here comes the terms &  conditions from your company.',
+			'Disclaimer'           => 'Here comes the disclaimer from your company.',
+		);
+
+		foreach ( $legalPages as $title => $content ) {
+			self::create_page( $title, $content, false, 'draft' );
 		}
 
 		// WordPress builds the URL rules again on the next page view; here the post types are not registered yet
@@ -134,8 +142,9 @@ class D2gConnect_Activator {
 	 * @param string $title     Page title.
 	 * @param string $content   Page content.
 	 * @param bool   $protected Whether the page is only for logged-in patients.
+	 * @param string $status    Status of a new page (publish or draft); an existing page keeps its status.
 	 */
-	private static function create_page( $title, $content, $protected ) {
+	private static function create_page( $title, $content, $protected, $status = 'publish' ) {
 		$page_type = strtolower( str_replace( ' ', '_', $title ) );
 
 		$existing = get_posts(
@@ -163,7 +172,7 @@ class D2gConnect_Activator {
 				array(
 					'post_title'   => wp_strip_all_tags( $title ),
 					'post_content' => $content,
-					'post_status'  => 'publish',
+					'post_status'  => $status,
 					'post_author'  => get_current_user_id() ? get_current_user_id() : 1,
 					'post_type'    => 'page',
 				)

@@ -4113,3 +4113,7 @@ msgstr "U beschrijft uw klacht in een formulier, eventueel met foto’s, en krij
 
 msgid "You speak to the doctor by video right away, without an appointment. You enter a virtual waiting room, and the doctor will attend to you as soon as possible."
 msgstr "U spreekt de arts meteen via video, zonder afspraak. U komt in een virtuele wachtkamer en de arts helpt u zo snel mogelijk."
+
+#, php-format
+msgid "Not published yet: %s. Publish these pages before you go online."
+msgstr "Nog niet gepubliceerd: %s. Publiceer deze pagina’s voordat u online gaat."

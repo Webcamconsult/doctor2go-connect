@@ -248,6 +248,8 @@ class D2gConnect_Public {
                 'not_available'            => esc_html__( 'not available', 'doctor2go-connect' ),
                 'at'                       => esc_html__( 'at', 'doctor2go-connect' ),
                 'video'                    => esc_html__( 'Video', 'doctor2go-connect' ),
+                /* translators: %s: name of the location */
+                'map_of'                   => esc_html__( 'Map of %s', 'doctor2go-connect' ),
                 'video_consultation_title' => esc_html__( 'Video consultation confirmation', 'doctor2go-connect' ),
                 'your_appointment'         => esc_html__( 'Your appointment', 'doctor2go-connect' ),
                 'fill_required'            => esc_html__( 'Please fill in all marked fields. ', 'doctor2go-connect' ),

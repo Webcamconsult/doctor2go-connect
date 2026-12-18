@@ -114,6 +114,42 @@
         });
     }
 
+    // booking form, slot at a location: the "Show map" box; a video slot hides it. The map itself only loads after the click.
+    function d2gSetBookingMap(name, address){
+        var $box = $('#d2gc_booking_map');
+        if( !$box.length ){
+            return;
+        }
+        $box.find('.d2gc-booking-map-frame').empty();
+        $box.find('.d2gc-booking-map-show').prop('hidden', false);
+        if( !address ){
+            $box.prop('hidden', true);
+            return;
+        }
+        $box.data('address', address).data('name', name);
+        $box.find('.d2gc-booking-map-link').attr('href', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address));
+        $box.prop('hidden', false);
+    }
+
+    $(document).on('click', '.d2gc-booking-map-show', function(){
+        var $box = $(this).closest('#d2gc_booking_map');
+        var address = $box.data('address');
+        if( !address ){
+            return;
+        }
+        var lang = (document.documentElement.lang || 'en').slice(0, 2);
+        var frame = document.createElement('iframe');
+        frame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(address) + '&z=15&output=embed&hl=' + encodeURIComponent(lang);
+        frame.title = d2gcBookingVars.i18n.map_of.replace('%s', $box.data('name') || address);
+        frame.style.width = '100%';
+        frame.style.border = '0';
+        frame.height = '350';
+        frame.loading = 'lazy';
+        frame.referrerPolicy = 'no-referrer-when-downgrade';
+        $box.find('.d2gc-booking-map-frame').empty().append(frame);
+        $(this).prop('hidden', true);
+    });
+
     function d2gHandlePrefillFromLocalStorage(){
         var params = new URLSearchParams(window.location.search);
         if( params.get('book') === '1' ){
@@ -126,8 +162,9 @@
             $('#vat').val(localStorage.getItem('payment_vat'));
             $('#currency').val(localStorage.getItem('payment_currency'));
             $('#pay_cur').html(localStorage.getItem('payment_currency'));
-            $('#location').html(localStorage.getItem('location'));
+            $('#location').text(localStorage.getItem('location') || '');
             $('#location_id').val(localStorage.getItem('doc_location_id'));
+            d2gSetBookingMap(localStorage.getItem('doc_location_name') || '', localStorage.getItem('doc_location_address') || '');
         }
     }
 
@@ -423,8 +460,12 @@
 
                 var doc_location = '';
                 var doc_location_id = '';
+                var doc_location_name = '';
+                var doc_location_address = '';
                 if( info.event._def.extendedProps.location !== null ){
-                    doc_location = info.event._def.extendedProps.location.location_name + ': ' + info.event._def.extendedProps.location.location_full_adress_url;
+                    doc_location_name = info.event._def.extendedProps.location.location_name || '';
+                    doc_location_address = info.event._def.extendedProps.location.location_full_adress_url || '';
+                    doc_location = doc_location_name + ': ' + doc_location_address;
                     doc_location_id = info.event._def.extendedProps.location.location_id;
                 } else {
                     doc_location = d2gcBookingVars.i18n.video;
@@ -455,8 +496,11 @@
                 $('#pay_cur2').html(payment_currency);
                 localStorage.setItem('payment_currency', payment_currency);
 
-                $('#location').html(doc_location);
+                $('#location').text(doc_location);
                 localStorage.setItem('location', doc_location);
+                localStorage.setItem('doc_location_name', doc_location_name);
+                localStorage.setItem('doc_location_address', doc_location_address);
+                d2gSetBookingMap(doc_location_name, doc_location_address);
 
                 $('#location_id').val(doc_location_id);
                 localStorage.setItem('doc_location_id', doc_location_id);
@@ -475,7 +519,7 @@
                 var location_name = '';
                 var partStart = '';
                 if( info.event._def.extendedProps.location !== null ){
-                    location_name = info.event._def.extendedProps.location.location_name;
+                    location_name = d2gEscapeHtml(info.event._def.extendedProps.location.location_name);
                     partStart = '<span class="physical">';
                 } else {
                     location_name = d2gcBookingVars.i18n.video;

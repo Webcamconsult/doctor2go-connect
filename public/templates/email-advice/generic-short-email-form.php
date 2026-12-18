@@ -10,10 +10,6 @@ if (is_user_logged_in()) {
 }
 ?>
 <div id="written_consult" class="walkin_form_wrapper d2g_wrapper">
-    <div class="alert alert-warning info_notes mb-3">
-        <?php echo esc_html__( 'E-mail consultations are intended for non-urgent situations and may be used for medical guidance, interpretation of medical tests or documents, 
-        and obtaining a medical opinion. For medical emergencies, please contact emergency services or seek direct medical care.', 'doctor2go-connect' ); ?>
-    </div>
     <div class="alert alert-danger simple_hide" id="written_con_error"></div>
     <div class="walkin_form_inner_wrapper mb-s">
         <form id="written_con_form" method="post" action="" enctype="multipart/form-data">
