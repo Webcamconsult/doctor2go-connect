@@ -62,6 +62,115 @@ function d2gc_get_detail_page_view() {
 }
 
 /**
+ * The consult types and their names: the standard name, or the own name from the settings ("Display" tab).
+ *
+ * @return array type => array( 'option' => option name, 'default' => standard name )
+ */
+function d2gc_consult_types() {
+	return array(
+		'email'       => array(
+			'option'       => 'd2gc_consult_name_email',
+			'default'      => __( 'E-mail advice', 'doctor2go-connect' ),
+			'icon_option'  => 'd2gc_consult_icon_email',
+			'icon_default' => 'd2cif-mail',
+		),
+		'appointment' => array(
+			'option'       => 'd2gc_consult_name_appointment',
+			'default'      => __( 'Consult on appointment', 'doctor2go-connect' ),
+			'icon_option'  => 'd2gc_consult_icon_appointment',
+			'icon_default' => 'd2cif-calendar',
+		),
+		'walkin'      => array(
+			'option'       => 'd2gc_consult_name_walkin',
+			'default'      => __( 'Walk-in consult', 'doctor2go-connect' ),
+			'icon_option'  => 'd2gc_consult_icon_walkin',
+			'icon_default' => 'd2cif-Video-waiting',
+		),
+	);
+}
+
+/**
+ * The icons of the plugin's icon font that can be chosen for a consult type (settings, Display tab).
+ *
+ * @return array icon class => label
+ */
+function d2gc_consult_icons() {
+	return array(
+		'd2cif-mail'          => __( 'Envelope', 'doctor2go-connect' ),
+		'd2cif-calendar'      => __( 'Calendar', 'doctor2go-connect' ),
+		'd2cif-video'         => __( 'Video camera', 'doctor2go-connect' ),
+		'd2cif-Video-waiting' => __( 'Video waiting room', 'doctor2go-connect' ),
+		'd2cif-waiting'       => __( 'Waiting room', 'doctor2go-connect' ),
+		'd2cif-clock-time'    => __( 'Clock', 'doctor2go-connect' ),
+		'd2cif-laptop-person' => __( 'Laptop with person', 'doctor2go-connect' ),
+		'd2cif-bubble'        => __( 'Speech bubble', 'doctor2go-connect' ),
+		'd2cif-user'          => __( 'Person', 'doctor2go-connect' ),
+		'd2cif-medical'       => __( 'Medical cross', 'doctor2go-connect' ),
+		'd2cif-home'          => __( 'House', 'doctor2go-connect' ),
+		'd2cif-landmark'      => __( 'Building', 'doctor2go-connect' ),
+	);
+}
+
+/**
+ * The icon class of a consult type: the one chosen in the settings, else the standard icon.
+ *
+ * @param string $type email, appointment or walkin
+ * @return string icon class, not escaped
+ */
+function d2gc_consult_icon( $type ) {
+	$types = d2gc_consult_types();
+	if ( ! isset( $types[ $type ] ) ) {
+		return '';
+	}
+	$own = (string) get_option( $types[ $type ]['icon_option'], '' );
+	return isset( d2gc_consult_icons()[ $own ] ) ? $own : $types[ $type ]['icon_default'];
+}
+
+/**
+ * The name of a consult type for visitors (info box, consult buttons, consult tabs). An own name from the settings is
+ * translated with Polylang / WPML (String translations).
+ *
+ * @param string $type email, appointment or walkin
+ * @return string not escaped
+ */
+function d2gc_consult_name( $type ) {
+	$types = d2gc_consult_types();
+	if ( ! isset( $types[ $type ] ) ) {
+		return '';
+	}
+	$own = trim( (string) get_option( $types[ $type ]['option'], '' ) );
+	return '' === $own ? $types[ $type ]['default'] : D2GC_Translations::translate_string( $types[ $type ]['option'], $own );
+}
+
+/**
+ * (admin_init) Own consult names can be translated with Polylang / WPML.
+ */
+function d2gc_register_consult_names() {
+	foreach ( d2gc_consult_types() as $type ) {
+		$own = trim( (string) get_option( $type['option'], '' ) );
+		if ( '' !== $own ) {
+			D2GC_Translations::register_string( $type['option'], $own );
+		}
+	}
+	$info = trim( (string) get_option( 'd2gc_consult_info_text', '' ) );
+	if ( '' !== $info ) {
+		D2GC_Translations::register_string( 'd2gc_consult_info_text', $info, true );
+	}
+}
+
+/**
+ * The own text of the consult types info popup (settings, Display tab), translated with Polylang / WPML.
+ * Empty when no own text is set: the popup then shows the standard texts.
+ *
+ * @return string HTML, not escaped
+ */
+function d2gc_consult_info_text() {
+	$own = trim( (string) get_option( 'd2gc_consult_info_text', '' ) );
+	return '' === $own ? '' : D2GC_Translations::translate_string( 'd2gc_consult_info_text', $own );
+}
+add_action( 'admin_init', 'd2gc_register_consult_names' );
+
+/**
  * Whether doctors edit their booking rules (availabilities & prices) and vacation periods in the profile editor
  * on the website. Off when the admin chose to let doctors do this in the doctor2go.online software.
  *
@@ -685,12 +794,12 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
 			}
 			?>
 			<li class="<?php echo ($video == true)?'available' : 'not_available'; ?> list-group-item d-flex justify-content-between <?php echo esc_attr( $liClass ); ?>">
-                <span class="icon d2cif-video"></span>
+                <span class="icon <?php echo esc_attr( d2gc_consult_icon( 'appointment' ) ); ?>"></span>
 				<div class="ms-2 me-auto">
                     <?php if($video == true){ ?>
                         <a class="video_con_trigger<?php echo ( $video !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $video ? esc_url(add_query_arg(['consult' => 'video', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                     <?php } ?>
-						<div class="fw-bold"><?php echo esc_html__('Video consult on appointment', 'doctor2go-connect')?></div>
+						<div class="fw-bold"><?php echo esc_html( d2gc_consult_name( 'appointment' ) ); ?></div>
                     <?php if($video == true){ ?>
                         </a>
                     <?php } ?>
@@ -716,12 +825,12 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
 			}
 			?>
 			<li class="<?php echo ($email == true)?'available' : 'not_available'; ?> icon-mail-1 list-group-item d-flex justify-content-between <?php echo esc_attr( $liClass ); ?>">
-                <span class="icon d2cif-mail"></span>
+                <span class="icon <?php echo esc_attr( d2gc_consult_icon( 'email' ) ); ?>"></span>
 				<div class="ms-2 me-auto">
 					<?php if($email == true){ ?>
 						<a class="email_con_trigger<?php echo ( $email !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $email ? esc_url(add_query_arg(['consult' => 'email', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
 					<?php } ?>
-						<div class="fw-bold"><?php echo esc_html__('E-mail advice', 'doctor2go-connect')?></div>
+						<div class="fw-bold"><?php echo esc_html( d2gc_consult_name( 'email' ) ); ?></div>
 					<?php if($email == true){ ?>
 						</a>
 					<?php } ?>
@@ -745,12 +854,12 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
 			}
 			?>
 			<li class="<?php echo ($walkin == true)?'available' : 'not_available'; ?> flaticon-online-meeting flaticon-wcc list-group-item d-flex justify-content-between <?php echo esc_attr( $liClass ); ?>">
-                <span class="icon d2cif-Video-waiting"></span>
+                <span class="icon <?php echo esc_attr( d2gc_consult_icon( 'walkin' ) ); ?>"></span>
 				<div class="ms-2 me-auto">
 					<?php if($walkin == true){ ?>
 						<a class="walkin_con_trigger<?php echo ( $walkin !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $walkin ? esc_url(add_query_arg(['consult' => 'walkin', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                     <?php } ?>
-							<div class="fw-bold"><?php echo esc_html__('Walkin video consult', 'doctor2go-connect')?></div>
+							<div class="fw-bold"><?php echo esc_html( d2gc_consult_name( 'walkin' ) ); ?></div>
                     <?php if($walkin == true){ ?>
 						</a>
 					<?php } ?>
@@ -847,7 +956,15 @@ function d2gc_show_doctor_locations_by_id( $docID = '', $show_title = true ) {
 					<div class="d2g_tab_content">
 						<div class="row">
 							<div class="col-sm-8 no_pad_right">
-								<iframe style="width:100%" height="600" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="<?php echo esc_url( 'https://maps.google.com/maps?q=' . rawurlencode( $location['street'] . ' ' . $location['number'] . ',' . $location['postal_code'] . ' ' . $location['city'] ) . '&z=10&output=embed&hl=' . explode( '_', get_locale() )[0] ); ?>"></iframe>
+								<?php
+								$d2gc_map_address = $location['street'] . ' ' . $location['number'] . ',' . $location['postal_code'] . ' ' . $location['city'];
+								?>
+								<?php // Google Maps only loads after the visitor clicks (it receives the IP address), see d2g-public.js ?>
+								<div class="d2gc-map d-flex flex-column align-items-center justify-content-center text-center bg-light border rounded p-4" style="width:100%;height:600px" data-d2gc-map-src="<?php echo esc_url( 'https://maps.google.com/maps?q=' . rawurlencode( $d2gc_map_address ) . '&z=10&output=embed&hl=' . explode( '_', get_locale() )[0] ); ?>" data-d2gc-map-title="<?php echo esc_attr( sprintf( /* translators: %s: name of the location */ __( 'Map of %s', 'doctor2go-connect' ), $location['name'] ) ); ?>">
+									<p class="mb-3"><?php echo esc_html__( 'The map is loaded from Google Maps. Google then receives your IP address.', 'doctor2go-connect' ); ?></p>
+									<button type="button" class="btn btn-primary d2gc-map-show"><?php echo esc_html__( 'Show map', 'doctor2go-connect' ); ?></button>
+									<a class="mt-3" href="<?php echo esc_url( 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $d2gc_map_address ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Open in Google Maps', 'doctor2go-connect' ); ?></a>
+								</div>
 							</div>
 							<div class="col-sm-4 ">
 								<div class="inner_wrapper">
@@ -1517,24 +1634,24 @@ function d2gc_show_consultancy_tabs($post = '', $stand_alone = false){
 		<?php if ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ) != '' ) {?>
 			<li class="nav-item" role="presentation">
 				<button class="nav-link active" id="email-tab" data-bs-toggle="tab" data-bs-target="#email-tab-pane" type="button" role="tab" aria-controls="email-tab-pane" aria-selected="true">
-                    <span class="icon d2cif-mail font-medium"></span>
-                    <span class="not_mobile me-2"><?php echo esc_html__( 'E-mail advice', 'doctor2go-connect' ); ?></span>
+                    <span class="icon <?php echo esc_attr( d2gc_consult_icon( 'email' ) ); ?> font-medium"></span>
+                    <span class="not_mobile me-2"><?php echo esc_html( d2gc_consult_name( 'email' ) ); ?></span>
 					<strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_currency' ) ][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ) ); ?></strong>
 				</button>
 			</li>
 		<?php } ?>
 		<li class="nav-item calendar_button simple_hide" role="presentation">
 			<button class="nav-link" id="calendar-tab" data-bs-toggle="tab" data-bs-target="#calendar-tab-pane" type="button" role="tab" aria-controls="calendar-tab-pane" aria-selected="false">
-                <span class="icon d2cif-video font-medium"></span>
-                <span class="not_mobile me-2"><?php echo esc_html__( 'Video consult', 'doctor2go-connect' ); ?></span>
+                <span class="icon <?php echo esc_attr( d2gc_consult_icon( 'appointment' ) ); ?> font-medium"></span>
+                <span class="not_mobile me-2"><?php echo esc_html( d2gc_consult_name( 'appointment' ) ); ?></span>
 				<strong class="fillup_<?php echo esc_attr( $post_ID ); ?>"><?php echo  wp_kses_post(( $d2gc_profile_data->doctor_meta[ d2gc_name( 'tariffs_text' ) ][0] ?? '' )) ; ?></strong>
 			</button>
 		</li>
 		<?php if ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) != '' ) { ?>
 			<li class="nav-item  walk_in_button simple_hide" role="presentation">
 				<button class="nav-link" id="walkin-tab" data-bs-toggle="tab" data-bs-target="#walkin-tab-pane" type="button" role="tab" aria-controls="walkin-tab-pane" aria-selected="false">
-                    <span class="icon d2cif-Video-waiting font-medium"></span>
-                    <span class="not_mobile me-2"><?php echo esc_html__( 'Walk-in consult', 'doctor2go-connect' ); ?></span>
+                    <span class="icon <?php echo esc_attr( d2gc_consult_icon( 'walkin' ) ); ?> font-medium"></span>
+                    <span class="not_mobile me-2"><?php echo esc_html( d2gc_consult_name( 'walkin' ) ); ?></span>
 					<strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) ); ?></strong>
 				</button>
 			</li>
@@ -1587,12 +1704,7 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 	$currLang       = explode( '_', get_locale() )[0];
 	$pageLogin      = $d2gAdmin::d2gc_page_url( $currLang, 'login', true );
 	$pageRegis      = $d2gAdmin::d2gc_page_url( $currLang, 'patient_registration', true );
-	$location_check = array();
 	$holiday        = false;
-
-	if ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'locations_to_go' ) ][0] ?? '' ) ) {
-		$location_check = maybe_unserialize( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'locations_to_go' ) ][0] ?? '' ) );
-	}
 
 	// e-mail advice is not offered during a vacation period (set in the "Extended absence settings" of the profile editor)
 	if ( d2gc_get_active_vacation( $d2gc_profile_data->doctor_profile_ID ) ) {
@@ -1603,7 +1715,7 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 		
 		'walk_in'      => array(
 			'image'       => ( $size == 'small' ) ? 'walk-in-small.png' : 'walk-in.png',
-			'name'        => __( 'Walk-in Consult', 'doctor2go-connect' ),
+			'name'        => d2gc_consult_name( 'walkin' ),
 			'show'        => ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) != '' ) ? true : false,
 			'li_class'    => 'simple_hide',
 			'a_class'     => ( $template == 'detail' ) ? 'd2g-modal-trigger variant' : 'variant',
@@ -1617,7 +1729,7 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 		),
 		'written_con'  => array(
 			'image'       => ( $size == 'small' ) ? 'written-consult-small.png' : 'written-consult.png',
-			'name'        => __( 'E-mail advice', 'doctor2go-connect' ),
+			'name'        => d2gc_consult_name( 'email' ),
 			'show'        => ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ) != '' && $holiday == false ) ? true : false,
 			'li_class'    => '',
 			'a_class'     => ( $template == 'detail' ) ? 'd2g-modal-trigger' : '',
@@ -1630,23 +1742,10 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 			'price_class' => '',
 		),
 		
-		'physical_con' => array(
-			'image'       => ( $size == 'small' ) ? 'physical-consult-small.png' : 'physical-consult.png',
-			'name'        => __( 'Physical Consult', 'doctor2go-connect' ),
-			'show'        => ( count( $location_check ) > 0 ) ? true : false,
-			'li_class'    => 'simple_hide booking_con',
-			'a_class'     => ( $template == 'detail' ) ? 'scroll_to variant' : 'variant',
-			'a_class_out' => 'd2g-modal-trigger variant',
-			'link'        => ( $template == 'detail' ) ? '#calendar_wrapper' : $detail_link . '?scroll_to=calendar_wrapper',
-			'price'       => '0',
-			'currency'    => '',
-			'link_login'  => $pageLogin['url'] . '?redirect_to=' . urlencode( $detail_link . '?scroll_to=calendar_wrapper' ),
-			'link_regis'  => $pageRegis['url'] . '?redirect_to=' . urlencode( $detail_link . '?scroll_to=calendar_wrapper' ),
-			'price_class' => 'fillup',
-		),
+		// video and physical consults are in the same calendar: one button ("Consult on appointment")
 		'video_con'    => array(
 			'image'       => ( $size == 'small' ) ? 'video-consult-small.png' : 'video-consult.png',
-			'name'        => __( 'Video Consult', 'doctor2go-connect' ),
+			'name'        => d2gc_consult_name( 'appointment' ),
 			'show'        => true,
 			'li_class'    => 'simple_hide booking_con',
 			'a_class'     => ( $template == 'detail' ) ? 'scroll_to variant' : 'variant',
@@ -1901,6 +2000,12 @@ function d2gc_footer_html() {
 	?>
 	<div class="simple_hide" id="info_content" style="max-width: 800px;">
 		<h2><?php echo esc_html__( 'Consultation types', 'doctor2go-connect' ); ?></h2>
+		<?php $d2gc_info_text = d2gc_consult_info_text(); ?>
+		<?php if ( '' !== $d2gc_info_text ) { ?>
+		<div class="consult_info_wrapper consult_info_own">
+			<?php echo wp_kses_post( wpautop( $d2gc_info_text ) ); ?>
+		</div>
+		<?php } else { ?>
 		<div class="consult_info_wrapper">
 			<div class="consult_info">
 				<h3><?php echo esc_html__( 'Walk-in Consultation', 'doctor2go-connect' ); ?></h3>
@@ -1919,6 +2024,7 @@ function d2gc_footer_html() {
 				<p><?php echo esc_html__( 'A video consultation allows you to have a remote appointment with the doctor via a secure video platform, from the comfort of your own home. Because the consultation takes place in real time, the doctor can discuss your skin concern in more detail and arrange any further treatment steps directly during the appointment.', 'doctor2go-connect' ); ?></p>
 			</div>
 		</div>
+		<?php } ?>
 	</div>
     <div class="simple_hide" id="info_not_available" style="max-width: 500px;">
 		<h3><?php echo esc_html__( 'We are very sorry!', 'doctor2go-connect' ); ?></h3>

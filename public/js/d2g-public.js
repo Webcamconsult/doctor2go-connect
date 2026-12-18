@@ -1295,3 +1295,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 })();
 
+/* =========================================
+   DOCTOR LOCATIONS: Google Maps only after a click
+   (Google receives the visitor's IP address, so nothing is loaded before the visitor agrees)
+==========================================*/
+(function () {
+    document.addEventListener('click', function (e) {
+        var button = e.target.closest('.d2gc-map-show');
+        if (!button) {
+            return;
+        }
+        // one click shows all maps of the page (other locations are in tabs)
+        document.querySelectorAll('.d2gc-map[data-d2gc-map-src]').forEach(function (box) {
+            var frame = document.createElement('iframe');
+            frame.src = box.getAttribute('data-d2gc-map-src');
+            frame.title = box.getAttribute('data-d2gc-map-title') || '';
+            frame.style.width = '100%';
+            frame.style.border = '0';
+            frame.height = '600';
+            frame.loading = 'lazy';
+            frame.referrerPolicy = 'no-referrer-when-downgrade';
+            box.replaceWith(frame);
+        });
+    });
+})();

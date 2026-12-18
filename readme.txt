@@ -111,9 +111,9 @@ Only active when you enter your own reCAPTCHA keys in the plugin settings. It pr
 
 = Google Maps (embedded map) =
 
-On doctor profile pages with practice locations, each location is shown on an embedded Google Maps map.
+On doctor profile pages with practice locations, the visitor can show each location on an embedded Google Maps map. Nothing is loaded from Google until the visitor clicks "Show map"; the box explains that Google then receives the visitor's IP address. A link opens the address on the Google Maps website instead.
 
-* Data sent: the address of the location is sent to Google to show the map. When the map loads, Google also receives the visitor's IP address and browser data.
+* Data sent: only after the click, the address of the location is sent to Google to show the map, and Google receives the visitor's IP address and browser data.
 * Terms of service: [https://maps.google.com/help/terms_maps/](https://maps.google.com/help/terms_maps/)
 * Privacy policy: [https://policies.google.com/privacy](https://policies.google.com/privacy)
 
@@ -179,7 +179,11 @@ Please use the support forum of this plugin on WordPress.org.
 == Changelog ==
 
 = 1.0.6 =
+* Privacy: Google Maps on doctor profiles only loads after the visitor clicks "Show map".
 * Security: doctor2go.online can only change or log in accounts that have nothing but the Doctor role, never an administrator or another account with more rights. It no longer changes the e-mail address of an existing account.
+* New: names and icons of the three consult types in the settings (Display tab). Video and physical consults on appointment share one button and one tab, "Consult on appointment", with a calendar icon.
+* Changed: the doctor cards in the overview no longer have a "start a consult" button.
+* New: own text for the info popup of the consult types (settings, Display tab). Empty = the standard texts. A new installation gets an updated text right away.
 
 = 1.0.5 =
 * Changed: everything the plugin stores has the prefix d2gc_: also the fields of doctors, pages and e-mail templates, and the image sizes. The filter `d2gc_name` lets a website that started with an older version keep its stored names.

@@ -217,6 +217,90 @@ if ( $d2gc_has_translations ) {
 						<?php $d2gc_toggle( 'd2gc_single_header_footer', __( 'Deactivate header and footer in single-d2g_doctor.php', 'doctor2go-connect' ), __( 'If you are using a base file in your theme, where you load the footer and header, than you can deactivate loading those in youre single-d2g_doctor.php file.', 'doctor2go-connect' ) ); ?>
 					</div>
 				</section>
+
+				<section class="d2gc-card">
+					<header class="d2gc-card__header">
+						<h2><?php echo esc_html__( 'Consult types', 'doctor2go-connect' ); ?></h2>
+						<p><?php echo esc_html__( 'The names and icons patients see for the three ways to consult a doctor. They appear in the overview of consult types, on the consult buttons and on the consult tabs of the doctor pages. Leave a name empty to use the standard name. With Polylang or WPML, translate your own names under String translations.', 'doctor2go-connect' ); ?></p>
+					</header>
+					<div class="d2gc-card__body">
+						<?php
+						$d2gc_consult_admin = array(
+							'email'       => array(
+								'label' => __( 'E-mail advice', 'doctor2go-connect' ),
+								'info'  => __( 'The patient describes the complaint in a form, optionally with photos, and gets a written answer from the doctor by e-mail.', 'doctor2go-connect' ),
+							),
+							'appointment' => array(
+								'label' => __( 'Consult on appointment (video and physical consult)', 'doctor2go-connect' ),
+								'info'  => __( 'The patient books a time in the doctor\'s calendar. This covers both video consults and physical consults at the practice: both are in the same calendar, so they share one name and one tab. Choose a name that fits both, for example "Consult on appointment". The booking form shows whether the chosen time is by video or at a location.', 'doctor2go-connect' ),
+							),
+							'walkin'      => array(
+								'label' => __( 'Walk-in consult', 'doctor2go-connect' ),
+								'info'  => __( 'The patient joins the doctor\'s virtual waiting room right away, without an appointment, while the doctor is available.', 'doctor2go-connect' ),
+							),
+						);
+						foreach ( d2gc_consult_types() as $d2gc_type => $d2gc_consult_type ) {
+							$d2gc_option = $d2gc_consult_type['option'];
+							?>
+							<div class="d2gc-setting">
+								<div class="d2gc-setting__head">
+									<label for="<?php echo esc_attr( $d2gc_option ); ?>" class="d2gc-setting__title"><?php echo esc_html( $d2gc_consult_admin[ $d2gc_type ]['label'] ); ?></label>
+									<button type="button" class="d2gc-info-toggle" aria-expanded="false" aria-controls="<?php echo esc_attr( $d2gc_option ); ?>_info" data-d2gc-toggle="<?php echo esc_attr( $d2gc_option ); ?>_info">
+										<span class="dashicons dashicons-info-outline" aria-hidden="true"></span>
+										<span class="screen-reader-text"><?php echo esc_html__( 'More information', 'doctor2go-connect' ); ?></span>
+									</button>
+								</div>
+								<div class="d2gc-info" id="<?php echo esc_attr( $d2gc_option ); ?>_info" hidden><p><?php echo esc_html( $d2gc_consult_admin[ $d2gc_type ]['info'] ); ?></p></div>
+								<?php
+								$d2gc_icon_option = $d2gc_consult_type['icon_option'];
+								$d2gc_icon        = d2gc_consult_icon( $d2gc_type );
+								?>
+								<div class="d2gc-consult-row">
+									<div class="d2gc-consult-row__name">
+										<label class="d2gc-consult-row__label" for="<?php echo esc_attr( $d2gc_option ); ?>"><?php echo esc_html__( 'Name', 'doctor2go-connect' ); ?></label>
+										<input class="d2gc-input" type="text" name="<?php echo esc_attr( $d2gc_option ); ?>" id="<?php echo esc_attr( $d2gc_option ); ?>" value="<?php echo esc_attr( get_option( $d2gc_option ) ); ?>" placeholder="<?php echo esc_attr( $d2gc_consult_type['default'] ); ?>" autocomplete="off">
+									</div>
+									<div class="d2gc-consult-row__icon">
+										<label class="d2gc-consult-row__label" for="<?php echo esc_attr( $d2gc_icon_option ); ?>"><?php echo esc_html__( 'Icon', 'doctor2go-connect' ); ?></label>
+										<div class="d2gc-consult-row__select">
+											<span class="d2gc-icon-preview icon <?php echo esc_attr( $d2gc_icon ); ?>" aria-hidden="true"></span>
+											<select name="<?php echo esc_attr( $d2gc_icon_option ); ?>" id="<?php echo esc_attr( $d2gc_icon_option ); ?>" class="d2gc-icon-select">
+												<?php foreach ( d2gc_consult_icons() as $d2gc_icon_class => $d2gc_icon_label ) { ?>
+													<option value="<?php echo esc_attr( $d2gc_icon_class ); ?>" <?php selected( $d2gc_icon, $d2gc_icon_class ); ?>><?php echo esc_html( $d2gc_icon_label ); ?></option>
+												<?php } ?>
+											</select>
+										</div>
+									</div>
+								</div>
+							</div>
+							<?php
+						}
+						?>
+					</div>
+				</section>
+
+				<section class="d2gc-card">
+					<header class="d2gc-card__header">
+						<h2><?php echo esc_html__( 'Info popup consult types', 'doctor2go-connect' ); ?></h2>
+						<p><?php echo esc_html__( 'The text of the popup that opens with the info icon next to the consult types of a doctor. Leave it empty to show the standard texts. With Polylang or WPML, translate your text under String translations.', 'doctor2go-connect' ); ?></p>
+					</header>
+					<div class="d2gc-card__body">
+						<div class="d2gc-setting">
+							<?php
+							wp_editor(
+								(string) get_option( 'd2gc_consult_info_text', '' ),
+								'd2gc_consult_info_text',
+								array(
+									'textarea_name' => 'd2gc_consult_info_text',
+									'textarea_rows' => 14,
+									'media_buttons' => false,
+									'teeny'         => true,
+								)
+							);
+							?>
+						</div>
+					</div>
+				</section>
 			</div>
 		</div>
 

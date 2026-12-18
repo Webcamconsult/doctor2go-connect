@@ -4022,3 +4022,97 @@ msgstr "Despre acest medic"
 #: admin/partials/d2g-connect-admin-display.php:119
 msgid "With this key, doctor2go.online can create doctor accounts on this site, keep the doctor profiles up to date and take them online or offline. It can only change accounts that have nothing but the doctor role, never an administrator or another account with more rights."
 msgstr "Cu această cheie, doctor2go.online poate crea conturi de medici pe acest site, poate menține actualizate profilurile medicilor și le poate pune online sau offline. Poate modifica doar conturile care au exclusiv rolul de medic, niciodată un administrator sau alt cont cu mai multe drepturi."
+
+msgid "Consult on appointment"
+msgstr "Consultație cu programare"
+
+msgid "Consult on appointment (video and physical consult)"
+msgstr "Consultație cu programare (consultație video și la cabinet)"
+
+msgid "Consult types"
+msgstr "Tipuri de consultație"
+
+msgid "Map of %s"
+msgstr "Harta pentru %s"
+
+msgid "More information"
+msgstr "Mai multe informații"
+
+msgid "Open in Google Maps"
+msgstr "Deschideți în Google Maps"
+
+msgid "Show map"
+msgstr "Afișați harta"
+
+msgid "The map is loaded from Google Maps. Google then receives your IP address."
+msgstr "Harta este încărcată de la Google Maps. Google primește astfel adresa dumneavoastră IP."
+
+
+msgid "The patient books a time in the doctor's calendar. This covers both video consults and physical consults at the practice: both are in the same calendar, so they share one name and one tab. Choose a name that fits both, for example \"Consult on appointment\". The booking form shows whether the chosen time is by video or at a location."
+msgstr "Pacientul rezervă o oră în calendarul medicului. Aceasta include atât consultațiile video, cât și consultațiile la cabinet: ambele sunt în același calendar, de aceea au un singur nume și o singură filă. Alegeți un nume potrivit pentru ambele, de exemplu „Consultație cu programare”. Formularul de rezervare arată dacă ora aleasă este prin video sau la o locație."
+
+msgid "The patient describes the complaint in a form, optionally with photos, and gets a written answer from the doctor by e-mail."
+msgstr "Pacientul descrie problema într-un formular, opțional cu fotografii, și primește de la medic un răspuns scris prin e-mail."
+
+msgid "The patient joins the doctor's virtual waiting room right away, without an appointment, while the doctor is available."
+msgstr "Pacientul intră imediat, fără programare, în sala de așteptare virtuală a medicului, cât timp medicul este disponibil."
+
+msgid "Building"
+msgstr "Clădire"
+
+msgid "Calendar"
+msgstr "Calendar"
+
+msgid "Clock"
+msgstr "Ceas"
+
+msgid "Envelope"
+msgstr "Plic"
+
+msgid "House"
+msgstr "Casă"
+
+msgid "Icon"
+msgstr "Pictogramă"
+
+msgid "Laptop with person"
+msgstr "Laptop cu persoană"
+
+msgid "Medical cross"
+msgstr "Cruce medicală"
+
+msgid "Person"
+msgstr "Persoană"
+
+msgid "Speech bubble"
+msgstr "Balon de dialog"
+
+msgid "Video camera"
+msgstr "Cameră video"
+
+msgid "Video waiting room"
+msgstr "Sală de așteptare video"
+
+msgid "Waiting room"
+msgstr "Sală de așteptare"
+
+msgid "The names and icons patients see for the three ways to consult a doctor. They appear in the overview of consult types, on the consult buttons and on the consult tabs of the doctor pages. Leave a name empty to use the standard name. With Polylang or WPML, translate your own names under String translations."
+msgstr "Numele și pictogramele pe care pacienții le văd pentru cele trei moduri de a consulta un medic. Apar în prezentarea tipurilor de consultație, pe butoanele de consultație și pe filele de consultație ale paginilor medicilor. Lăsați un nume gol pentru a folosi numele standard. Cu Polylang sau WPML, traduceți propriile nume la „Traduceri șiruri”."
+
+msgid "Name"
+msgstr "Nume"
+
+msgid "Info popup consult types"
+msgstr "Fereastră informativă tipuri de consultație"
+
+msgid "The text of the popup that opens with the info icon next to the consult types of a doctor. Leave it empty to show the standard texts. With Polylang or WPML, translate your text under String translations."
+msgstr "Textul ferestrei care se deschide cu pictograma de informații de lângă tipurile de consultație ale unui medic. Lăsați-l gol pentru a afișa textele standard. Cu Polylang sau WPML, traduceți textul la „Traduceri șiruri”."
+
+msgid "You book a time in the doctor's calendar. Depending on the time you choose, the consult takes place by video, from the comfort of your own home, or in person at the doctor's practice. The booking form shows which one it is. Because the consult takes place in real time, the doctor can discuss your complaint in detail and arrange further treatment steps directly."
+msgstr "Rezervați o oră în calendarul medicului. În funcție de ora aleasă, consultația are loc prin video, comod de acasă, sau în persoană, la cabinetul medicului. Formularul de rezervare arată despre care este vorba. Deoarece consultația are loc în timp real, medicul poate discuta problema dumneavoastră în detaliu și poate stabili direct pașii următori ai tratamentului."
+
+msgid "You describe your complaint in a form, optionally with photos, and receive a professional assessment from the doctor by e-mail. The doctor gives their evaluation and recommendations in writing. If your situation needs further treatment steps, the doctor will recommend a consult on appointment instead."
+msgstr "Descrieți problema într-un formular, opțional cu fotografii, și primiți prin e-mail o evaluare profesională de la medic. Medicul vă oferă evaluarea și recomandările sale în scris. Dacă situația dumneavoastră necesită pași suplimentari de tratament, medicul vă va recomanda în schimb o consultație cu programare."
+
+msgid "You speak to the doctor by video right away, without an appointment. You enter a virtual waiting room, and the doctor will attend to you as soon as possible."
+msgstr "Vorbiți imediat cu medicul prin video, fără programare. Intrați într-o sală de așteptare virtuală, iar medicul vă va primi cât mai repede posibil."

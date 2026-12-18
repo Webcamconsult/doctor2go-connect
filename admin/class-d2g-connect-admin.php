@@ -67,6 +67,8 @@ class D2gConnect_Admin {
 
 		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/d2g-connect-admin.css', array( 'dashicons' ), $this->version, 'all' );
 		wp_enqueue_style( $this->plugin_name . '-grid', plugin_dir_url( __FILE__ ) . 'css/d2g-grid.css', array(), $this->version, 'all' );
+		// the plugin's icon font, for the icon preview of the consult types (settings, Display tab)
+		wp_enqueue_style( $this->plugin_name . '-custom', plugins_url( 'public/fonts/d2gc-custom-font/style.css', __DIR__ ), array(), $this->version, 'all' );
 
 		// select2 for the Filters box on the doctor edit screen (the copy the public side uses)
 		if ( $this->d2gc_is_doctor_edit_screen() ) {
@@ -774,11 +776,29 @@ class D2gConnect_Admin {
 			D2GC_Lead_Form::DOCTOR_TEXTS['consent'] => 'sanitize_textarea_field',
 			D2GC_Email::OPT_FOOTER => 'wp_kses_post',
 			D2GC_Email::OPT_WRAP_ALL => 'absint',
+			'd2gc_consult_name_email' => 'sanitize_text_field',
+			'd2gc_consult_name_appointment' => 'sanitize_text_field',
+			'd2gc_consult_name_walkin' => 'sanitize_text_field',
+			'd2gc_consult_icon_email' => array( $this, 'd2gc_sanitize_consult_icon' ),
+			'd2gc_consult_icon_appointment' => array( $this, 'd2gc_sanitize_consult_icon' ),
+			'd2gc_consult_icon_walkin' => array( $this, 'd2gc_sanitize_consult_icon' ),
+			'd2gc_consult_info_text' => 'wp_kses_post',
 		);
 
 		foreach ( $settings_with_callbacks as $setting => $callback ) {
 			register_setting( 'd2gc-option-group', $setting, array( 'sanitize_callback' => $callback ) );
 		}
+	}
+
+	/**
+	 * A consult type icon: only an icon from the list in the settings, else empty (= the standard icon).
+	 *
+	 * @param mixed $value
+	 * @return string
+	 */
+	public function d2gc_sanitize_consult_icon( $value ) {
+		$value = sanitize_text_field( (string) $value );
+		return isset( d2gc_consult_icons()[ $value ] ) ? $value : '';
 	}
 
 	/**

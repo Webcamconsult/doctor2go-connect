@@ -33,6 +33,8 @@ class D2gConnect_Activator {
 	 * @since    1.0.0
 	 */
 	public static function activate(){		
+		self::add_consult_info_text();
+
  		$protectedPages = array(
 			'My profile'            => '[d2gc_profile_edit]',
 			'Patient dashboard'     => '[d2gc_patient_dashboard]',
@@ -86,6 +88,40 @@ class D2gConnect_Activator {
 			__( 'Patient', 'doctor2go-connect' ),
 			array( 'read' => true )
 		);
+	}
+
+	/**
+	 * Fill the text of the consult types info popup (settings, Display tab) when it is still empty, in the
+	 * language of the site. A website that never activates the plugin again keeps the standard texts.
+	 */
+	private static function add_consult_info_text() {
+		if ( '' !== trim( (string) get_option( 'd2gc_consult_info_text', '' ) ) ) {
+			return;
+		}
+
+		// during the activation the translations of the plugin are not loaded yet: load them for the site language
+		$locale = get_locale();
+		$pack   = WP_LANG_DIR . '/plugins/doctor2go-connect-' . $locale . '.mo';
+		$own    = D2GC_PLUGIN_DIR . 'languages/doctor2go-connect-' . $locale . '.mo';
+		unload_textdomain( 'doctor2go-connect' );
+		if ( file_exists( $pack ) ) {
+			load_textdomain( 'doctor2go-connect', $pack, $locale );
+		} elseif ( file_exists( $own ) ) {
+			load_textdomain( 'doctor2go-connect', $own, $locale );
+		}
+
+		$sections = array(
+			__( 'Consult on appointment', 'doctor2go-connect' ) => __( 'You book a time in the doctor\'s calendar. Depending on the time you choose, the consult takes place by video, from the comfort of your own home, or in person at the doctor\'s practice. The booking form shows which one it is. Because the consult takes place in real time, the doctor can discuss your complaint in detail and arrange further treatment steps directly.', 'doctor2go-connect' ),
+			__( 'E-mail advice', 'doctor2go-connect' )          => __( 'You describe your complaint in a form, optionally with photos, and receive a professional assessment from the doctor by e-mail. The doctor gives their evaluation and recommendations in writing. If your situation needs further treatment steps, the doctor will recommend a consult on appointment instead.', 'doctor2go-connect' ),
+			__( 'Walk-in consult', 'doctor2go-connect' )        => __( 'You speak to the doctor by video right away, without an appointment. You enter a virtual waiting room, and the doctor will attend to you as soon as possible.', 'doctor2go-connect' ),
+		);
+		$html = '';
+		foreach ( $sections as $title => $text ) {
+			$html .= '<h3>' . esc_html( $title ) . '</h3>' . "\n" . '<p>' . esc_html( $text ) . '</p>' . "\n";
+		}
+		update_option( 'd2gc_consult_info_text', $html );
+
+		unload_textdomain( 'doctor2go-connect' );
 	}
 
 	/**

@@ -4019,3 +4019,97 @@ msgstr "Over deze arts"
 #: admin/partials/d2g-connect-admin-display.php:119
 msgid "With this key, doctor2go.online can create doctor accounts on this site, keep the doctor profiles up to date and take them online or offline. It can only change accounts that have nothing but the doctor role, never an administrator or another account with more rights."
 msgstr "Met deze sleutel kan doctor2go.online artsaccounts op deze website aanmaken, de artsprofielen actueel houden en ze online of offline zetten. Het kan alleen accounts wijzigen die uitsluitend de rol arts hebben, nooit een beheerder of een ander account met meer rechten."
+
+msgid "Consult on appointment"
+msgstr "Consult op afspraak"
+
+msgid "Consult on appointment (video and physical consult)"
+msgstr "Consult op afspraak (videoconsult en consult in de praktijk)"
+
+msgid "Consult types"
+msgstr "Soorten consult"
+
+msgid "Map of %s"
+msgstr "Kaart van %s"
+
+msgid "More information"
+msgstr "Meer informatie"
+
+msgid "Open in Google Maps"
+msgstr "Openen in Google Maps"
+
+msgid "Show map"
+msgstr "Kaart tonen"
+
+msgid "The map is loaded from Google Maps. Google then receives your IP address."
+msgstr "De kaart wordt geladen van Google Maps. Google ontvangt dan uw IP-adres."
+
+
+msgid "The patient books a time in the doctor's calendar. This covers both video consults and physical consults at the practice: both are in the same calendar, so they share one name and one tab. Choose a name that fits both, for example \"Consult on appointment\". The booking form shows whether the chosen time is by video or at a location."
+msgstr "De patiënt boekt een tijd in de agenda van de arts. Dit omvat zowel videoconsulten als consulten in de praktijk: beide staan in dezelfde agenda en delen daarom één naam en één tabblad. Kies een naam die bij beide past, bijvoorbeeld ‘Consult op afspraak’. Het boekingsformulier laat zien of de gekozen tijd via video of op een locatie is."
+
+msgid "The patient describes the complaint in a form, optionally with photos, and gets a written answer from the doctor by e-mail."
+msgstr "De patiënt beschrijft de klacht in een formulier, eventueel met foto’s, en krijgt per e-mail een schriftelijk antwoord van de arts."
+
+msgid "The patient joins the doctor's virtual waiting room right away, without an appointment, while the doctor is available."
+msgstr "De patiënt komt meteen, zonder afspraak, in de virtuele wachtkamer van de arts, zolang de arts beschikbaar is."
+
+msgid "Building"
+msgstr "Gebouw"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Clock"
+msgstr "Klok"
+
+msgid "Envelope"
+msgstr "Envelop"
+
+msgid "House"
+msgstr "Huis"
+
+msgid "Icon"
+msgstr "Icoon"
+
+msgid "Laptop with person"
+msgstr "Laptop met persoon"
+
+msgid "Medical cross"
+msgstr "Medisch kruis"
+
+msgid "Person"
+msgstr "Persoon"
+
+msgid "Speech bubble"
+msgstr "Tekstballon"
+
+msgid "Video camera"
+msgstr "Videocamera"
+
+msgid "Video waiting room"
+msgstr "Video-wachtkamer"
+
+msgid "Waiting room"
+msgstr "Wachtkamer"
+
+msgid "The names and icons patients see for the three ways to consult a doctor. They appear in the overview of consult types, on the consult buttons and on the consult tabs of the doctor pages. Leave a name empty to use the standard name. With Polylang or WPML, translate your own names under String translations."
+msgstr "De namen en iconen die patiënten zien voor de drie manieren om een arts te raadplegen. Ze staan in het overzicht van de soorten consult, op de consultknoppen en op de consulttabbladen van de artsenpagina’s. Laat een naam leeg om de standaardnaam te gebruiken. Met Polylang of WPML vertaalt u uw eigen namen onder ‘Stringvertalingen’."
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Info popup consult types"
+msgstr "Infovenster soorten consult"
+
+msgid "The text of the popup that opens with the info icon next to the consult types of a doctor. Leave it empty to show the standard texts. With Polylang or WPML, translate your text under String translations."
+msgstr "De tekst van het venster dat opent met het info-icoon naast de soorten consult van een arts. Laat hem leeg om de standaardteksten te tonen. Met Polylang of WPML vertaalt u uw tekst onder ‘Stringvertalingen’."
+
+msgid "You book a time in the doctor's calendar. Depending on the time you choose, the consult takes place by video, from the comfort of your own home, or in person at the doctor's practice. The booking form shows which one it is. Because the consult takes place in real time, the doctor can discuss your complaint in detail and arrange further treatment steps directly."
+msgstr "U boekt een tijd in de agenda van de arts. Afhankelijk van de gekozen tijd vindt het consult plaats via video, gewoon vanuit huis, of persoonlijk in de praktijk van de arts. Het boekingsformulier laat zien welke van de twee het is. Omdat het consult live plaatsvindt, kan de arts uw klacht uitgebreid bespreken en verdere behandelstappen direct regelen."
+
+msgid "You describe your complaint in a form, optionally with photos, and receive a professional assessment from the doctor by e-mail. The doctor gives their evaluation and recommendations in writing. If your situation needs further treatment steps, the doctor will recommend a consult on appointment instead."
+msgstr "U beschrijft uw klacht in een formulier, eventueel met foto’s, en krijgt per e-mail een professionele beoordeling van de arts. De arts geeft zijn beoordeling en adviezen schriftelijk. Zijn er verdere behandelstappen nodig, dan raadt de arts u in plaats daarvan een consult op afspraak aan."
+
+msgid "You speak to the doctor by video right away, without an appointment. You enter a virtual waiting room, and the doctor will attend to you as soon as possible."
+msgstr "U spreekt de arts meteen via video, zonder afspraak. U komt in een virtuele wachtkamer en de arts helpt u zo snel mogelijk."

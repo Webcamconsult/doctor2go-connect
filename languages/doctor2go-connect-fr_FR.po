@@ -4008,3 +4008,97 @@ msgstr "À propos de ce médecin"
 #: admin/partials/d2g-connect-admin-display.php:119
 msgid "With this key, doctor2go.online can create doctor accounts on this site, keep the doctor profiles up to date and take them online or offline. It can only change accounts that have nothing but the doctor role, never an administrator or another account with more rights."
 msgstr "Avec cette clé, doctor2go.online peut créer des comptes de médecins sur ce site, tenir les profils des médecins à jour et les mettre en ligne ou hors ligne. Il ne peut modifier que les comptes qui n’ont que le rôle de médecin, jamais un administrateur ni un autre compte disposant de plus de droits."
+
+msgid "Consult on appointment"
+msgstr "Consultation sur rendez-vous"
+
+msgid "Consult on appointment (video and physical consult)"
+msgstr "Consultation sur rendez-vous (consultation vidéo et au cabinet)"
+
+msgid "Consult types"
+msgstr "Types de consultation"
+
+msgid "Map of %s"
+msgstr "Carte de %s"
+
+msgid "More information"
+msgstr "Plus d’informations"
+
+msgid "Open in Google Maps"
+msgstr "Ouvrir dans Google Maps"
+
+msgid "Show map"
+msgstr "Afficher la carte"
+
+msgid "The map is loaded from Google Maps. Google then receives your IP address."
+msgstr "La carte est chargée depuis Google Maps. Google reçoit alors votre adresse IP."
+
+
+msgid "The patient books a time in the doctor's calendar. This covers both video consults and physical consults at the practice: both are in the same calendar, so they share one name and one tab. Choose a name that fits both, for example \"Consult on appointment\". The booking form shows whether the chosen time is by video or at a location."
+msgstr "Le patient réserve un créneau dans l’agenda du médecin. Cela couvre à la fois les consultations vidéo et les consultations au cabinet : les deux figurent dans le même agenda, elles partagent donc un nom et un onglet. Choisissez un nom qui convient aux deux, par exemple « Consultation sur rendez-vous ». Le formulaire de réservation indique si le créneau choisi a lieu par vidéo ou sur place."
+
+msgid "The patient describes the complaint in a form, optionally with photos, and gets a written answer from the doctor by e-mail."
+msgstr "Le patient décrit ses symptômes dans un formulaire, avec des photos s’il le souhaite, et reçoit une réponse écrite du médecin par e-mail."
+
+msgid "The patient joins the doctor's virtual waiting room right away, without an appointment, while the doctor is available."
+msgstr "Le patient entre immédiatement, sans rendez-vous, dans la salle d’attente virtuelle du médecin, tant que le médecin est disponible."
+
+msgid "Building"
+msgstr "Bâtiment"
+
+msgid "Calendar"
+msgstr "Calendrier"
+
+msgid "Clock"
+msgstr "Horloge"
+
+msgid "Envelope"
+msgstr "Enveloppe"
+
+msgid "House"
+msgstr "Maison"
+
+msgid "Icon"
+msgstr "Icône"
+
+msgid "Laptop with person"
+msgstr "Ordinateur portable avec personne"
+
+msgid "Medical cross"
+msgstr "Croix médicale"
+
+msgid "Person"
+msgstr "Personne"
+
+msgid "Speech bubble"
+msgstr "Bulle"
+
+msgid "Video camera"
+msgstr "Caméra vidéo"
+
+msgid "Video waiting room"
+msgstr "Salle d’attente vidéo"
+
+msgid "Waiting room"
+msgstr "Salle d’attente"
+
+msgid "The names and icons patients see for the three ways to consult a doctor. They appear in the overview of consult types, on the consult buttons and on the consult tabs of the doctor pages. Leave a name empty to use the standard name. With Polylang or WPML, translate your own names under String translations."
+msgstr "Les noms et icônes que voient les patients pour les trois façons de consulter un médecin. Ils apparaissent dans l’aperçu des types de consultation, sur les boutons de consultation et sur les onglets de consultation des pages des médecins. Laissez un nom vide pour utiliser le nom standard. Avec Polylang ou WPML, traduisez vos propres noms sous « Traductions des chaînes »."
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Info popup consult types"
+msgstr "Fenêtre d’information types de consultation"
+
+msgid "The text of the popup that opens with the info icon next to the consult types of a doctor. Leave it empty to show the standard texts. With Polylang or WPML, translate your text under String translations."
+msgstr "Le texte de la fenêtre qui s’ouvre avec l’icône d’information à côté des types de consultation d’un médecin. Laissez-le vide pour afficher les textes standard. Avec Polylang ou WPML, traduisez votre texte sous « Traductions des chaînes »."
+
+msgid "You book a time in the doctor's calendar. Depending on the time you choose, the consult takes place by video, from the comfort of your own home, or in person at the doctor's practice. The booking form shows which one it is. Because the consult takes place in real time, the doctor can discuss your complaint in detail and arrange further treatment steps directly."
+msgstr "Vous réservez un créneau dans l’agenda du médecin. Selon le créneau choisi, la consultation a lieu par vidéo, confortablement depuis chez vous, ou en personne au cabinet du médecin. Le formulaire de réservation indique de quel type il s’agit. Comme la consultation a lieu en temps réel, le médecin peut discuter de vos symptômes en détail et organiser directement la suite du traitement."
+
+msgid "You describe your complaint in a form, optionally with photos, and receive a professional assessment from the doctor by e-mail. The doctor gives their evaluation and recommendations in writing. If your situation needs further treatment steps, the doctor will recommend a consult on appointment instead."
+msgstr "Vous décrivez vos symptômes dans un formulaire, avec des photos si vous le souhaitez, et recevez par e-mail l’avis professionnel du médecin. Le médecin vous donne son évaluation et ses recommandations par écrit. Si votre situation nécessite d’autres étapes de traitement, le médecin vous recommandera plutôt une consultation sur rendez-vous."
+
+msgid "You speak to the doctor by video right away, without an appointment. You enter a virtual waiting room, and the doctor will attend to you as soon as possible."
+msgstr "Vous parlez immédiatement au médecin par vidéo, sans rendez-vous. Vous entrez dans une salle d’attente virtuelle et le médecin vous reçoit dès que possible."

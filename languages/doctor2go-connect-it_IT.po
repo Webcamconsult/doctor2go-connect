@@ -4008,3 +4008,97 @@ msgstr "Informazioni su questo medico"
 #: admin/partials/d2g-connect-admin-display.php:119
 msgid "With this key, doctor2go.online can create doctor accounts on this site, keep the doctor profiles up to date and take them online or offline. It can only change accounts that have nothing but the doctor role, never an administrator or another account with more rights."
 msgstr "Con questa chiave, doctor2go.online può creare account per i medici su questo sito, mantenere aggiornati i profili dei medici e metterli online o offline. Può modificare solo account che hanno esclusivamente il ruolo di medico, mai un amministratore o un altro account con più diritti."
+
+msgid "Consult on appointment"
+msgstr "Consulto su appuntamento"
+
+msgid "Consult on appointment (video and physical consult)"
+msgstr "Consulto su appuntamento (videoconsulto e consulto in studio)"
+
+msgid "Consult types"
+msgstr "Tipi di consulto"
+
+msgid "Map of %s"
+msgstr "Mappa di %s"
+
+msgid "More information"
+msgstr "Maggiori informazioni"
+
+msgid "Open in Google Maps"
+msgstr "Apri in Google Maps"
+
+msgid "Show map"
+msgstr "Mostra mappa"
+
+msgid "The map is loaded from Google Maps. Google then receives your IP address."
+msgstr "La mappa viene caricata da Google Maps. Google riceve così il suo indirizzo IP."
+
+
+msgid "The patient books a time in the doctor's calendar. This covers both video consults and physical consults at the practice: both are in the same calendar, so they share one name and one tab. Choose a name that fits both, for example \"Consult on appointment\". The booking form shows whether the chosen time is by video or at a location."
+msgstr "Il paziente prenota un orario nel calendario del medico. Questo comprende sia i videoconsulti sia i consulti in studio: entrambi sono nello stesso calendario, quindi condividono un nome e una scheda. Scelga un nome adatto a entrambi, ad esempio «Consulto su appuntamento». Il modulo di prenotazione indica se l’orario scelto è in video o presso una sede."
+
+msgid "The patient describes the complaint in a form, optionally with photos, and gets a written answer from the doctor by e-mail."
+msgstr "Il paziente descrive il disturbo in un modulo, se vuole con delle foto, e riceve dal medico una risposta scritta via e-mail."
+
+msgid "The patient joins the doctor's virtual waiting room right away, without an appointment, while the doctor is available."
+msgstr "Il paziente entra subito, senza appuntamento, nella sala d’attesa virtuale del medico, finché il medico è disponibile."
+
+msgid "Building"
+msgstr "Edificio"
+
+msgid "Calendar"
+msgstr "Calendario"
+
+msgid "Clock"
+msgstr "Orologio"
+
+msgid "Envelope"
+msgstr "Busta"
+
+msgid "House"
+msgstr "Casa"
+
+msgid "Icon"
+msgstr "Icona"
+
+msgid "Laptop with person"
+msgstr "Portatile con persona"
+
+msgid "Medical cross"
+msgstr "Croce medica"
+
+msgid "Person"
+msgstr "Persona"
+
+msgid "Speech bubble"
+msgstr "Fumetto"
+
+msgid "Video camera"
+msgstr "Videocamera"
+
+msgid "Video waiting room"
+msgstr "Sala d’attesa video"
+
+msgid "Waiting room"
+msgstr "Sala d’attesa"
+
+msgid "The names and icons patients see for the three ways to consult a doctor. They appear in the overview of consult types, on the consult buttons and on the consult tabs of the doctor pages. Leave a name empty to use the standard name. With Polylang or WPML, translate your own names under String translations."
+msgstr "I nomi e le icone che i pazienti vedono per i tre modi di consultare un medico. Compaiono nella panoramica dei tipi di consulto, sui pulsanti di consulto e sulle schede di consulto delle pagine dei medici. Lasci un nome vuoto per usare il nome standard. Con Polylang o WPML, traduca i suoi nomi in «Traduzioni stringhe»."
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Info popup consult types"
+msgstr "Finestra informativa tipi di consulto"
+
+msgid "The text of the popup that opens with the info icon next to the consult types of a doctor. Leave it empty to show the standard texts. With Polylang or WPML, translate your text under String translations."
+msgstr "Il testo della finestra che si apre con l’icona informazioni accanto ai tipi di consulto di un medico. Lo lasci vuoto per mostrare i testi standard. Con Polylang o WPML, traduca il suo testo in «Traduzioni stringhe»."
+
+msgid "You book a time in the doctor's calendar. Depending on the time you choose, the consult takes place by video, from the comfort of your own home, or in person at the doctor's practice. The booking form shows which one it is. Because the consult takes place in real time, the doctor can discuss your complaint in detail and arrange further treatment steps directly."
+msgstr "Lei prenota un orario nel calendario del medico. In base all’orario scelto, il consulto si svolge in video, comodamente da casa, oppure di persona nello studio del medico. Il modulo di prenotazione indica di quale si tratta. Poiché il consulto avviene in tempo reale, il medico può discutere a fondo il suo disturbo e organizzare direttamente i passi successivi del trattamento."
+
+msgid "You describe your complaint in a form, optionally with photos, and receive a professional assessment from the doctor by e-mail. The doctor gives their evaluation and recommendations in writing. If your situation needs further treatment steps, the doctor will recommend a consult on appointment instead."
+msgstr "Lei descrive il suo disturbo in un modulo, se vuole con delle foto, e riceve dal medico una valutazione professionale via e-mail. Il medico le dà la sua valutazione e i suoi consigli per iscritto. Se la sua situazione richiede ulteriori passi di trattamento, il medico le consiglierà invece un consulto su appuntamento."
+
+msgid "You speak to the doctor by video right away, without an appointment. You enter a virtual waiting room, and the doctor will attend to you as soon as possible."
+msgstr "Lei parla subito con il medico in video, senza appuntamento. Entra in una sala d’attesa virtuale e il medico la riceverà il prima possibile."

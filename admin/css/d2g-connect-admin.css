@@ -247,6 +247,54 @@ input[type="date"] {
 	margin-bottom: 6px;
 	color: #1d2327;
 }
+.d2gc-settings .d2gc-setting__head {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 6px;
+}
+.d2gc-settings .d2gc-setting__head .d2gc-setting__title {
+	margin-bottom: 0;
+}
+.d2gc-settings .d2gc-info-toggle {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #2271b1;
+	cursor: pointer;
+	line-height: 1;
+}
+.d2gc-settings .d2gc-setting .d2gc-info {
+	margin-bottom: 8px;
+}
+.d2gc-settings .d2gc-consult-row {
+	display: flex;
+	gap: 12px;
+	align-items: flex-end;
+}
+.d2gc-settings .d2gc-consult-row__name {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.d2gc-settings .d2gc-consult-row__icon {
+	flex: 0 0 210px;
+}
+.d2gc-settings .d2gc-consult-row__label {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 12px;
+	color: var(--d2gc-muted);
+}
+.d2gc-settings .d2gc-consult-row__select {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.d2gc-settings .d2gc-icon-preview {
+	flex: 0 0 auto;
+	font-size: 20px;
+	color: #2271b1;
+}
 .d2gc-settings .d2gc-setting__description {
 	color: var(--d2gc-muted);
 	margin: 4px 0 0;

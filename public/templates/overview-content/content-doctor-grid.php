@@ -32,7 +32,6 @@
                 <div class="inner_content mb-3">
                     <?php do_action( 'd2gc_info_box', 'overview', 'col-1' ); ?>
                 </div>
-                <a class="btn btn-outline-primary w-100" href="<?php echo esc_url( get_the_permalink() )?>"><?php esc_html_e('start a consult', 'doctor2go-connect')?></a>
             </div>
         </div>
         <div class="card-footer theme-bg-primary border-0 text-center">

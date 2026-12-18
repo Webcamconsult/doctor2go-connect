@@ -4019,3 +4019,97 @@ msgstr "Über diesen Arzt"
 #: admin/partials/d2g-connect-admin-display.php:119
 msgid "With this key, doctor2go.online can create doctor accounts on this site, keep the doctor profiles up to date and take them online or offline. It can only change accounts that have nothing but the doctor role, never an administrator or another account with more rights."
 msgstr "Mit diesem Schlüssel kann doctor2go.online Arztkonten auf dieser Website anlegen, die Arztprofile aktuell halten und sie online oder offline schalten. Es kann nur Konten ändern, die ausschließlich die Arztrolle haben, niemals einen Administrator oder ein anderes Konto mit mehr Rechten."
+
+msgid "Consult on appointment"
+msgstr "Beratung mit Termin"
+
+msgid "Consult on appointment (video and physical consult)"
+msgstr "Beratung mit Termin (Video- und Präsenzberatung)"
+
+msgid "Consult types"
+msgstr "Beratungsarten"
+
+msgid "Map of %s"
+msgstr "Karte von %s"
+
+msgid "More information"
+msgstr "Weitere Informationen"
+
+msgid "Open in Google Maps"
+msgstr "In Google Maps öffnen"
+
+msgid "Show map"
+msgstr "Karte anzeigen"
+
+msgid "The map is loaded from Google Maps. Google then receives your IP address."
+msgstr "Die Karte wird von Google Maps geladen. Google erhält dabei Ihre IP-Adresse."
+
+
+msgid "The patient books a time in the doctor's calendar. This covers both video consults and physical consults at the practice: both are in the same calendar, so they share one name and one tab. Choose a name that fits both, for example \"Consult on appointment\". The booking form shows whether the chosen time is by video or at a location."
+msgstr "Der Patient bucht eine Zeit im Kalender des Arztes. Das umfasst Videoberatungen und Präsenzberatungen in der Praxis: Beide stehen im selben Kalender und teilen sich daher einen Namen und einen Reiter. Wählen Sie einen Namen, der zu beiden passt, zum Beispiel „Beratung mit Termin“. Das Buchungsformular zeigt, ob die gewählte Zeit per Video oder an einem Standort stattfindet."
+
+msgid "The patient describes the complaint in a form, optionally with photos, and gets a written answer from the doctor by e-mail."
+msgstr "Der Patient beschreibt die Beschwerden in einem Formular, auf Wunsch mit Fotos, und erhält vom Arzt eine schriftliche Antwort per E-Mail."
+
+msgid "The patient joins the doctor's virtual waiting room right away, without an appointment, while the doctor is available."
+msgstr "Der Patient betritt sofort und ohne Termin das virtuelle Wartezimmer des Arztes, solange der Arzt verfügbar ist."
+
+msgid "Building"
+msgstr "Gebäude"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Clock"
+msgstr "Uhr"
+
+msgid "Envelope"
+msgstr "Briefumschlag"
+
+msgid "House"
+msgstr "Haus"
+
+msgid "Icon"
+msgstr "Symbol"
+
+msgid "Laptop with person"
+msgstr "Laptop mit Person"
+
+msgid "Medical cross"
+msgstr "Medizinisches Kreuz"
+
+msgid "Person"
+msgstr "Person"
+
+msgid "Speech bubble"
+msgstr "Sprechblase"
+
+msgid "Video camera"
+msgstr "Videokamera"
+
+msgid "Video waiting room"
+msgstr "Video-Wartezimmer"
+
+msgid "Waiting room"
+msgstr "Wartezimmer"
+
+msgid "The names and icons patients see for the three ways to consult a doctor. They appear in the overview of consult types, on the consult buttons and on the consult tabs of the doctor pages. Leave a name empty to use the standard name. With Polylang or WPML, translate your own names under String translations."
+msgstr "Die Namen und Symbole, die Patienten für die drei Arten sehen, einen Arzt zu konsultieren. Sie erscheinen in der Übersicht der Beratungsarten, auf den Beratungsschaltflächen und auf den Beratungsreitern der Arztseiten. Lassen Sie einen Namen leer, um den Standardnamen zu verwenden. Mit Polylang oder WPML übersetzen Sie Ihre eigenen Namen unter „String-Übersetzungen“."
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Info popup consult types"
+msgstr "Info-Popup Beratungsarten"
+
+msgid "The text of the popup that opens with the info icon next to the consult types of a doctor. Leave it empty to show the standard texts. With Polylang or WPML, translate your text under String translations."
+msgstr "Der Text des Popups, das sich mit dem Info-Symbol neben den Beratungsarten eines Arztes öffnet. Lassen Sie ihn leer, um die Standardtexte anzuzeigen. Mit Polylang oder WPML übersetzen Sie Ihren Text unter „String-Übersetzungen“."
+
+msgid "You book a time in the doctor's calendar. Depending on the time you choose, the consult takes place by video, from the comfort of your own home, or in person at the doctor's practice. The booking form shows which one it is. Because the consult takes place in real time, the doctor can discuss your complaint in detail and arrange further treatment steps directly."
+msgstr "Sie buchen eine Zeit im Kalender des Arztes. Je nach gewählter Zeit findet die Beratung per Video bequem von zu Hause aus oder persönlich in der Praxis des Arztes statt. Das Buchungsformular zeigt, welche Form es ist. Da die Beratung in Echtzeit stattfindet, kann der Arzt Ihre Beschwerden ausführlich besprechen und weitere Behandlungsschritte direkt veranlassen."
+
+msgid "You describe your complaint in a form, optionally with photos, and receive a professional assessment from the doctor by e-mail. The doctor gives their evaluation and recommendations in writing. If your situation needs further treatment steps, the doctor will recommend a consult on appointment instead."
+msgstr "Sie beschreiben Ihre Beschwerden in einem Formular, auf Wunsch mit Fotos, und erhalten vom Arzt eine fachliche Einschätzung per E-Mail. Der Arzt gibt seine Beurteilung und Empfehlungen schriftlich ab. Sind weitere Behandlungsschritte nötig, empfiehlt der Arzt stattdessen eine Beratung mit Termin."
+
+msgid "You speak to the doctor by video right away, without an appointment. You enter a virtual waiting room, and the doctor will attend to you as soon as possible."
+msgstr "Sie sprechen sofort und ohne Termin per Video mit dem Arzt. Sie betreten ein virtuelles Wartezimmer, und der Arzt ist so schnell wie möglich für Sie da."

@@ -58,6 +58,20 @@ jQuery(document).ready(function($){
 	});
 
 	// addresses to copy: a click selects the whole text
+	// info button next to a setting: shows or hides its explanation
+	$(document).on('click', '[data-d2gc-toggle]', function () {
+		var box = document.getElementById($(this).attr('data-d2gc-toggle'));
+		if (box) {
+			box.hidden = !box.hidden;
+			$(this).attr('aria-expanded', box.hidden ? 'false' : 'true');
+		}
+	});
+
+	// consult types: the preview next to the dropdown shows the chosen icon
+	$(document).on('change', '.d2gc-icon-select', function () {
+		$(this).siblings('.d2gc-icon-preview').attr('class', 'd2gc-icon-preview icon ' + $(this).val());
+	});
+
 	$(document).on('click', '[data-d2gc-select]', function () {
 		this.select();
 	});
