@@ -116,7 +116,7 @@ if ( $d2gc_has_translations ) {
 					</header>
 					<div class="d2gc-card__body">
 						<?php
-						$d2gc_field( 'd2gc_wcc_token', __( 'Organisation API', 'doctor2go-connect' ), '', 'password' );
+						$d2gc_field( 'd2gc_wcc_token', __( 'Organisation API', 'doctor2go-connect' ), __( 'With this key, doctor2go.online can create doctor accounts on this site, keep the doctor profiles up to date and take them online or offline. It can only change accounts that have nothing but the doctor role, never an administrator or another account with more rights.', 'doctor2go-connect' ), 'password' );
 						$d2gc_field( 'd2gc_api_url_short', __( 'URL used for API', 'doctor2go-connect' ), '', 'url' );
 						$d2gc_field( 'd2gc_waiting_room_url', __( 'URL used for waiting room from the Doctor2go software', 'doctor2go-connect' ), '', 'url' );
 						$d2gc_field( 'd2gc_wcc_base_url', __( 'Base URL from the Doctor2go software', 'doctor2go-connect' ) );
@@ -232,7 +232,7 @@ if ( $d2gc_has_translations ) {
 						<?php
 						$d2gc_toggle( 'd2gc_local_user', __( 'Create doctor user and profile locally', 'doctor2go-connect' ), __( 'If you create the user account and profile locally you will not need to set the API connection', 'doctor2go-connect' ) );
 						$d2gc_toggle( 'd2gc_admin_access', __( 'Give doctor access to wp-admin', 'doctor2go-connect' ) );
-						$d2gc_toggle( 'd2gc_activate_sso', __( 'Activate Single Sign On Login for doctors', 'doctor2go-connect' ), __( 'Doctors can log in to your site directly from doctor2go.online.', 'doctor2go-connect' ) );
+						$d2gc_toggle( 'd2gc_activate_sso', __( 'Activate Single Sign On Login for doctors', 'doctor2go-connect' ), __( 'Doctors can log in to your site directly from doctor2go.online, with a signed link that works once. Only accounts that have nothing but the doctor role, never an administrator.', 'doctor2go-connect' ) );
 						?>
 					</div>
 				</section>

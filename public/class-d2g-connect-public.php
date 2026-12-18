@@ -882,7 +882,8 @@ class D2gConnect_Public {
 				)
 			);
 
-			if ( ! empty( $my_user[0] ) ) {
+			// only doctor-only accounts, never an administrator or another account with more rights
+			if ( ! empty( $my_user[0] ) && D2GC_Doctor_Profile::d2gc_is_doctor_only( $my_user[0] ) ) {
 				$response = d2gc_programmatic_login( $my_user[0]->user_login );
 
 				if ( true === $response ) {
@@ -894,7 +895,7 @@ class D2gConnect_Public {
 				}
 			}
 
-			wp_die( esc_html__( 'Login failed', 'doctor2go-connect' ) );
+			wp_die( esc_html__( 'Login failed', 'doctor2go-connect' ), '', array( 'response' => 403 ) );
 		}
 
 		// Link from doctor2go.online to a page of this site: only a redirect (wp_safe_redirect to own pages),

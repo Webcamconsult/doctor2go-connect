@@ -1256,8 +1256,8 @@ msgid "Activate Single Sign On Login for doctors"
 msgstr "Attiva l’accesso Single Sign-On per i medici"
 
 #: admin/partials/d2g-connect-admin-display.php:235
-msgid "Doctors can log in to your site directly from doctor2go.online."
-msgstr "I medici possono accedere al Suo sito direttamente da doctor2go.online."
+msgid "Doctors can log in to your site directly from doctor2go.online, with a signed link that works once. Only accounts that have nothing but the doctor role, never an administrator."
+msgstr "I medici possono accedere al Suo sito direttamente da doctor2go.online, con un link firmato che funziona una sola volta. Solo per account che hanno esclusivamente il ruolo di medico, mai per un amministratore."
 
 #: admin/partials/d2g-connect-admin-display.php:242
 msgid "Profile editor"
@@ -4004,3 +4004,7 @@ msgstr "inizia un consulto"
 #: public/templates/single-content/content-single-d2g_doctor-v3.php:82
 msgid "About this doctor"
 msgstr "Informazioni su questo medico"
+
+#: admin/partials/d2g-connect-admin-display.php:119
+msgid "With this key, doctor2go.online can create doctor accounts on this site, keep the doctor profiles up to date and take them online or offline. It can only change accounts that have nothing but the doctor role, never an administrator or another account with more rights."
+msgstr "Con questa chiave, doctor2go.online può creare account per i medici su questo sito, mantenere aggiornati i profili dei medici e metterli online o offline. Può modificare solo account che hanno esclusivamente il ruolo di medico, mai un amministratore o un altro account con più diritti."

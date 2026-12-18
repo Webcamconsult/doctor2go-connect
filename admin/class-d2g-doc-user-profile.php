@@ -265,6 +265,58 @@ class D2GC_Doctor_Profile {
 	}
 
 	/**
+	 * Whether doctor2go.online may manage this account (doctor sync, login link): it has the doctor role and no right
+	 * that the doctor role does not give. Administrators, editors, super admins and every other account with more rights
+	 * are never changed or logged in from doctor2go.online, also not when they have the doctor role as well.
+	 *
+	 * @param WP_User|int $user
+	 * @return bool
+	 */
+	public static function d2gc_is_doctor_only( $user ) {
+		$user = $user instanceof WP_User ? $user : get_userdata( (int) $user );
+		$role = get_role( d2gc_name( 'doctor_role' ) );
+		if ( ! $user || ! $role || ! in_array( d2gc_name( 'doctor_role' ), (array) $user->roles, true ) ) {
+			return false;
+		}
+		if ( is_multisite() && is_super_admin( $user->ID ) ) {
+			return false;
+		}
+
+		$allowed   = array_keys( array_filter( $role->capabilities ) );
+		$allowed[] = d2gc_name( 'doctor_role' );
+		foreach ( $user->allcaps as $cap => $granted ) {
+			if ( $granted && ! in_array( $cap, $allowed, true ) ) {
+				return false;
+			}
+		}
+
+		// multisite: no more rights on another site of the network either
+		if ( is_multisite() ) {
+			$admin_caps = array( 'manage_options', 'edit_users', 'promote_users', 'create_users', 'list_users', 'edit_others_posts', 'edit_pages', 'install_plugins', 'activate_plugins', 'unfiltered_html' );
+			foreach ( array_keys( get_blogs_of_user( $user->ID ) ) as $blog_id ) {
+				if ( (int) $blog_id === get_current_blog_id() ) {
+					continue;
+				}
+				switch_to_blog( (int) $blog_id );
+				$other   = new WP_User( $user->ID );
+				$too_much = false;
+				foreach ( $admin_caps as $cap ) {
+					if ( $other->has_cap( $cap ) ) {
+						$too_much = true;
+						break;
+					}
+				}
+				restore_current_blog();
+				if ( $too_much ) {
+					return false;
+				}
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * Creates or updates a doctor with the data WCC sends to the REST route (D2GC_Rest, the request is verified there).
 	 *
 	 * The doctor is found by the WCC user_id (all languages). Unknown user_id + unknown e-mail address: a WordPress user
@@ -351,13 +403,16 @@ class D2GC_Doctor_Profile {
 			wp_update_post( $update );
 		}
 
-		self::d2gc_update_wp_user_from_wcc( (int) get_post_meta( $doc_id, d2gc_name( 'user_id' ), true ), $user_data );
+		$account_updated = self::d2gc_update_wp_user_from_wcc( (int) get_post_meta( $doc_id, d2gc_name( 'user_id' ), true ), $user_data );
 
 		d2gc_clear_page_cache();
 
 		return array(
-			'message'   => 'The doctor has been updated.',
-			'doctor_id' => (int) $doc_id,
+			'message'         => $account_updated
+				? 'The doctor has been updated.'
+				: 'The doctor profile has been updated. The WordPress account was not changed: it is not a doctor-only account.',
+			'doctor_id'       => (int) $doc_id,
+			'account_updated' => $account_updated,
 		);
 	}
 
@@ -515,14 +570,16 @@ class D2GC_Doctor_Profile {
 	}
 
 	/**
-	 * Name (and e-mail, when it is not used by another user) of the doctor's WordPress user from the WCC data.
+	 * Name of the doctor's WordPress user from the WCC data. Only for doctor-only accounts (d2gc_is_doctor_only()). The
+	 * e-mail address of the account is never changed from doctor2go.online (the public profile gets it, main_email).
 	 *
 	 * @param int   $user_id
 	 * @param array $user_data
+	 * @return bool whether the account was updated
 	 */
 	private static function d2gc_update_wp_user_from_wcc( $user_id, $user_data ) {
-		if ( ! $user_id || ! get_userdata( $user_id ) ) {
-			return;
+		if ( ! $user_id || ! self::d2gc_is_doctor_only( $user_id ) ) {
+			return false;
 		}
 		$update = array( 'ID' => $user_id );
 		if ( isset( $user_data['user_first_name'] ) ) {
@@ -535,14 +592,13 @@ class D2GC_Doctor_Profile {
 		if ( '' !== $title ) {
 			$update['display_name'] = $title;
 		}
-		$owner = email_exists( $user_data['user_email'] );
-		if ( ! $owner ) {
-			$update['user_email'] = $user_data['user_email'];
-		}
 		if ( count( $update ) > 1 ) {
 			wp_update_user( $update );
 		}
-		update_user_meta( $user_id, d2gc_name( 'user_key' ), $user_data['user_key'] ?? get_user_meta( $user_id, d2gc_name( 'user_key' ), true ) );
+		if ( isset( $user_data['user_key'] ) && is_scalar( $user_data['user_key'] ) ) {
+			update_user_meta( $user_id, d2gc_name( 'user_key' ), sanitize_text_field( (string) $user_data['user_key'] ) );
+		}
+		return true;
 	}
 
 	/**

@@ -45,6 +45,14 @@ A working demo is available at [demo-plugin.doctor2go.online](https://demo-plugi
 
 Doctor users and their public profiles are created and updated automatically by doctor2go.online, so the connection details of each doctor are always set correctly. Doctors can log in to your site directly from doctor2go.online (single sign-on), if this option is enabled.
 
+What doctor2go.online can do on your site, after you have entered your organisation API token:
+
+* create new doctor accounts, always with the Doctor role;
+* update the doctor profiles (name, prices, booking rules, vacation periods) and take them online or offline;
+* log doctors in with a signed link that works once and for 60 seconds, only when single sign-on is enabled.
+
+It can only change or log in accounts that have nothing but the Doctor role. Administrators, editors and every other account with more rights, also when they have the Doctor role as well, are never changed or logged in from doctor2go.online. It never changes the e-mail address or the password of an existing account, and it cannot install, change or remove plugins, themes or settings. Every request is signed with your API token.
+
 = Patient accounts =
 
 The plugin includes its own registration, login and password reset forms that can be placed on any page with a shortcode. They include the required consent checkboxes linked to your terms and conditions, privacy policy and disclaimer pages, and can optionally be protected with Google reCAPTCHA or ALTCHA.
@@ -169,6 +177,9 @@ Please use the support forum of this plugin on WordPress.org.
 6. Plugin settings in wp-admin.
 
 == Changelog ==
+
+= 1.0.6 =
+* Security: doctor2go.online can only change or log in accounts that have nothing but the Doctor role, never an administrator or another account with more rights. It no longer changes the e-mail address of an existing account.
 
 = 1.0.5 =
 * Changed: everything the plugin stores has the prefix d2gc_: also the fields of doctors, pages and e-mail templates, and the image sizes. The filter `d2gc_name` lets a website that started with an older version keep its stored names.

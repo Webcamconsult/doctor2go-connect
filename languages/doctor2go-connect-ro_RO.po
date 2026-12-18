@@ -1264,8 +1264,8 @@ msgid "Activate Single Sign On Login for doctors"
 msgstr "Activați Autentificarea Unică (Single Sign On) pentru medici"
 
 #: admin/partials/d2g-connect-admin-display.php:235
-msgid "Doctors can log in to your site directly from doctor2go.online."
-msgstr "Medicii se pot autentifica pe site-ul dumneavoastră direct din doctor2go.online."
+msgid "Doctors can log in to your site directly from doctor2go.online, with a signed link that works once. Only accounts that have nothing but the doctor role, never an administrator."
+msgstr "Medicii se pot autentifica pe site-ul dumneavoastră direct din doctor2go.online, cu un link semnat care funcționează o singură dată. Doar pentru conturile care au exclusiv rolul de medic, niciodată pentru un administrator."
 
 #: admin/partials/d2g-connect-admin-display.php:242
 msgid "Profile editor"
@@ -4018,3 +4018,7 @@ msgstr "începe o consultație"
 #: public/templates/single-content/content-single-d2g_doctor-v3.php:82
 msgid "About this doctor"
 msgstr "Despre acest medic"
+
+#: admin/partials/d2g-connect-admin-display.php:119
+msgid "With this key, doctor2go.online can create doctor accounts on this site, keep the doctor profiles up to date and take them online or offline. It can only change accounts that have nothing but the doctor role, never an administrator or another account with more rights."
+msgstr "Cu această cheie, doctor2go.online poate crea conturi de medici pe acest site, poate menține actualizate profilurile medicilor și le poate pune online sau offline. Poate modifica doar conturile care au exclusiv rolul de medic, niciodată un administrator sau alt cont cu mai multe drepturi."
