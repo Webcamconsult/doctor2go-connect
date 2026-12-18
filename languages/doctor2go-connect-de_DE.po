@@ -4117,3 +4117,111 @@ msgstr "Sie sprechen sofort und ohne Termin per Video mit dem Arzt. Sie betreten
 #, php-format
 msgid "Not published yet: %s. Publish these pages before you go online."
 msgstr "Noch nicht veröffentlicht: %s. Veröffentlichen Sie diese Seiten, bevor Sie online gehen."
+
+
+
+#: public/d2g-connect-shortcodes.php
+msgid "Walk-in video consult"
+msgstr "Videoberatung ohne Termin"
+
+#: public/d2g-connect-shortcodes.php
+msgid "Physical consult"
+msgstr "Persönliche Beratung"
+
+msgid "video"
+msgstr "Video"
+
+msgid "physical"
+msgstr "vor Ort"
+
+msgid "Show the offered consult types behind the name"
+msgstr "Angebotene Beratungsarten hinter dem Namen anzeigen"
+
+msgid "Shows behind the name whether the doctor currently offers video, physical or both, e.g. \"Consult on appointment (video / physical)\". This updates by itself with the free time slots of the doctor."
+msgstr "Zeigt hinter dem Namen, ob der Arzt zurzeit Video, vor Ort oder beides anbietet, z. B. „Beratung mit Termin (Video / vor Ort)“. Das passt sich automatisch an die freien Termine des Arztes an."
+
+#, php-format
+msgid "%s is not defined."
+msgstr "%s ist nicht definiert."
+
+#, php-format
+msgid "AI API error: %s"
+msgstr "Fehler der KI-API: %s"
+
+msgid "AI response was not valid JSON."
+msgstr "Die Antwort der KI war kein gültiges JSON."
+
+msgid "AI returned an empty response."
+msgstr "Die KI hat eine leere Antwort zurückgegeben."
+
+msgid "AI translate custom fields"
+msgstr "Eigene Felder mit KI übersetzen"
+
+msgid "AJAX request failed."
+msgstr "AJAX-Anfrage fehlgeschlagen."
+
+msgid "Also translate title, content, and excerpt"
+msgstr "Auch Titel, Inhalt und Textauszug übersetzen"
+
+msgid "Could not determine languages."
+msgstr "Die Sprachen konnten nicht ermittelt werden."
+
+msgid "Could not determine source/current language."
+msgstr "Quell- oder aktuelle Sprache konnte nicht ermittelt werden."
+
+msgid "Current post language:"
+msgstr "Sprache dieses Beitrags:"
+
+msgid "Invalid doctor post."
+msgstr "Ungültiger Arzt-Beitrag."
+
+msgid "Meta fields:"
+msgstr "Meta-Felder:"
+
+msgid "Missing post ID."
+msgstr "Beitrags-ID fehlt."
+
+msgid "No linked source doctor found."
+msgstr "Kein verknüpfter Arzt in der Quellsprache gefunden."
+
+msgid "Permission denied."
+msgstr "Zugriff verweigert."
+
+msgid "Polylang is required."
+msgstr "Polylang ist erforderlich."
+
+msgid "Post fields:"
+msgstr "Beitragsfelder:"
+
+msgid "Reloading…"
+msgstr "Wird neu geladen…"
+
+msgid "Source language:"
+msgstr "Quellsprache:"
+
+msgid "This button is only for translated posts, not the source-language post."
+msgstr "Diese Schaltfläche ist nur für übersetzte Beiträge, nicht für den Beitrag in der Quellsprache."
+
+msgid "This is the source-language post. Open a translated doctor post to use this button."
+msgstr "Dies ist der Beitrag in der Quellsprache. Öffne einen übersetzten Arzt-Beitrag, um diese Schaltfläche zu verwenden."
+
+msgid "This will translate the linked source doctor custom meta into the current post. You can optionally include title, content, and excerpt."
+msgstr "Übersetzt die eigenen Felder des verknüpften Arztes in der Quellsprache in diesen Beitrag. Optional auch Titel, Inhalt und Textauszug."
+
+msgid "Translate into this post"
+msgstr "In diesen Beitrag übersetzen"
+
+msgid "Translated custom fields saved into current post."
+msgstr "Übersetzte eigene Felder in diesem Beitrag gespeichert."
+
+msgid "Translated selected post fields and custom fields saved into current post."
+msgstr "Übersetzte Beitragsfelder und eigene Felder in diesem Beitrag gespeichert."
+
+msgid "Translating…"
+msgstr "Wird übersetzt…"
+
+msgid "Unknown error."
+msgstr "Unbekannter Fehler."
+
+msgid "You are not allowed to edit this post."
+msgstr "Du darfst diesen Beitrag nicht bearbeiten."

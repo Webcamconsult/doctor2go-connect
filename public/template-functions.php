@@ -492,27 +492,57 @@ function d2gc_get_doctor_physician_schema( $profile_data ) {
 		);
 	}
 
+	// no availability: walk-in goes on and off within minutes, search engines would show an old state
 	if ( ! empty( $meta[ d2gc_name( 'walk_in_price' ) ][0] ) ) {
 		$offers[] = array(
 			'@type'         => 'Offer',
 			'name'          => __( 'Walk-in video consultation', 'doctor2go-connect' ),
 			'price'         => $meta[ d2gc_name( 'walk_in_price' ) ][0],
 			'priceCurrency' => $meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? 'EUR',
-			'availability'  => ! empty( $meta[ d2gc_name( 'walk_in' ) ][0] ) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
 		);
 	}
 
-	// d2g_tariffs is a pre-formatted "CUR 12.34" display string (see d2gc_cb_d2g_info_box()),
-	// gated on availability_check since that's what turns scheduled video booking on.
-	if ( ! empty( $meta[ d2gc_name( 'availability_check' ) ][0] ) && ! empty( $meta[ d2gc_name( 'tariffs_text' ) ][0] )
-		&& preg_match( '/^([A-Z]{3})\s*([\d.,]+)$/', trim( $meta[ d2gc_name( 'tariffs_text' ) ][0] ), $tariff_match ) ) {
-		$offers[] = array(
-			'@type'         => 'Offer',
-			'name'          => __( 'Video consultation', 'doctor2go-connect' ),
-			'price'         => $tariff_match[2],
-			'priceCurrency' => $tariff_match[1],
-			'availability'  => 'https://schema.org/InStock',
+	// consult on appointment, video and physical apart: price ranges and practices stored by
+	// D2gConnect_Worker::save_availability_meta()
+	if ( ! empty( $meta[ d2gc_name( 'availability_check' ) ][0] ) ) {
+		$kinds = array(
+			'video'    => __( 'Video consult', 'doctor2go-connect' ),
+			'physical' => __( 'Physical consult', 'doctor2go-connect' ),
 		);
+		foreach ( $kinds as $kind => $offer_name ) {
+			$low      = (float) ( $meta[ d2gc_name( $kind . '_price_low' ) ][0] ?? 0 );
+			$high     = (float) ( $meta[ d2gc_name( $kind . '_price_high' ) ][0] ?? 0 );
+			$currency = (string) ( $meta[ d2gc_name( $kind . '_currency' ) ][0] ?? '' );
+			if ( $low <= 0 || '' === $currency ) {
+				continue;
+			}
+			$offer = array(
+				'@type'         => 'AggregateOffer',
+				'name'          => $offer_name,
+				'lowPrice'      => d2gc_format_price( $low ),
+				'highPrice'     => d2gc_format_price( max( $low, $high ) ),
+				'priceCurrency' => $currency,
+				'availability'  => 'https://schema.org/InStock',
+			);
+			if ( 'physical' === $kind ) {
+				$places = array();
+				foreach ( (array) maybe_unserialize( $meta[ d2gc_name( 'physical_locations' ) ][0] ?? '' ) as $location ) {
+					if ( is_array( $location ) && ( ! empty( $location['name'] ) || ! empty( $location['address'] ) ) ) {
+						$places[] = array_filter(
+							array(
+								'@type'   => 'Place',
+								'name'    => (string) ( $location['name'] ?? '' ),
+								'address' => (string) ( $location['address'] ?? '' ),
+							)
+						);
+					}
+				}
+				if ( $places ) {
+					$offer['availableAtOrFrom'] = $places;
+				}
+			}
+			$offers[] = $offer;
+		}
 	}
 
 	if ( ! empty( $offers ) ) {
@@ -800,6 +830,11 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                         <a class="video_con_trigger<?php echo ( $video !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $video ? esc_url(add_query_arg(['consult' => 'video', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                     <?php } ?>
 						<div class="fw-bold"><?php echo esc_html( d2gc_consult_name( 'appointment' ) ); ?></div>
+						<?php $d2gc_consult_kinds = $video ? d2gc_consult_kinds_text( $d2gc_profile_data->doctor_meta ) : ''; ?>
+						<?php if ( '' !== $d2gc_consult_kinds ) { ?>
+							<?php // own line, in the colour of the name (inside the same link) ?>
+							<div class="d2gc-consult-kinds small">(<?php echo esc_html( $d2gc_consult_kinds ); ?>)</div>
+						<?php } ?>
                     <?php if($video == true){ ?>
                         </a>
                     <?php } ?>
@@ -840,7 +875,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                     <a class="email_con_trigger<?php echo ( $email !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $email ? esc_url(add_query_arg(['consult' => 'email', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                 <?php } ?>
                     <span class="badge text-bg-primary rounded-pill">
-                        <?php echo ($email == true) ? esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_currency' ) ][0] ?? '' ) ).' '. esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ) ):esc_html__('n/a', 'doctor2go-connect')?>
+                        <?php echo ($email == true) ? esc_html( d2gc_format_money( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ), ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_currency' ) ][0] ?? '' ) ) ):esc_html__('n/a', 'doctor2go-connect')?>
                     </span>
                 <?php if($email == true){ ?>
                     </a>
@@ -869,7 +904,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                     <a class="walkin_con_trigger<?php echo ( $walkin !== true ) ? ' d2g-modal-trigger' : ''; ?>" href="<?php echo $walkin ? esc_url(add_query_arg(['consult' => 'walkin', 'use_ai_info' => d2gc_get_use_ai_info()], get_permalink())) : '#info_not_available'; ?>">
                 <?php } ?>
                         <span class="badge text-bg-primary rounded-pill">
-                            <?php echo ($walkin == true) ? esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? '' ) ).' '. esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) ):esc_html__('n/a', 'doctor2go-connect')?>
+                            <?php echo ($walkin == true) ? esc_html( d2gc_format_money( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ), ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? '' ) ) ):esc_html__('n/a', 'doctor2go-connect')?>
                         </span>
                 <?php if($walkin == true){ ?>
                     </a>
@@ -1186,7 +1221,7 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
                             <div class="col-12">
                                 <label class="form-label fw-bold"><span class="icon d2cif-card-payment"></span> <?php echo esc_html__( 'Costs', 'doctor2go-connect' ); ?></label>
                                 <div class="form-control-plaintext  d-flex align-items-center">
-                                    <span id="pay_price"></span> <span id="pay_cur"></span> / <?php echo esc_html__( 'consultation', 'doctor2go-connect' ); ?>
+                                    <span id="pay_price"></span>&nbsp;/&nbsp;<?php echo esc_html__( 'consultation', 'doctor2go-connect' ); ?>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -1289,7 +1324,7 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
                         <p class="mb-3 border-top border-bottom py-3 d-flex h4 align-items-center justify-content-between">
                             <span class="me-3"><strong><?php echo esc_html__( 'Video consult', 'doctor2go-connect' ); ?></strong></span>
                             <span class="price_wrapper">
-                                <span id="pay_cur2"></span> <span id="pay_price2"></span>
+                                <span id="pay_price2"></span>
                             </span>
                         </p>
                         <p class="text-muted mt-3"><?php echo esc_html__( '* These are mandatory fields', 'doctor2go-connect' ); ?></p>
@@ -1324,8 +1359,15 @@ function d2gc_show_booking_calendar( $post = '', $only_cal = false, $in_tabs = f
 	</div>
 <?php }
 
-// show confirmation boxes on register page + booking page
-function d2gc_confirmation_checkboxes( $form = '', $disclaimer = true ) {
+/**
+ * Consent box of the register page, the consult forms and the lead form: accept the terms & conditions, privacy rules
+ * and disclaimer (checkbox meta[conf_terms], id conf_all + $form).
+ *
+ * @param string $form       suffix of the ids, e.g. _vc, so several boxes can be on one page
+ * @param bool   $disclaimer also the disclaimer
+ * @param bool   $newsletter the newsletter sign up (consult forms); off where the form has its own
+ */
+function d2gc_confirmation_checkboxes( $form = '', $disclaimer = true, $newsletter = true ) {
 	$currLang      = explode( '_', get_locale() )[0];
 	$d2gAdmin      = new D2GC_Doctor_Profile();
 	$pageDataPriv  = $d2gAdmin::d2gc_page_url( $currLang, 'privacy_policy', true );
@@ -1365,7 +1407,7 @@ function d2gc_confirmation_checkboxes( $form = '', $disclaimer = true ) {
 			</p>
 		<?php } ?>
 		<?php // newsletter sign up only on the consult forms (video, walk-in, e-mail advice), not on the registration form ?>
-		<?php if ( '' !== $form && d2gc_newsletter_enabled() ) { ?>
+		<?php if ( $newsletter && '' !== $form && d2gc_newsletter_enabled() ) { ?>
 		<p class="d2gc-newsletter-signup">
 			<label for="newsletter<?php echo esc_attr( $form ); ?>"><input id="newsletter<?php echo esc_attr( $form ); ?>" name="newsletter" type="checkbox" value="1"> <?php echo esc_html__( 'I want to sign up for the newsletter', 'doctor2go-connect' ); ?></label>
 		</p>
@@ -1579,7 +1621,7 @@ function d2gc_show_walkin_form( $context = '' ) {
                 <p class="mb-3 border-top border-bottom py-3 d-flex h4 align-items-center justify-content-between">
                     <span class="me-3"><strong><?php echo esc_html__( 'Walk-in consult', 'doctor2go-connect' ); ?></strong></span>
                     <span class="price_wrapper">
-                        <strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) ); ?></strong>                    
+                        <strong><?php echo esc_html( d2gc_format_money( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ), ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? '' ) ) ); ?></strong>                    
                     </span>
                 </p>
 
@@ -1663,26 +1705,33 @@ function d2gc_show_consultancy_tabs($post = '', $stand_alone = false){
 	<ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
 		<?php if ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ) != '' ) {?>
 			<li class="nav-item" role="presentation">
-				<button class="nav-link active" id="email-tab" data-bs-toggle="tab" data-bs-target="#email-tab-pane" type="button" role="tab" aria-controls="email-tab-pane" aria-selected="true">
+				<button class="nav-link active h-100" id="email-tab" data-bs-toggle="tab" data-bs-target="#email-tab-pane" type="button" role="tab" aria-controls="email-tab-pane" aria-selected="true">
                     <span class="icon <?php echo esc_attr( d2gc_consult_icon( 'email' ) ); ?> font-medium"></span>
                     <span class="not_mobile me-2"><?php echo esc_html( d2gc_consult_name( 'email' ) ); ?></span>
-					<strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_currency' ) ][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ) ); ?></strong>
+					<strong><?php echo esc_html( d2gc_format_money( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_price' ) ][0] ?? '' ), ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'written_con_currency' ) ][0] ?? '' ) ) ); ?></strong>
 				</button>
 			</li>
 		<?php } ?>
 		<li class="nav-item calendar_button simple_hide" role="presentation">
-			<button class="nav-link" id="calendar-tab" data-bs-toggle="tab" data-bs-target="#calendar-tab-pane" type="button" role="tab" aria-controls="calendar-tab-pane" aria-selected="false">
+			<button class="nav-link h-100" id="calendar-tab" data-bs-toggle="tab" data-bs-target="#calendar-tab-pane" type="button" role="tab" aria-controls="calendar-tab-pane" aria-selected="false">
                 <span class="icon <?php echo esc_attr( d2gc_consult_icon( 'appointment' ) ); ?> font-medium"></span>
-                <span class="not_mobile me-2"><?php echo esc_html( d2gc_consult_name( 'appointment' ) ); ?></span>
-				<strong class="fillup_<?php echo esc_attr( $post_ID ); ?>"><?php echo  wp_kses_post(( $d2gc_profile_data->doctor_meta[ d2gc_name( 'tariffs_text' ) ][0] ?? '' )) ; ?></strong>
+				<?php // name, price and the second line in one block next to the icon: the second line starts under the name ?>
+				<span class="d-inline-block align-top text-start">
+					<span class="not_mobile me-2"><?php echo esc_html( d2gc_consult_name( 'appointment' ) ); ?></span>
+					<strong class="fillup_<?php echo esc_attr( $post_ID ); ?>"><?php echo  wp_kses_post(( $d2gc_profile_data->doctor_meta[ d2gc_name( 'tariffs_text' ) ][0] ?? '' )) ; ?></strong>
+					<?php $d2gc_consult_kinds = d2gc_consult_kinds_text( $d2gc_profile_data->doctor_meta ); ?>
+					<?php if ( '' !== $d2gc_consult_kinds ) { ?>
+						<span class="d2gc-consult-kinds not_mobile small d-block">(<?php echo esc_html( $d2gc_consult_kinds ); ?>)</span>
+					<?php } ?>
+				</span>
 			</button>
 		</li>
 		<?php if ( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) != '' ) { ?>
 			<li class="nav-item  walk_in_button simple_hide" role="presentation">
-				<button class="nav-link" id="walkin-tab" data-bs-toggle="tab" data-bs-target="#walkin-tab-pane" type="button" role="tab" aria-controls="walkin-tab-pane" aria-selected="false">
+				<button class="nav-link h-100" id="walkin-tab" data-bs-toggle="tab" data-bs-target="#walkin-tab-pane" type="button" role="tab" aria-controls="walkin-tab-pane" aria-selected="false">
                     <span class="icon <?php echo esc_attr( d2gc_consult_icon( 'walkin' ) ); ?> font-medium"></span>
                     <span class="not_mobile me-2"><?php echo esc_html( d2gc_consult_name( 'walkin' ) ); ?></span>
-					<strong><?php echo esc_html( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? '' ) . ' ' . ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ) ); ?></strong>
+					<strong><?php echo esc_html( d2gc_format_money( ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_price' ) ][0] ?? '' ), ( $d2gc_profile_data->doctor_meta[ d2gc_name( 'walk_in_currency' ) ][0] ?? '' ) ) ); ?></strong>
 				</button>
 			</li>
 		<?php } ?>
@@ -1805,7 +1854,7 @@ function d2gc_show_consult_buttons( $template = '', $size = '' ) {
 					<a id="<?php echo esc_attr( $id . '_link' ); ?>" class="<?php echo esc_attr( $id . '_link' ); ?> btn btn-primary button <?php echo ( is_user_logged_in() ) ? esc_attr( $button['a_class'] ) : esc_attr( $button['a_class_out'] ); ?>" href="<?php echo esc_url( $myLink ); ?>">
 						<div class="image"><img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'images/' . $button['image'] ); ?>"></div>
 						<div class="name"><?php echo esc_html( $button['name'] ); ?></div>
-						<div class="price <?php echo esc_attr( $button['price_class'] . '_' . get_the_ID() ); ?>" id="price_<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $button['currency'] . '&nbsp;' . $button['price'] ); ?></div>
+						<div class="price <?php echo esc_attr( $button['price_class'] . '_' . get_the_ID() ); ?>" id="price_<?php echo esc_attr( $id ); ?>"><?php echo esc_html( d2gc_format_money( $button['price'], $button['currency'] ) ); ?></div>
 					</a>
 				</li>
 			<?php } ?>
@@ -2398,57 +2447,14 @@ function d2gc_load_availability_data() {
 	$availabilityDataJson = $profileClass->d2gc_get_availability_data( ( $doctor_meta[ d2gc_name( 'user_key' ) ][0] ?? '' ) );
 	$availabilityDataObj  = json_decode( $availabilityDataJson );
 
-	$walk_in_check          = '';
-	$tariffStr              = '';
-	$firstAvailibility      = '';
-    $firstAvailibilityStr   = '';
-    $timecode               = time();
-	$docSlotsArray          = array();
-
-	if ( isset( $availabilityDataObj->availabilities ) || $availabilityDataObj->user_has_inloop == true ) {
-		if ( ! isset( $availabilityDataObj->availabilities->message ) && count( $availabilityDataObj->availabilities ) > 0 ) {
-            
-            update_post_meta( $doc_id, d2gc_name( 'availability_check' ), 1 );
-			$docSlotsArray     		= $availabilityDataObj->availabilities;
-			$firstAvailibilityStr 	= $profileClass->d2gc_get_first_avialibility( $docSlotsArray );
-			$firstAvailibility 		= $profileClass->d2gc_get_first_avialibility( $docSlotsArray, 'date' );
-			// both are made from the availability answer of doctor2go.online: cleaned before they are stored
-			update_post_meta( $doc_id, d2gc_name( 'first_availability' ), sanitize_text_field( (string) $firstAvailibility ) );
-			$tariffs           		= $profileClass->d2gc_get_tariffs( $docSlotsArray );
-			$tariffStr         		= d2gc_get_tariff_string( $tariffs );
-			update_post_meta( $doc_id, d2gc_name( 'tariffs_text' ), sanitize_text_field( (string) $tariffStr ) );
-		} else {
-            update_post_meta( $doc_id, d2gc_name( 'tariffs_text' ), 0 );
-            update_post_meta( $doc_id, d2gc_name( 'availability_check' ), 0 );
-            update_post_meta( $doc_id, d2gc_name( 'first_availability' ), 0 );
-        }
-		if ( isset( $availabilityDataObj->user_has_inloop ) && $availabilityDataObj->user_has_inloop == true && isset( $availabilityDataObj->user_is_active ) && $availabilityDataObj->user_is_active == true ) {
-			$walk_in_check     = true;
-			update_post_meta( $doc_id, d2gc_name( 'walk_in' ), 1 );
-		} else {
-			update_post_meta( $doc_id, d2gc_name( 'walk_in' ), 0 );
-			$walk_in_check     = false;
-		}
-		update_post_meta( $doc_id, d2gc_name( 'last_synced' ), gmdate( 'Y-m-d H:i:s' ) );
-		update_post_meta( $doc_id, d2gc_name( 'timecode' ), $timecode );
-        
-	} else {
-		update_post_meta( $doc_id, d2gc_name( 'availability_check' ), 0 );
-		update_post_meta( $doc_id, d2gc_name( 'first_availability' ), 0 );
-		update_post_meta( $doc_id, d2gc_name( 'walk_in' ), 0 ); 
-		update_post_meta( $doc_id, d2gc_name( 'tariffs_text' ), 0 );
-		update_post_meta( $doc_id, d2gc_name( 'last_synced' ), 0 );	
-	}
-
-
+	$saved = D2gConnect_Worker::save_availability_meta( $doc_id, $availabilityDataObj, $profileClass );
 
 	$availibily_data_set = array(
-		'walkin_check'       => $walk_in_check ?: '',
-		'tariffs'            => $tariffStr ?: '',
-		'first_availibility' => $firstAvailibilityStr ?: '',
-		'doc_slots'          => $docSlotsArray,
+		'walkin_check'       => $saved['walk_in'] ?: '',
+		'tariffs'            => $saved['tariffs_text'],
+		'first_availibility' => $saved['slots'] ? $profileClass->d2gc_get_first_avialibility( $saved['slots'] ) : '',
+		'doc_slots'          => $saved['slots'],
 	);
-
 
 	wp_send_json_success( $availibily_data_set );
 	wp_die();
@@ -2478,7 +2484,7 @@ function d2gc_get_tariff_string( $tariffs ) {
 		$min   = min( $prices );
 		$max   = max( $prices );
 		$range = ( $min === $max ) ? d2gc_format_price( $min ) : d2gc_format_price( $min ) . ' – ' . d2gc_format_price( $max );
-		$parts[] = '<span class="tariff">' . esc_html( $currency . ' ' . $range ) . '</span>';
+		$parts[] = '<span class="tariff">' . esc_html( d2gc_format_money( $range, $currency ) ) . '</span>';
 	}
 
 	return implode( ' / ', $parts );
@@ -2492,6 +2498,108 @@ function d2gc_get_tariff_string( $tariffs ) {
  */
 function d2gc_format_price( $price ) {
 	return ( floor( $price ) == $price ) ? (string) (int) $price : number_format( $price, 2, '.', '' );
+}
+
+/**
+ * The kinds of consult on appointment a doctor offers, e.g. "video / physical", for behind the name of the consult
+ * on appointment. Only when the setting is on (Display tab) and only kinds with free slots (flags of
+ * D2gConnect_Worker::save_availability_meta()).
+ *
+ * @param array $doctor_meta get_post_meta() of the doctor
+ * @return string '' when the setting is off or the doctor has no slots
+ */
+function d2gc_consult_kinds_text( $doctor_meta ) {
+	if ( '1' !== (string) get_option( 'd2gc_show_consult_kinds' ) ) {
+		return '';
+	}
+	$kinds = array();
+	if ( ! empty( $doctor_meta[ d2gc_name( 'has_video_slots' ) ][0] ) ) {
+		$kinds[] = __( 'video', 'doctor2go-connect' );
+	}
+	if ( ! empty( $doctor_meta[ d2gc_name( 'has_physical_slots' ) ][0] ) ) {
+		$kinds[] = __( 'physical', 'doctor2go-connect' );
+	}
+	return implode( ' / ', $kinds );
+}
+
+/**
+ * Meta query of the consult type filter in the doctor overview (all listings and the AJAX filter use this).
+ * The flags are stored by D2gConnect_Worker::save_availability_meta(), the e-mail advice price by the doctor sync.
+ *
+ * @param string $consult_type email, video (slots without location), physical (slots at a location) or walkin
+ * @return array one meta query clause, empty for all consult types
+ */
+function d2gc_consult_type_meta_query( $consult_type ) {
+	$flags = array(
+		'video'    => 'has_video_slots',
+		'physical' => 'has_physical_slots',
+		'walkin'   => 'walk_in',
+	);
+	if ( 'email' === $consult_type ) {
+		return array(
+			'key'     => d2gc_name( 'written_con_price' ),
+			'value'   => '',
+			'compare' => '!=',
+		);
+	}
+	if ( isset( $flags[ $consult_type ] ) ) {
+		return array(
+			'key'     => d2gc_name( $flags[ $consult_type ] ),
+			'value'   => '1',
+			'compare' => '=',
+		);
+	}
+	return array();
+}
+
+/**
+ * Symbols of the currencies that are written in front of the price (€ 55). Other currencies are shown with their
+ * code behind the price (55 CHF). What is stored and sent to doctor2go.online is always the code.
+ *
+ * @return array currency code => symbol
+ */
+function d2gc_currency_symbols() {
+	$symbols = array(
+		'EUR' => '€',
+		'USD' => '$',
+		'GBP' => '£',
+		'INR' => '₹',
+		'TRY' => '₺',
+		'BRL' => 'R$',
+		'ZAR' => 'R',
+		'AUD' => 'A$',
+		'CAD' => 'CA$',
+		'NZD' => 'NZ$',
+		'MXN' => 'MX$',
+	);
+
+	/**
+	 * Changes the currency symbols, e.g. to add one: $symbols['CHF'] = 'Fr.'.
+	 *
+	 * @param array $symbols currency code => symbol
+	 */
+	return (array) apply_filters( 'd2gc_currency_symbols', $symbols );
+}
+
+/**
+ * A price with its currency as text for visitors: "€ 55" with a symbol, "55 CHF" without one.
+ * Not escaped: escape it where it is printed.
+ *
+ * @param float|string $price    a number, or an already formatted text such as a range "40 – 60"
+ * @param string       $currency currency code, e.g. EUR
+ * @return string '' without a price
+ */
+function d2gc_format_money( $price, $currency ) {
+	$price    = is_numeric( $price ) ? d2gc_format_price( (float) $price ) : trim( (string) $price );
+	$currency = strtoupper( trim( (string) $currency ) );
+	if ( '' === $price || '' === $currency ) {
+		return $price;
+	}
+	$symbols = d2gc_currency_symbols();
+	if ( isset( $symbols[ $currency ] ) ) {
+		return $symbols[ $currency ] . "\u{00A0}" . $price; // non-breaking space: symbol and price stay on one line
+	}
+	return $price . "\u{00A0}" . $currency;
 }
 
 /**

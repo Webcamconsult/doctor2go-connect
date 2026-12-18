@@ -1330,30 +1330,10 @@ class D2gConnect_Shortcodes {
 			$args['meta_query'] = array();
 		}
 
-		// email consult: written_con_price not empty
-		if ( 'email' === $consult_type ) {
-			$args['meta_query'][] = array(
-				'key'     => d2gc_name( 'written_con_price' ),
-				'value'   => '',
-				'compare' => '!=',
-			);
-		}
-
-		// video consult: availability_check = 1
-		if ( 'video' === $consult_type ) {
-			$args['meta_query'][] = array(
-				'key'     => d2gc_name( 'availability_check' ),
-				'value'   => '1',
-				'compare' => '=',
-			);
-		}
-
-		if ( 'walkin' === $consult_type ) {
-			$args['meta_query'][] = array(
-				'key'     => d2gc_name( 'walk_in' ),
-				'value'   => '1',
-				'compare' => '=',
-			);
+		// consult type filter: email, video, physical or walkin
+		$consult_type_query = d2gc_consult_type_meta_query( $consult_type );
+		if ( $consult_type_query ) {
+			$args['meta_query'][] = $consult_type_query;
 		}
 
 		$checker = 0;
@@ -1549,31 +1529,10 @@ class D2gConnect_Shortcodes {
 			$args['meta_query'] = array();
 		}
 
-		// Email consult: written_con_price not empty.
-		if ( 'email' === $consult_type ) {
-			$args['meta_query'][] = array(
-				'key'     => d2gc_name( 'written_con_price' ),
-				'value'   => '',
-				'compare' => '!=',
-			);
-		}
-
-		// Video consult: availability_check = 1.
-		if ( 'video' === $consult_type ) {
-			$args['meta_query'][] = array(
-				'key'     => d2gc_name( 'availability_check' ),
-				'value'   => '1',
-				'compare' => '=',
-			);
-		}
-
-		// Walk-in consult: walk_in = 1.
-		if ( 'walkin' === $consult_type ) {
-			$args['meta_query'][] = array(
-				'key'     => d2gc_name( 'walk_in' ),
-				'value'   => '1',
-				'compare' => '=',
-			);
+		// consult type filter: email, video, physical or walkin
+		$consult_type_query = d2gc_consult_type_meta_query( $consult_type );
+		if ( $consult_type_query ) {
+			$args['meta_query'][] = $consult_type_query;
 		}
 
 		$checker = 0;
@@ -1689,13 +1648,16 @@ class D2gConnect_Shortcodes {
 						<select name="consult_type" id="consult_type" class="doctor_filter">
 							<option value=""><?php echo esc_html__( 'all consult types', 'doctor2go-connect' ); ?></option>
 							<option value="email" <?php selected( $consult_type_raw, 'email' ); ?>>
-								<?php echo esc_html__( 'email consult', 'doctor2go-connect' ); ?>
+								<?php echo esc_html__( 'E-mail advice', 'doctor2go-connect' ); ?>
 							</option>
 							<option value="video" <?php selected( $consult_type_raw, 'video' ); ?>>
-								<?php echo esc_html__( 'video consult', 'doctor2go-connect' ); ?>
+								<?php echo esc_html__( 'Video consult', 'doctor2go-connect' ); ?>
+							</option>
+							<option value="physical" <?php selected( $consult_type_raw, 'physical' ); ?>>
+								<?php echo esc_html__( 'Physical consult', 'doctor2go-connect' ); ?>
 							</option>
 							<option value="walkin" <?php selected( $consult_type_raw, 'walkin' ); ?>>
-								<?php echo esc_html__( 'walkin video consult', 'doctor2go-connect' ); ?>
+								<?php echo esc_html__( 'Walk-in video consult', 'doctor2go-connect' ); ?>
 							</option>
 						</select>
 					</li>
@@ -2825,6 +2787,10 @@ class D2gConnect_Shortcodes {
 				// birthday as year-month (YYYY-MM), the format of the month fields in the booking forms
 				if ( 'p_bday' === $key ) {
 					$value = preg_match( '/^\d{4}-\d{2}/', $value ) ? substr( $value, 0, 7 ) : '';
+				}
+				// time zone only when PHP knows it: a wrong value would break the date display of this patient
+				if ( 'p_timezone' === $key && ! in_array( $value, timezone_identifiers_list( DateTimeZone::ALL_WITH_BC ), true ) ) {
+					$value = '';
 				}
 				// the plugin's own fields: p_tel is stored as d2gc_p_tel. First / last name and fields added with the filter keep their name.
 				if ( in_array( $key, array( 'p_tel', 'p_gender', 'p_timezone', 'p_bday', 'conf_terms' ), true ) ) {

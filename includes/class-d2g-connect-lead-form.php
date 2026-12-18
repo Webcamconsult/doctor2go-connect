@@ -18,8 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * source_type (page), intent (send_link), source_id (current post ID), ai_result_link (current page), doctor (doctor
  * post ID, default: the current doctor page), reminder (1 = show the reminder checkbox), dismiss (1 = show a
  * "No thanks" link), newsletter (1 = show the newsletter checkbox when the newsletter setting is on, as in the consult
- * forms), consent_version (v1), consent (text of the consent checkbox; change consent_version with it),
- * badge, title, subtitle, text, button, note, reminder_text, dismiss_text, class.
+ * forms), consent_version (terms-v1; the visitor accepts the terms & conditions, privacy rules and disclaimer in the
+ * same box as in the consult forms), badge, title, subtitle, text, button, note, reminder_text, dismiss_text, class.
  *
  * As a small box in the corner instead of a block in the page: popup="idle". It appears after the visitor did nothing
  * (no scrolling, clicking or typing) for "delay" seconds (60), never while a popup window or a form field is in use,
@@ -45,10 +45,9 @@ class D2GC_Lead_Form {
 	const OPT_DOCTOR_DELAY = 'd2gc_lead_box_doctor_delay';
 	const OPT_DOCTOR_DAYS  = 'd2gc_lead_box_doctor_days';
 	const DOCTOR_TEXTS     = array(
-		'title'   => 'd2gc_lead_box_doctor_title',
-		'text'    => 'd2gc_lead_box_doctor_text',
-		'button'  => 'd2gc_lead_box_doctor_button',
-		'consent' => 'd2gc_lead_box_doctor_consent',
+		'title'  => 'd2gc_lead_box_doctor_title',
+		'text'   => 'd2gc_lead_box_doctor_text',
+		'button' => 'd2gc_lead_box_doctor_button',
 	);
 
 	public static function init() {
@@ -90,12 +89,11 @@ class D2GC_Lead_Form {
 	public static function doctor_default_texts() {
 		$newsletter = function_exists( 'd2gc_newsletter_enabled' ) && d2gc_newsletter_enabled();
 		return array(
-			'title'   => __( 'Stay informed', 'doctor2go-connect' ),
-			'text'    => $newsletter
+			'title'  => __( 'Stay informed', 'doctor2go-connect' ),
+			'text'   => $newsletter
 				? __( 'We will e-mail you a link to this doctor, so you can easily come back later. Sign up for our newsletter too, to stay informed.', 'doctor2go-connect' )
 				: __( 'We will e-mail you a link to this doctor, so you can easily come back later.', 'doctor2go-connect' ),
-			'button'  => __( 'Send me the link', 'doctor2go-connect' ),
-			'consent' => __( 'I agree that my e-mail address is used to send me the link to this doctor.', 'doctor2go-connect' ),
+			'button' => __( 'Send me the link', 'doctor2go-connect' ),
 		);
 	}
 
@@ -104,7 +102,7 @@ class D2GC_Lead_Form {
 	 */
 	public static function register_doctor_texts() {
 		foreach ( self::DOCTOR_TEXTS as $key => $option ) {
-			D2GC_Translations::register_string( $option, (string) get_option( $option, '' ), in_array( $key, array( 'text', 'consent' ), true ) );
+			D2GC_Translations::register_string( $option, (string) get_option( $option, '' ), 'text' === $key );
 		}
 	}
 
@@ -147,12 +145,11 @@ class D2GC_Lead_Form {
 				'source_id'       => (string) $doctor,
 				'doctor'          => (string) $doctor,
 				'ai_result_link'  => get_permalink( $doctor ),
-				'consent_version' => 'doctor-v1',
+				'consent_version' => 'terms-v1',
 				'title'           => $texts['title'],
 				'subtitle'        => '',
 				'text'            => $texts['text'],
 				'button'          => $texts['button'],
-				'consent'         => $texts['consent'],
 				'class'           => 'd2gc-lead-popup-doctor',
 			)
 		);
@@ -175,8 +172,7 @@ class D2GC_Lead_Form {
 				'doctor'          => $post && d2gc_name( 'doctor' ) === $post->post_type ? (string) $post->ID : '',
 				'reminder'        => '1',
 				'dismiss'         => '0',
-				'consent_version' => 'v1',
-				'consent'         => __( 'I agree that my e-mail address is used to send me this link.', 'doctor2go-connect' ),
+				'consent_version' => 'terms-v1',
 				'badge'           => __( 'For later', 'doctor2go-connect' ),
 				'title'           => __( 'Not ready yet?', 'doctor2go-connect' ),
 				'subtitle'        => __( 'Save this for later.', 'doctor2go-connect' ),
@@ -214,7 +210,6 @@ class D2GC_Lead_Form {
 
 		$id              = 'd2gc-lead-' . wp_unique_id();
 		$show_newsletter = $newsletter && '1' === $a['newsletter'];
-		$privacy         = get_privacy_policy_url();
 		$popup           = 'idle' === $a['popup'];
 		$check_class     = $popup ? 'form-check small' : 'form-check';
 
@@ -285,14 +280,9 @@ class D2GC_Lead_Form {
 						</div>
 					</div>
 
-					<div class="<?php echo esc_attr( $check_class ); ?> mb-2">
-						<input class="form-check-input" type="checkbox" name="consent" value="1" id="<?php echo esc_attr( $id ); ?>-consent" required>
-						<label class="form-check-label" for="<?php echo esc_attr( $id ); ?>-consent">
-							<?php echo esc_html( $a['consent'] ); ?>
-							<?php if ( $privacy ) { ?>
-								<a href="<?php echo esc_url( $privacy ); ?>" target="_blank" rel="noopener"><?php echo esc_html__( 'Privacy statement', 'doctor2go-connect' ); ?></a>
-							<?php } ?>
-						</label>
+					<?php // the same box as in the consult forms: terms & conditions, privacy rules and disclaimer ?>
+					<div class="<?php echo $popup ? 'small' : ''; ?>">
+						<?php d2gc_confirmation_checkboxes( '_' . $id, true, false ); ?>
 					</div>
 					<?php if ( '1' === $a['reminder'] ) { ?>
 						<div class="<?php echo esc_attr( $check_class ); ?> <?php echo $show_newsletter ? 'mb-2' : 'mb-3'; ?>">
@@ -347,8 +337,10 @@ class D2GC_Lead_Form {
 		if ( ! is_email( $email ) ) {
 			self::fail( __( 'Please enter a valid e-mail address.', 'doctor2go-connect' ) );
 		}
-		if ( '1' !== d2gc_get_post_text( 'consent' ) ) {
-			self::fail( __( 'Please agree that we may use your e-mail address for this.', 'doctor2go-connect' ) );
+		// checkbox of d2gc_confirmation_checkboxes(): meta[conf_terms]
+		$meta = isset( $_POST['meta'] ) && is_array( $_POST['meta'] ) ? map_deep( wp_unslash( $_POST['meta'] ), 'sanitize_text_field' ) : array();
+		if ( 'yes' !== ( $meta['conf_terms'] ?? '' ) ) {
+			self::fail( __( 'You must accept the privacy rules, disclaimer and the terms and conditions.', 'doctor2go-connect' ) );
 		}
 
 		/**

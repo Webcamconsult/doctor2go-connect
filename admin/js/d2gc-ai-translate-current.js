@@ -1,60 +1,69 @@
 jQuery(function ($) {
-  $(document).on('click', '#d2gc-translate-current-btn', function () {
-    const $button = $(this);
-    const postId = $button.data('post-id');
-    const $result = $('#d2gc-translate-result');
-    const translatePostFields = $('#d2gc-translate-post-fields').is(':checked') ? '1' : '0';
+	// Shows a message with optional small lines under it. All texts go in as text, never as HTML: the message can
+	// come from the OpenAI API.
+	function d2gcShowTranslateResult($result, color, message, notes) {
+		const $box = $('<div>').css('color', color).text(message);
+		(notes || []).forEach(function (note) {
+			$box.append('<br>', $('<small>').text(note));
+		});
+		$result.empty().append($box);
+	}
 
-    if (!postId) {
-      $result.html('<span style="color:red;">Missing post ID.</span>');
-      return;
-    }
+	const texts = d2gcAiTranslateCurrent.texts;
 
-    $button.prop('disabled', true).text('Translating...');
-    $result.html('');
+	$(document).on('click', '#d2gc-translate-current-btn', function () {
+		const $button = $(this);
+		const postId = $button.data('post-id');
+		const $result = $('#d2gc-translate-result');
+		const translatePostFields = $('#d2gc-translate-post-fields').is(':checked') ? '1' : '0';
 
-    $.post(d2gcAiTranslateCurrent.ajaxUrl, {
-      action: 'd2gc_translate_doctor_fields_into_current_post',
-      nonce: d2gcAiTranslateCurrent.nonce,
-      post_id: postId,
-      translate_post_fields: translatePostFields
-    })
-      .done(function (response) {
-        if (response && response.success) {
-          const postFields = Array.isArray(response.data.updated_post_fields) ? response.data.updated_post_fields.join(', ') : '';
-          const metaFields = Array.isArray(response.data.saved_keys) ? response.data.saved_keys.join(', ') : '';
+		if (!postId) {
+			d2gcShowTranslateResult($result, 'red', texts.missingPostId);
+			return;
+		}
 
-          let html = '<div style="color:green;">' + response.data.message;
+		$button.prop('disabled', true).text(texts.translating);
+		$result.empty();
 
-          if (postFields) {
-            html += '<br><small>Post fields: ' + postFields + '</small>';
-          }
+		$.post(d2gcAiTranslateCurrent.ajaxUrl, {
+			action: 'd2gc_translate_doctor_fields_into_current_post',
+			nonce: d2gcAiTranslateCurrent.nonce,
+			post_id: postId,
+			translate_post_fields: translatePostFields
+		})
+			.done(function (response) {
+				if (response && response.success) {
+					const postFields = Array.isArray(response.data.updated_post_fields) ? response.data.updated_post_fields.join(', ') : '';
+					const metaFields = Array.isArray(response.data.saved_keys) ? response.data.saved_keys.join(', ') : '';
 
-          if (metaFields) {
-            html += '<br><small>Meta fields: ' + metaFields + '</small>';
-          }
+					const notes = [];
+					if (postFields) {
+						notes.push(texts.postFields + ' ' + postFields);
+					}
+					if (metaFields) {
+						notes.push(texts.metaFields + ' ' + metaFields);
+					}
+					notes.push(texts.reloading);
+					d2gcShowTranslateResult($result, 'green', response.data.message, notes);
 
-          html += '<br><small>Reloading…</small></div>';
-          $result.html(html);
-
-          setTimeout(function () {
-            window.location.reload();
-          }, 1200);
-        } else {
-          const message = response && response.data && response.data.message
-            ? response.data.message
-            : 'Unknown error.';
-          $result.html('<div style="color:red;">' + message + '</div>');
-          $button.prop('disabled', false).text('Translate into this post');
-        }
-      })
-      .fail(function (xhr) {
-        let message = 'AJAX request failed.';
-        if (xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message) {
-          message = xhr.responseJSON.data.message;
-        }
-        $result.html('<div style="color:red;">' + message + '</div>');
-        $button.prop('disabled', false).text('Translate into this post');
-      });
-  });
+					setTimeout(function () {
+						window.location.reload();
+					}, 1200);
+				} else {
+					const message = response && response.data && response.data.message
+						? response.data.message
+						: texts.unknownError;
+					d2gcShowTranslateResult($result, 'red', message);
+					$button.prop('disabled', false).text(texts.button);
+				}
+			})
+			.fail(function (xhr) {
+				let message = texts.requestFailed;
+				if (xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message) {
+					message = xhr.responseJSON.data.message;
+				}
+				d2gcShowTranslateResult($result, 'red', message);
+				$button.prop('disabled', false).text(texts.button);
+			});
+	});
 });

@@ -243,6 +243,7 @@ class D2gConnect_Public {
             'appointment_conf_url'  => $d2gAdmin::d2gc_page_url( $currLang, 'appointment_confirmation', true )['url'],
             // active vacation of the doctor on this page (the_post has not run yet here, so the queried post is used)
             'vacation'              => d2gc_get_vacation_notice_data( is_singular( d2gc_name( 'doctor' ) ) ? get_queried_object_id() : 0 ),
+            'currency_symbols'      => d2gc_currency_symbols(), // for d2gFormatMoney() in doctor2go-booking.js
             'i18n'                  => array(
                 'walk_in_consult'          => esc_html__( 'walk-in consult', 'doctor2go-connect' ),
                 'not_available'            => esc_html__( 'not available', 'doctor2go-connect' ),
@@ -510,30 +511,10 @@ class D2gConnect_Public {
 			$args['meta_query'] = array();
 		}
 
-		// email consult: written_con_price not empty
-		if ( 'email' === $consult_type ) {
-			$args['meta_query'][] = array(
-				'key'     => d2gc_name( 'written_con_price' ),
-				'value'   => '',
-				'compare' => '!=',
-			);
-		}
-
-		// video consult: availability_check = 1
-		if ( 'video' === $consult_type ) {
-			$args['meta_query'][] = array(
-				'key'     => d2gc_name( 'availability_check' ),
-				'value'   => '1',
-				'compare' => '=',
-			);
-		}
-
-		if ( 'walkin' === $consult_type ) {
-			$args['meta_query'][] = array(
-				'key'     => d2gc_name( 'walk_in' ),
-				'value'   => '1',
-				'compare' => '=',
-			);
+		// consult type filter: email, video, physical or walkin
+		$consult_type_query = d2gc_consult_type_meta_query( $consult_type );
+		if ( $consult_type_query ) {
+			$args['meta_query'][] = $consult_type_query;
 		}
 		
 		if ( $post_id !== 0 ) {
@@ -638,30 +619,10 @@ class D2gConnect_Public {
 
 		
 
-		// email consult: written_con_price not empty
-		if ( 'email' === $consult_type ) {
-			$args['meta_query'][] = array(
-				'key'     => d2gc_name( 'written_con_price' ),
-				'value'   => '',
-				'compare' => '!=',
-			);
-		}
-
-		// video consult: availability_check = 1
-		if ( 'video' === $consult_type ) {
-			$args['meta_query'][] = array(
-				'key'     => d2gc_name( 'availability_check' ),
-				'value'   => '1',
-				'compare' => '=',
-			);
-		}
-
-		if ( 'walkin' === $consult_type ) {
-			$args['meta_query'][] = array(
-				'key'     => d2gc_name( 'walk_in' ),
-				'value'   => '1',
-				'compare' => '=',
-			);
+		// consult type filter: email, video, physical or walkin
+		$consult_type_query = d2gc_consult_type_meta_query( $consult_type );
+		if ( $consult_type_query ) {
+			$args['meta_query'][] = $consult_type_query;
 		}
 		
 		if ( $post_id !== 0 ) {

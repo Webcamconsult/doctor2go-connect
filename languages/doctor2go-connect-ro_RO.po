@@ -4120,3 +4120,111 @@ msgstr "Vorbiți imediat cu medicul prin video, fără programare. Intrați înt
 #, php-format
 msgid "Not published yet: %s. Publish these pages before you go online."
 msgstr "Încă nepublicat: %s. Publicați aceste pagini înainte de a intra online."
+
+
+
+#: public/d2g-connect-shortcodes.php
+msgid "Walk-in video consult"
+msgstr "Consultație video fără programare"
+
+#: public/d2g-connect-shortcodes.php
+msgid "Physical consult"
+msgstr "Consultație fizică"
+
+msgid "video"
+msgstr "video"
+
+msgid "physical"
+msgstr "fizic"
+
+msgid "Show the offered consult types behind the name"
+msgstr "Afișează tipurile de consultație oferite după nume"
+
+msgid "Shows behind the name whether the doctor currently offers video, physical or both, e.g. \"Consult on appointment (video / physical)\". This updates by itself with the free time slots of the doctor."
+msgstr "Arată după nume dacă medicul oferă în prezent video, fizic sau ambele, de ex. „Consultație cu programare (video / fizic)”. Se actualizează automat cu intervalele libere ale medicului."
+
+#, php-format
+msgid "%s is not defined."
+msgstr "%s nu este definit."
+
+#, php-format
+msgid "AI API error: %s"
+msgstr "Eroare API IA: %s"
+
+msgid "AI response was not valid JSON."
+msgstr "Răspunsul IA nu a fost un JSON valid."
+
+msgid "AI returned an empty response."
+msgstr "IA a returnat un răspuns gol."
+
+msgid "AI translate custom fields"
+msgstr "Tradu câmpurile personalizate cu IA"
+
+msgid "AJAX request failed."
+msgstr "Cererea AJAX a eșuat."
+
+msgid "Also translate title, content, and excerpt"
+msgstr "Tradu și titlul, conținutul și rezumatul"
+
+msgid "Could not determine languages."
+msgstr "Nu s-au putut determina limbile."
+
+msgid "Could not determine source/current language."
+msgstr "Nu s-a putut determina limba sursă sau limba curentă."
+
+msgid "Current post language:"
+msgstr "Limba acestui articol:"
+
+msgid "Invalid doctor post."
+msgstr "Articol de medic nevalid."
+
+msgid "Meta fields:"
+msgstr "Câmpuri meta:"
+
+msgid "Missing post ID."
+msgstr "Lipsește ID-ul articolului."
+
+msgid "No linked source doctor found."
+msgstr "Nu s-a găsit niciun medic asociat în limba sursă."
+
+msgid "Permission denied."
+msgstr "Permisiune refuzată."
+
+msgid "Polylang is required."
+msgstr "Polylang este necesar."
+
+msgid "Post fields:"
+msgstr "Câmpuri ale articolului:"
+
+msgid "Reloading…"
+msgstr "Se reîncarcă…"
+
+msgid "Source language:"
+msgstr "Limba sursă:"
+
+msgid "This button is only for translated posts, not the source-language post."
+msgstr "Acest buton este doar pentru articolele traduse, nu pentru articolul în limba sursă."
+
+msgid "This is the source-language post. Open a translated doctor post to use this button."
+msgstr "Acesta este articolul în limba sursă. Deschide un articol de medic tradus pentru a folosi acest buton."
+
+msgid "This will translate the linked source doctor custom meta into the current post. You can optionally include title, content, and excerpt."
+msgstr "Traduce câmpurile personalizate ale medicului asociat din limba sursă în acest articol. Opțional și titlul, conținutul și rezumatul."
+
+msgid "Translate into this post"
+msgstr "Tradu în acest articol"
+
+msgid "Translated custom fields saved into current post."
+msgstr "Câmpurile personalizate traduse au fost salvate în acest articol."
+
+msgid "Translated selected post fields and custom fields saved into current post."
+msgstr "Câmpurile articolului și câmpurile personalizate traduse au fost salvate în acest articol."
+
+msgid "Translating…"
+msgstr "Se traduce…"
+
+msgid "Unknown error."
+msgstr "Eroare necunoscută."
+
+msgid "You are not allowed to edit this post."
+msgstr "Nu ai permisiunea de a edita acest articol."

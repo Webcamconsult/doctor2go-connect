@@ -4106,3 +4106,111 @@ msgstr "Vous parlez immédiatement au médecin par vidéo, sans rendez-vous. Vou
 #, php-format
 msgid "Not published yet: %s. Publish these pages before you go online."
 msgstr "Pas encore publié : %s. Publiez ces pages avant la mise en ligne."
+
+
+
+#: public/d2g-connect-shortcodes.php
+msgid "Walk-in video consult"
+msgstr "Consultation vidéo sans rendez-vous"
+
+#: public/d2g-connect-shortcodes.php
+msgid "Physical consult"
+msgstr "Consultation au cabinet"
+
+msgid "video"
+msgstr "vidéo"
+
+msgid "physical"
+msgstr "au cabinet"
+
+msgid "Show the offered consult types behind the name"
+msgstr "Afficher les types de consultation proposés après le nom"
+
+msgid "Shows behind the name whether the doctor currently offers video, physical or both, e.g. \"Consult on appointment (video / physical)\". This updates by itself with the free time slots of the doctor."
+msgstr "Indique après le nom si le médecin propose actuellement la vidéo, le cabinet ou les deux, p. ex. « Consultation sur rendez-vous (vidéo / au cabinet) ». Cela se met à jour automatiquement avec les créneaux libres du médecin."
+
+#, php-format
+msgid "%s is not defined."
+msgstr "%s n’est pas défini."
+
+#, php-format
+msgid "AI API error: %s"
+msgstr "Erreur de l’API IA : %s"
+
+msgid "AI response was not valid JSON."
+msgstr "La réponse de l’IA n’était pas un JSON valide."
+
+msgid "AI returned an empty response."
+msgstr "L’IA a renvoyé une réponse vide."
+
+msgid "AI translate custom fields"
+msgstr "Traduire les champs personnalisés avec l’IA"
+
+msgid "AJAX request failed."
+msgstr "La requête AJAX a échoué."
+
+msgid "Also translate title, content, and excerpt"
+msgstr "Traduire aussi le titre, le contenu et l’extrait"
+
+msgid "Could not determine languages."
+msgstr "Impossible de déterminer les langues."
+
+msgid "Could not determine source/current language."
+msgstr "Impossible de déterminer la langue source ou actuelle."
+
+msgid "Current post language:"
+msgstr "Langue de cette publication :"
+
+msgid "Invalid doctor post."
+msgstr "Publication de médecin non valide."
+
+msgid "Meta fields:"
+msgstr "Champs méta :"
+
+msgid "Missing post ID."
+msgstr "ID de publication manquant."
+
+msgid "No linked source doctor found."
+msgstr "Aucun médecin lié trouvé dans la langue source."
+
+msgid "Permission denied."
+msgstr "Permission refusée."
+
+msgid "Polylang is required."
+msgstr "Polylang est requis."
+
+msgid "Post fields:"
+msgstr "Champs de publication :"
+
+msgid "Reloading…"
+msgstr "Rechargement…"
+
+msgid "Source language:"
+msgstr "Langue source :"
+
+msgid "This button is only for translated posts, not the source-language post."
+msgstr "Ce bouton est réservé aux publications traduites, pas à la publication dans la langue source."
+
+msgid "This is the source-language post. Open a translated doctor post to use this button."
+msgstr "Ceci est la publication dans la langue source. Ouvrez une publication de médecin traduite pour utiliser ce bouton."
+
+msgid "This will translate the linked source doctor custom meta into the current post. You can optionally include title, content, and excerpt."
+msgstr "Traduit les champs personnalisés du médecin lié dans la langue source vers cette publication. En option : titre, contenu et extrait."
+
+msgid "Translate into this post"
+msgstr "Traduire dans cette publication"
+
+msgid "Translated custom fields saved into current post."
+msgstr "Champs personnalisés traduits enregistrés dans cette publication."
+
+msgid "Translated selected post fields and custom fields saved into current post."
+msgstr "Champs de publication et champs personnalisés traduits enregistrés dans cette publication."
+
+msgid "Translating…"
+msgstr "Traduction en cours…"
+
+msgid "Unknown error."
+msgstr "Erreur inconnue."
+
+msgid "You are not allowed to edit this post."
+msgstr "Vous n’êtes pas autorisé à modifier cette publication."

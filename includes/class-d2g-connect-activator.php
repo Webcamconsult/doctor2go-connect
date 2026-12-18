@@ -35,6 +35,12 @@ class D2gConnect_Activator {
 	public static function activate(){		
 		self::add_consult_info_text();
 
+		// new installation (no connection to doctor2go.online yet): show "(video / physical)" behind the consult on
+		// appointment. Existing websites keep their setting.
+		if ( '' === (string) get_option( 'd2gc_api_url_short', '' ) ) {
+			add_option( 'd2gc_show_consult_kinds', '1' );
+		}
+
  		$protectedPages = array(
 			'My profile'            => '[d2gc_profile_edit]',
 			'Patient dashboard'     => '[d2gc_patient_dashboard]',

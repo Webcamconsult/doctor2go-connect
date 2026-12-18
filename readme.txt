@@ -4,7 +4,7 @@ Tags: online practice, doctors, appointments, telemedicine, booking
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.3
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,7 +111,7 @@ Only active when you enter your own reCAPTCHA keys in the plugin settings. It pr
 
 = Google Maps (embedded map) =
 
-On doctor profile pages with practice locations, the visitor can show each location on an embedded Google Maps map. Nothing is loaded from Google until the visitor clicks "Show map"; the box explains that Google then receives the visitor's IP address. A link opens the address on the Google Maps website instead.
+On doctor profile pages with practice locations, the visitor can show each location on an embedded Google Maps map. Nothing is loaded from Google until the visitor clicks "Show map"; the box explains that Google then receives the visitor's IP address. A link opens the address on the Google Maps website instead. The booking form shows the same "Show map" button for time slots at a practice location.
 
 * Data sent: only after the click, the address of the location is sent to Google to show the map, and Google receives the visitor's IP address and browser data.
 * Terms of service: [https://maps.google.com/help/terms_maps/](https://maps.google.com/help/terms_maps/)
@@ -184,6 +184,20 @@ Please use the support forum of this plugin on WordPress.org.
 * New: names and icons of the three consult types in the settings (Display tab). Video and physical consults on appointment share one button and one tab, "Consult on appointment", with a calendar icon.
 * Changed: the doctor cards in the overview no longer have a "start a consult" button.
 * New: own text for the info popup of the consult types (settings, Display tab). Empty = the standard texts. A new installation gets an updated text right away.
+* Security: the "Send me the link" form checks a security token, also on cached pages.
+* Security: publishing a doctor in wp-admin checks the security token first and then the permission of the user.
+* Security: data from doctor2go.online and OpenAI is cleaned before it is stored, also lists such as tariffs and locations.
+* Privacy: the pages Privacy policy, Terms and conditions and Disclaimer are created as drafts, so no placeholder text goes online. Until they are published, the consent boxes show their names without a link and warn editors. Existing pages are not changed.
+* Privacy: the booking form shows the location of a time slot on a map only after a click on "Show map".
+* Changed: the "Send me the link" form uses the same consent box as the consult forms, with links to the terms and conditions, privacy policy and disclaimer. The setting for its own consent text is removed.
+* New: prices are shown with the currency symbol, e.g. € 55. Currencies without a symbol show the code behind the price. The filter `d2gc_currency_symbols` adds symbols.
+* New: the doctor overview can be filtered on video consults and physical consults separately.
+* New: optionally "(video / physical)" behind the consult on appointment, on the doctor cards and the doctor page (setting in the Display tab, on for new installations).
+* Fixed: when doctor2go.online does not answer, a doctor shows as not available instead of offering an empty calendar. The sync and the calendar store the availability the same way, for all translations of a doctor.
+* Fixed: the back to overview button is centred, and the short e-mail advice form no longer shows the yellow notice.
+* Fixed: a patient's time zone is only saved when it is a valid time zone.
+* Changed: the search data (schema.org) of a doctor page lists video consults and physical consults as separate offers, each with its own prices; physical consults name the practice. The walk-in offer no longer shows a live available / not available state.
+* Changed: the texts of the AI translate box in wp-admin can be translated.
 
 = 1.0.5 =
 * Changed: everything the plugin stores has the prefix d2gc_: also the fields of doctors, pages and e-mail templates, and the image sizes. The filter `d2gc_name` lets a website that started with an older version keep its stored names.

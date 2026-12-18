@@ -4117,3 +4117,111 @@ msgstr "U spreekt de arts meteen via video, zonder afspraak. U komt in een virtu
 #, php-format
 msgid "Not published yet: %s. Publish these pages before you go online."
 msgstr "Nog niet gepubliceerd: %s. Publiceer deze pagina’s voordat u online gaat."
+
+
+
+#: public/d2g-connect-shortcodes.php
+msgid "Walk-in video consult"
+msgstr "Inloop-videoconsult"
+
+#: public/d2g-connect-shortcodes.php
+msgid "Physical consult"
+msgstr "Fysiek consult"
+
+msgid "video"
+msgstr "video"
+
+msgid "physical"
+msgstr "fysiek"
+
+msgid "Show the offered consult types behind the name"
+msgstr "Toon de aangeboden consultsoorten achter de naam"
+
+msgid "Shows behind the name whether the doctor currently offers video, physical or both, e.g. \"Consult on appointment (video / physical)\". This updates by itself with the free time slots of the doctor."
+msgstr "Toont achter de naam of de arts op dit moment video, fysiek of beide aanbiedt, bijv. „Consult op afspraak (video / fysiek)”. Dit past zich vanzelf aan de vrije tijden van de arts aan."
+
+#, php-format
+msgid "%s is not defined."
+msgstr "%s is niet gedefinieerd."
+
+#, php-format
+msgid "AI API error: %s"
+msgstr "Fout van de AI-API: %s"
+
+msgid "AI response was not valid JSON."
+msgstr "Het antwoord van de AI was geen geldige JSON."
+
+msgid "AI returned an empty response."
+msgstr "De AI gaf een leeg antwoord."
+
+msgid "AI translate custom fields"
+msgstr "Eigen velden vertalen met AI"
+
+msgid "AJAX request failed."
+msgstr "AJAX-verzoek mislukt."
+
+msgid "Also translate title, content, and excerpt"
+msgstr "Ook titel, inhoud en samenvatting vertalen"
+
+msgid "Could not determine languages."
+msgstr "De talen konden niet worden bepaald."
+
+msgid "Could not determine source/current language."
+msgstr "Bron- of huidige taal kon niet worden bepaald."
+
+msgid "Current post language:"
+msgstr "Taal van dit bericht:"
+
+msgid "Invalid doctor post."
+msgstr "Ongeldig artsbericht."
+
+msgid "Meta fields:"
+msgstr "Metavelden:"
+
+msgid "Missing post ID."
+msgstr "Bericht-ID ontbreekt."
+
+msgid "No linked source doctor found."
+msgstr "Geen gekoppelde arts in de brontaal gevonden."
+
+msgid "Permission denied."
+msgstr "Geen toegang."
+
+msgid "Polylang is required."
+msgstr "Polylang is vereist."
+
+msgid "Post fields:"
+msgstr "Berichtvelden:"
+
+msgid "Reloading…"
+msgstr "Opnieuw laden…"
+
+msgid "Source language:"
+msgstr "Brontaal:"
+
+msgid "This button is only for translated posts, not the source-language post."
+msgstr "Deze knop is alleen voor vertaalde berichten, niet voor het bericht in de brontaal."
+
+msgid "This is the source-language post. Open a translated doctor post to use this button."
+msgstr "Dit is het bericht in de brontaal. Open een vertaald artsbericht om deze knop te gebruiken."
+
+msgid "This will translate the linked source doctor custom meta into the current post. You can optionally include title, content, and excerpt."
+msgstr "Vertaalt de eigen velden van de gekoppelde arts in de brontaal naar dit bericht. Optioneel ook titel, inhoud en samenvatting."
+
+msgid "Translate into this post"
+msgstr "Naar dit bericht vertalen"
+
+msgid "Translated custom fields saved into current post."
+msgstr "Vertaalde eigen velden opgeslagen in dit bericht."
+
+msgid "Translated selected post fields and custom fields saved into current post."
+msgstr "Vertaalde berichtvelden en eigen velden opgeslagen in dit bericht."
+
+msgid "Translating…"
+msgstr "Bezig met vertalen…"
+
+msgid "Unknown error."
+msgstr "Onbekende fout."
+
+msgid "You are not allowed to edit this post."
+msgstr "Je mag dit bericht niet bewerken."

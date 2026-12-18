@@ -14,7 +14,7 @@ class D2GC_Doctor_AI_Translator {
     public function add_translate_metabox() {
         add_meta_box(
             'd2gc_ai_translate_into_current',
-            'AI Translate Custom Fields',
+            __( 'AI translate custom fields', 'doctor2go-connect' ),
             array( $this, 'render_translate_metabox' ),
             d2gc_name( 'doctor' ),
             'side',
@@ -24,7 +24,7 @@ class D2GC_Doctor_AI_Translator {
 
     public function render_translate_metabox( $post ) {
         if ( ! function_exists( 'pll_get_post_language' ) || ! function_exists( 'pll_default_language' ) ) {
-            echo '<p>Polylang is required.</p>';
+            echo '<p>' . esc_html__( 'Polylang is required.', 'doctor2go-connect' ) . '</p>';
             return;
         }
 
@@ -33,29 +33,29 @@ class D2GC_Doctor_AI_Translator {
 
         wp_nonce_field( 'd2gc_translate_doctor_fields_into_current_post', 'd2gc_translate_nonce' );
 
-        echo '<p><strong>Current post language:</strong> ' . esc_html( strtoupper( (string) $current_lang ) ) . '</p>';
-        echo '<p><strong>Source language:</strong> ' . esc_html( strtoupper( (string) $source_lang ) ) . '</p>';
+        echo '<p><strong>' . esc_html__( 'Current post language:', 'doctor2go-connect' ) . '</strong> ' . esc_html( strtoupper( (string) $current_lang ) ) . '</p>';
+        echo '<p><strong>' . esc_html__( 'Source language:', 'doctor2go-connect' ) . '</strong> ' . esc_html( strtoupper( (string) $source_lang ) ) . '</p>';
 
         if ( empty( $current_lang ) || empty( $source_lang ) ) {
-            echo '<p>Could not determine languages.</p>';
+            echo '<p>' . esc_html__( 'Could not determine languages.', 'doctor2go-connect' ) . '</p>';
             return;
         }
 
         if ( $current_lang === $source_lang ) {
-            echo '<p>This is the source-language post. Open a translated doctor post to use this button.</p>';
+            echo '<p>' . esc_html__( 'This is the source-language post. Open a translated doctor post to use this button.', 'doctor2go-connect' ) . '</p>';
             return;
         }
 
-        echo '<p>This will translate the linked source doctor custom meta into the current post. You can optionally include title, content, and excerpt.</p>';
+        echo '<p>' . esc_html__( 'This will translate the linked source doctor custom meta into the current post. You can optionally include title, content, and excerpt.', 'doctor2go-connect' ) . '</p>';
 
         echo '<p style="margin:10px 0;">';
         echo '<label for="d2gc-translate-post-fields">';
         echo '<input type="checkbox" id="d2gc-translate-post-fields" value="1" style="margin-right:6px;" />';
-        echo 'Also translate title, content, and excerpt';
+        echo esc_html__( 'Also translate title, content, and excerpt', 'doctor2go-connect' );
         echo '</label>';
         echo '</p>';
 
-        echo '<p><button type="button" class="button button-primary" id="d2gc-translate-current-btn" data-post-id="' . esc_attr( $post->ID ) . '">Translate into this post</button></p>';
+        echo '<p><button type="button" class="button button-primary" id="d2gc-translate-current-btn" data-post-id="' . esc_attr( $post->ID ) . '">' . esc_html__( 'Translate into this post', 'doctor2go-connect' ) . '</button></p>';
         echo '<div id="d2gc-translate-result" style="margin-top:10px;"></div>';
     }
 
@@ -84,6 +84,16 @@ class D2GC_Doctor_AI_Translator {
             array(
                 'ajaxUrl' => admin_url( 'admin-ajax.php' ),
                 'nonce'   => wp_create_nonce( 'd2gc_translate_doctor_fields_into_current_post' ),
+                'texts'   => array(
+                    'missingPostId' => __( 'Missing post ID.', 'doctor2go-connect' ),
+                    'translating'   => __( 'Translating…', 'doctor2go-connect' ),
+                    'button'        => __( 'Translate into this post', 'doctor2go-connect' ),
+                    'postFields'    => __( 'Post fields:', 'doctor2go-connect' ),
+                    'metaFields'    => __( 'Meta fields:', 'doctor2go-connect' ),
+                    'reloading'     => __( 'Reloading…', 'doctor2go-connect' ),
+                    'unknownError'  => __( 'Unknown error.', 'doctor2go-connect' ),
+                    'requestFailed' => __( 'AJAX request failed.', 'doctor2go-connect' ),
+                ),
             )
         );
     }
@@ -92,39 +102,39 @@ class D2GC_Doctor_AI_Translator {
         check_ajax_referer( 'd2gc_translate_doctor_fields_into_current_post', 'nonce' );
 
         if ( ! current_user_can( 'edit_posts' ) ) {
-            wp_send_json_error( array( 'message' => 'Permission denied.' ), 403 );
+            wp_send_json_error( array( 'message' => __( 'Permission denied.', 'doctor2go-connect' ) ), 403 );
         }
 
         if ( ! function_exists( 'pll_get_post_language' ) || ! function_exists( 'pll_default_language' ) || ! function_exists( 'pll_get_post' ) ) {
-            wp_send_json_error( array( 'message' => 'Polylang is required.' ), 500 );
+            wp_send_json_error( array( 'message' => __( 'Polylang is required.', 'doctor2go-connect' ) ), 500 );
         }
 
         $current_post_id = isset( $_POST['post_id'] ) ? absint( $_POST['post_id'] ) : 0;
         $translate_post_fields = ! empty( $_POST['translate_post_fields'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['translate_post_fields'] ) );
 
         if ( ! $current_post_id || d2gc_name( 'doctor' ) !== get_post_type( $current_post_id ) ) {
-            wp_send_json_error( array( 'message' => 'Invalid doctor post.' ), 400 );
+            wp_send_json_error( array( 'message' => __( 'Invalid doctor post.', 'doctor2go-connect' ) ), 400 );
         }
 
         if ( ! current_user_can( 'edit_post', $current_post_id ) ) {
-            wp_send_json_error( array( 'message' => 'You are not allowed to edit this post.' ), 403 );
+            wp_send_json_error( array( 'message' => __( 'You are not allowed to edit this post.', 'doctor2go-connect' ) ), 403 );
         }
 
         $current_lang = pll_get_post_language( $current_post_id );
         $source_lang  = pll_default_language();
 
         if ( empty( $current_lang ) || empty( $source_lang ) ) {
-            wp_send_json_error( array( 'message' => 'Could not determine source/current language.' ), 400 );
+            wp_send_json_error( array( 'message' => __( 'Could not determine source/current language.', 'doctor2go-connect' ) ), 400 );
         }
 
         if ( $current_lang === $source_lang ) {
-            wp_send_json_error( array( 'message' => 'This button is only for translated posts, not the source-language post.' ), 400 );
+            wp_send_json_error( array( 'message' => __( 'This button is only for translated posts, not the source-language post.', 'doctor2go-connect' ) ), 400 );
         }
 
         $source_post_id = pll_get_post( $current_post_id, $source_lang );
 
         if ( empty( $source_post_id ) || (int) $source_post_id === (int) $current_post_id ) {
-            wp_send_json_error( array( 'message' => 'No linked source doctor found.' ), 400 );
+            wp_send_json_error( array( 'message' => __( 'No linked source doctor found.', 'doctor2go-connect' ) ), 400 );
         }
 
         $meta_fields = $this->get_translatable_fields();
@@ -199,8 +209,8 @@ class D2GC_Doctor_AI_Translator {
         }
 
         $message = $translate_post_fields
-            ? 'Translated selected post fields and custom fields saved into current post.'
-            : 'Translated custom fields saved into current post.';
+            ? __( 'Translated selected post fields and custom fields saved into current post.', 'doctor2go-connect' )
+            : __( 'Translated custom fields saved into current post.', 'doctor2go-connect' );
 
         wp_send_json_success(
             array(
@@ -252,7 +262,11 @@ class D2GC_Doctor_AI_Translator {
         $api_key = defined( 'D2GC_AI_API_KEY' ) && D2GC_AI_API_KEY ? D2GC_AI_API_KEY : '';
 
         if ( empty( $api_key ) ) {
-            return new WP_Error( 'missing_api_key', 'D2GC_AI_API_KEY is not defined.' );
+            return new WP_Error( 'missing_api_key', sprintf(
+                /* translators: %s: name of the constant in wp-config.php */
+                __( '%s is not defined.', 'doctor2go-connect' ),
+                'D2GC_AI_API_KEY'
+            ) );
         }
 
         $translate_post_fields = ! empty( $source_data['translate_post_fields'] );
@@ -311,20 +325,24 @@ class D2GC_Doctor_AI_Translator {
         $body        = wp_remote_retrieve_body( $response );
 
         if ( 200 !== (int) $status_code ) {
-            return new WP_Error( 'api_error', 'AI API error: ' . $body );
+            return new WP_Error( 'api_error', sprintf(
+                /* translators: %s: error answer of the AI service */
+                __( 'AI API error: %s', 'doctor2go-connect' ),
+                $body
+            ) );
         }
 
         $data    = json_decode( $body, true );
         $content = $data['choices'][0]['message']['content'] ?? '';
 
         if ( empty( $content ) ) {
-            return new WP_Error( 'empty_response', 'AI returned an empty response.' );
+            return new WP_Error( 'empty_response', __( 'AI returned an empty response.', 'doctor2go-connect' ) );
         }
 
         $decoded = json_decode( $content, true );
 
         if ( ! is_array( $decoded ) ) {
-            return new WP_Error( 'invalid_json', 'AI response was not valid JSON.' );
+            return new WP_Error( 'invalid_json', __( 'AI response was not valid JSON.', 'doctor2go-connect' ) );
         }
 
         if ( ! isset( $decoded['post_fields'] ) || ! is_array( $decoded['post_fields'] ) ) {

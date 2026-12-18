@@ -779,7 +779,6 @@ class D2gConnect_Admin {
 			D2GC_Lead_Form::DOCTOR_TEXTS['title'] => 'sanitize_text_field',
 			D2GC_Lead_Form::DOCTOR_TEXTS['text'] => 'sanitize_textarea_field',
 			D2GC_Lead_Form::DOCTOR_TEXTS['button'] => 'sanitize_text_field',
-			D2GC_Lead_Form::DOCTOR_TEXTS['consent'] => 'sanitize_textarea_field',
 			D2GC_Email::OPT_FOOTER => 'wp_kses_post',
 			D2GC_Email::OPT_WRAP_ALL => 'absint',
 			'd2gc_consult_name_email' => 'sanitize_text_field',
@@ -789,6 +788,7 @@ class D2gConnect_Admin {
 			'd2gc_consult_icon_appointment' => array( $this, 'd2gc_sanitize_consult_icon' ),
 			'd2gc_consult_icon_walkin' => array( $this, 'd2gc_sanitize_consult_icon' ),
 			'd2gc_consult_info_text' => 'wp_kses_post',
+			'd2gc_show_consult_kinds' => 'absint',
 		);
 
 		foreach ( $settings_with_callbacks as $setting => $callback ) {

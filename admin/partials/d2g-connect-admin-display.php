@@ -274,6 +274,14 @@ if ( $d2gc_has_translations ) {
 								</div>
 							</div>
 							<?php
+							// right under the name of the consult on appointment, which it belongs to
+							if ( 'appointment' === $d2gc_type ) {
+								$d2gc_toggle(
+									'd2gc_show_consult_kinds',
+									__( 'Show the offered consult types behind the name', 'doctor2go-connect' ),
+									__( 'Shows behind the name whether the doctor currently offers video, physical or both, e.g. "Consult on appointment (video / physical)". This updates by itself with the free time slots of the doctor.', 'doctor2go-connect' )
+								);
+							}
 						}
 						?>
 					</div>
@@ -599,7 +607,6 @@ if ( $d2gc_has_translations ) {
 							array( D2GC_Lead_Form::DOCTOR_TEXTS['title'], __( 'Title', 'doctor2go-connect' ), 'text', $d2gc_defaults['title'] ),
 							array( D2GC_Lead_Form::DOCTOR_TEXTS['text'], __( 'Text', 'doctor2go-connect' ), 'textarea', $d2gc_defaults['text'] ),
 							array( D2GC_Lead_Form::DOCTOR_TEXTS['button'], __( 'Button', 'doctor2go-connect' ), 'text', $d2gc_defaults['button'] ),
-							array( D2GC_Lead_Form::DOCTOR_TEXTS['consent'], __( 'Consent checkbox', 'doctor2go-connect' ), 'textarea', $d2gc_defaults['consent'] ),
 						);
 						foreach ( $d2gc_lead_fields as $d2gc_lead_field ) {
 							list( $d2gc_name, $d2gc_title, $d2gc_type, $d2gc_placeholder ) = $d2gc_lead_field;
