@@ -310,7 +310,7 @@ jQuery(function ($) {
 	if (!$wrap.length) return;
 
 	var $tabs   = $wrap.find('.d2gc-tabs .nav-tab');
-	var key     = 'd2gc_settings_tab';
+	var key     = 'd2gc_settings_tab' + window.location.search;
 	var store   = {
 		get: function () { try { return window.localStorage.getItem(key); } catch (e) { return null; } },
 		set: function (v) { try { window.localStorage.setItem(key, v); } catch (e) {} }

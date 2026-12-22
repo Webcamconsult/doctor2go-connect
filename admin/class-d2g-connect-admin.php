@@ -97,6 +97,12 @@ class D2gConnect_Admin {
 			D2GC_Client_Refs_Admin::PAGE,
 			D2GC_Client_Refs_Admin::LOG_PAGE,
 		);
+		/**
+		 * Admin pages of add-ons that use the CSS and JS of Doctor2Go Connect.
+		 *
+		 * @param string[] $pages page slugs
+		 */
+		$pages = (array) apply_filters( 'd2gc_admin_pages', $pages );
 		return in_array( $GLOBALS['plugin_page'] ?? '', $pages, true );
 	}
 
