@@ -260,7 +260,7 @@ article.d2g_doctor{
 }
 
 /* like button (heart): round, light; the ids beat the theme's button colours */
-:is(#doctor_wrapper, #doctor_wrapper_v3) button.like-button {
+:is(#doctor_wrapper, #doctor_wrapper_v3, .d2gc-doctors) button.like-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -279,7 +279,7 @@ article.d2g_doctor{
     }
 }
 
-#doctor_wrapper{
+#doctor_wrapper, .d2gc-doctors{
     .d2g_doctor{
         a{
             text-decoration: none;
@@ -892,7 +892,7 @@ a.del_img_link.btn.btn-outline-danger.flaticon-dustbin.mb-2 {
             }
         }
     }
-    #doctor_wrapper {
+    #doctor_wrapper, .d2gc-doctors {
         article.d2g_doctor.list {
             justify-content: center;
             text-align: center;

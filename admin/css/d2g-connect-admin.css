@@ -190,20 +190,32 @@ input[type="date"] {
 	grid-column: 1 / -1;
 }
 .d2gc-settings .d2gc-info {
+	margin: 8px 0 16px;
 	padding: 12px 16px;
 	background: #f0f6fc;
 	border-left: 4px solid #72aee6;
 }
 .d2gc-settings .d2gc-info p {
-	margin: 0 0 8px;
+	margin: 0 0 12px;
 }
 .d2gc-settings .d2gc-info ul {
-	margin: 0;
+	margin: 0 0 12px;
 	padding-left: 18px;
 	list-style: disc;
 }
+.d2gc-settings .d2gc-info table {
+	margin-bottom: 16px;
+}
+.d2gc-settings .d2gc-info > :last-child {
+	margin-bottom: 0;
+}
+.d2gc-settings .d2gc-info li,
+.d2gc-settings .d2gc-list li,
+.d2gc-settings .d2gc-setting__description li {
+	margin-bottom: 6px;
+}
 .d2gc-settings .d2gc-list {
-	margin: 0 0 12px;
+	margin: 0 0 16px;
 	padding-left: 18px;
 	list-style: disc;
 }
@@ -235,7 +247,7 @@ input[type="date"] {
 
 /* setting rows */
 .d2gc-settings .d2gc-setting {
-	padding: 14px 0;
+	padding: 18px 0;
 	border-bottom: 1px solid #f0f0f1;
 }
 .d2gc-settings .d2gc-setting:last-child {
@@ -243,6 +255,7 @@ input[type="date"] {
 }
 .d2gc-settings .d2gc-setting__title {
 	display: block;
+	font-size: 15px;
 	font-weight: 600;
 	margin-bottom: 6px;
 	color: #1d2327;
@@ -264,8 +277,8 @@ input[type="date"] {
 	cursor: pointer;
 	line-height: 1;
 }
-.d2gc-settings .d2gc-setting .d2gc-info {
-	margin-bottom: 8px;
+.d2gc-settings .d2gc-setting .notice.inline {
+	margin: 12px 0 16px;
 }
 .d2gc-settings .d2gc-consult-row {
 	display: flex;
@@ -297,9 +310,15 @@ input[type="date"] {
 }
 .d2gc-settings .d2gc-setting__description {
 	color: var(--d2gc-muted);
-	margin: 4px 0 0;
+	margin: 0 0 10px;
 	font-size: 13px;
-	line-height: 1.5;
+	line-height: 1.6;
+}
+.d2gc-settings .d2gc-setting__description:last-child {
+	margin-bottom: 0;
+}
+.d2gc-settings div.d2gc-setting__description p {
+	margin: 0 0 8px;
 }
 .d2gc-settings .d2gc-setting input.d2gc-input,
 .d2gc-settings .d2gc-setting select {
@@ -327,7 +346,7 @@ input[type="date"] {
 	align-items: flex-start;
 }
 .d2gc-settings .d2gc-setting--toggle .d2gc-setting__title {
-	margin-bottom: 0;
+	margin-bottom: 6px;
 	cursor: pointer;
 }
 .d2gc-settings .d2gc-toggle {
