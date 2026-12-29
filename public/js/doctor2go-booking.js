@@ -609,7 +609,7 @@
 				if ($(this).val() === '') {
 					$(this).css('border', '1px solid #ff5000');
 					checker = true;
-					checker_message = d2gcBookingVars.i18n.fill_required;
+					checker_message = d2gcBookingVars.i18n.fill_required + '<br>';
 				}
 			});
 

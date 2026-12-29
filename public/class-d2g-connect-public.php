@@ -670,7 +670,7 @@ class D2gConnect_Public {
 
 		$content  = esc_html__( 'Someone has requested a password reset.', 'doctor2go-connect' ) . "\n\n";
 		$content .= esc_html__( 'Website name: ', 'doctor2go-connect' ) .' ' . esc_html( get_option( 'blogname' ) ) . "\n";
-		$content .= esc_html__( 'User name: ', 'doctor2go-connect' ) . esc_html( $user_data->data->user_email ) . "\n\n";
+		$content .= esc_html( rtrim( __( 'User name: ', 'doctor2go-connect' ) ) ) . ' ' . esc_html( $user_data->data->user_email ) . "\n\n";
 		$content .= esc_html__( 'If this was not intended, simply ignore this e-mail. Nothing will happen. ', 'doctor2go-connect' ) . "\n\n";
 		$content .= esc_html__( 'To reset your password, visit the following address: ', 'doctor2go-connect' ) . "\n";
 		$content .= add_query_arg(

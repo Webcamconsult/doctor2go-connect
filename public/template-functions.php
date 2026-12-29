@@ -839,7 +839,7 @@ function d2gc_cb_d2g_info_box( $temp_file, $version, $post = '', $part = '' ) {
                         </a>
                     <?php } ?>
 					
-                    <span class="form-text"><?php echo  ($video == true)?esc_html__('first availability: ', 'doctor2go-connect').wp_kses_post( $firstAvailibility ):''?></span>
+                    <span class="form-text"><?php echo  ($video == true)?esc_html( rtrim( __( 'first availability: ', 'doctor2go-connect' ) ) ) . ' ' . wp_kses_post( $firstAvailibility ):''?></span>
                     
 				</div>
                 <?php if($video == true){ ?>
@@ -1393,7 +1393,7 @@ function d2gc_confirmation_checkboxes( $form = '', $disclaimer = true, $newslett
 			<?php echo wp_kses_post( $terms_link ); ?>, 
             <?php echo wp_kses_post( $priv_link ); ?>  
             <?php if ( $disclaimer === true ) {?>
-			and <?php echo wp_kses_post( $discl_link ); ?>
+			<?php echo esc_html__( 'and', 'doctor2go-connect' ); ?> <?php echo wp_kses_post( $discl_link ); ?>
 		    <?php } ?>
 
 		</p>
